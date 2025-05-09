@@ -88,3 +88,11 @@ Desktop.ini
 
 # GitHub Copilot cache
 .copilot/
+
+# Ignorar arquivos de banco de dados SQLite e arquivos temporários
+*.db
+*.db-shm
+*.db-wal
+
+# Ignorar arquivos do Visual Studio
+.vs/

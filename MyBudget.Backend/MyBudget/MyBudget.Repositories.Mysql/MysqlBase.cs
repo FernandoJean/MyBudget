@@ -1,0 +1,45 @@
+﻿namespace MyBudget.Repositories.Mysql
+{
+    using Dapper;
+    using MyBudget.Core.Exceptions.Repositories;
+    using MySql.Data.MySqlClient;
+
+    public class MysqlBase
+    {
+        private readonly string ConnectionString;
+
+        protected MysqlBase(string connectionString)
+        {
+            ConnectionString = connectionString;
+        }
+
+        protected MySqlConnection CreateMySqlConnection()
+        {
+            return new MySqlConnection(ConnectionString);
+        }
+
+        protected async Task ExecuteAsync(string query, DynamicParameters parameter, CancellationToken ctx)
+        {
+            using MySqlConnection mySqlConnection = CreateMySqlConnection();
+
+            try
+            {
+                await mySqlConnection.OpenAsync(ctx);
+
+                await mySqlConnection.ExecuteAsync(query, parameter);
+            }
+            catch (MySqlException ex) when (ex.Number == MysqlErrorCodes.DuplicateEntry)
+            {
+                throw new DuplicateEntryException();
+            }
+            catch (MySqlException ex) when (ex.Number == MysqlErrorCodes.ForeignKeyConstraint)
+            {
+                throw new ForeignKeyConstraintException();
+            }
+            finally
+            {
+                await mySqlConnection.CloseAsync();
+            }
+        }
+    }
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>MyBudget.Api</name>
+    </assembly>
+    <members>
+        <member name="T:MyBudget.Api.Controllers.ExpenseController">
+            <summary>
+            Controller para o gerênciamento custos
+            </summary>
+        </member>
+        <member name="M:MyBudget.Api.Controllers.ExpenseController.#ctor">
+            <summary>
+             Construtor do Controller Expense
+            </summary>
+        </member>
+        <member name="M:MyBudget.Api.Controllers.ExpenseController.Post(MyBudget.Core.Interfaces.UseCases.IExpenseUseCase,MyBudget.Core.Dtos.ExpenseDto,System.Threading.CancellationToken)">
+            <summary> Inserir despesa </summary>
+            <param name="expenseUseCase"> UseCase responsável por gerenciar as despesas </param>
+            <param name="expenseDto"> DTO de despesa </param>
+            <param name="ctx"> Token de cancelamento </param>
+        </member>
+    </members>
+</doc>
