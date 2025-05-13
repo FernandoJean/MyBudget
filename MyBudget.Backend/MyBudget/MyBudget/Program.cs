@@ -11,6 +11,8 @@ var builder = WebApplication.CreateBuilder(args);
 IServiceCollection services = builder.Services;
 IConfiguration configuration = builder.Configuration;
 
+services.AddMemoryCache();
+
 services
     .AddControllers()
     .AddJsonOptions(options =>
@@ -70,6 +72,7 @@ builder.Services.AddMysqlServer(mysqlConnectionString);
 
 builder.Services.AddRepositoriesMysql();
 builder.Services.AddDomainUseCase();
+builder.Services.AddDomainServices();
 
 var app = builder.Build();
 

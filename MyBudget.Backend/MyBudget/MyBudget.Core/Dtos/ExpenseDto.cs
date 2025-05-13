@@ -1,5 +1,6 @@
 ﻿namespace MyBudget.Core.Dtos
 {
+    using MyBudget.Core.Enums;
     using System.ComponentModel.DataAnnotations;
 
     public sealed class ExpenseDto
@@ -13,6 +14,9 @@
 
         [Required]
         [MaxLength(255)]
-        public string Description { get; set; }
+        public string Description { get; set; } = string.Empty;
+
+        [Required]
+        public PaymentStatus PaymentStatus { get; set; } = PaymentStatus.Unpaid;
     }
 }
