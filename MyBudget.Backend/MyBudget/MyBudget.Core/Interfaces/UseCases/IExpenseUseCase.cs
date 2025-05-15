@@ -5,6 +5,6 @@
 
     public interface IExpenseUseCase
     {
-        Task<Expense> Post(ExpenseDto expenseDto, CancellationToken ctx);
+        Task<Expense> Post(CreateExpenseDto createExpenseDto, CancellationToken ctx);
     }
 }

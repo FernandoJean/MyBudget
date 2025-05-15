@@ -23,20 +23,20 @@
 
         /// <summary> Inserir despesa </summary>
         /// <param name="expenseUseCase"> UseCase responsável por gerenciar as despesas </param>
-        /// <param name="expenseDto"> DTO de despesa </param>
+        /// <param name="createExpenseDto"> DTO de criação de despesa </param>
         /// <param name="ctx"> Token de cancelamento </param>
         [HttpPost]
         [SwaggerOperation(Summary = "Cria uma nova despesa", Tags = ["Despesas"])]
         [ProducesResponseType(typeof(string), 201)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
-        public async Task<IActionResult> Post([FromServices] IExpenseUseCase expenseUseCase, [FromBody, Required] ExpenseDto expenseDto, CancellationToken ctx)
+        public async Task<IActionResult> Post([FromServices] IExpenseUseCase expenseUseCase, [FromBody, Required] CreateExpenseDto createExpenseDto, CancellationToken ctx)
         {
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
             }
 
-            var result = await expenseUseCase.Post(expenseDto, ctx);
+            var result = await expenseUseCase.Post(createExpenseDto, ctx);
 
             var uri = new Uri($"{BaseAddress}/v1");
 

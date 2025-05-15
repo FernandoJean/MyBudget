@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.CookiePolicy;
 using MyBudget.Core;
 using MyBudget.Repositories.Mysql;
 using MyBudget.Core.Exceptions.Repositories;
+using MyBudget.Api.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -73,6 +74,8 @@ builder.Services.AddMysqlServer(mysqlConnectionString);
 builder.Services.AddRepositoriesMysql();
 builder.Services.AddDomainUseCase();
 builder.Services.AddDomainServices();
+
+builder.Services.AddMvc(options => { options.Filters.Add<ApiResponseExceptionFilterAttribute>(); });
 
 var app = builder.Build();
 

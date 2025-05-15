@@ -19,9 +19,9 @@
             _cacheService = cacheService;
         }
 
-        public async Task<Expense> Post(ExpenseDto expenseDto, CancellationToken ctx)
+        public async Task<Expense> Post(CreateExpenseDto createExpenseDto, CancellationToken ctx)
         {
-            var expense = new Expense(expenseDto.Date, expenseDto.Amount, expenseDto.Description, expenseDto.PaymentStatus);
+            var expense = new Expense(createExpenseDto.Date, createExpenseDto.Amount, createExpenseDto.Description, createExpenseDto.PaymentStatus);
 
             await _expenseRepository.InsertExpense(expense, ctx);
 

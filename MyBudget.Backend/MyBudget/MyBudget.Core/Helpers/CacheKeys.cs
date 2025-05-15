@@ -4,5 +4,8 @@
     {
         public const string Expense = "Expense-All";
         public const string ExpenseKey = "Expense-{0}";
+
+        public const string Category = "Category-All";
+        public const string CategoryKey = "Category-{0}";
     }
 }

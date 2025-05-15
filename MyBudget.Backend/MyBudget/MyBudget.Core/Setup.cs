@@ -11,6 +11,7 @@
         public static IServiceCollection AddDomainUseCase(this IServiceCollection services)
         {
             services.AddScoped<IExpenseUseCase, ExpenseUseCase>();
+            services.AddScoped<ICategoryUseCase, CategoryUseCase>();
 
             return services;
         }

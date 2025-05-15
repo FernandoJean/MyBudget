@@ -18,6 +18,7 @@
         public static IServiceCollection AddRepositoriesMysql(this IServiceCollection services)
         {
             services.AddScoped<IExpenseRepository, ExpenseRepository>();
+            services.AddScoped<ICategoryRepository, CategoryRepository>();
 
             return services;
         }

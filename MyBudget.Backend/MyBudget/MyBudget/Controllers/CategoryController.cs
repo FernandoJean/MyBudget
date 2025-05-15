@@ -1,0 +1,48 @@
+﻿namespace MyBudget.Api.Controllers
+{
+    using Microsoft.AspNetCore.Mvc;
+    using MyBudget.Core.Dtos;
+    using MyBudget.Core.Interfaces.UseCases;
+    using Swashbuckle.AspNetCore.Annotations;
+    using System.ComponentModel.DataAnnotations;
+    using System.Net;
+
+    /// <summary>
+    /// Controller para o gerênciamento de categorias de custos
+    /// </summary>
+    [ApiController]
+    [Route("v1/category")]
+    public class CategoryController : ControllerBase
+    {
+        /// <summary>
+        ///  Construtor do Controller Category
+        /// </summary>
+        public CategoryController()
+        {
+        }
+
+        /// <summary> Inserir Categoria </summary>
+        /// <param name="categoryUseCase"> UseCase responsável por gerenciar as categorias de custos </param>
+        /// <param name="createCategoryDto"> DTO de criação de categoria </param>
+        /// <param name="ctx"> Token de cancelamento </param>
+        [HttpPost]
+        [SwaggerOperation(Summary = "Cria uma nova categoria de despesa", Tags = ["Categorias"])]
+        [ProducesResponseType(typeof(string), 201)]
+        [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
+        public async Task<IActionResult> Post([FromServices] ICategoryUseCase categoryUseCase, [FromBody, Required] CreateCategoryDto createCategoryDto, CancellationToken ctx)
+        {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
+            var result = await categoryUseCase.Post(createCategoryDto, ctx);
+
+            var uri = new Uri($"{BaseAddress}/v1");
+
+            return Created(uri, result);
+        }
+
+        private Uri BaseAddress => new($"https://{Request.Host}{Request.PathBase}");
+    }
+}

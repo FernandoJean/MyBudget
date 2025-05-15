@@ -3,7 +3,7 @@
     using MyBudget.Core.Enums;
     using System.ComponentModel.DataAnnotations;
 
-    public sealed class ExpenseDto
+    public sealed class CreateExpenseDto
     {
         [Required]
         public DateTime Date { get; set; }
