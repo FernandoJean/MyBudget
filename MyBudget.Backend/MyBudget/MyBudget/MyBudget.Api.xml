@@ -36,6 +36,27 @@
             <param name="createExpenseDto"> DTO de criação de despesa </param>
             <param name="ctx"> Token de cancelamento </param>
         </member>
+        <member name="T:MyBudget.Api.Controllers.SubCategoryController">
+            <summary>
+            Controller para o gerênciamento de subcategorias de custos
+            </summary>
+        </member>
+        <member name="M:MyBudget.Api.Controllers.SubCategoryController.#ctor">
+            <summary>
+             Construtor do Controller SubCategory
+            </summary>
+        </member>
+        <member name="M:MyBudget.Api.Controllers.SubCategoryController.Post(MyBudget.Core.Interfaces.UseCases.ISubCategoryUseCase,MyBudget.Core.Dtos.CreateSubCategoryDto,System.Threading.CancellationToken)">
+            <summary> Inserir Sub Categoria </summary>
+            <param name="subCategoryUseCase"> UseCase responsável por gerenciar as subcategorias de custos </param>
+            <param name="createSubcategoryDto"> DTO de criação de sub categoria </param>
+            <param name="ctx"> Token de cancelamento </param>
+        </member>
+        <member name="T:MyBudget.Api.Middlewares.ApiResponseExceptionFilterAttribute">
+            <summary>
+            Filter for exceptions into Http Responses
+            </summary>
+        </member>
         <member name="M:MyBudget.Api.Middlewares.ApiResponseExceptionFilterAttribute.OnException(Microsoft.AspNetCore.Mvc.Filters.ExceptionContext)">
             <summary>
             Called after exception

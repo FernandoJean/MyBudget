@@ -21,7 +21,7 @@
 
         public async Task<Expense> Post(CreateExpenseDto createExpenseDto, CancellationToken ctx)
         {
-            var expense = new Expense(createExpenseDto.Date, createExpenseDto.Amount, createExpenseDto.Description, createExpenseDto.PaymentStatus);
+            var expense = new Expense(createExpenseDto.Date, createExpenseDto.Amount, createExpenseDto.Description, createExpenseDto.PaymentStatus, createExpenseDto.SubCategoryId);
 
             await _expenseRepository.InsertExpense(expense, ctx);
 

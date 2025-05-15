@@ -12,6 +12,7 @@
         {
             services.AddScoped<IExpenseUseCase, ExpenseUseCase>();
             services.AddScoped<ICategoryUseCase, CategoryUseCase>();
+            services.AddScoped<ISubCategoryUseCase, SubCategoryUseCase>();
 
             return services;
         }

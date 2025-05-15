@@ -18,5 +18,8 @@
 
         [Required]
         public PaymentStatus PaymentStatus { get; set; } = PaymentStatus.Unpaid;
+
+        [Required]
+        public Guid SubCategoryId { get; set; }
     }
 }

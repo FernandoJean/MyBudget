@@ -5,12 +5,12 @@
     using System.Text.Json.Serialization;
 
     /// <summary>
-    /// A extensão {0} já existe na base de dados.
+    /// A categoria {0} já existe na base de dados.
     /// </summary>
     public sealed class CategoryAlreadyExistsException : ValidationException
     {
         /// <summary>
-        /// A extensão {0} já existe na base de dados.
+        /// A categoria {0} já existe na base de dados.
         /// </summary>
         /// <param name="name"> Extensão </param>
         public CategoryAlreadyExistsException(string name) : base(string.Format(Resources.Exceptions.CategoryResources.CategoryAlreadyExistsException, name))

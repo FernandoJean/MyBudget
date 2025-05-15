@@ -4,8 +4,12 @@
     using Microsoft.AspNetCore.Mvc.Filters;
     using MyBudget.Core.Exceptions.Category;
     using MyBudget.Core.Exceptions.Repositories;
+    using MyBudget.Core.Exceptions.SubCategory;
     using System.Net;
 
+    /// <summary>
+    /// Filter for exceptions into Http Responses
+    /// </summary>
     public sealed class ApiResponseExceptionFilterAttribute : ExceptionFilterAttribute
     {
         /// <summary>
@@ -20,6 +24,7 @@
             var conflictExceptions = new HashSet<Type>
             {
                 typeof(CategoryAlreadyExistsException),
+                typeof(SubCategoryAlreadyExistsException),
             };
 
             var notFoundExceptions = new HashSet<Type>

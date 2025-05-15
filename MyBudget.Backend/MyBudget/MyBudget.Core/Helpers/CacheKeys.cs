@@ -7,5 +7,8 @@
 
         public const string Category = "Category-All";
         public const string CategoryKey = "Category-{0}";
+
+        public const string SubCategory = "SubCategory-All";
+        public const string SubCategoryKey = "SubCategory-{0}";
     }
 }

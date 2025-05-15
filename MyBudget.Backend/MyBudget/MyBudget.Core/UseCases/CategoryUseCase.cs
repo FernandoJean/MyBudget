@@ -34,7 +34,7 @@
             }
 
 
-            _cacheService.Remove(CacheKeys.Expense);
+            _cacheService.Remove(CacheKeys.Category);
 
             return category;
         }
