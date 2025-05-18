@@ -36,6 +36,22 @@
             <param name="createExpenseDto"> DTO de criação de despesa </param>
             <param name="ctx"> Token de cancelamento </param>
         </member>
+        <member name="T:MyBudget.Api.Controllers.IncomeController">
+            <summary>
+            Controller para o gerênciamento de receita
+            </summary>
+        </member>
+        <member name="M:MyBudget.Api.Controllers.IncomeController.#ctor">
+            <summary>
+             Construtor do Controller Income
+            </summary>
+        </member>
+        <member name="M:MyBudget.Api.Controllers.IncomeController.Post(MyBudget.Core.Interfaces.UseCases.IIncomeUseCase,MyBudget.Core.Dtos.CreateIncomeDto,System.Threading.CancellationToken)">
+            <summary> Inserir Receita </summary>
+            <param name="incomeUseCase"> UseCase responsável por gerenciar as receitas </param>
+            <param name="createIncomeDto"> DTO de criação de receita </param>
+            <param name="ctx"> Token de cancelamento </param>
+        </member>
         <member name="T:MyBudget.Api.Controllers.SubCategoryController">
             <summary>
             Controller para o gerênciamento de subcategorias de custos
