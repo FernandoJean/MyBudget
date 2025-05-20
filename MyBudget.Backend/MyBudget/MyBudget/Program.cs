@@ -68,6 +68,16 @@ services.AddHsts(options =>
     options.MaxAge = TimeSpan.FromDays(365);
 });
 
+services.AddCors(options =>
+{
+    options.AddPolicy("AllowFrontend", policy =>
+    {
+        policy.WithOrigins("http://localhost:5173")
+        .AllowAnyHeader()
+        .AllowAnyMethod();
+    });
+});
+
 var mysqlConnectionString = configuration["ConnectionStrings:MYSQL_DATABASE"] ?? throw new MysqlConnectionStringException();
 builder.Services.AddMysqlServer(mysqlConnectionString);
 
@@ -92,6 +102,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseCors("AllowFrontend");
 app.UseAuthorization();
 app.MapControllers();
 
