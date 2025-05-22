@@ -27,7 +27,7 @@
         /// <param name="ctx"> Token de cancelamento </param>
         [HttpPost]
         [SwaggerOperation(Summary = "Cria uma nova despesa", Tags = ["Despesas"])]
-        [ProducesResponseType(typeof(string), 201)]
+        [ProducesResponseType(typeof(string), (int)HttpStatusCode.Created)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
         public async Task<IActionResult> Post([FromServices] IExpenseUseCase expenseUseCase, [FromBody, Required] CreateExpenseDto createExpenseDto, CancellationToken ctx)
         {

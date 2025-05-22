@@ -68,6 +68,11 @@
             <param name="createSubcategoryDto"> DTO de criação de sub categoria </param>
             <param name="ctx"> Token de cancelamento </param>
         </member>
+        <member name="M:MyBudget.Api.Controllers.SubCategoryController.GetAll(MyBudget.Core.Interfaces.UseCases.ISubCategoryUseCase,System.Threading.CancellationToken)">
+            <summary> Obter todas as Sub Categoria </summary>
+            <param name="subCategoryUseCase"> UseCase responsável por gerenciar as subcategorias de custos </param>
+            <param name="ctx"> Token de cancelamento </param>
+        </member>
         <member name="T:MyBudget.Api.Middlewares.ApiResponseExceptionFilterAttribute">
             <summary>
             Filter for exceptions into Http Responses

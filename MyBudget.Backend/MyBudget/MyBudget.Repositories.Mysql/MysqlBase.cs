@@ -41,5 +41,21 @@
                 await mySqlConnection.CloseAsync();
             }
         }
+
+        protected async Task<IEnumerable<T>> QueryAsync<T>(string query, DynamicParameters parameter, CancellationToken ctx)
+        {
+            using MySqlConnection mySqlConnection = CreateMySqlConnection();
+
+            try
+            {
+                await mySqlConnection.OpenAsync(ctx);
+
+                return await mySqlConnection.QueryAsync<T>(query, parameter);
+            }
+            finally
+            {
+                await mySqlConnection.CloseAsync();
+            }
+        }
     }
 }

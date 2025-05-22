@@ -3,6 +3,7 @@
     using Dapper;
     using MyBudget.Core.Entities;
     using MyBudget.Core.Interfaces.Repositories;
+    using System.Collections.Generic;
     using System.Data;
     using System.Diagnostics.CodeAnalysis;
 
@@ -23,6 +24,13 @@
             parameter.Add("@CategoryId", subCategory.CategoryId, DbType.Guid);
 
             await ExecuteAsync(query, parameter, ctx);
+        }
+
+        public async Task<IEnumerable<SubCategory>> GetAll(CancellationToken ctx)
+        {
+            const string query = @"SELECT id AS Id, name AS Name, category_id AS CategoryId FROM sub_categories";
+
+            return await QueryAsync<SubCategory>(query, new DynamicParameters(), ctx);
         }
     }
 }

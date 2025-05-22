@@ -6,5 +6,7 @@
     public interface ISubCategoryUseCase
     {
         Task<SubCategory> Post(CreateSubCategoryDto createSubCategoryDto, CancellationToken ctx);
+
+        Task<IEnumerable<SubCategory>> GetAll(CancellationToken ctx);
     }
 }

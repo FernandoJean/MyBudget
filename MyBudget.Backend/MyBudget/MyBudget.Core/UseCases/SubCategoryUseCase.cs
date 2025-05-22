@@ -37,5 +37,21 @@
 
             return subCategory;
         }
+
+        public async Task<IEnumerable<SubCategory>> GetAll(CancellationToken ctx)
+        {
+            var subCategory = _cacheService.Get<IEnumerable<SubCategory>>(CacheKeys.SubCategory);
+
+            if(subCategory != null)
+            {
+                return subCategory;
+            }
+
+            var result = await _subCategoryRepository.GetAll(ctx);
+
+            _cacheService.Set(CacheKeys.SubCategory, result);
+
+            return result;
+        }
     }
 }
