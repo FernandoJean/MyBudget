@@ -2,15 +2,12 @@ import { useState } from "react";
 import { ExpenseForm } from "../components/ExpenseForm";
 import { useCreateExpense } from "../hooks/useCreateExpense";
 import { ExpenseInput } from "../types/Expense";
+import { useSubCategories } from "../hooks/useSubCategories";
 
 export function Home() {
-  const { submitExpense, loading, error } = useCreateExpense();
+ const { submitExpense, loading: loadingSubmit, error: errorSubmit } = useCreateExpense();
+  const { subCategories, loading: loadingSubs, error: errorSubs } = useSubCategories();
   const [success, setSuccess] = useState(false);
-
-  const subcategories = [
-    { id: "b2ff2217-5693-4611-913f-e017cca652a0", name: "Alimentação" },
-    { id: "b2ff2217-5693-4611-913f-e017cca652a0", name: "Transporte" },
-  ];
 
   async function handleAddExpense(expense: ExpenseInput) {
     const result = await submitExpense(expense);
@@ -19,7 +16,8 @@ export function Home() {
     }
   }
 
-  if (loading) return <p>Carregando...</p>;
+  if (loadingSubs) return <p>Carregando subcategorias...</p>;
+  if (errorSubs) return <p className="text-red-600">Erro ao carregar subcategorias: {errorSubs}</p>;
 
   return (
     <div className="min-h-screen bg-white flex flex-col items-center p-8">
@@ -27,11 +25,16 @@ export function Home() {
         Home - Minhas Despesas
       </h1>
 
-      {loading && <p className="mb-4 text-gray-500">Salvando despesa...</p>}
-      {error && <p className="mb-4 text-red-600">Erro: {error}</p>}
+      {/* Mensagem enquanto salva despesa */}
+      {loadingSubmit && <p className="mb-4 text-gray-500">Salvando despesa...</p>}
 
-      <ExpenseForm subcategories={subcategories} onSubmit={handleAddExpense} />
+      {/* Erro ao salvar despesa */}
+      {errorSubmit && <p className="mb-4 text-red-600">Erro: {errorSubmit}</p>}
 
+      {/* Formulário passa as subcategorias vindas do hook */}
+      <ExpenseForm subcategories={subCategories} onSubmit={handleAddExpense} />
+
+      {/* Mensagem de sucesso */}
       {success && (
         <p className="mt-4 text-green-600 font-semibold">
           ✅ Despesa salva com sucesso!

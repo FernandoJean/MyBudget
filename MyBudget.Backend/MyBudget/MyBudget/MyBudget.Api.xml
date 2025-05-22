@@ -63,13 +63,13 @@
             </summary>
         </member>
         <member name="M:MyBudget.Api.Controllers.SubCategoryController.Post(MyBudget.Core.Interfaces.UseCases.ISubCategoryUseCase,MyBudget.Core.Dtos.CreateSubCategoryDto,System.Threading.CancellationToken)">
-            <summary> Inserir Sub Categoria </summary>
+            <summary> Inserir Subcategoria </summary>
             <param name="subCategoryUseCase"> UseCase responsável por gerenciar as subcategorias de custos </param>
             <param name="createSubcategoryDto"> DTO de criação de sub categoria </param>
             <param name="ctx"> Token de cancelamento </param>
         </member>
         <member name="M:MyBudget.Api.Controllers.SubCategoryController.GetAll(MyBudget.Core.Interfaces.UseCases.ISubCategoryUseCase,System.Threading.CancellationToken)">
-            <summary> Obter todas as Sub Categoria </summary>
+            <summary> Obter todas as Subcategorias </summary>
             <param name="subCategoryUseCase"> UseCase responsável por gerenciar as subcategorias de custos </param>
             <param name="ctx"> Token de cancelamento </param>
         </member>
