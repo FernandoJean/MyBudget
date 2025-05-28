@@ -1,4 +1,13 @@
-import { PaymentStatus } from "../enums/PaymentStatus";
+import { FilterPeriodType, PaymentStatus } from "../enums";
+
+export interface Expense {
+  id: string;
+  date: string;
+  amount: number;
+  description: string;
+  paymentStatus: PaymentStatus;
+  subCategoryId: string;
+}
 
 export interface ExpenseInput {
   date: string;
@@ -6,4 +15,23 @@ export interface ExpenseInput {
   description: string;
   paymentStatus: PaymentStatus;
   subCategoryId: string;
+}
+
+export interface GetExpensesParams {
+  periodType: FilterPeriodType;
+  startDate?: string;
+  endDate?: string;
+}
+
+export interface ExpenseFilterProps {
+  periodType: FilterPeriodType;
+  onPeriodTypeChange: (periodType: FilterPeriodType) => void;
+  startDate?: string;
+  endDate?: string;
+  onStartDateChange: (date: string) => void;
+  onEndDateChange: (date: string) => void;
+}
+
+export interface ExpensesTableProps {
+  expenses: Expense[];
 }

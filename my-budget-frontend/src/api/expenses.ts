@@ -1,5 +1,5 @@
-import { API_BASE_URL } from "../utils/constants";
-import { ExpenseInput } from "../types/Expense";
+import { Expense, ExpenseInput, GetExpensesParams } from "../types";
+import { API_BASE_URL, handleApiResponse } from "../utils";
 
 export async function createExpense(expense: ExpenseInput) {
   const response = await fetch(`${API_BASE_URL}/v1/expense`, {
@@ -10,21 +10,27 @@ export async function createExpense(expense: ExpenseInput) {
     body: JSON.stringify(expense),
   });
 
-  if (!response.ok) {
-    const contentType = response.headers.get("Content-Type");
+  return handleApiResponse<Expense>(response);
+}
 
-    if (contentType?.includes("application/json")) {
-      const errorData = await response.json();
-      const errorMessage =
-        errorData?.message ??
-        JSON.stringify(errorData) ??
-        "Erro desconhecido ao criar despesa.";
-      throw new Error(errorMessage);
-    } else {
-      const text = await response.text();
-      throw new Error(text || "Erro desconhecido ao criar despesa.");
-    }
+export async function getExpenses({
+  periodType,
+  startDate,
+  endDate,
+}: GetExpensesParams): Promise<Expense[]> {
+  const params = new URLSearchParams();
+  params.append("periodType", periodType.toString());
+
+  if (startDate) {
+    params.append("startDate", startDate);
+  }
+  if (endDate) {
+    params.append("endDate", endDate);
   }
 
-  return response.json();
+  const response = await fetch(
+    `${API_BASE_URL}/v1/expense?${params.toString()}`
+  );
+
+  return handleApiResponse<Expense[]>(response);
 }

@@ -57,5 +57,22 @@
                 await mySqlConnection.CloseAsync();
             }
         }
+
+        protected async Task<List<T>> ExecuteMultiReaderResultAsync<T>(string query, DynamicParameters parameter, CancellationToken ctx)
+        {
+            using MySqlConnection mySqlConnection = CreateMySqlConnection();
+            try
+            {
+                await mySqlConnection.OpenAsync(ctx);
+
+                var multi = await mySqlConnection.QueryMultipleAsync(query, parameter);
+
+                return multi.ReadAsync<T>().Result.ToList();
+            }
+            finally
+            {
+                await mySqlConnection.CloseAsync();
+            }
+        }
     }
 }

@@ -5,5 +5,6 @@
     public interface IExpenseRepository
     {
         Task InsertExpense(Expense expense, CancellationToken ctx);
+        Task<IEnumerable<Expense>> GetAllExpenses(DateTime? startDate, DateTime? endDate, CancellationToken ctx);
     }
 }

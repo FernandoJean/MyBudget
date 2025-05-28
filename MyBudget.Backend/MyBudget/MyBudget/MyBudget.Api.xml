@@ -36,6 +36,14 @@
             <param name="createExpenseDto"> DTO de criação de despesa </param>
             <param name="ctx"> Token de cancelamento </param>
         </member>
+        <member name="M:MyBudget.Api.Controllers.ExpenseController.GetAll(MyBudget.Core.Interfaces.UseCases.IExpenseUseCase,System.Threading.CancellationToken,MyBudget.Core.Enums.FilterPeriodType,System.Nullable{System.DateTime},System.Nullable{System.DateTime})">
+            <summary> Consulta todas as despesas </summary>
+            <param name="expenseUseCase"> UseCase responsável por gerenciar as despesas </param>
+            <param name="periodType"> Filtro de período </param>
+            <param name="startDate"> Data de início </param>
+            <param name="endDate"> Data de fim </param>
+            <param name="ctx"> Token de cancelamento </param>
+        </member>
         <member name="T:MyBudget.Api.Controllers.IncomeController">
             <summary>
             Controller para o gerênciamento de receita

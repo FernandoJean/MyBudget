@@ -2,6 +2,7 @@
 {
     using Microsoft.AspNetCore.Mvc;
     using MyBudget.Core.Dtos;
+    using MyBudget.Core.Enums;
     using MyBudget.Core.Interfaces.UseCases;
     using Swashbuckle.AspNetCore.Annotations;
     using System.ComponentModel.DataAnnotations;
@@ -41,6 +42,30 @@
             var uri = new Uri($"{BaseAddress}/v1");
 
             return Created(uri, result);
+        }
+
+        /// <summary> Consulta todas as despesas </summary>
+        /// <param name="expenseUseCase"> UseCase responsável por gerenciar as despesas </param>
+        /// <param name="periodType"> Filtro de período </param>
+        /// <param name="startDate"> Data de início </param>
+        /// <param name="endDate"> Data de fim </param>
+        /// <param name="ctx"> Token de cancelamento </param>
+        [HttpGet]
+        [SwaggerOperation(Summary = "Consulta todas as despesas com filtro", Tags = ["Despesas"])]
+        [ProducesResponseType(typeof(IEnumerable<ExpenseDto>), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
+        public async Task<IActionResult> GetAll([FromServices] IExpenseUseCase expenseUseCase, CancellationToken ctx, [FromQuery] FilterPeriodType periodType = FilterPeriodType.Last30Days, [FromQuery] DateTime? startDate = null, [FromQuery] DateTime? endDate = null)
+        {
+            var expenseFilterDto = new ExpenseFilterDto
+            {
+                PeriodType = periodType,
+                StartDate = startDate,
+                EndDate = endDate
+            };
+
+            var result = await expenseUseCase.GetAll(expenseFilterDto, ctx);
+
+            return Ok(result);
         }
 
         private Uri BaseAddress => new($"https://{Request.Host}{Request.PathBase}");

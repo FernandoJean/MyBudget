@@ -1,0 +1,14 @@
+﻿namespace MyBudget.Core.Dtos
+{
+    using MyBudget.Core.Enums;
+
+    public class ExpenseDto
+    {
+        public Guid Id { get; set; }
+        public DateTime Date { get; set; }
+        public double Amount { get; set; }
+        public string Description { get; set; } = string.Empty;
+        public PaymentStatus PaymentStatus { get; set; }
+        public Guid SubCategoryId { get; set; }
+    }
+}

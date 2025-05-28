@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { PaymentStatus } from "../enums/PaymentStatus";
-import { ExpenseInput } from "../types/Expense";
+import { PaymentStatus } from "../enums";
+import { ExpenseInput } from "../types";
 
 interface ExpenseFormProps {
   readonly initialData?: Readonly<ExpenseInput>;
@@ -13,16 +13,16 @@ export function ExpenseForm({
   onSubmit,
   subcategories,
 }: ExpenseFormProps) {
-  const [date, setDate] = useState(initialData?.date || "");
-  const [amount, setAmount] = useState(initialData?.amount || 0);
+  const [date, setDate] = useState(initialData?.date ?? "");
+  const [amount, setAmount] = useState(initialData?.amount ?? 0);
   const [description, setDescription] = useState(
-    initialData?.description || ""
+    initialData?.description ?? ""
   );
   const [paymentStatus, setPaymentStatus] = useState<PaymentStatus>(
-    initialData?.paymentStatus || PaymentStatus.Unpaid
+    initialData?.paymentStatus ?? PaymentStatus.Unpaid
   );
   const [subCategoryId, setSubCategoryId] = useState(
-    initialData?.subCategoryId || ""
+    initialData?.subCategoryId ?? ""
   );
 
   function handleSubmit(event: React.FormEvent) {
