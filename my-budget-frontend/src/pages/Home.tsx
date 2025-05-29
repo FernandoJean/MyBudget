@@ -3,12 +3,6 @@ import { ExpenseFilter, ExpenseForm, ExpensesTable } from "../components";
 import { useCreateExpense, useExpenses, useSubCategories } from "../hooks";
 import { ExpenseInput } from "../types";
 import { FilterPeriodType } from "../enums";
-import {
-  formatCurrency,
-  formatDate,
-  getPaymentStatusClass,
-  getPaymentStatusLabel,
-} from "../utils";
 
 export function Home() {
   const {
@@ -54,7 +48,7 @@ export function Home() {
     );
 
   return (
-    <div className="min-h-screen bg-white flex flex-col items-center p-8 max-w-5xl mx-auto">
+    <div className="min-h-screen flex flex-col items-center p-8 max-w-5xl mx-auto">
       <h1 className="text-4xl font-bold mb-8 text-center text-indigo-600">
         Home - Minhas Despesas
       </h1>
@@ -73,31 +67,39 @@ export function Home() {
         </p>
       )}
 
-      <ExpenseFilter
-        periodType={periodType}
-        onPeriodTypeChange={setPeriodType}
-        startDate={startDate}
-        endDate={endDate}
-        onStartDateChange={setStartDate}
-        onEndDateChange={setEndDate}
-      />
+      <div className="mt-8 w-full bg-white rounded-2xl shadow-md p-6">
+        <div className="flex items-center justify-center gap-3 bg-gray-200 rounded-xl shadow-sm p-4 mb-6">
+          <span className="text-gray-700 text-3xl select-none">💼</span>
+          <h2 className="text-gray-900 text-3xl font-semibold select-none">
+            Minhas Despesas
+          </h2>
+        </div>
 
-      {/* Exibição da tabela de despesas */}
-      <div className="mt-8 w-full overflow-x-auto">
-        {loadingExpenses && (
-          <p className="text-gray-600 italic">Carregando despesas...</p>
-        )}
-        {errorExpenses && (
-          <p className="text-red-600 font-semibold">{errorExpenses}</p>
-        )}
+        <div className="flex justify-end mb-6">
+          <ExpenseFilter
+            periodType={periodType}
+            onPeriodTypeChange={setPeriodType}
+            startDate={startDate}
+            endDate={endDate}
+            onStartDateChange={setStartDate}
+            onEndDateChange={setEndDate}
+          />
+        </div>
 
-        {!loadingExpenses && !errorExpenses && expenses.length === 0 && (
-          <p className="text-gray-500 italic">Nenhuma despesa encontrada.</p>
-        )}
-
-        {!loadingExpenses && !errorExpenses && (
-          <ExpensesTable expenses={expenses} />
-        )}
+        <div className="mt-6 overflow-x-auto">
+          {loadingExpenses && (
+            <p className="text-gray-600 italic">Carregando despesas...</p>
+          )}
+          {errorExpenses && (
+            <p className="text-red-600 font-semibold">{errorExpenses}</p>
+          )}
+          {!loadingExpenses && !errorExpenses && expenses.length === 0 && (
+            <p className="text-gray-500 italic">Nenhuma despesa encontrada.</p>
+          )}
+          {!loadingExpenses && !errorExpenses && (
+            <ExpensesTable expenses={expenses} />
+          )}
+        </div>
       </div>
     </div>
   );
