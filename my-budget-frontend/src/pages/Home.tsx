@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ExpenseFilter, ExpenseForm, ExpensesTable } from "../components";
 import { useCreateExpense, useExpenses, useSubCategories } from "../hooks";
 import { ExpenseInput } from "../types";
@@ -18,7 +18,6 @@ export function Home() {
   } = useSubCategories();
 
   const [success, setSuccess] = useState(false);
-
   const [periodType, setPeriodType] = useState<FilterPeriodType>(
     FilterPeriodType.Last30Days
   );
@@ -31,12 +30,29 @@ export function Home() {
     error: errorExpenses,
   } = useExpenses({ periodType, startDate, endDate });
 
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   async function handleAddExpense(expense: ExpenseInput) {
     const result = await submitExpense(expense);
+
     if (result) {
       setSuccess(true);
+      setIsModalOpen(false);
     }
   }
+
+  // Fechar modal com tecla ESC
+  useEffect(() => {
+    function handleEsc(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setIsModalOpen(false);
+      }
+    }
+    if (isModalOpen) {
+      document.addEventListener("keydown", handleEsc);
+    }
+    return () => document.removeEventListener("keydown", handleEsc);
+  }, [isModalOpen]);
 
   if (loadingSubs) return <p>Carregando subcategorias...</p>;
 
@@ -59,8 +75,6 @@ export function Home() {
 
       {errorSubmit && <p className="mb-4 text-red-600">Erro: {errorSubmit}</p>}
 
-      <ExpenseForm subcategories={subCategories} onSubmit={handleAddExpense} />
-
       {success && (
         <p className="mt-4 mb-8 text-green-600 font-semibold">
           ✅ Despesa salva com sucesso!
@@ -75,15 +89,24 @@ export function Home() {
           </h2>
         </div>
 
-        <div className="flex justify-end mb-6">
-          <ExpenseFilter
-            periodType={periodType}
-            onPeriodTypeChange={setPeriodType}
-            startDate={startDate}
-            endDate={endDate}
-            onStartDateChange={setStartDate}
-            onEndDateChange={setEndDate}
-          />
+        <div className="flex justify-between mb-6 items-center">
+          <button
+            onClick={() => setIsModalOpen(true)}
+            className="ml-4 bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 transition"
+          >
+            Adicionar Despesa
+          </button>
+
+          <div className="flex justify-end mb-6">
+            <ExpenseFilter
+              periodType={periodType}
+              onPeriodTypeChange={setPeriodType}
+              startDate={startDate}
+              endDate={endDate}
+              onStartDateChange={setStartDate}
+              onEndDateChange={setEndDate}
+            />
+          </div>
         </div>
 
         <div className="mt-6 overflow-x-auto">
@@ -100,6 +123,33 @@ export function Home() {
             <ExpensesTable expenses={expenses} />
           )}
         </div>
+
+        {isModalOpen && (
+          <div
+            className="fixed inset-0 bg-black/40 flex justify-center items-center z-50"
+            onClick={() => setIsModalOpen(false)}
+          >
+            <div
+              className="bg-white rounded-lg p-6 max-w-3xl w-full relative"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                onClick={() => setIsModalOpen(false)}
+                className="absolute top-3 right-3 text-gray-600 hover:text-gray-900 text-xl font-bold"
+                aria-label="Fechar"
+              >
+                &times;
+              </button>
+
+              <h3 className="text-2xl font-semibold mb-4">Adicionar Despesa</h3>
+
+              <ExpenseForm
+                subcategories={subCategories}
+                onSubmit={handleAddExpense}
+              />
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
