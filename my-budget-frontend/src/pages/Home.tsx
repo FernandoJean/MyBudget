@@ -24,11 +24,13 @@ export function Home() {
   const [startDate, setStartDate] = useState<string>();
   const [endDate, setEndDate] = useState<string>();
 
+  const [reloadTrigger, setReloadTrigger] = useState(0);
+
   const {
     expenses,
     loading: loadingExpenses,
     error: errorExpenses,
-  } = useExpenses({ periodType, startDate, endDate });
+  } = useExpenses({ periodType, startDate, endDate, reloadTrigger });
 
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -38,6 +40,7 @@ export function Home() {
     if (result) {
       setSuccess(true);
       setIsModalOpen(false);
+      setReloadTrigger(prev => prev + 1);
     }
   }
 

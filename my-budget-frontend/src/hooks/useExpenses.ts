@@ -7,12 +7,14 @@ interface UseExpensesParams {
   periodType: FilterPeriodType;
   startDate?: string;
   endDate?: string;
+  reloadTrigger?: number;
 }
 
 export function useExpenses({
   periodType,
   startDate,
   endDate,
+  reloadTrigger
 }: UseExpensesParams) {
   const [expenses, setExpenses] = useState<Expense[]>([]);
   const [loading, setLoading] = useState(false);
@@ -38,7 +40,7 @@ export function useExpenses({
     }
 
     fetchExpenses();
-  }, [periodType, startDate, endDate]);
+  }, [periodType, startDate, endDate, reloadTrigger]);
 
   return { expenses, loading, error };
 }

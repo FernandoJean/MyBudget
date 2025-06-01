@@ -59,11 +59,7 @@
                     break;
             }
 
-            string filterPart = $"start-{startDate?.ToString("yyyyMMdd") ?? "null"}_end-{endDate?.ToString("yyyyMMdd") ?? "null"}";
-
-            var cacheKey = string.Format(CacheKeys.ExpenseKey, filterPart);
-
-            var cachedExpenses = _cacheService.Get<IEnumerable<ExpenseDto>>(cacheKey);
+            var cachedExpenses = _cacheService.Get<IEnumerable<ExpenseDto>>(CacheKeys.Expense);
 
             if (cachedExpenses != null)
             {
@@ -82,7 +78,7 @@
                 SubCategoryId = expense.SubCategoryId
             });
 
-            _cacheService.Set(cacheKey, expensesDto);
+            _cacheService.Set(CacheKeys.Expense, expensesDto);
 
             return expensesDto;
         }
