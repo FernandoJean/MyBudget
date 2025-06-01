@@ -13,16 +13,16 @@ export function ExpensesTable({ expenses }: Readonly<ExpensesTableProps>) {
 
   return (
     <table className="min-w-full border-collapse border border-gray-300">
-      <thead className="bg-gray-200">
+      <thead className="bg-gray-800">
         <tr>
-          <th className="border border-gray-300 px-4 py-2 text-left">Data</th>
-          <th className="border border-gray-300 px-4 py-2 text-left">
+          <th className="border border-gray-300 px-4 py-2 text-left text-white">Data</th>
+          <th className="border border-gray-300 px-4 py-2 text-left text-white">
             Descrição
           </th>
-          <th className="border border-gray-300 px-4 py-2 text-left">
+          <th className="border border-gray-300 px-4 py-2 text-left text-white">
             Valor (R$)
           </th>
-          <th className="border border-gray-300 px-4 py-2 text-left">Status</th>
+          <th className="border border-gray-300 px-4 py-2 text-left text-white">Status</th>
         </tr>
       </thead>
       <tbody>

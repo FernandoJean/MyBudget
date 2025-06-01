@@ -3,6 +3,7 @@ import { ExpenseFilter, ExpenseForm, ExpensesTable } from "../components";
 import { useCreateExpense, useExpenses, useSubCategories } from "../hooks";
 import { ExpenseInput } from "../types";
 import { FilterPeriodType } from "../enums";
+import toast from "react-hot-toast";
 
 export function Home() {
   const {
@@ -17,7 +18,6 @@ export function Home() {
     error: errorSubs,
   } = useSubCategories();
 
-  const [success, setSuccess] = useState(false);
   const [periodType, setPeriodType] = useState<FilterPeriodType>(
     FilterPeriodType.Last30Days
   );
@@ -38,9 +38,12 @@ export function Home() {
     const result = await submitExpense(expense);
 
     if (result) {
-      setSuccess(true);
+      toast.success('Despesa salva com sucesso!');
       setIsModalOpen(false);
       setReloadTrigger(prev => prev + 1);
+    }
+    else{
+      toast.error('Erro ao salvar despesa!');
     }
   }
 
@@ -78,12 +81,6 @@ export function Home() {
 
       {errorSubmit && <p className="mb-4 text-red-600">Erro: {errorSubmit}</p>}
 
-      {success && (
-        <p className="mt-4 mb-8 text-green-600 font-semibold">
-          ✅ Despesa salva com sucesso!
-        </p>
-      )}
-
       <div className="mt-8 w-full bg-white rounded-2xl shadow-md p-6">
         <div className="flex items-center justify-center gap-3 bg-gray-200 rounded-xl shadow-sm p-4 mb-6">
           <span className="text-gray-700 text-3xl select-none">💼</span>
@@ -95,7 +92,7 @@ export function Home() {
         <div className="flex justify-between mb-6 items-center">
           <button
             onClick={() => setIsModalOpen(true)}
-            className="ml-4 bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 transition"
+            className="ml-4 bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-700 transition"
           >
             Adicionar Despesa
           </button>
