@@ -108,7 +108,7 @@ export function ExpenseForm({
 
       <button
         type="submit"
-        className="col-span-12 bg-gray-800 text-white py-2 rounded hover:bg-indigo-700 transition"
+        className="col-span-12 bg-gray-800 text-white py-2 mt-4 rounded hover:bg-gray-700 transition"
       >
         Salvar Despesa
       </button>

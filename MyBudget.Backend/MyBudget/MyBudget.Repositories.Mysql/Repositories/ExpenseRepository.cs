@@ -32,7 +32,7 @@
 
         public async Task<IEnumerable<Expense>> GetAllExpenses(DateTime? startDate, DateTime? endDate, CancellationToken ctx)
         {
-            var query = "SELECT id AS Id, date AS Date, amount as Amount, description as Description, payment_status AS PaymentStatus, sub_category_id AS SubCategoryId  FROM expenses WHERE 1=1";
+            var query = "SELECT e.id AS Id, date AS Date, e.amount AS Amount, e.description as Description, e.payment_status AS PaymentStatus, e.sub_category_id AS SubCategoryId, sb.name AS SubCategoryName FROM expenses e INNER JOIN sub_categories sb ON sb.id = e.sub_category_id WHERE 1=1";
 
             if (startDate.HasValue)
             {

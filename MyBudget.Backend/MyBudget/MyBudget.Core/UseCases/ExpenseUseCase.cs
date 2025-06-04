@@ -75,7 +75,8 @@
                 Amount = expense.Amount,
                 Description = expense.Description,
                 PaymentStatus = expense.PaymentStatus,
-                SubCategoryId = expense.SubCategoryId
+                SubCategoryId = expense.SubCategoryId,
+                SubCategoryName = expense.SubCategoryName
             });
 
             _cacheService.Set(CacheKeys.Expense, expensesDto);

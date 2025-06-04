@@ -83,7 +83,6 @@ export function Home() {
 
       <div className="mt-8 w-full bg-white rounded-2xl shadow-md p-6">
         <div className="flex items-center justify-center gap-3 bg-gray-200 rounded-xl shadow-sm p-4 mb-6">
-          <span className="text-gray-700 text-3xl select-none">💼</span>
           <h2 className="text-gray-900 text-3xl font-semibold select-none">
             Minhas Despesas
           </h2>
@@ -92,7 +91,7 @@ export function Home() {
         <div className="flex justify-between mb-6 items-center">
           <button
             onClick={() => setIsModalOpen(true)}
-            className="ml-4 bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-700 transition"
+            className="bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-700 transition"
           >
             Adicionar Despesa
           </button>
@@ -141,7 +140,7 @@ export function Home() {
                 &times;
               </button>
 
-              <h3 className="text-2xl font-semibold mb-4">Adicionar Despesa</h3>
+              <h3 className="text-2xl font-semibold mb-4 text-center">Adicionar Despesa</h3>
 
               <ExpenseForm
                 subcategories={subCategories}
