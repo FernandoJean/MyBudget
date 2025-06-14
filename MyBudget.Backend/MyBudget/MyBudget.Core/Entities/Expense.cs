@@ -4,7 +4,7 @@
 
     public sealed class Expense
     {
-        public Expense(DateTime date, double amount, string description, PaymentStatus paymentStatus, Guid subCategoryId)
+        public Expense(DateTime date, double amount, string description, PaymentStatus paymentStatus, Guid subCategoryId, string? observation)
         {
             Id = Guid.NewGuid();
             Date = date;
@@ -12,9 +12,10 @@
             Description = description;
             PaymentStatus = paymentStatus;
             SubCategoryId = subCategoryId;
+            Observation = observation;
         }
 
-        public Expense(DateTime date, double amount, string description, PaymentStatus paymentStatus, Guid subCategoryId, string subCategoryName)
+        public Expense(DateTime date, double amount, string description, PaymentStatus paymentStatus, Guid subCategoryId, string subCategoryName, string? observation)
         {
             Id = Guid.NewGuid();
             Date = date;
@@ -23,6 +24,7 @@
             PaymentStatus = paymentStatus;
             SubCategoryId = subCategoryId;
             SubCategoryName = subCategoryName;
+            Observation = observation;
         }
 
         public Expense() { }
@@ -34,5 +36,6 @@
         public PaymentStatus PaymentStatus { get; set; }
         public Guid SubCategoryId { get; set; }
         public string SubCategoryName { get; set; }
+        public string? Observation { get; set; }
     }
 }

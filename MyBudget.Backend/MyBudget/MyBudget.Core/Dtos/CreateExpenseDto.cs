@@ -21,5 +21,7 @@
 
         [Required]
         public Guid SubCategoryId { get; set; }
+
+        public string? Observation { get; set; }
     }
 }

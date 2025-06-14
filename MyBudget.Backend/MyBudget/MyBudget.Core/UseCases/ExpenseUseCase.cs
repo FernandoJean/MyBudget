@@ -22,7 +22,7 @@
 
         public async Task<Expense> Post(CreateExpenseDto createExpenseDto, CancellationToken ctx)
         {
-            var expense = new Expense(createExpenseDto.Date, createExpenseDto.Amount, createExpenseDto.Description, createExpenseDto.PaymentStatus, createExpenseDto.SubCategoryId);
+            var expense = new Expense(createExpenseDto.Date, createExpenseDto.Amount, createExpenseDto.Description, createExpenseDto.PaymentStatus, createExpenseDto.SubCategoryId, createExpenseDto.Observation);
 
             await _expenseRepository.InsertExpense(expense, ctx);
 
@@ -76,7 +76,8 @@
                 Description = expense.Description,
                 PaymentStatus = expense.PaymentStatus,
                 SubCategoryId = expense.SubCategoryId,
-                SubCategoryName = expense.SubCategoryName
+                SubCategoryName = expense.SubCategoryName,
+                Observation = expense.Observation
             });
 
             _cacheService.Set(CacheKeys.Expense, expensesDto);

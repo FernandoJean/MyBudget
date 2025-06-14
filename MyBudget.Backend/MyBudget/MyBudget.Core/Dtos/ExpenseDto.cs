@@ -11,5 +11,6 @@
         public PaymentStatus PaymentStatus { get; set; }
         public Guid SubCategoryId { get; set; }
         public string SubCategoryName { get; set; } = string.Empty;
+        public string? Observation { get; set; }
     }
 }

@@ -17,7 +17,7 @@
 
         public async Task InsertExpense(Expense expense, CancellationToken ctx)
         {
-            const string query = @"INSERT INTO expenses (id, date, amount, description, payment_status, sub_category_id) VALUES (@Id, @Date, @Amount, @Description, @PaymentStatus, @SubCategoryId)";
+            const string query = @"INSERT INTO expenses (id, date, amount, description, payment_status, sub_category_id, observation) VALUES (@Id, @Date, @Amount, @Description, @PaymentStatus, @SubCategoryId, @Observation)";
 
             var parameter = new DynamicParameters();
             parameter.Add("@Id", expense.Id, DbType.Guid);
@@ -26,13 +26,14 @@
             parameter.Add("@Description", expense.Description, DbType.String);
             parameter.Add("@PaymentStatus", expense.PaymentStatus, DbType.String);
             parameter.Add("@SubCategoryId", expense.SubCategoryId, DbType.Guid);
+            parameter.Add("@Observation", expense.Observation, DbType.String);
 
             await ExecuteAsync(query, parameter, ctx);
         }
 
         public async Task<IEnumerable<Expense>> GetAllExpenses(DateTime? startDate, DateTime? endDate, CancellationToken ctx)
         {
-            var query = "SELECT e.id AS Id, date AS Date, e.amount AS Amount, e.description as Description, e.payment_status AS PaymentStatus, e.sub_category_id AS SubCategoryId, sb.name AS SubCategoryName FROM expenses e INNER JOIN sub_categories sb ON sb.id = e.sub_category_id WHERE 1=1";
+            var query = "SELECT e.id AS Id, date AS Date, e.amount AS Amount, e.description as Description, e.payment_status AS PaymentStatus, e.sub_category_id AS SubCategoryId, sb.name AS SubCategoryName, e.observation AS Observation FROM expenses e INNER JOIN sub_categories sb ON sb.id = e.sub_category_id WHERE 1=1";
 
             if (startDate.HasValue)
             {
