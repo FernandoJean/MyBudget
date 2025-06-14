@@ -20,7 +20,7 @@
             _cacheService = cacheService;
         }
 
-        public async Task<Expense> Post(CreateExpenseDto createExpenseDto, CancellationToken ctx)
+        public async Task<CreateExpenseResponseDto> Post(CreateExpenseDto createExpenseDto, CancellationToken ctx)
         {
             var expense = new Expense(createExpenseDto.Date, createExpenseDto.Amount, createExpenseDto.Description, createExpenseDto.PaymentStatus, createExpenseDto.SubCategoryId, createExpenseDto.Observation);
 
@@ -28,7 +28,7 @@
 
             _cacheService.Remove(CacheKeys.Expense);
 
-            return expense;
+            return new CreateExpenseResponseDto(expense.Id);
         }
 
         public async Task<IEnumerable<ExpenseDto>> GetAll(ExpenseFilterDto expenseFilterDto, CancellationToken ctx)
