@@ -1,7 +1,7 @@
 ﻿namespace MyBudget.Api.Controllers
 {
     using Microsoft.AspNetCore.Mvc;
-    using MyBudget.Core.Dtos;
+    using MyBudget.Core.Dtos.Income;
     using MyBudget.Core.Interfaces.UseCases;
     using Swashbuckle.AspNetCore.Annotations;
     using System.ComponentModel.DataAnnotations;
@@ -29,7 +29,7 @@
         [SwaggerOperation(Summary = "Adicionar receita", Tags = ["Receitas"])]
         [ProducesResponseType(typeof(string), 201)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
-        public async Task<IActionResult> Post([FromServices] IIncomeUseCase incomeUseCase, [FromBody, Required] CreateIncomeDto createIncomeDto, CancellationToken ctx)
+        public async Task<IActionResult> Post([FromServices] IIncomeUseCase incomeUseCase, [FromBody, Required] CreateIncomeRequestDto createIncomeDto, CancellationToken ctx)
         {
             if (!ModelState.IsValid)
             {

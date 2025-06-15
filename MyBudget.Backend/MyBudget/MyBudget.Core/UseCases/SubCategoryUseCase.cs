@@ -1,6 +1,6 @@
 ﻿namespace MyBudget.Core.UseCases
 {
-    using MyBudget.Core.Dtos;
+    using MyBudget.Core.Dtos.Subcategory;
     using MyBudget.Core.Entities;
     using MyBudget.Core.Exceptions.Category;
     using MyBudget.Core.Exceptions.Repositories;
@@ -20,7 +20,7 @@
             _cacheService = cacheService;
         }
 
-        public async Task<SubCategory> Post(CreateSubCategoryDto createSubCategoryDto, CancellationToken ctx)
+        public async Task<SubCategory> Post(CreateSubCategoryRequestDto createSubCategoryDto, CancellationToken ctx)
         {
             var subCategory = new SubCategory(createSubCategoryDto.Name, createSubCategoryDto.CategoryId);
 

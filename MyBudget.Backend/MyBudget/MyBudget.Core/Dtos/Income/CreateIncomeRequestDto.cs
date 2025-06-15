@@ -1,8 +1,8 @@
-﻿namespace MyBudget.Core.Dtos
+﻿namespace MyBudget.Core.Dtos.Income
 {
     using System.ComponentModel.DataAnnotations;
 
-    public sealed class CreateIncomeDto
+    public sealed class CreateIncomeRequestDto
     {
         [Required]
         public DateTime Date { get; set; }

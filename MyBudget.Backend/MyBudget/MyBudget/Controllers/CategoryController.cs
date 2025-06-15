@@ -1,7 +1,7 @@
 ﻿namespace MyBudget.Api.Controllers
 {
     using Microsoft.AspNetCore.Mvc;
-    using MyBudget.Core.Dtos;
+    using MyBudget.Core.Dtos.Category;
     using MyBudget.Core.Interfaces.UseCases;
     using Swashbuckle.AspNetCore.Annotations;
     using System.ComponentModel.DataAnnotations;
@@ -29,7 +29,7 @@
         [SwaggerOperation(Summary = "Cria uma nova categoria de despesa", Tags = ["Categorias"])]
         [ProducesResponseType(typeof(string), (int)HttpStatusCode.Created)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
-        public async Task<IActionResult> Post([FromServices] ICategoryUseCase categoryUseCase, [FromBody, Required] CreateCategoryDto createCategoryDto, CancellationToken ctx)
+        public async Task<IActionResult> Post([FromServices] ICategoryUseCase categoryUseCase, [FromBody, Required] CreateCategoryRequestDto createCategoryDto, CancellationToken ctx)
         {
             if (!ModelState.IsValid)
             {

@@ -1,8 +1,8 @@
-﻿namespace MyBudget.Core.Dtos
+﻿namespace MyBudget.Core.Dtos.Category
 {
     using System.ComponentModel.DataAnnotations;
 
-    public sealed class CreateCategoryDto
+    public sealed class CreateCategoryRequestDto
     {
         [Required]
         [MaxLength(100)]

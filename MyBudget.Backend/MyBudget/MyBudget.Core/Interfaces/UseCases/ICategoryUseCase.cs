@@ -1,10 +1,10 @@
 ﻿namespace MyBudget.Core.Interfaces.UseCases
 {
-    using MyBudget.Core.Dtos;
+    using MyBudget.Core.Dtos.Category;
     using MyBudget.Core.Entities;
 
     public interface ICategoryUseCase
     {
-        Task<Category> Post(CreateCategoryDto createCategoryDto, CancellationToken ctx);
+        Task<Category> Post(CreateCategoryRequestDto createCategoryDto, CancellationToken ctx);
     }
 }

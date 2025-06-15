@@ -1,4 +1,4 @@
-﻿namespace MyBudget.Core.Dtos
+﻿namespace MyBudget.Core.Dtos.Expense
 {
     public sealed class CreateExpenseResponseDto
     {

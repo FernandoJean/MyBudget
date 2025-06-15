@@ -1,4 +1,4 @@
-﻿namespace MyBudget.Core.Dtos
+﻿namespace MyBudget.Core.Dtos.Expense
 {
     using MyBudget.Core.Enums;
 

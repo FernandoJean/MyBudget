@@ -1,6 +1,6 @@
 ﻿namespace MyBudget.Core.UseCases
 {
-    using MyBudget.Core.Dtos;
+    using MyBudget.Core.Dtos.Income;
     using MyBudget.Core.Entities;
     using MyBudget.Core.Helpers;
     using MyBudget.Core.Interfaces.Repositories;
@@ -18,7 +18,7 @@
             _cacheService = cacheService;
         }
 
-        public async Task<Income> Post(CreateIncomeDto createIncomeDto, CancellationToken ctx)
+        public async Task<Income> Post(CreateIncomeRequestDto createIncomeDto, CancellationToken ctx)
         {
             var income = new Income(createIncomeDto.Date, createIncomeDto.Amount);
 

@@ -1,10 +1,11 @@
 ﻿namespace MyBudget.Core.Interfaces.UseCases
 {
     using MyBudget.Core.Dtos;
+    using MyBudget.Core.Dtos.Expense;
 
     public interface IExpenseUseCase
     {
-        Task<CreateExpenseResponseDto> Post(CreateExpenseDto createExpenseDto, CancellationToken ctx);
-        Task<IEnumerable<ExpenseDto>> GetAll(ExpenseFilterDto expenseFilterDto, CancellationToken ctx);
+        Task<CreateExpenseResponseDto> Post(CreateExpenseRequestDto createExpenseDto, CancellationToken ctx);
+        Task<IEnumerable<ExpenseResponseDto>> GetAll(ExpenseFilterDto expenseFilterDto, CancellationToken ctx);
     }
 }

@@ -1,6 +1,7 @@
 ﻿namespace MyBudget.Core.UseCases
 {
     using MyBudget.Core.Dtos;
+    using MyBudget.Core.Dtos.Expense;
     using MyBudget.Core.Entities;
     using MyBudget.Core.Enums;
     using MyBudget.Core.Helpers;
@@ -20,7 +21,7 @@
             _cacheService = cacheService;
         }
 
-        public async Task<CreateExpenseResponseDto> Post(CreateExpenseDto createExpenseDto, CancellationToken ctx)
+        public async Task<CreateExpenseResponseDto> Post(CreateExpenseRequestDto createExpenseDto, CancellationToken ctx)
         {
             var expense = new Expense(createExpenseDto.Date, createExpenseDto.Amount, createExpenseDto.Description, createExpenseDto.PaymentStatus, createExpenseDto.SubCategoryId, createExpenseDto.Observation);
 
@@ -31,7 +32,7 @@
             return new CreateExpenseResponseDto(expense.Id);
         }
 
-        public async Task<IEnumerable<ExpenseDto>> GetAll(ExpenseFilterDto expenseFilterDto, CancellationToken ctx)
+        public async Task<IEnumerable<ExpenseResponseDto>> GetAll(ExpenseFilterDto expenseFilterDto, CancellationToken ctx)
         {
             DateTime? startDate = null;
             DateTime? endDate = null;
@@ -59,7 +60,7 @@
                     break;
             }
 
-            var cachedExpenses = _cacheService.Get<IEnumerable<ExpenseDto>>(CacheKeys.Expense);
+            var cachedExpenses = _cacheService.Get<IEnumerable<ExpenseResponseDto>>(CacheKeys.Expense);
 
             if (cachedExpenses != null)
             {
@@ -68,7 +69,7 @@
 
             var expenses = await _expenseRepository.GetAllExpenses(startDate, endDate, ctx);
 
-            var expensesDto = expenses.Select(expense => new ExpenseDto
+            var expensesDto = expenses.Select(expense => new ExpenseResponseDto
             {
                 Id = expense.Id,
                 Date = expense.Date,

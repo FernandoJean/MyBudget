@@ -1,6 +1,6 @@
 ﻿namespace MyBudget.Core.UseCases
 {
-    using MyBudget.Core.Dtos;
+    using MyBudget.Core.Dtos.Category;
     using MyBudget.Core.Entities;
     using MyBudget.Core.Exceptions.Category;
     using MyBudget.Core.Exceptions.Repositories;
@@ -20,7 +20,7 @@
             _cacheService = cacheService;
         }
 
-        public async Task<Category> Post(CreateCategoryDto createCategoryDto, CancellationToken ctx)
+        public async Task<Category> Post(CreateCategoryRequestDto createCategoryDto, CancellationToken ctx)
         {
             var category = new Category(createCategoryDto.Name);
 

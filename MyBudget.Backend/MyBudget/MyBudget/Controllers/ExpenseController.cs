@@ -2,6 +2,7 @@
 {
     using Microsoft.AspNetCore.Mvc;
     using MyBudget.Core.Dtos;
+    using MyBudget.Core.Dtos.Expense;
     using MyBudget.Core.Enums;
     using MyBudget.Core.Interfaces.UseCases;
     using Swashbuckle.AspNetCore.Annotations;
@@ -30,7 +31,7 @@
         [SwaggerOperation(Summary = "Cria uma nova despesa", Tags = ["Despesas"])]
         [ProducesResponseType(typeof(string), (int)HttpStatusCode.Created)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
-        public async Task<IActionResult> Post([FromServices] IExpenseUseCase expenseUseCase, [FromBody, Required] CreateExpenseDto createExpenseDto, CancellationToken ctx)
+        public async Task<IActionResult> Post([FromServices] IExpenseUseCase expenseUseCase, [FromBody, Required] CreateExpenseRequestDto createExpenseDto, CancellationToken ctx)
         {
             if (!ModelState.IsValid)
             {
@@ -52,7 +53,7 @@
         /// <param name="ctx"> Token de cancelamento </param>
         [HttpGet]
         [SwaggerOperation(Summary = "Consulta todas as despesas com filtro", Tags = ["Despesas"])]
-        [ProducesResponseType(typeof(IEnumerable<ExpenseDto>), (int)HttpStatusCode.OK)]
+        [ProducesResponseType(typeof(IEnumerable<ExpenseResponseDto>), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
         public async Task<IActionResult> GetAll([FromServices] IExpenseUseCase expenseUseCase, CancellationToken ctx, [FromQuery] FilterPeriodType periodType = FilterPeriodType.Last30Days, [FromQuery] DateTime? startDate = null, [FromQuery] DateTime? endDate = null)
         {
