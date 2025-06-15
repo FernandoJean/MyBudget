@@ -14,7 +14,7 @@
              Construtor do Controller Category
             </summary>
         </member>
-        <member name="M:MyBudget.Api.Controllers.CategoryController.Post(MyBudget.Core.Interfaces.UseCases.ICategoryUseCase,MyBudget.Core.Dtos.CreateCategoryDto,System.Threading.CancellationToken)">
+        <member name="M:MyBudget.Api.Controllers.CategoryController.Post(MyBudget.Core.Interfaces.UseCases.ICategoryUseCase,MyBudget.Core.Dtos.Category.CreateCategoryRequestDto,System.Threading.CancellationToken)">
             <summary> Inserir Categoria </summary>
             <param name="categoryUseCase"> UseCase responsável por gerenciar as categorias de custos </param>
             <param name="createCategoryDto"> DTO de criação de categoria </param>
@@ -30,7 +30,7 @@
              Construtor do Controller Expense
             </summary>
         </member>
-        <member name="M:MyBudget.Api.Controllers.ExpenseController.Post(MyBudget.Core.Interfaces.UseCases.IExpenseUseCase,MyBudget.Core.Dtos.CreateExpenseDto,System.Threading.CancellationToken)">
+        <member name="M:MyBudget.Api.Controllers.ExpenseController.Post(MyBudget.Core.Interfaces.UseCases.IExpenseUseCase,MyBudget.Core.Dtos.Expense.CreateExpenseRequestDto,System.Threading.CancellationToken)">
             <summary> Inserir despesa </summary>
             <param name="expenseUseCase"> UseCase responsável por gerenciar as despesas </param>
             <param name="createExpenseDto"> DTO de criação de despesa </param>
@@ -54,7 +54,7 @@
              Construtor do Controller Income
             </summary>
         </member>
-        <member name="M:MyBudget.Api.Controllers.IncomeController.Post(MyBudget.Core.Interfaces.UseCases.IIncomeUseCase,MyBudget.Core.Dtos.CreateIncomeDto,System.Threading.CancellationToken)">
+        <member name="M:MyBudget.Api.Controllers.IncomeController.Post(MyBudget.Core.Interfaces.UseCases.IIncomeUseCase,MyBudget.Core.Dtos.Income.CreateIncomeRequestDto,System.Threading.CancellationToken)">
             <summary> Inserir Receita </summary>
             <param name="incomeUseCase"> UseCase responsável por gerenciar as receitas </param>
             <param name="createIncomeDto"> DTO de criação de receita </param>
@@ -70,7 +70,7 @@
              Construtor do Controller SubCategory
             </summary>
         </member>
-        <member name="M:MyBudget.Api.Controllers.SubCategoryController.Post(MyBudget.Core.Interfaces.UseCases.ISubCategoryUseCase,MyBudget.Core.Dtos.CreateSubCategoryDto,System.Threading.CancellationToken)">
+        <member name="M:MyBudget.Api.Controllers.SubCategoryController.Post(MyBudget.Core.Interfaces.UseCases.ISubCategoryUseCase,MyBudget.Core.Dtos.Subcategory.CreateSubCategoryRequestDto,System.Threading.CancellationToken)">
             <summary> Inserir Subcategoria </summary>
             <param name="subCategoryUseCase"> UseCase responsável por gerenciar as subcategorias de custos </param>
             <param name="createSubcategoryDto"> DTO de criação de sub categoria </param>
