@@ -24,6 +24,9 @@ export function ExpenseForm({
   const [subCategoryId, setSubCategoryId] = useState(
     initialData?.subCategoryId ?? ""
   );
+  const [observation, setObservation] = useState<string | null>(
+    initialData?.observation ?? ""
+  );
 
   function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
@@ -31,7 +34,15 @@ export function ExpenseForm({
       alert("Por favor, preencha todos os campos corretamente.");
       return;
     }
-    onSubmit({ date, amount, description, paymentStatus, subCategoryId });
+    onSubmit({
+      date,
+      amount,
+      description,
+      paymentStatus,
+      subCategoryId,
+      observation:
+        observation && observation.trim() !== "" ? observation : null,
+    });
   }
 
   return (
@@ -104,6 +115,19 @@ export function ExpenseForm({
             </option>
           ))}
         </select>
+      </label>
+
+      <label className="col-span-12 flex flex-col">
+        <span className="mb-1 font-semibold text-gray-700">
+          Observação (opcional):
+        </span>
+        <textarea
+          placeholder="Digite alguma observação se quiser..."
+          value={observation ?? ""}
+          onChange={(e) => setObservation(e.target.value)}
+          className="block w-full rounded border border-gray-300 p-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          rows={3}
+        />
       </label>
 
       <button

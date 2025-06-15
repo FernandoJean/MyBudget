@@ -33,12 +33,11 @@ export function ContextualHelp({
           className="absolute bottom-full left-1/2 mb-2 z-10"
           style={{ transform: "translateX(-50%)" }}
         >
-          <div className="relative bg-white text-xs rounded shadow-xl p-2 max-w-64 min-w-[6rem] inline-block break-words">
+          <div className="relative bg-white text-xs rounded shadow-xl p-2 min-w-[12rem] max-w-lg whitespace-pre-wrap break-words">
             <div className="text-gray-700">{children}</div>
 
             <div
-              className="absolute top-full left-1/2 w-0 h-0
-        border-l-8 border-r-8 border-t-8 border-l-transparent border-r-transparent border-t-white"
+              className="absolute top-full left-1/2 w-0 h-0 border-l-8 border-r-8 border-t-8 border-l-transparent border-r-transparent border-t-white"
               style={{ transform: "translateX(-50%)" }}
             ></div>
           </div>
