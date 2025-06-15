@@ -108,7 +108,7 @@ export function Home() {
           </div>
         </div>
 
-        <div className="mt-6 overflow-x-auto">
+        <div className="mt-6 overflow-visible">
           {loadingExpenses && (
             <p className="text-gray-600 italic">Carregando despesas...</p>
           )}

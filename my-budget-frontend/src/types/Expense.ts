@@ -8,6 +8,7 @@ export interface Expense {
   paymentStatus: PaymentStatus;
   subCategoryId: string;
   subCategoryName: string;
+  observation?: string;
 }
 
 export interface ExpenseInput {

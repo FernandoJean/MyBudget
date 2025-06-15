@@ -6,6 +6,7 @@ import {
   getPaymentStatusLabel,
 } from "../utils";
 import { useSortedExpenses } from "../hooks";
+import { ContextualHelp } from "./ContextualHelp";
 
 export function ExpensesTable({ expenses }: Readonly<ExpensesTableProps>) {
   const { sortBy, sortDirection, handleSort, sortedExpenses } =
@@ -73,13 +74,21 @@ export function ExpensesTable({ expenses }: Readonly<ExpensesTableProps>) {
             amount,
             paymentStatus,
             subCategoryName,
+            observation,
           }) => (
             <tr key={id} className="hover:bg-gray-100">
               <td className="border border-gray-300 px-4 py-2">
                 {formatDate(date)}
               </td>
               <td className="border border-gray-300 px-4 py-2">
-                {description}
+                <div className="flex justify-between items-center">
+                  <span>{description}</span>
+                  {observation && (
+                    <ContextualHelp title="Observação">
+                      {observation}
+                    </ContextualHelp>
+                  )}
+                </div>
               </td>
               <td className="border border-gray-300 px-4 py-2">
                 {formatCurrency(amount)}
