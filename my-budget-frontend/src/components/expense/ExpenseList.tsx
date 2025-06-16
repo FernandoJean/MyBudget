@@ -1,14 +1,20 @@
 import { useState } from "react";
 import { ExpenseFilter } from "./ExpenseFilter";
-import { useExpenses } from "../hooks";
-import { FilterPeriodType } from "../enums";
+import { useExpenses } from "../../hooks";
+import { FilterPeriodType } from "../../enums";
 
 export function ExpenseList() {
-  const [periodType, setPeriodType] = useState<FilterPeriodType>(FilterPeriodType.Last30Days);
+  const [periodType, setPeriodType] = useState<FilterPeriodType>(
+    FilterPeriodType.Last30Days
+  );
   const [startDate, setStartDate] = useState<string>();
   const [endDate, setEndDate] = useState<string>();
 
-  const { expenses, loading, error } = useExpenses({ periodType, startDate, endDate });
+  const { expenses, loading, error } = useExpenses({
+    periodType,
+    startDate,
+    endDate,
+  });
 
   return (
     <div className="max-w-3xl mx-auto p-6 bg-white rounded shadow">
@@ -27,9 +33,7 @@ export function ExpenseList() {
         <p className="mt-4 text-gray-600 italic">Carregando despesas...</p>
       )}
 
-      {error && (
-        <p className="mt-4 text-red-600 font-semibold">{error}</p>
-      )}
+      {error && <p className="mt-4 text-red-600 font-semibold">{error}</p>}
 
       <ul className="mt-6 space-y-3">
         {expenses.length === 0 && !loading && !error && (

@@ -1,12 +1,12 @@
-import { ExpensesTableProps, SortBy } from "../types";
+import { ExpensesTableProps, SortBy } from "../../types";
 import {
   formatDate,
   formatCurrency,
   getPaymentStatusClass,
   getPaymentStatusLabel,
-} from "../utils";
-import { useSortedExpenses } from "../hooks";
-import { ContextualHelp } from "./ContextualHelp";
+} from "../../utils";
+import { useSortedExpenses } from "../../hooks";
+import { ContextualHelp } from "../ui/ContextualHelp";
 
 export function ExpensesTable({ expenses }: Readonly<ExpensesTableProps>) {
   const { sortBy, sortDirection, handleSort, sortedExpenses } =

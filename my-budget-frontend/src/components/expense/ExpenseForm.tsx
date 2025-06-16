@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { PaymentStatus } from "../enums";
-import { ExpenseInput } from "../types";
+import { PaymentStatus } from "../../enums";
+import { ExpenseInput } from "../../types";
 
 interface ExpenseFormProps {
   readonly initialData?: Readonly<ExpenseInput>;

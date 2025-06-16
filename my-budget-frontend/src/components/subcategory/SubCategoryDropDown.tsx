@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useSubCategories } from "../hooks";
+import { useSubCategories } from "../../hooks/index";
 
 function SubCategoryDropDown() {
   const { subCategories, loading, error } = useSubCategories();

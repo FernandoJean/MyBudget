@@ -1,5 +1,5 @@
-import { FilterPeriodType, FilterPeriodTypeLabels } from "../enums";
-import { ExpenseFilterProps } from "../types";
+import { FilterPeriodType, FilterPeriodTypeLabels } from "../../enums";
+import { ExpenseFilterProps } from "../../types";
 
 export function ExpenseFilter({
   periodType,
@@ -57,7 +57,7 @@ export function ExpenseFilter({
               value={startDate ?? ""}
               max={endDate ?? undefined}
               onChange={(e) => handleStartDateChange(e.target.value)}
-               className="w-full rounded-md border border-gray-300 bg-white px-4 py-2 text-base shadow-sm focus:outline-none focus:ring-1 focus:ring-gray-300"
+              className="w-full rounded-md border border-gray-300 bg-white px-4 py-2 text-base shadow-sm focus:outline-none focus:ring-1 focus:ring-gray-300"
             />
           </label>
 
@@ -70,7 +70,7 @@ export function ExpenseFilter({
               value={endDate ?? ""}
               min={startDate ?? undefined}
               onChange={(e) => handleEndDateChange(e.target.value)}
-               className="w-full rounded-md border border-gray-300 bg-white px-4 py-2 text-base shadow-sm focus:outline-none focus:ring-1 focus:ring-gray-300"
+              className="w-full rounded-md border border-gray-300 bg-white px-4 py-2 text-base shadow-sm focus:outline-none focus:ring-1 focus:ring-gray-300"
             />
           </label>
         </div>
