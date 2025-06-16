@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { FilterPeriodType } from "../enums";
-import { Expense } from "../types";
-import { getExpenses } from "../api";
+import { FilterPeriodType } from "../../enums";
+import { Expense } from "../../types";
+import { getExpenses } from "../../api";
 
 interface UseExpensesParams {
   periodType: FilterPeriodType;

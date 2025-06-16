@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { SubCategory } from "../types";
-import { getAllSubCategories } from "../api";
+import { SubCategory } from "../../types";
+import { getAllSubCategories } from "../../api";
 
 export function useSubCategories() {
   const [subCategories, setSubCategories] = useState<SubCategory[]>([]);

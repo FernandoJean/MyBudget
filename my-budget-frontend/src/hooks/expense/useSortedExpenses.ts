@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Expense, SortBy, SortDirection } from "../types";
+import { Expense, SortBy, SortDirection } from "../../types";
 
 export function useSortedExpenses(expenses: Expense[]) {
   const [sortBy, setSortBy] = useState<SortBy | null>(null);

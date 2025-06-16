@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { createExpense } from "../api";
-import { ExpenseInput } from "../types";
+import { createExpense } from "../../api";
+import { ExpenseInput } from "../../types";
 
 export function useCreateExpense() {
   const [loading, setLoading] = useState(false);
