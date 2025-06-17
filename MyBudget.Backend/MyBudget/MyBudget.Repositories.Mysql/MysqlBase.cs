@@ -74,5 +74,29 @@
                 await mySqlConnection.CloseAsync();
             }
         }
+
+        protected async Task<int> ExecuteAsyncWithRowCount(string query, DynamicParameters parameter, CancellationToken ctx)
+        {
+            using MySqlConnection mySqlConnection = CreateMySqlConnection();
+
+            try
+            {
+                await mySqlConnection.OpenAsync(ctx);
+
+                return await mySqlConnection.ExecuteAsync(query, parameter);
+            }
+            catch (MySqlException ex) when (ex.Number == MysqlErrorCodes.DuplicateEntry)
+            {
+                throw new DuplicateEntryException();
+            }
+            catch (MySqlException ex) when (ex.Number == MysqlErrorCodes.ForeignKeyConstraint)
+            {
+                throw new ForeignKeyConstraintException();
+            }
+            finally
+            {
+                await mySqlConnection.CloseAsync();
+            }
+        }
     }
 }

@@ -18,6 +18,11 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>CategoryResources.resx</DependentUpon>
     </Compile>
+    <Compile Update="Resources\Exceptions\ExpenseResources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ExpenseResources.resx</DependentUpon>
+    </Compile>
     <Compile Update="Resources\Exceptions\RepositoriesException.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
@@ -34,6 +39,10 @@
     <EmbeddedResource Update="Resources\Exceptions\CategoryResources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>CategoryResources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Exceptions\ExpenseResources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>ExpenseResources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Exceptions\RepositoriesException.resx">
       <Generator>ResXFileCodeGenerator</Generator>

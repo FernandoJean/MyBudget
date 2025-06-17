@@ -1,5 +1,5 @@
 import { Expense, ExpenseInput, GetExpensesParams } from "../types";
-import { API_BASE_URL, handleApiResponse } from "../utils";
+import { API_BASE_URL, handleApiNoContentResponse, handleApiResponse } from "../utils";
 
 export async function createExpense(expense: ExpenseInput) {
   const response = await fetch(`${API_BASE_URL}/v1/expense`, {
@@ -33,4 +33,12 @@ export async function getExpenses({
   );
 
   return handleApiResponse<Expense[]>(response);
+}
+
+export async function deleteExpense(id: string) {
+  const response = await fetch(`${API_BASE_URL}/v1/expense/${id}`, {
+    method: "DELETE"
+  });
+
+  return handleApiNoContentResponse(response);
 }

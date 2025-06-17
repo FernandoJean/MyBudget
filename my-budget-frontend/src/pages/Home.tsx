@@ -38,16 +38,18 @@ export function Home() {
     const result = await submitExpense(expense);
 
     if (result) {
-      toast.success('Despesa salva com sucesso!');
+      toast.success("Despesa salva com sucesso!");
       setIsModalOpen(false);
-      setReloadTrigger(prev => prev + 1);
-    }
-    else{
-      toast.error('Erro ao salvar despesa!');
+      setReloadTrigger((prev) => prev + 1);
+    } else {
+      toast.error("Erro ao salvar despesa!");
     }
   }
 
-  // Fechar modal com tecla ESC
+  function reloadExpenses() {
+    setReloadTrigger((prev) => prev + 1);
+  }
+
   useEffect(() => {
     function handleEsc(e: KeyboardEvent) {
       if (e.key === "Escape") {
@@ -119,7 +121,7 @@ export function Home() {
             <p className="text-gray-500 italic">Nenhuma despesa encontrada.</p>
           )}
           {!loadingExpenses && !errorExpenses && (
-            <ExpensesTable expenses={expenses} />
+            <ExpensesTable expenses={expenses} onReload={reloadExpenses} />
           )}
         </div>
 
@@ -140,7 +142,9 @@ export function Home() {
                 &times;
               </button>
 
-              <h3 className="text-2xl font-semibold mb-4 text-center">Adicionar Despesa</h3>
+              <h3 className="text-2xl font-semibold mb-4 text-center">
+                Adicionar Despesa
+              </h3>
 
               <ExpenseForm
                 subcategories={subCategories}

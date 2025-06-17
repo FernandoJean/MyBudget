@@ -69,6 +69,22 @@
             return Ok(result);
         }
 
+        /// <summary> Excluir despesa </summary>
+        /// <param name="expenseUseCase"> UseCase responsável por gerenciar as despesas </param>
+        /// <param name="id"> Id da despesa </param>
+        /// <param name="ctx"> Token de cancelamento </param>
+        [HttpDelete]
+        [Route("{id}")]
+        [SwaggerOperation(Summary = "Exclui despesa por Id", Tags = ["Despesas"])]
+        [ProducesResponseType(204)]
+        [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
+        public async Task<IActionResult> Delete([FromServices] IExpenseUseCase expenseUseCase, [FromRoute, Required] Guid id, CancellationToken ctx)
+        {
+            await expenseUseCase.Delete(id, ctx);
+
+            return NoContent();
+        }
+
         private Uri BaseAddress => new($"https://{Request.Host}{Request.PathBase}");
     }
 }

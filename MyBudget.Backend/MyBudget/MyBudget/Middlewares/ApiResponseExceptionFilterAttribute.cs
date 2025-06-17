@@ -3,6 +3,7 @@
     using Microsoft.AspNetCore.Mvc;
     using Microsoft.AspNetCore.Mvc.Filters;
     using MyBudget.Core.Exceptions.Category;
+    using MyBudget.Core.Exceptions.Expense;
     using MyBudget.Core.Exceptions.Repositories;
     using MyBudget.Core.Exceptions.SubCategory;
     using System.Net;
@@ -30,6 +31,7 @@
             var notFoundExceptions = new HashSet<Type>
             {
                 typeof(ForeignKeyConstraintException),
+                typeof(ExpenseIdNotFoundException),
             };
 
             var UnprocessableEntity = new HashSet<Type>

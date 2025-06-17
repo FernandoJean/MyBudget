@@ -7,10 +7,26 @@ import {
 } from "../../utils";
 import { useSortedExpenses } from "../../hooks";
 import { ContextualHelp } from "../ui/ContextualHelp";
+import { Pencil, Trash2 } from "lucide-react";
+import { useDeleteExpense } from "../../hooks/expense/useDeleteExpense";
 
-export function ExpensesTable({ expenses }: Readonly<ExpensesTableProps>) {
+export function ExpensesTable({
+  expenses,
+  onReload,
+}: Readonly<ExpensesTableProps>) {
   const { sortBy, sortDirection, handleSort, sortedExpenses } =
     useSortedExpenses(expenses);
+  const { handleDeleteExpense, loading: deleting } = useDeleteExpense();
+
+  async function handleDelete(id: string) {
+    const confirmDelete = window.confirm(
+      "Tem certeza que deseja excluir essa despesa?"
+    );
+    if (!confirmDelete) return;
+
+    await handleDeleteExpense(id);
+    onReload();
+  }
 
   function renderSortIcon(column: SortBy) {
     const isActive = sortBy === column;
@@ -51,6 +67,7 @@ export function ExpensesTable({ expenses }: Readonly<ExpensesTableProps>) {
             { label: "Valor (R$)", column: "amount" },
             { label: "Subcategoria", column: "subCategoryName" },
             { label: "Status", column: "paymentStatus" },
+            { label: "Ações", column: "actions" },
           ].map(({ label, column }) => (
             <th
               key={column}
@@ -59,7 +76,7 @@ export function ExpensesTable({ expenses }: Readonly<ExpensesTableProps>) {
             >
               <div className="flex justify-between items-center">
                 <span>{label}</span>
-                {renderSortIcon(column as SortBy)}
+                {column !== "actions" && renderSortIcon(column as SortBy)}
               </div>
             </th>
           ))}
@@ -76,7 +93,7 @@ export function ExpensesTable({ expenses }: Readonly<ExpensesTableProps>) {
             subCategoryName,
             observation,
           }) => (
-            <tr key={id} className="hover:bg-gray-100">
+            <tr key={id} className="hover:bg-gray-100 group">
               <td className="border border-gray-300 px-4 py-2">
                 {formatDate(date)}
               </td>
@@ -104,6 +121,26 @@ export function ExpensesTable({ expenses }: Readonly<ExpensesTableProps>) {
                 <span className="font-semibold">
                   {getPaymentStatusLabel(paymentStatus)}
                 </span>
+              </td>
+
+              <td className="border border-gray-300 px-4 py-2">
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => handleEdit(id)}
+                    className="text-gray-400 hover:text-yellow-500 transition-colors duration-150 cursor-pointer"
+                    title="Editar"
+                  >
+                    <Pencil size={18} />
+                  </button>
+                  <button
+                    onClick={() => handleDelete(id)}
+                    disabled={deleting}
+                    className="text-gray-400 hover:text-red-500 transition-colors duration-150 cursor-pointer"
+                    title="Excluir"
+                  >
+                    <Trash2 size={18} />
+                  </button>
+                </div>
               </td>
             </tr>
           )

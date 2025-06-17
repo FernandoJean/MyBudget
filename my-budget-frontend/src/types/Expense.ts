@@ -37,4 +37,5 @@ export interface ExpenseFilterProps {
 
 export interface ExpensesTableProps {
   expenses: Expense[];
+  onReload: () => void;
 }

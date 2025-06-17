@@ -4,6 +4,7 @@
     using MyBudget.Core.Dtos.Expense;
     using MyBudget.Core.Entities;
     using MyBudget.Core.Enums;
+    using MyBudget.Core.Exceptions.Expense;
     using MyBudget.Core.Helpers;
     using MyBudget.Core.Interfaces.Repositories;
     using MyBudget.Core.Interfaces.Services;
@@ -85,5 +86,21 @@
 
             return expensesDto;
         }
+
+        public async Task Delete(Guid id, CancellationToken ctx)
+        {
+            var rowsAffected = await _expenseRepository.Delete(id, ctx);
+
+            if (rowsAffected == 0)
+            {
+                throw new ExpenseIdNotFoundException(id);
+            }
+
+            var cacheKey = GetCacheKeyForExpense(id);
+            _cacheService.Remove(cacheKey);
+            _cacheService.Remove(CacheKeys.Expense);
+        }
+
+        private static string GetCacheKeyForExpense(Guid id) => string.Format(CacheKeys.ExpenseKey, id);
     }
 }

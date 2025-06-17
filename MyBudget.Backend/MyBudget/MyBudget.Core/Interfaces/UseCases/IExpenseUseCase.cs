@@ -7,5 +7,6 @@
     {
         Task<CreateExpenseResponseDto> Post(CreateExpenseRequestDto createExpenseDto, CancellationToken ctx);
         Task<IEnumerable<ExpenseResponseDto>> GetAll(ExpenseFilterDto expenseFilterDto, CancellationToken ctx);
+        Task Delete(Guid id, CancellationToken ctx);
     }
 }
