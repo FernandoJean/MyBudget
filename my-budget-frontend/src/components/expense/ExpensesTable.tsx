@@ -9,6 +9,8 @@ import { useSortedExpenses } from "../../hooks";
 import { ContextualHelp } from "../ui/ContextualHelp";
 import { Pencil, Trash2 } from "lucide-react";
 import { useDeleteExpense } from "../../hooks/expense/useDeleteExpense";
+import { ConfirmModal } from "../ui/ConfirmModal";
+import { useState } from "react";
 
 export function ExpensesTable({
   expenses,
@@ -17,15 +19,22 @@ export function ExpensesTable({
   const { sortBy, sortDirection, handleSort, sortedExpenses } =
     useSortedExpenses(expenses);
   const { handleDeleteExpense, loading: deleting } = useDeleteExpense();
+  const [confirmId, setConfirmId] = useState<string | null>(null);
 
-  async function handleDelete(id: string) {
-    const confirmDelete = window.confirm(
-      "Tem certeza que deseja excluir essa despesa?"
-    );
-    if (!confirmDelete) return;
+  function openDeleteModal(id: string) {
+    setConfirmId(id);
+  }
 
-    await handleDeleteExpense(id);
+  async function confirmDelete() {
+    if (!confirmId) return;
+
+    await handleDeleteExpense(confirmId);
+    setConfirmId(null);
     onReload();
+  }
+
+  function cancelDelete() {
+    setConfirmId(null);
   }
 
   function renderSortIcon(column: SortBy) {
@@ -58,94 +67,107 @@ export function ExpensesTable({
   }
 
   return (
-    <table className="min-w-full border-collapse border border-gray-300">
-      <thead className="bg-gray-800">
-        <tr>
-          {[
-            { label: "Data", column: "date" },
-            { label: "Descrição", column: "description" },
-            { label: "Valor (R$)", column: "amount" },
-            { label: "Subcategoria", column: "subCategoryName" },
-            { label: "Status", column: "paymentStatus" },
-            { label: "Ações", column: "actions" },
-          ].map(({ label, column }) => (
-            <th
-              key={column}
-              className="border border-gray-300 px-4 py-2 text-left text-white cursor-pointer select-none"
-              onClick={() => handleSort(column as SortBy)}
-            >
-              <div className="flex justify-between items-center">
-                <span>{label}</span>
-                {column !== "actions" && renderSortIcon(column as SortBy)}
-              </div>
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {sortedExpenses.map(
-          ({
-            id,
-            date,
-            description,
-            amount,
-            paymentStatus,
-            subCategoryName,
-            observation,
-          }) => (
-            <tr key={id} className="hover:bg-gray-100 group">
-              <td className="border border-gray-300 px-4 py-2">
-                {formatDate(date)}
-              </td>
-              <td className="border border-gray-300 px-4 py-2">
-                <div className="flex justify-between items-center">
-                  <span>{description}</span>
-                  {observation && (
-                    <ContextualHelp title="Observação">
-                      {observation}
-                    </ContextualHelp>
-                  )}
-                </div>
-              </td>
-              <td className="border border-gray-300 px-4 py-2">
-                {formatCurrency(amount)}
-              </td>
-              <td className="border border-gray-300 px-4 py-2">
-                {subCategoryName}
-              </td>
-              <td
-                className={`border border-gray-300 px-4 py-2 ${getPaymentStatusClass(
-                  paymentStatus
-                )}`}
+    <>
+      <table className="min-w-full border-collapse border border-gray-300">
+        <thead className="bg-gray-800">
+          <tr>
+            {[
+              { label: "Data", column: "date" },
+              { label: "Descrição", column: "description" },
+              { label: "Valor (R$)", column: "amount" },
+              { label: "Subcategoria", column: "subCategoryName" },
+              { label: "Status", column: "paymentStatus" },
+              { label: "Ações", column: "actions" },
+            ].map(({ label, column }) => (
+              <th
+                key={column}
+                className="border border-gray-300 px-4 py-2 text-left text-white cursor-pointer select-none"
+                onClick={() => handleSort(column as SortBy)}
               >
-                <span className="font-semibold">
-                  {getPaymentStatusLabel(paymentStatus)}
-                </span>
-              </td>
-
-              <td className="border border-gray-300 px-4 py-2">
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={() => handleEdit(id)}
-                    className="text-gray-400 hover:text-yellow-500 transition-colors duration-150 cursor-pointer"
-                    title="Editar"
-                  >
-                    <Pencil size={18} />
-                  </button>
-                  <button
-                    onClick={() => handleDelete(id)}
-                    disabled={deleting}
-                    className="text-gray-400 hover:text-red-500 transition-colors duration-150 cursor-pointer"
-                    title="Excluir"
-                  >
-                    <Trash2 size={18} />
-                  </button>
+                <div className="flex justify-between items-center">
+                  <span>{label}</span>
+                  {column !== "actions" && renderSortIcon(column as SortBy)}
                 </div>
-              </td>
-            </tr>
-          )
-        )}
-      </tbody>
-    </table>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {sortedExpenses.map(
+            ({
+              id,
+              date,
+              description,
+              amount,
+              paymentStatus,
+              subCategoryName,
+              observation,
+            }) => (
+              <tr key={id} className="hover:bg-gray-100 group">
+                <td className="border border-gray-300 px-4 py-2">
+                  {formatDate(date)}
+                </td>
+                <td className="border border-gray-300 px-4 py-2">
+                  <div className="flex justify-between items-center">
+                    <span>{description}</span>
+                    {observation && (
+                      <ContextualHelp title="Observação">
+                        {observation}
+                      </ContextualHelp>
+                    )}
+                  </div>
+                </td>
+                <td className="border border-gray-300 px-4 py-2">
+                  {formatCurrency(amount)}
+                </td>
+                <td className="border border-gray-300 px-4 py-2">
+                  {subCategoryName}
+                </td>
+                <td
+                  className={`border border-gray-300 px-4 py-2 ${getPaymentStatusClass(
+                    paymentStatus
+                  )}`}
+                >
+                  <span className="font-semibold">
+                    {getPaymentStatusLabel(paymentStatus)}
+                  </span>
+                </td>
+
+                <td className="border border-gray-300 px-4 py-2">
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => handleEdit(id)}
+                      className="text-gray-400 hover:text-yellow-500 transition-colors duration-150 cursor-pointer"
+                      title="Editar"
+                    >
+                      <Pencil size={18} />
+                    </button>
+                    <button
+                      onClick={() => openDeleteModal(id)}
+                      disabled={deleting}
+                      className="text-gray-400 hover:text-red-500 transition-colors duration-150 cursor-pointer"
+                      title="Excluir"
+                    >
+                      <Trash2 size={18} />
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            )
+          )}
+        </tbody>
+      </table>
+
+      <ConfirmModal
+        isOpen={!!confirmId}
+        title="Confirmar exclusão"
+        message="Tem certeza que deseja excluir esta despesa? Esta ação não poderá ser desfeita."
+        onConfirm={confirmDelete}
+        onCancel={cancelDelete}
+        loading={deleting}
+        confirmText="Excluir"
+        cancelText="Cancelar"
+      />
+    </>
   );
 }

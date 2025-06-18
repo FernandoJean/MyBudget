@@ -1,3 +1,4 @@
 export * from './Expense';
 export * from './SubCategory';
 export * from './SortTypes';
+export * from './Modal';
