@@ -123,10 +123,12 @@ export function Home() {
 
         {isModalOpen && (
           <div
+            aria-hidden="true"
             className="fixed inset-0 bg-black/40 flex justify-center items-center z-50"
             onClick={() => setIsModalOpen(false)}
           >
             <div
+              aria-hidden="true"
               className="bg-white rounded-lg p-6 max-w-3xl w-full relative"
               onClick={(e) => e.stopPropagation()}
             >

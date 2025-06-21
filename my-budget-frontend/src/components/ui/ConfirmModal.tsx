@@ -14,10 +14,12 @@ export function ConfirmModal({
 
   return (
     <div
+      aria-hidden="true"
       className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center pointer-events-auto"
       onClick={onCancel}
     >
       <div
+        aria-hidden="true"
         className="bg-white rounded-lg shadow-lg max-w-sm w-full p-5 pointer-events-auto"
         onClick={(e) => e.stopPropagation()}
       >
