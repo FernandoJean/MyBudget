@@ -111,9 +111,7 @@ export function ExpensesTable({
                   <div className="flex justify-between items-center">
                     <span>{description}</span>
                     {observation && (
-                      <ContextualHelp title="Observação">
-                        {observation}
-                      </ContextualHelp>
+                      <ContextualHelp description={observation} />
                     )}
                   </div>
                 </td>

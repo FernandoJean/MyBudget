@@ -1,15 +1,8 @@
 import { useState } from "react";
 import { Info } from "lucide-react";
+import { ContextualHelpProps } from "../../types";
 
-interface ContextualHelpProps {
-  title: string;
-  children: string;
-}
-
-export function ContextualHelp({
-  title,
-  children,
-}: Readonly<ContextualHelpProps>) {
+export function ContextualHelp({ description }: Readonly<ContextualHelpProps>) {
   const [isVisible, setIsVisible] = useState(false);
 
   return (
@@ -34,7 +27,7 @@ export function ContextualHelp({
           style={{ transform: "translateX(-50%)" }}
         >
           <div className="relative bg-white text-xs rounded shadow-xl p-2 min-w-[12rem] max-w-lg whitespace-pre-wrap break-words">
-            <div className="text-gray-700">{children}</div>
+            <div className="text-gray-700">{description}</div>
 
             <div
               className="absolute top-full left-1/2 w-0 h-0 border-l-8 border-r-8 border-t-8 border-l-transparent border-r-transparent border-t-white"

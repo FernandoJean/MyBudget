@@ -73,10 +73,6 @@ export function Home() {
 
   return (
     <div className="min-h-screen flex flex-col items-center p-8 max-w-5xl mx-auto">
-      <h1 className="text-4xl font-bold mb-8 text-center text-indigo-600">
-        Home - Minhas Despesas
-      </h1>
-
       {loadingSubmit && (
         <p className="mb-4 text-gray-500">Salvando despesa...</p>
       )}

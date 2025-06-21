@@ -1,18 +1,12 @@
 import { useState } from "react";
 import { PaymentStatus } from "../../enums";
-import { ExpenseInput } from "../../types";
-
-interface ExpenseFormProps {
-  readonly initialData?: Readonly<ExpenseInput>;
-  readonly onSubmit: (expense: ExpenseInput) => void;
-  readonly subcategories: ReadonlyArray<{ id: string; name: string }>;
-}
+import { ExpenseFormProps } from "../../types";
 
 export function ExpenseForm({
   initialData,
   onSubmit,
   subcategories,
-}: ExpenseFormProps) {
+}: Readonly<ExpenseFormProps>) {
   const [date, setDate] = useState(initialData?.date ?? "");
   const [amount, setAmount] = useState(initialData?.amount ?? 0);
   const [description, setDescription] = useState(
