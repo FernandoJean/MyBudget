@@ -3,3 +3,4 @@ export * from './SubCategory';
 export * from './SortTypes';
 export * from './Modal';
 export * from './ContextualHelp';
+export * from './DropDownSelect';

@@ -88,6 +88,7 @@
         /// <summary> Atualizar status de pagamento da despesa </summary>
         /// <param name="expenseUseCase"> UseCase responsável por gerenciar as despesas </param>
         /// <param name="id"> Id da despesa </param>
+        /// <param name="updateStatusDto"> Status da despesa </param>
         /// <param name="ctx"> Token de cancelamento </param>
         [HttpPatch]
         [Route("{id}/status")]

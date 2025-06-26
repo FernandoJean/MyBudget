@@ -1,5 +1,10 @@
+import { PaymentStatus } from "../enums";
 import { Expense, ExpenseInput, GetExpensesParams } from "../types";
-import { API_BASE_URL, handleApiNoContentResponse, handleApiResponse } from "../utils";
+import {
+  API_BASE_URL,
+  handleApiNoContentResponse,
+  handleApiResponse,
+} from "../utils";
 
 export async function createExpense(expense: ExpenseInput) {
   const response = await fetch(`${API_BASE_URL}/v1/expense`, {
@@ -37,7 +42,19 @@ export async function getExpenses({
 
 export async function deleteExpense(id: string) {
   const response = await fetch(`${API_BASE_URL}/v1/expense/${id}`, {
-    method: "DELETE"
+    method: "DELETE",
+  });
+
+  return handleApiNoContentResponse(response);
+}
+
+export async function patchExpense(id: string, paymentStatus: PaymentStatus) {
+  const response = await fetch(`${API_BASE_URL}/v1/expense/${id}/status`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ paymentStatus: paymentStatus }),
   });
 
   return handleApiNoContentResponse(response);

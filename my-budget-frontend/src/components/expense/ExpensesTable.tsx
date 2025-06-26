@@ -1,16 +1,14 @@
 import { ExpensesTableProps, SortBy } from "../../types";
-import {
-  formatDate,
-  formatCurrency,
-  getPaymentStatusClass,
-  getPaymentStatusLabel,
-} from "../../utils";
+import { formatDate, formatCurrency, getPaymentStatusClass } from "../../utils";
 import { useSortedExpenses } from "../../hooks";
 import { ContextualHelp } from "../ui/ContextualHelp";
 import { Pencil, Trash2 } from "lucide-react";
 import { useDeleteExpense } from "../../hooks/expense/useDeleteExpense";
 import { ConfirmModal } from "../ui/ConfirmModal";
 import { useState } from "react";
+import { PaymentStatus } from "../../enums";
+import { DropdownSelect } from "../ui/DropdownSelect";
+import { usePatchExpense } from "../../hooks/expense/usePatchExpense";
 
 export function ExpensesTable({
   expenses,
@@ -62,8 +60,23 @@ export function ExpensesTable({
     );
   }
 
+  const { handlePatchExpense, loading: updatingStatus } = usePatchExpense();
+
   if (expenses.length === 0) {
     return <p className="text-gray-500 italic">Nenhuma despesa encontrada.</p>;
+  }
+
+  async function handleStatusChange(
+    id: string,
+    newStatus: PaymentStatus,
+    currentStatus: PaymentStatus
+  ) {
+    if (newStatus === currentStatus) {
+      return;
+    }
+
+    await handlePatchExpense(id, newStatus);
+    onReload();
   }
 
   return (
@@ -121,14 +134,19 @@ export function ExpensesTable({
                 <td className="border border-gray-300 px-4 py-2">
                   {subCategoryName}
                 </td>
-                <td
-                  className={`border border-gray-300 px-4 py-2 ${getPaymentStatusClass(
-                    paymentStatus
-                  )}`}
-                >
-                  <span className="font-semibold">
-                    {getPaymentStatusLabel(paymentStatus)}
-                  </span>
+                <td className="border border-gray-300 px-0 py-0">
+                  <DropdownSelect
+                    disabled={updatingStatus}
+                    value={paymentStatus}
+                    onChange={(newStatus) =>
+                      handleStatusChange(id, newStatus, paymentStatus)
+                    }
+                    options={[
+                      { value: PaymentStatus.Unpaid, label: "Não pago" },
+                      { value: PaymentStatus.Paid, label: "Pago" },
+                    ]}
+                    className={getPaymentStatusClass(paymentStatus)}
+                  />
                 </td>
 
                 <td className="border border-gray-300 px-4 py-2">
