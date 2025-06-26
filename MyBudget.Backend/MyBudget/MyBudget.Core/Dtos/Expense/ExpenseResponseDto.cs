@@ -2,7 +2,7 @@
 {
     using MyBudget.Core.Enums;
 
-    public class ExpenseResponseDto
+    public sealed class ExpenseResponseDto
     {
         public Guid Id { get; set; }
         public DateTime Date { get; set; }

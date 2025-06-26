@@ -2,6 +2,7 @@
 {
     using Dapper;
     using MyBudget.Core.Entities;
+    using MyBudget.Core.Enums;
     using MyBudget.Core.Interfaces.Repositories;
     using System.Data;
     using System.Diagnostics.CodeAnalysis;
@@ -59,6 +60,17 @@
 
             var parameter = new DynamicParameters();
             parameter.Add("@Id", id, DbType.Guid);
+
+            return await ExecuteAsyncWithRowCount(query, parameter, ctx);
+        }
+
+        public async Task<int> Patch(Guid id, PaymentStatus paymentStatus, CancellationToken ctx)
+        {
+            const string query = "UPDATE expenses SET payment_status = @PaymentStatus WHERE id = @Id";
+
+            var parameter = new DynamicParameters();
+            parameter.Add("@Id", id, DbType.Guid);
+            parameter.Add("@PaymentStatus", paymentStatus, DbType.String);
 
             return await ExecuteAsyncWithRowCount(query, parameter, ctx);
         }

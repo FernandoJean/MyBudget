@@ -85,6 +85,22 @@
             return NoContent();
         }
 
+        /// <summary> Atualizar status de pagamento da despesa </summary>
+        /// <param name="expenseUseCase"> UseCase responsável por gerenciar as despesas </param>
+        /// <param name="id"> Id da despesa </param>
+        /// <param name="ctx"> Token de cancelamento </param>
+        [HttpPatch]
+        [Route("{id}/status")]
+        [SwaggerOperation(Summary = "Atualiza status de pagamento da despesa", Tags = ["Despesas"])]
+        [ProducesResponseType(204)]
+        [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
+        public async Task<IActionResult> Patch([FromServices] IExpenseUseCase expenseUseCase, [FromRoute, Required] Guid id, [FromBody] UpdateStatusDto updateStatusDto, CancellationToken ctx)
+        {
+            await expenseUseCase.Patch(id, updateStatusDto, ctx);
+
+            return NoContent();
+        }
+
         private Uri BaseAddress => new($"https://{Request.Host}{Request.PathBase}");
     }
 }
