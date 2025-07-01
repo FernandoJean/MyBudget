@@ -115,6 +115,20 @@
             _cacheService.Remove(CacheKeys.Expense);
         }
 
+        public async Task Put(Guid id, UpdateExpenseDto updateExpenseDto, CancellationToken ctx)
+        {
+            var rowsAffected = await _expenseRepository.Put(id, updateExpenseDto, ctx);
+
+            if (rowsAffected == 0)
+            {
+                throw new ExpenseIdNotFoundException(id);
+            }
+
+            var cacheKey = GetCacheKeyForExpense(id);
+            _cacheService.Remove(cacheKey);
+            _cacheService.Remove(CacheKeys.Expense);
+        }
+
         private static string GetCacheKeyForExpense(Guid id) => string.Format(CacheKeys.ExpenseKey, id);
     }
 }

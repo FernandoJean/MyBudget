@@ -57,6 +57,13 @@
             <param name="updateStatusDto"> Status da despesa </param>
             <param name="ctx"> Token de cancelamento </param>
         </member>
+        <member name="M:MyBudget.Api.Controllers.ExpenseController.Put(MyBudget.Core.Interfaces.UseCases.IExpenseUseCase,System.Guid,MyBudget.Core.Dtos.Expense.UpdateExpenseDto,System.Threading.CancellationToken)">
+            <summary> Atualizar despesa </summary>
+            <param name="expenseUseCase"> UseCase responsável por gerenciar as despesas </param>
+            <param name="id"> Id da despesa </param>
+            <param name="updateExpenseDto"> Despesa </param>
+            <param name="ctx"> Token de cancelamento </param>
+        </member>
         <member name="T:MyBudget.Api.Controllers.IncomeController">
             <summary>
             Controller para o gerênciamento de receita

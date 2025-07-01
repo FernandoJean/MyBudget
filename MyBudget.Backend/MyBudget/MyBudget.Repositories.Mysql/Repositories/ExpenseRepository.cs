@@ -1,6 +1,7 @@
 ﻿namespace MyBudget.Repositories.Mysql.Repositories
 {
     using Dapper;
+    using MyBudget.Core.Dtos.Expense;
     using MyBudget.Core.Entities;
     using MyBudget.Core.Enums;
     using MyBudget.Core.Interfaces.Repositories;
@@ -71,6 +72,22 @@
             var parameter = new DynamicParameters();
             parameter.Add("@Id", id, DbType.Guid);
             parameter.Add("@PaymentStatus", paymentStatus, DbType.String);
+
+            return await ExecuteAsyncWithRowCount(query, parameter, ctx);
+        }
+
+        public async Task<int> Put(Guid id, UpdateExpenseDto updateExpenseDto, CancellationToken ctx)
+        {
+            const string query = "UPDATE expenses SET date = @Date, amount = @Amount, description = @Description, payment_status = @PaymentStatus, sub_category_id = @SubCategoryId, observation = @Observation WHERE id = @Id";
+
+            var parameter = new DynamicParameters();
+            parameter.Add("@Id", id, DbType.Guid);
+            parameter.Add("@Date", updateExpenseDto.Date, DbType.DateTime);
+            parameter.Add("@Amount", updateExpenseDto.Amount, DbType.Decimal);
+            parameter.Add("@Description", updateExpenseDto.Description, DbType.String);
+            parameter.Add("@PaymentStatus", updateExpenseDto.PaymentStatus, DbType.String);
+            parameter.Add("@SubCategoryId", updateExpenseDto.SubCategoryId, DbType.Guid);
+            parameter.Add("@Observation", updateExpenseDto.Observation, DbType.String);
 
             return await ExecuteAsyncWithRowCount(query, parameter, ctx);
         }
