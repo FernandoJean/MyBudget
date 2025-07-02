@@ -38,6 +38,7 @@ export interface ExpenseFilterProps {
 export interface ExpensesTableProps {
   expenses: Expense[];
   onReload: () => void;
+  onEdit: (expense: Expense) => void;
 }
 
 export interface ExpenseFormProps {

@@ -2,12 +2,20 @@ import { useState } from "react";
 import { PaymentStatus } from "../../enums";
 import { ExpenseFormProps } from "../../types";
 
+function formatDateInput(date?: string | Date) {
+  if (!date) return "";
+  return typeof date === "string"
+    ? date.split("T")[0]
+    : new Date(date).toISOString().split("T")[0];
+}
+
 export function ExpenseForm({
   initialData,
   onSubmit,
   subcategories,
-}: Readonly<ExpenseFormProps>) {
-  const [date, setDate] = useState(initialData?.date ?? "");
+  submitLabel = "Salvar Despesa",
+}: Readonly<ExpenseFormProps & { submitLabel?: string }>) {
+  const [date, setDate] = useState(formatDateInput(initialData?.date));
   const [amount, setAmount] = useState(initialData?.amount ?? 0);
   const [description, setDescription] = useState(
     initialData?.description ?? ""
@@ -22,20 +30,25 @@ export function ExpenseForm({
     initialData?.observation ?? ""
   );
 
+  function isValidForm() {
+    return date && amount > 0 && description && subCategoryId;
+  }
+
   function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
-    if (!date || amount <= 0 || !description || !subCategoryId) {
+
+    if (!isValidForm()) {
       alert("Por favor, preencha todos os campos corretamente.");
       return;
     }
+
     onSubmit({
       date,
       amount,
       description,
       paymentStatus,
       subCategoryId,
-      observation:
-        observation && observation.trim() !== "" ? observation : null,
+      observation: observation?.trim() ?? null,
     });
   }
 
@@ -59,8 +72,7 @@ export function ExpenseForm({
         <span className="mb-1 font-semibold text-gray-700">Valor:</span>
         <input
           type="number"
-          min="0.01"
-          step="0.01"
+          step="any"
           value={amount}
           onChange={(e) => setAmount(parseFloat(e.target.value))}
           className="block w-full rounded border border-gray-300 p-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"
@@ -128,7 +140,7 @@ export function ExpenseForm({
         type="submit"
         className="col-span-12 bg-gray-800 text-white py-2 mt-4 rounded hover:bg-gray-700 transition"
       >
-        Salvar Despesa
+        {submitLabel}
       </button>
     </form>
   );

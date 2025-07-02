@@ -59,3 +59,16 @@ export async function patchExpense(id: string, paymentStatus: PaymentStatus) {
 
   return handleApiNoContentResponse(response);
 }
+
+export async function updateExpense(id: string, data: ExpenseInput) {
+  const response = await fetch(`${API_BASE_URL}/v1/expense/${id}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
+  });
+
+  return handleApiNoContentResponse(response);
+}
+

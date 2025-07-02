@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { ExpenseFilter, ExpenseForm, ExpensesTable } from "../components";
 import { useCreateExpense, useExpenses, useSubCategories } from "../hooks";
-import { ExpenseInput } from "../types";
+import { Expense, ExpenseInput } from "../types";
 import { FilterPeriodType } from "../enums";
 import toast from "react-hot-toast";
+import { useUpdateExpense } from "../hooks/expense/useUpdateExpense";
 
 export function Home() {
   const {
@@ -33,17 +34,32 @@ export function Home() {
   } = useExpenses({ periodType, startDate, endDate, reloadTrigger });
 
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editingExpense, setEditingExpense] = useState<Expense | null>(null);
+  const { handleUpdateExpense } = useUpdateExpense();
 
-  async function handleAddExpense(expense: ExpenseInput) {
-    const result = await submitExpense(expense);
+  function openEditModal(expense: Expense) {
+    setEditingExpense(expense);
+    setIsModalOpen(true);
+  }
 
-    if (result) {
-      toast.success("Despesa salva com sucesso!");
-      setIsModalOpen(false);
-      setReloadTrigger((prev) => prev + 1);
+  async function handleSaveExpense(expense: ExpenseInput) {
+    if (editingExpense) {
+      // Modo edição
+      await handleUpdateExpense(editingExpense.id, expense);
+      toast.success("Despesa atualizada com sucesso!");
     } else {
-      toast.error("Erro ao salvar despesa!");
+      // Modo criação
+      const result = await submitExpense(expense);
+      if (!result) {
+        toast.error("Erro ao salvar despesa!");
+        return;
+      }
+      toast.success("Despesa salva com sucesso!");
     }
+
+    setIsModalOpen(false);
+    setEditingExpense(null);
+    reloadExpenses();
   }
 
   function reloadExpenses() {
@@ -113,11 +129,12 @@ export function Home() {
           {errorExpenses && (
             <p className="text-red-600 font-semibold">{errorExpenses}</p>
           )}
-          {!loadingExpenses && !errorExpenses && expenses.length === 0 && (
-            <p className="text-gray-500 italic">Nenhuma despesa encontrada.</p>
-          )}
           {!loadingExpenses && !errorExpenses && (
-            <ExpensesTable expenses={expenses} onReload={reloadExpenses} />
+            <ExpensesTable
+              expenses={expenses}
+              onReload={reloadExpenses}
+              onEdit={openEditModal}
+            />
           )}
         </div>
 
@@ -146,7 +163,8 @@ export function Home() {
 
               <ExpenseForm
                 subcategories={subCategories}
-                onSubmit={handleAddExpense}
+                initialData={editingExpense ?? undefined}
+                onSubmit={handleSaveExpense}
               />
             </div>
           </div>

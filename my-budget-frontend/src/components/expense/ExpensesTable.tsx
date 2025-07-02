@@ -13,6 +13,7 @@ import { usePatchExpense } from "../../hooks/expense/usePatchExpense";
 export function ExpensesTable({
   expenses,
   onReload,
+  onEdit,
 }: Readonly<ExpensesTableProps>) {
   const { sortBy, sortDirection, handleSort, sortedExpenses } =
     useSortedExpenses(expenses);
@@ -114,6 +115,7 @@ export function ExpensesTable({
               amount,
               paymentStatus,
               subCategoryName,
+              subCategoryId,
               observation,
             }) => (
               <tr key={id} className="hover:bg-gray-100 group">
@@ -152,7 +154,18 @@ export function ExpensesTable({
                 <td className="border border-gray-300 px-4 py-2">
                   <div className="flex items-center gap-2">
                     <button
-                      onClick={() => handleEdit(id)}
+                      onClick={() =>
+                        onEdit({
+                          id,
+                          date,
+                          description,
+                          amount,
+                          paymentStatus,
+                          subCategoryId,
+                          subCategoryName,
+                          observation,
+                        })
+                      }
                       className="text-gray-400 hover:text-yellow-500 transition-colors duration-150 cursor-pointer"
                       title="Editar"
                     >
