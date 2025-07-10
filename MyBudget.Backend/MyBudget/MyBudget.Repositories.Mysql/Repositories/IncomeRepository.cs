@@ -15,11 +15,12 @@
 
         public async Task InsertIncome(Income income, CancellationToken ctx)
         {
-            const string query = @"INSERT INTO incomes (id, date, amount) VALUES (@Id, @Date, @Amount)";
+            const string query = @"INSERT INTO incomes (id, date, description, amount) VALUES (@Id, @Date, @Description, @Amount)";
 
             var parameter = new DynamicParameters();
             parameter.Add("@Id", income.Id, DbType.Guid);
             parameter.Add("@Date", income.Date, DbType.Date);
+            parameter.Add("@Description", income.Description, DbType.String);
             parameter.Add("@Amount", income.Amount, DbType.Double);
 
             await ExecuteAsync(query, parameter, ctx);

@@ -20,7 +20,7 @@
 
         public async Task<Income> Post(CreateIncomeRequestDto createIncomeDto, CancellationToken ctx)
         {
-            var income = new Income(createIncomeDto.Date, createIncomeDto.Amount);
+            var income = new Income(createIncomeDto.Date, createIncomeDto.Description, createIncomeDto.Amount);
 
             await _incomeRepository.InsertIncome(income, ctx);
 

@@ -71,4 +71,3 @@ export async function updateExpense(id: string, data: ExpenseInput) {
 
   return handleApiNoContentResponse(response);
 }
-

@@ -3,7 +3,7 @@ export enum FilterPeriodType {
   Last7Days = 1,
   Last30Days = 2,
   Last3Months = 3,
-  Interval = 4
+  Interval = 4,
 }
 
 export const FilterPeriodTypeLabels = {
@@ -11,5 +11,5 @@ export const FilterPeriodTypeLabels = {
   [FilterPeriodType.Last7Days]: "Últimos 7 dias",
   [FilterPeriodType.Last30Days]: "Últimos 30 dias",
   [FilterPeriodType.Last3Months]: "Últimos 3 meses",
-  [FilterPeriodType.Interval]: "Intervalo"
+  [FilterPeriodType.Interval]: "Intervalo",
 };

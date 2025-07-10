@@ -24,9 +24,5 @@ export function useCreateExpense() {
     }
   }
 
-  return {
-    submitExpense,
-    loading,
-    error,
-  };
+  return { submitExpense, loading, error };
 }

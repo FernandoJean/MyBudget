@@ -53,7 +53,7 @@ export function DropdownSelect<T extends string | number>({
         <ChevronDown size={16} className="ml-2 text-gray-600" />
       </button>
 
-      {open && !disabled &&(
+      {open && !disabled && (
         <ul
           className="absolute z-10 top-full left-0 w-full bg-white shadow-md border border-gray-200 text-gray-900"
           style={{ boxSizing: "border-box" }}

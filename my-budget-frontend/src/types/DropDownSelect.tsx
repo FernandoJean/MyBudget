@@ -12,4 +12,5 @@ export interface DropdownSelectProps<T> {
   className?: string;
   buttonClassName?: string;
   fullWidth?: boolean;
+  disabled?: boolean;
 }

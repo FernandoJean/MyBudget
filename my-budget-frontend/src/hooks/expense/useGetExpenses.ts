@@ -14,7 +14,7 @@ export function useExpenses({
   periodType,
   startDate,
   endDate,
-  reloadTrigger
+  reloadTrigger,
 }: UseExpensesParams) {
   const [expenses, setExpenses] = useState<Expense[]>([]);
   const [loading, setLoading] = useState(false);
