@@ -1,4 +1,4 @@
-import { ExpensesTableProps, SortBy } from "../../types";
+import { ExpensesTableProps, SortByExpenses } from "../../types";
 import { formatDate, formatCurrency, getPaymentStatusClass } from "../../utils";
 import { useSortedExpenses } from "../../hooks";
 import { ContextualHelp } from "../ui/ContextualHelp";
@@ -15,7 +15,7 @@ export function ExpensesTable({
   onReload,
   onEdit,
 }: Readonly<ExpensesTableProps>) {
-  const { sortBy, sortDirection, handleSort, sortedExpenses } =
+  const { SortByExpenses, sortDirection, handleSort, sortedExpenses } =
     useSortedExpenses(expenses);
   const { handleDeleteExpense, loading: deleting } = useDeleteExpense();
   const [confirmId, setConfirmId] = useState<string | null>(null);
@@ -36,8 +36,8 @@ export function ExpensesTable({
     setConfirmId(null);
   }
 
-  function renderSortIcon(column: SortBy) {
-    const isActive = sortBy === column;
+  function renderSortIcon(column: SortByExpenses) {
+    const isActive = SortByExpenses === column;
 
     return (
       <span className="flex flex-col text-xs leading-none">
@@ -96,11 +96,12 @@ export function ExpensesTable({
               <th
                 key={column}
                 className="border border-gray-300 px-4 py-2 text-left text-white cursor-pointer select-none"
-                onClick={() => handleSort(column as SortBy)}
+                onClick={() => handleSort(column as SortByExpenses)}
               >
                 <div className="flex justify-between items-center">
                   <span>{label}</span>
-                  {column !== "actions" && renderSortIcon(column as SortBy)}
+                  {column !== "actions" &&
+                    renderSortIcon(column as SortByExpenses)}
                 </div>
               </th>
             ))}

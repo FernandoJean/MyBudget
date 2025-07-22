@@ -80,6 +80,14 @@
             <param name="createIncomeDto"> DTO de criação de receita </param>
             <param name="ctx"> Token de cancelamento </param>
         </member>
+        <member name="M:MyBudget.Api.Controllers.IncomeController.GetAll(MyBudget.Core.Interfaces.UseCases.IIncomeUseCase,System.Threading.CancellationToken,MyBudget.Core.Enums.FilterPeriodType,System.Nullable{System.DateTime},System.Nullable{System.DateTime})">
+            <summary> Consulta todas as receitas </summary>
+            <param name="incomeUseCase"> UseCase responsável por gerenciar as receitas </param>
+            <param name="periodType"> Filtro de período </param>
+            <param name="startDate"> Data de início </param>
+            <param name="endDate"> Data de fim </param>
+            <param name="ctx"> Token de cancelamento </param>
+        </member>
         <member name="T:MyBudget.Api.Controllers.SubCategoryController">
             <summary>
             Controller para o gerênciamento de subcategorias de custos

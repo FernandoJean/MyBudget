@@ -6,7 +6,7 @@ export function useCreateExpense() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  async function submitExpense(data: ExpenseInput) {
+  async function handleCreateExpense(data: ExpenseInput) {
     setLoading(true);
     setError(null);
 
@@ -24,5 +24,5 @@ export function useCreateExpense() {
     }
   }
 
-  return { submitExpense, loading, error };
+  return { handleCreateExpense, loading, error };
 }

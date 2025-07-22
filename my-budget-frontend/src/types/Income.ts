@@ -1,3 +1,5 @@
+import { FilterPeriodType } from "../enums";
+
 export interface Income {
   id: string;
   description: string;
@@ -13,8 +15,8 @@ export interface IncomeInput {
 
 export type IncomeTableProps = {
   incomes: Income[];
-  onEdit?: (income: Income) => void;
-  onDelete?: (id: string) => void;
+  onReload: () => void;
+  onEdit: (income: Income) => void;
 };
 
 export type IncomeFormProps = Readonly<{
@@ -23,3 +25,25 @@ export type IncomeFormProps = Readonly<{
   initialData?: Partial<Omit<Income, "id">>;
   submitLabel?: string;
 }>;
+
+export interface GetIncomesParams {
+  periodType: FilterPeriodType;
+  startDate?: string;
+  endDate?: string;
+}
+
+export interface UseIncomesParams {
+  periodType: FilterPeriodType;
+  startDate?: string;
+  endDate?: string;
+  reloadTrigger?: number;
+}
+
+export interface IncomeFilterProps {
+  periodType: FilterPeriodType;
+  onPeriodTypeChange: (periodType: FilterPeriodType) => void;
+  startDate?: string;
+  endDate?: string;
+  onStartDateChange: (date: string) => void;
+  onEndDateChange: (date: string) => void;
+}

@@ -1,8 +1,8 @@
-﻿namespace MyBudget.Core.Dtos.Expense
+﻿namespace MyBudget.Core.Dtos
 {
     using MyBudget.Core.Enums;
 
-    public sealed class ExpenseFilterDto
+    public sealed class FilterDateDto
     {
         public FilterPeriodType PeriodType { get; set; }
         public DateTime? StartDate { get; set; }

@@ -1,37 +1,39 @@
 import { useMemo, useState } from "react";
-import { Expense, SortBy, SortDirection } from "../../types";
+import { Expense, SortByExpenses, SortDirection } from "../../types";
 
 export function useSortedExpenses(expenses: Expense[]) {
-  const [sortBy, setSortBy] = useState<SortBy | null>(null);
+  const [SortByExpenses, setSortByExpenses] = useState<SortByExpenses | null>(
+    null
+  );
   const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
 
-  function handleSort(column: SortBy) {
-    if (sortBy === column) {
+  function handleSort(column: SortByExpenses) {
+    if (SortByExpenses === column) {
       setSortDirection(sortDirection === "asc" ? "desc" : "asc");
     } else {
-      setSortBy(column);
+      setSortByExpenses(column);
       setSortDirection("asc");
     }
   }
 
   const sortedExpenses = useMemo(() => {
-    if (!sortBy) return expenses;
+    if (!SortByExpenses) return expenses;
 
     const sorted = [...expenses].sort((a, b) => {
-      let aValue: any = a[sortBy];
-      let bValue: any = b[sortBy];
+      let aValue: any = a[SortByExpenses];
+      let bValue: any = b[SortByExpenses];
 
-      if (sortBy === "date") {
+      if (SortByExpenses === "date") {
         aValue = new Date(aValue).getTime();
         bValue = new Date(bValue).getTime();
       } else if (
-        sortBy === "description" ||
-        sortBy === "subCategoryName" ||
-        sortBy === "paymentStatus"
+        SortByExpenses === "description" ||
+        SortByExpenses === "subCategoryName" ||
+        SortByExpenses === "paymentStatus"
       ) {
         aValue = String(aValue).toLowerCase();
         bValue = String(bValue).toLowerCase();
-      } else if (sortBy === "amount") {
+      } else if (SortByExpenses === "amount") {
         aValue = Number(aValue);
         bValue = Number(bValue);
       }
@@ -42,7 +44,7 @@ export function useSortedExpenses(expenses: Expense[]) {
     });
 
     return sorted;
-  }, [expenses, sortBy, sortDirection]);
+  }, [expenses, SortByExpenses, sortDirection]);
 
-  return { sortBy, sortDirection, handleSort, sortedExpenses };
+  return { SortByExpenses, sortDirection, handleSort, sortedExpenses };
 }

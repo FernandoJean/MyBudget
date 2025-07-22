@@ -3,46 +3,75 @@ import { IncomeForm } from "../components";
 import { AppLayout } from "../components/layout/AppLayout";
 import { useCreateIncome } from "../hooks";
 import toast from "react-hot-toast";
-import { Income } from "../types";
+import { Income, IncomeInput } from "../types";
 import { IncomeTable } from "../components/income/IncomeTable";
+import { FilterPeriodType } from "../enums";
+import { useIncomes } from "../hooks/income/useGetIncomes";
+import { IncomeFilter } from "../components/income/IncomeFilter";
 
 export function IncomesPage() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [incomes, setIncomes] = useState<Income[]>([]);
-  const [editingIncome, setEditingIncome] = useState<Income | null>(null);
   const {
     handleCreateIncome,
     loading: creating,
     error: createError,
   } = useCreateIncome();
 
-  async function handleSaveIncome(data: {
-    description: string;
-    amount: number;
-    date: string;
-  }) {
-    const success = await handleCreateIncome(data);
-    if (success) {
-      toast.success("Receita salva com sucesso!");
-      setIsModalOpen(false);
+  const [periodType, setPeriodType] = useState<FilterPeriodType>(
+    FilterPeriodType.Last30Days
+  );
+  const [startDate, setStartDate] = useState<string>();
+  const [endDate, setEndDate] = useState<string>();
+  const [reloadTrigger, setReloadTrigger] = useState(0);
 
-      setIncomes((prev) => [
-        ...prev,
-        {
-          id: Math.random().toString(36).substring(2, 9),
-          ...data,
-        },
-      ]);
+  const {
+    incomes,
+    loading: loadingIncomes,
+    error: errorIncomes,
+  } = useIncomes({ periodType, startDate, endDate, reloadTrigger });
+
+  console.log(JSON.stringify(incomes));
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editingIncome, setEditingIncome] = useState<Income | null>(null);
+  //const { handleUpdateIncome } = useUpdateIncome();
+
+  function openEditModal(income: Income) {
+    //setEditingExpense(expense);
+    setIsModalOpen(true);
+  }
+
+  async function handleSaveIncome(income: IncomeInput) {
+    if (editingIncome) {
+      // Modo edição
+      //await handleUpdateIncome(editingIncome.id, income);
+      toast.success("Receita atualizada com sucesso!");
     } else {
-      toast.error("Erro ao salvar receita.");
+      const result = await handleCreateIncome(income);
+
+      if (!result) {
+        toast.error("Erro ao salvar receita!");
+        return;
+      }
     }
+    toast.success("Receita salva com sucesso!");
+
+    setIsModalOpen(false);
+    setEditingIncome(null);
+    reloadIncomes();
+  }
+
+  function reloadIncomes() {
+    setReloadTrigger((prev) => prev + 1);
   }
 
   useEffect(() => {
     function handleEsc(e: KeyboardEvent) {
-      if (e.key === "Escape") setIsModalOpen(false);
+      if (e.key === "Escape") {
+        setIsModalOpen(false);
+      }
     }
-    if (isModalOpen) document.addEventListener("keydown", handleEsc);
+    if (isModalOpen) {
+      document.addEventListener("keydown", handleEsc);
+    }
     return () => document.removeEventListener("keydown", handleEsc);
   }, [isModalOpen]);
 
@@ -68,10 +97,25 @@ export function IncomesPage() {
             >
               Adicionar Receita
             </button>
+
+            <div className="flex justify-end mb-6">
+              <IncomeFilter
+                periodType={periodType}
+                onPeriodTypeChange={setPeriodType}
+                startDate={startDate}
+                endDate={endDate}
+                onStartDateChange={setStartDate}
+                onEndDateChange={setEndDate}
+              />
+            </div>
           </div>
 
           <div className="mt-6 overflow-visible">
-            <IncomeTable incomes={incomes} />
+            <IncomeTable
+              incomes={incomes}
+              onReload={reloadIncomes}
+              onEdit={openEditModal}
+            />
           </div>
 
           {isModalOpen && (

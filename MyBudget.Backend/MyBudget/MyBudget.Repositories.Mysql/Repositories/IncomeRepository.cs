@@ -25,5 +25,27 @@
 
             await ExecuteAsync(query, parameter, ctx);
         }
+
+        public async Task<IEnumerable<Income>> GetAllIncomes(DateTime? startDate, DateTime? endDate, CancellationToken ctx)
+        {
+            var query = "SELECT id AS Id, date AS Date, amount AS Amount, description as Description FROM incomes WHERE 1=1";
+
+            if (startDate.HasValue)
+            {
+                query += " AND date >= @StartDate";
+            }
+            if (endDate.HasValue)
+            {
+                query += " AND date <= @EndDate";
+            }
+
+            query += " ORDER BY date DESC";
+
+            var parameters = new DynamicParameters();
+            parameters.Add("StartDate", startDate);
+            parameters.Add("EndDate", endDate);
+
+            return await ExecuteMultiReaderResultAsync<Income>(query, parameters, ctx);
+        }
     }
 }

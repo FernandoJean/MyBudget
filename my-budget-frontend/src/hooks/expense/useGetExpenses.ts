@@ -1,14 +1,6 @@
 import { useEffect, useState } from "react";
-import { FilterPeriodType } from "../../enums";
-import { Expense } from "../../types";
+import { Expense, UseExpensesParams } from "../../types";
 import { getExpenses } from "../../api";
-
-interface UseExpensesParams {
-  periodType: FilterPeriodType;
-  startDate?: string;
-  endDate?: string;
-  reloadTrigger?: number;
-}
 
 export function useExpenses({
   periodType,

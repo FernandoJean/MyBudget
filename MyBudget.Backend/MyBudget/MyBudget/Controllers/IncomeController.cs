@@ -1,7 +1,9 @@
 ﻿namespace MyBudget.Api.Controllers
 {
     using Microsoft.AspNetCore.Mvc;
+    using MyBudget.Core.Dtos;
     using MyBudget.Core.Dtos.Income;
+    using MyBudget.Core.Enums;
     using MyBudget.Core.Interfaces.UseCases;
     using Swashbuckle.AspNetCore.Annotations;
     using System.ComponentModel.DataAnnotations;
@@ -41,6 +43,30 @@
             var uri = new Uri($"{BaseAddress}/v1");
 
             return Created(uri, result);
+        }
+
+        /// <summary> Consulta todas as receitas </summary>
+        /// <param name="incomeUseCase"> UseCase responsável por gerenciar as receitas </param>
+        /// <param name="periodType"> Filtro de período </param>
+        /// <param name="startDate"> Data de início </param>
+        /// <param name="endDate"> Data de fim </param>
+        /// <param name="ctx"> Token de cancelamento </param>
+        [HttpGet]
+        [SwaggerOperation(Summary = "Consulta todas as receitas com filtro", Tags = ["Receitas"])]
+        [ProducesResponseType(typeof(IEnumerable<IncomeResponseDto>), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
+        public async Task<IActionResult> GetAll([FromServices] IIncomeUseCase incomeUseCase, CancellationToken ctx, [FromQuery] FilterPeriodType periodType = FilterPeriodType.Last30Days, [FromQuery] DateTime? startDate = null, [FromQuery] DateTime? endDate = null)
+        {
+            var incomeFilterDto = new FilterDateDto
+            {
+                PeriodType = periodType,
+                StartDate = startDate,
+                EndDate = endDate
+            };
+
+            var result = await incomeUseCase.GetAll(incomeFilterDto, ctx);
+
+            return Ok(result);
         }
 
         private Uri BaseAddress => new($"https://{Request.Host}{Request.PathBase}");

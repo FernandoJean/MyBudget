@@ -9,7 +9,7 @@ import { AppLayout } from "../components/layout/AppLayout";
 
 export function Home() {
   const {
-    submitExpense,
+    handleCreateExpense,
     loading: loadingSubmit,
     error: errorSubmit,
   } = useCreateExpense();
@@ -50,7 +50,7 @@ export function Home() {
       toast.success("Despesa atualizada com sucesso!");
     } else {
       // Modo criação
-      const result = await submitExpense(expense);
+      const result = await handleCreateExpense(expense);
       if (!result) {
         toast.error("Erro ao salvar despesa!");
         return;

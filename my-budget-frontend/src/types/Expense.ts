@@ -46,3 +46,10 @@ export interface ExpenseFormProps {
   onSubmit: (expense: ExpenseInput) => void;
   subcategories: ReadonlyArray<{ id: string; name: string }>;
 }
+
+export interface UseExpensesParams {
+  periodType: FilterPeriodType;
+  startDate?: string;
+  endDate?: string;
+  reloadTrigger?: number;
+}

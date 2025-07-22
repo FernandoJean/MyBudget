@@ -1,4 +1,4 @@
-export type SortBy =
+export type SortByExpenses =
   | "date"
   | "description"
   | "amount"
@@ -6,3 +6,5 @@ export type SortBy =
   | "paymentStatus";
 
 export type SortDirection = "asc" | "desc";
+
+export type SortByIncomes = "description" | "amount" | "date";

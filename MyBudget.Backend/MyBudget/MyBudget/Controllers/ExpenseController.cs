@@ -57,7 +57,7 @@
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
         public async Task<IActionResult> GetAll([FromServices] IExpenseUseCase expenseUseCase, CancellationToken ctx, [FromQuery] FilterPeriodType periodType = FilterPeriodType.Last30Days, [FromQuery] DateTime? startDate = null, [FromQuery] DateTime? endDate = null)
         {
-            var expenseFilterDto = new ExpenseFilterDto
+            var expenseFilterDto = new FilterDateDto
             {
                 PeriodType = periodType,
                 StartDate = startDate,

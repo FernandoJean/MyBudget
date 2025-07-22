@@ -33,33 +33,9 @@
             return new CreateExpenseResponseDto(expense.Id);
         }
 
-        public async Task<IEnumerable<ExpenseResponseDto>> GetAll(ExpenseFilterDto expenseFilterDto, CancellationToken ctx)
+        public async Task<IEnumerable<ExpenseResponseDto>> GetAll(FilterDateDto filterDateDto, CancellationToken ctx)
         {
-            DateTime? startDate = null;
-            DateTime? endDate = null;
-
-            switch (expenseFilterDto.PeriodType)
-            {
-                case FilterPeriodType.Last7Days:
-                    startDate = DateTime.UtcNow.AddDays(-7);
-                    endDate = DateTime.UtcNow;
-                    break;
-                case FilterPeriodType.Last30Days:
-                    startDate = DateTime.UtcNow.AddDays(-30);
-                    endDate = DateTime.UtcNow;
-                    break;
-                case FilterPeriodType.Last3Months:
-                    startDate = DateTime.UtcNow.AddMonths(-3);
-                    endDate = DateTime.UtcNow;
-                    break;
-                case FilterPeriodType.Interval:
-                    startDate = expenseFilterDto.StartDate;
-                    endDate = expenseFilterDto.EndDate;
-                    break;
-                case FilterPeriodType.All:
-                default:
-                    break;
-            }
+            var (startDate, endDate) = DateFilterHelper.BuildDateRange(filterDateDto);
 
             var cachedExpenses = _cacheService.Get<IEnumerable<ExpenseResponseDto>>(CacheKeys.Expense);
 
