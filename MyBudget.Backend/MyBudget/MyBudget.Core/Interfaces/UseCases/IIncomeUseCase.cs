@@ -9,5 +9,6 @@
         Task<Income> Post(CreateIncomeRequestDto createIncomeDto, CancellationToken ctx);
         Task<IEnumerable<IncomeResponseDto>> GetAll(FilterDateDto filterDateDto, CancellationToken ctx);
         Task Delete(Guid id, CancellationToken ctx);
+        Task Put(Guid id, UpdateIncomeDto updateIncomeDto, CancellationToken ctx);
     }
 }

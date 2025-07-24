@@ -14,7 +14,7 @@ export function ExpenseForm({
   onSubmit,
   subcategories,
   submitLabel = "Salvar Despesa",
-}: Readonly<ExpenseFormProps & { submitLabel?: string }>) {
+}: Readonly<ExpenseFormProps>) {
   const [date, setDate] = useState(formatDateInput(initialData?.date));
   const [amount, setAmount] = useState(initialData?.amount ?? 0);
   const [description, setDescription] = useState(

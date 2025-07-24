@@ -2,6 +2,7 @@
 {
     using Microsoft.AspNetCore.Mvc;
     using MyBudget.Core.Dtos;
+    using MyBudget.Core.Dtos.Expense;
     using MyBudget.Core.Dtos.Income;
     using MyBudget.Core.Enums;
     using MyBudget.Core.Interfaces.UseCases;
@@ -85,6 +86,22 @@
             return NoContent();
         }
 
+        /// <summary> Atualizar receita </summary>
+        /// <param name="incomeUseCase"> UseCase responsável por gerenciar as receitas </param>
+        /// <param name="id"> Id da despesa </param>
+        /// <param name="updateIncomeDto"> Despesa </param>
+        /// <param name="ctx"> Token de cancelamento </param>
+        [HttpPut]
+        [Route("{id}")]
+        [SwaggerOperation(Summary = "Atualiza status de pagamento da receita", Tags = ["Receitas"])]
+        [ProducesResponseType(204)]
+        [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
+        public async Task<IActionResult> Put([FromServices] IIncomeUseCase incomeUseCase, [FromRoute, Required] Guid id, [FromBody] UpdateIncomeDto updateIncomeDto, CancellationToken ctx)
+        {
+            await incomeUseCase.Put(id, updateIncomeDto, ctx);
+
+            return NoContent();
+        }
 
         private Uri BaseAddress => new($"https://{Request.Host}{Request.PathBase}");
     }

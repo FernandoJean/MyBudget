@@ -1,8 +1,10 @@
 ﻿namespace MyBudget.Core.UseCases
 {
     using MyBudget.Core.Dtos;
+    using MyBudget.Core.Dtos.Expense;
     using MyBudget.Core.Dtos.Income;
     using MyBudget.Core.Entities;
+    using MyBudget.Core.Exceptions.Expense;
     using MyBudget.Core.Exceptions.Income;
     using MyBudget.Core.Helpers;
     using MyBudget.Core.Interfaces.Repositories;
@@ -61,6 +63,20 @@
         public async Task Delete(Guid id, CancellationToken ctx)
         {
             var rowsAffected = await _incomeRepository.Delete(id, ctx);
+
+            if (rowsAffected == 0)
+            {
+                throw new IncomeIdNotFoundException(id);
+            }
+
+            var cacheKey = GetCacheKeyForIncome(id);
+            _cacheService.Remove(cacheKey);
+            _cacheService.Remove(CacheKeys.Income);
+        }
+
+        public async Task Put(Guid id, UpdateIncomeDto updateIncomeDto, CancellationToken ctx)
+        {
+            var rowsAffected = await _incomeRepository.Put(id, updateIncomeDto, ctx);
 
             if (rowsAffected == 0)
             {

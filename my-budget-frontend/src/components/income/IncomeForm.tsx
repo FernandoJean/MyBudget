@@ -9,16 +9,15 @@ function formatDateInput(date?: string | Date) {
 }
 
 export function IncomeForm({
-  onSubmit,
-  loading = false,
   initialData,
+  onSubmit,
   submitLabel = "Salvar Receita",
-}: IncomeFormProps) {
+}: Readonly<IncomeFormProps>) {
+  const [date, setDate] = useState(formatDateInput(initialData?.date));
+  const [amount, setAmount] = useState(initialData?.amount ?? 0);
   const [description, setDescription] = useState(
     initialData?.description ?? ""
   );
-  const [amount, setAmount] = useState(initialData?.amount ?? 0);
-  const [date, setDate] = useState(formatDateInput(initialData?.date));
 
   function isValidForm() {
     return description && amount > 0 && date;
@@ -26,6 +25,7 @@ export function IncomeForm({
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+
     if (!isValidForm()) {
       alert("Preencha todos os campos corretamente.");
       return;
@@ -52,7 +52,7 @@ export function IncomeForm({
           type="number"
           className="w-full border border-gray-300 rounded p-2"
           value={amount}
-          onChange={(e) => setAmount(Number(e.target.value))}
+          onChange={(e) => setAmount(parseFloat(e.target.value))}
           required
         />
       </label>
@@ -70,10 +70,9 @@ export function IncomeForm({
 
       <button
         type="submit"
-        disabled={loading}
         className="bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-700 transition"
       >
-        {loading ? "Salvando..." : submitLabel}
+        {submitLabel}
       </button>
     </form>
   );

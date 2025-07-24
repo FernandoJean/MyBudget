@@ -20,9 +20,8 @@ export type IncomeTableProps = {
 };
 
 export type IncomeFormProps = Readonly<{
-  onSubmit: (data: Omit<Income, "id">) => void;
-  loading?: boolean;
-  initialData?: Partial<Omit<Income, "id">>;
+  initialData?: Readonly<IncomeInput>;
+  onSubmit: (income: IncomeInput) => void;
   submitLabel?: string;
 }>;
 

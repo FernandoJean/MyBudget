@@ -8,11 +8,12 @@ import { IncomeTable } from "../components/income/IncomeTable";
 import { FilterPeriodType } from "../enums";
 import { useIncomes } from "../hooks/income/useGetIncomes";
 import { IncomeFilter } from "../components/income/IncomeFilter";
+import { useUpdateIncome } from "../hooks/income/useUpdateIncome";
 
 export function IncomesPage() {
   const {
     handleCreateIncome,
-    loading: creating,
+    loading: createLoading,
     error: createError,
   } = useCreateIncome();
 
@@ -29,20 +30,18 @@ export function IncomesPage() {
     error: errorIncomes,
   } = useIncomes({ periodType, startDate, endDate, reloadTrigger });
 
-  console.log(JSON.stringify(incomes));
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingIncome, setEditingIncome] = useState<Income | null>(null);
-  //const { handleUpdateIncome } = useUpdateIncome();
+  const { handleUpdateIncome } = useUpdateIncome();
 
   function openEditModal(income: Income) {
-    //setEditingExpense(expense);
+    setEditingIncome(income);
     setIsModalOpen(true);
   }
 
   async function handleSaveIncome(income: IncomeInput) {
     if (editingIncome) {
-      // Modo edição
-      //await handleUpdateIncome(editingIncome.id, income);
+      await handleUpdateIncome(editingIncome.id, income);
       toast.success("Receita atualizada com sucesso!");
     } else {
       const result = await handleCreateIncome(income);
@@ -51,8 +50,8 @@ export function IncomesPage() {
         toast.error("Erro ao salvar receita!");
         return;
       }
+      toast.success("Receita salva com sucesso!");
     }
-    toast.success("Receita salva com sucesso!");
 
     setIsModalOpen(false);
     setEditingIncome(null);
@@ -78,7 +77,9 @@ export function IncomesPage() {
   return (
     <AppLayout>
       <div className="min-h-screen flex flex-col items-center p-8 max-w-5xl mx-auto">
-        {creating && <p className="mb-4 text-gray-500">Salvando receita...</p>}
+        {createLoading && (
+          <p className="mb-4 text-gray-500">Salvando receita...</p>
+        )}
         {createError && (
           <p className="mb-4 text-red-600">Erro: {createError}</p>
         )}
@@ -111,11 +112,19 @@ export function IncomesPage() {
           </div>
 
           <div className="mt-6 overflow-visible">
-            <IncomeTable
-              incomes={incomes}
-              onReload={reloadIncomes}
-              onEdit={openEditModal}
-            />
+            {loadingIncomes && (
+              <p className="text-gray-600 italic">Carregando receitas...</p>
+            )}
+            {errorIncomes && (
+              <p className="text-red-600 font-semibold">{errorIncomes}</p>
+            )}
+            {!loadingIncomes && !errorIncomes && (
+              <IncomeTable
+                incomes={incomes}
+                onReload={reloadIncomes}
+                onEdit={openEditModal}
+              />
+            )}
           </div>
 
           {isModalOpen && (

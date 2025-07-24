@@ -45,12 +45,11 @@ export function Home() {
 
   async function handleSaveExpense(expense: ExpenseInput) {
     if (editingExpense) {
-      // Modo edição
       await handleUpdateExpense(editingExpense.id, expense);
       toast.success("Despesa atualizada com sucesso!");
     } else {
-      // Modo criação
       const result = await handleCreateExpense(expense);
+      
       if (!result) {
         toast.error("Erro ao salvar despesa!");
         return;

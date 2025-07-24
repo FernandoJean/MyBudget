@@ -1,5 +1,9 @@
 import { GetIncomesParams, Income, IncomeInput } from "../types";
-import { API_BASE_URL, handleApiNoContentResponse, handleApiResponse } from "../utils";
+import {
+  API_BASE_URL,
+  handleApiNoContentResponse,
+  handleApiResponse,
+} from "../utils";
 
 export async function createIncome(income: IncomeInput) {
   const response = await fetch(`${API_BASE_URL}/v1/incomes`, {
@@ -43,3 +47,14 @@ export async function deleteIncome(id: string) {
   return handleApiNoContentResponse(response);
 }
 
+export async function updateIncome(id: string, data: IncomeInput) {
+  const response = await fetch(`${API_BASE_URL}/v1/incomes/${id}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
+  });
+
+  return handleApiNoContentResponse(response);
+}

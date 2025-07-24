@@ -94,6 +94,13 @@
             <param name="id"> Id da receita </param>
             <param name="ctx"> Token de cancelamento </param>
         </member>
+        <member name="M:MyBudget.Api.Controllers.IncomeController.Put(MyBudget.Core.Interfaces.UseCases.IIncomeUseCase,System.Guid,MyBudget.Core.Dtos.Income.UpdateIncomeDto,System.Threading.CancellationToken)">
+            <summary> Atualizar receita </summary>
+            <param name="incomeUseCase"> UseCase responsável por gerenciar as receitas </param>
+            <param name="id"> Id da despesa </param>
+            <param name="updateIncomeDto"> Despesa </param>
+            <param name="ctx"> Token de cancelamento </param>
+        </member>
         <member name="T:MyBudget.Api.Controllers.SubCategoryController">
             <summary>
             Controller para o gerênciamento de subcategorias de custos
