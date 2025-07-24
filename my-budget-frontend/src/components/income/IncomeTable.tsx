@@ -4,6 +4,7 @@ import { formatCurrency, formatDate } from "../../utils";
 import { Pencil, Trash2 } from "lucide-react";
 import { ConfirmModal } from "../ui/ConfirmModal";
 import { useSortedIncomes } from "../../hooks/income/useSortedIncomes";
+import { useDeleteIncome } from "../../hooks/income/useDeleteIncome";
 
 export function IncomeTable({
   incomes,
@@ -12,7 +13,7 @@ export function IncomeTable({
 }: Readonly<IncomeTableProps>) {
   const { SortByIncomes, sortDirection, handleSort, sortedIncomes } =
     useSortedIncomes(incomes);
-  //const { handleDeleteIncome, loading: deleting } = useDeleteIncome();
+  const { handleDeleteIncome, loading: deleting } = useDeleteIncome();
   const [confirmId, setConfirmId] = useState<string | null>(null);
 
   function openDeleteModal(id: string) {
@@ -26,7 +27,7 @@ export function IncomeTable({
   async function confirmDelete() {
     if (!confirmId) return;
 
-    //await handleDeleteIncome(confirmId);
+    await handleDeleteIncome(confirmId);
     setConfirmId(null);
     onReload?.();
   }
@@ -112,7 +113,7 @@ export function IncomeTable({
                   )}
                   <button
                     onClick={() => openDeleteModal(id)}
-                    //disabled={deleting}
+                    disabled={deleting}
                     className="text-gray-400 hover:text-red-500 transition-colors"
                     title="Excluir"
                   >

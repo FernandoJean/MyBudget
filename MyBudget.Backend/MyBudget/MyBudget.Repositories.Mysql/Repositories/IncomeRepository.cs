@@ -47,5 +47,15 @@
 
             return await ExecuteMultiReaderResultAsync<Income>(query, parameters, ctx);
         }
+
+        public async Task<int> Delete(Guid id, CancellationToken ctx)
+        {
+            const string query = "DELETE FROM incomes WHERE id = @Id";
+
+            var parameter = new DynamicParameters();
+            parameter.Add("@Id", id, DbType.Guid);
+
+            return await ExecuteAsyncWithRowCount(query, parameter, ctx);
+        }
     }
 }

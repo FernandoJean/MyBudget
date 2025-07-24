@@ -88,6 +88,12 @@
             <param name="endDate"> Data de fim </param>
             <param name="ctx"> Token de cancelamento </param>
         </member>
+        <member name="M:MyBudget.Api.Controllers.IncomeController.Delete(MyBudget.Core.Interfaces.UseCases.IIncomeUseCase,System.Guid,System.Threading.CancellationToken)">
+            <summary> Excluir receita </summary>
+            <param name="incomeUseCase"> UseCase responsável por gerenciar as receitas </param>
+            <param name="id"> Id da receita </param>
+            <param name="ctx"> Token de cancelamento </param>
+        </member>
         <member name="T:MyBudget.Api.Controllers.SubCategoryController">
             <summary>
             Controller para o gerênciamento de subcategorias de custos

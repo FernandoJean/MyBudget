@@ -13,7 +13,7 @@
     /// Controller para o gerênciamento custos
     /// </summary>
     [ApiController]
-    [Route("v1/expense")]
+    [Route("v1/expenses")]
     public class ExpenseController : ControllerBase
     {
         /// <summary>

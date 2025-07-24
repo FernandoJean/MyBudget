@@ -1,8 +1,8 @@
 import { GetIncomesParams, Income, IncomeInput } from "../types";
-import { API_BASE_URL, handleApiResponse } from "../utils";
+import { API_BASE_URL, handleApiNoContentResponse, handleApiResponse } from "../utils";
 
 export async function createIncome(income: IncomeInput) {
-  const response = await fetch(`${API_BASE_URL}/v1/income`, {
+  const response = await fetch(`${API_BASE_URL}/v1/incomes`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -29,8 +29,17 @@ export async function getIncomes({
   }
 
   const response = await fetch(
-    `${API_BASE_URL}/v1/income?${params.toString()}`
+    `${API_BASE_URL}/v1/incomes?${params.toString()}`
   );
 
   return handleApiResponse<Income[]>(response);
 }
+
+export async function deleteIncome(id: string) {
+  const response = await fetch(`${API_BASE_URL}/v1/incomes/${id}`, {
+    method: "DELETE",
+  });
+
+  return handleApiNoContentResponse(response);
+}
+

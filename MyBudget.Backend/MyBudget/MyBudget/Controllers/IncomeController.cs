@@ -13,7 +13,7 @@
     /// Controller para o gerênciamento de receita
     /// </summary>
     [ApiController]
-    [Route("v1/income")]
+    [Route("v1/incomes")]
     public class IncomeController : ControllerBase
     {
         /// <summary>
@@ -68,6 +68,23 @@
 
             return Ok(result);
         }
+
+        /// <summary> Excluir receita </summary>
+        /// <param name="incomeUseCase"> UseCase responsável por gerenciar as receitas </param>
+        /// <param name="id"> Id da receita </param>
+        /// <param name="ctx"> Token de cancelamento </param>
+        [HttpDelete]
+        [Route("{id}")]
+        [SwaggerOperation(Summary = "Exclui receita por Id", Tags = ["Receitas"])]
+        [ProducesResponseType(204)]
+        [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
+        public async Task<IActionResult> Delete([FromServices] IIncomeUseCase incomeUseCase, [FromRoute, Required] Guid id, CancellationToken ctx)
+        {
+            await incomeUseCase.Delete(id, ctx);
+
+            return NoContent();
+        }
+
 
         private Uri BaseAddress => new($"https://{Request.Host}{Request.PathBase}");
     }

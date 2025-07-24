@@ -3,7 +3,7 @@
     using MyBudget.Core.Dtos;
     using MyBudget.Core.Dtos.Income;
     using MyBudget.Core.Entities;
-    using MyBudget.Core.Enums;
+    using MyBudget.Core.Exceptions.Income;
     using MyBudget.Core.Helpers;
     using MyBudget.Core.Interfaces.Repositories;
     using MyBudget.Core.Interfaces.Services;
@@ -57,5 +57,21 @@
 
             return expensesDto;
         }
+
+        public async Task Delete(Guid id, CancellationToken ctx)
+        {
+            var rowsAffected = await _incomeRepository.Delete(id, ctx);
+
+            if (rowsAffected == 0)
+            {
+                throw new IncomeIdNotFoundException(id);
+            }
+
+            var cacheKey = GetCacheKeyForIncome(id);
+            _cacheService.Remove(cacheKey);
+            _cacheService.Remove(CacheKeys.Income);
+        }
+
+        private static string GetCacheKeyForIncome(Guid id) => string.Format(CacheKeys.IncomeKey, id);
     }
 }

@@ -7,7 +7,7 @@ import {
 } from "../utils";
 
 export async function createExpense(expense: ExpenseInput) {
-  const response = await fetch(`${API_BASE_URL}/v1/expense`, {
+  const response = await fetch(`${API_BASE_URL}/v1/expenses`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -34,14 +34,14 @@ export async function getExpenses({
   }
 
   const response = await fetch(
-    `${API_BASE_URL}/v1/expense?${params.toString()}`
+    `${API_BASE_URL}/v1/expenses?${params.toString()}`
   );
 
   return handleApiResponse<Expense[]>(response);
 }
 
 export async function deleteExpense(id: string) {
-  const response = await fetch(`${API_BASE_URL}/v1/expense/${id}`, {
+  const response = await fetch(`${API_BASE_URL}/v1/expenses/${id}`, {
     method: "DELETE",
   });
 
@@ -49,7 +49,7 @@ export async function deleteExpense(id: string) {
 }
 
 export async function patchExpense(id: string, paymentStatus: PaymentStatus) {
-  const response = await fetch(`${API_BASE_URL}/v1/expense/${id}/status`, {
+  const response = await fetch(`${API_BASE_URL}/v1/expenses/${id}/status`, {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",
@@ -61,7 +61,7 @@ export async function patchExpense(id: string, paymentStatus: PaymentStatus) {
 }
 
 export async function updateExpense(id: string, data: ExpenseInput) {
-  const response = await fetch(`${API_BASE_URL}/v1/expense/${id}`, {
+  const response = await fetch(`${API_BASE_URL}/v1/expenses/${id}`, {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
