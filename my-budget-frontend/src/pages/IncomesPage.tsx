@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { IncomeForm } from "../components";
+import { IncomeForm, PeriodFilter } from "../components";
 import { AppLayout } from "../components/layout/AppLayout";
 import { useCreateIncome } from "../hooks";
 import toast from "react-hot-toast";
@@ -7,7 +7,6 @@ import { Income, IncomeInput } from "../types";
 import { IncomeTable } from "../components/income/IncomeTable";
 import { FilterPeriodType } from "../enums";
 import { useIncomes } from "../hooks/income/useGetIncomes";
-import { IncomeFilter } from "../components/income/IncomeFilter";
 import { useUpdateIncome } from "../hooks/income/useUpdateIncome";
 
 export function IncomesPage() {
@@ -100,7 +99,7 @@ export function IncomesPage() {
             </button>
 
             <div className="flex justify-end mb-6">
-              <IncomeFilter
+              <PeriodFilter
                 periodType={periodType}
                 onPeriodTypeChange={setPeriodType}
                 startDate={startDate}

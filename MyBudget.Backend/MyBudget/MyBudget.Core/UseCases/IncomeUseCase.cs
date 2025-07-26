@@ -38,13 +38,6 @@
         {
             var (startDate, endDate) = DateFilterHelper.BuildDateRange(filterDateDto);
 
-            var cachedIncomes = _cacheService.Get<IEnumerable<IncomeResponseDto>>(CacheKeys.Income);
-
-            if (cachedIncomes != null)
-            {
-                return cachedIncomes;
-            }
-
             var expenses = await _incomeRepository.GetAllIncomes(startDate, endDate, ctx);
 
             var expensesDto = expenses.Select(expense => new IncomeResponseDto
@@ -54,8 +47,6 @@
                 Amount = expense.Amount,
                 Description = expense.Description,
             });
-
-            _cacheService.Set(CacheKeys.Expense, expensesDto);
 
             return expensesDto;
         }

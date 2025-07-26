@@ -37,13 +37,6 @@
         {
             var (startDate, endDate) = DateFilterHelper.BuildDateRange(filterDateDto);
 
-            var cachedExpenses = _cacheService.Get<IEnumerable<ExpenseResponseDto>>(CacheKeys.Expense);
-
-            if (cachedExpenses != null)
-            {
-                return cachedExpenses;
-            }
-
             var expenses = await _expenseRepository.GetAllExpenses(startDate, endDate, ctx);
 
             var expensesDto = expenses.Select(expense => new ExpenseResponseDto
@@ -57,8 +50,6 @@
                 SubCategoryName = expense.SubCategoryName,
                 Observation = expense.Observation
             });
-
-            _cacheService.Set(CacheKeys.Expense, expensesDto);
 
             return expensesDto;
         }

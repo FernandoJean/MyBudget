@@ -1,14 +1,22 @@
 import { FilterPeriodType, FilterPeriodTypeLabels } from "../../enums";
-import { ExpenseFilterProps } from "../../types";
 
-export function ExpenseFilter({
+interface PeriodFilterProps {
+  periodType: FilterPeriodType;
+  onPeriodTypeChange: (type: FilterPeriodType) => void;
+  startDate?: string;
+  endDate?: string;
+  onStartDateChange: (date: string) => void;
+  onEndDateChange: (date: string) => void;
+}
+
+export function PeriodFilter({
   periodType,
   onPeriodTypeChange,
   startDate,
   endDate,
   onStartDateChange,
   onEndDateChange,
-}: Readonly<ExpenseFilterProps>) {
+}: Readonly<PeriodFilterProps>) {
   function handleStartDateChange(value: string) {
     if (endDate && value > endDate) {
       onEndDateChange(value);

@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { ExpenseFilter } from "./ExpenseFilter";
 import { useExpenses } from "../../hooks";
 import { FilterPeriodType } from "../../enums";
+import { PeriodFilter } from "../ui/PeriodFilter";
 
 export function ExpenseList() {
   const [periodType, setPeriodType] = useState<FilterPeriodType>(
@@ -20,7 +20,7 @@ export function ExpenseList() {
     <div className="max-w-3xl mx-auto p-6 bg-white rounded shadow">
       <h2 className="text-2xl font-bold mb-6 text-gray-800">Despesas</h2>
 
-      <ExpenseFilter
+      <PeriodFilter
         periodType={periodType}
         onPeriodTypeChange={setPeriodType}
         startDate={startDate}

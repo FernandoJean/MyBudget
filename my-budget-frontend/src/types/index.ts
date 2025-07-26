@@ -5,3 +5,4 @@ export * from "./Modal";
 export * from "./ContextualHelp";
 export * from "./DropDownSelect";
 export * from "./Income";
+export * from './AppLayout';

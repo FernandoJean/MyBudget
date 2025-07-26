@@ -1,8 +1,9 @@
 import { NavLink } from "react-router-dom";
-import { BarChart2, DollarSign, Folder, Layers } from "lucide-react";
+import { BarChart2, DollarSign, Folder, Home, Layers } from "lucide-react";
 
 export function Sidebar() {
   const navItems = [
+    { to: "/", label: "Início", icon: <Home size={18} /> },
     { to: "/expenses", label: "Despesas", icon: <DollarSign size={18} /> },
     { to: "/incomes", label: "Receitas", icon: <BarChart2 size={18} /> },
     { to: "/categories", label: "Categorias", icon: <Folder size={18} /> },
