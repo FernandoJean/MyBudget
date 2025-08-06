@@ -1,3 +1,4 @@
 export * from './ExpensesPage';
 export * from './IncomesPage';
 export * from './Home';
+export * from './CategoriesPage';

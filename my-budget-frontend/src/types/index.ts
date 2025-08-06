@@ -6,3 +6,4 @@ export * from "./ContextualHelp";
 export * from "./DropDownSelect";
 export * from "./Income";
 export * from './AppLayout';
+export * from './Category';

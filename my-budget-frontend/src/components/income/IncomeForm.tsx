@@ -70,7 +70,7 @@ export function IncomeForm({
 
       <button
         type="submit"
-        className="bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-700 transition"
+        className="bg-gray-800 text-white px-4 py-2 mt-4 rounded hover:bg-gray-700 transition"
       >
         {submitLabel}
       </button>

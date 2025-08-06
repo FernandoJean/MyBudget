@@ -33,7 +33,6 @@
                 throw new CategoryAlreadyExistsException(category.Name);
             }
 
-
             _cacheService.Remove(CacheKeys.Category);
 
             return category;

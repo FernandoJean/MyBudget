@@ -11,7 +11,7 @@
     /// Controller para o gerênciamento de categorias de custos
     /// </summary>
     [ApiController]
-    [Route("v1/category")]
+    [Route("v1/categories")]
     public class CategoryController : ControllerBase
     {
         /// <summary>

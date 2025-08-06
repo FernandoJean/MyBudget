@@ -6,3 +6,5 @@ export * from './ui/ConfirmModal';
 export * from './ui/DropdownSelect';
 export * from './income/IncomeForm';
 export * from './ui/PeriodFilter';
+export * from './category/CategoryForm';
+export * from './category/CategoryTable';

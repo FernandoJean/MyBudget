@@ -2,7 +2,6 @@
 {
     using Microsoft.AspNetCore.Mvc;
     using MyBudget.Core.Dtos;
-    using MyBudget.Core.Dtos.Expense;
     using MyBudget.Core.Dtos.Income;
     using MyBudget.Core.Enums;
     using MyBudget.Core.Interfaces.UseCases;
