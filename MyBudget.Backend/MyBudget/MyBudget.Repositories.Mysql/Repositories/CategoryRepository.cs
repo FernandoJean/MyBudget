@@ -23,5 +23,14 @@
 
             await ExecuteAsync(query, parameter, ctx);
         }
+
+        public async Task<IEnumerable<Category>> GetAllCategories( CancellationToken ctx)
+        {
+            var query = "SELECT id AS Id, name AS Name FROM categories";
+
+            var parameters = new DynamicParameters();
+
+            return await ExecuteMultiReaderResultAsync<Category>(query, parameters, ctx);
+        }
     }
 }

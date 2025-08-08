@@ -1,5 +1,6 @@
 ﻿namespace MyBudget.Core.UseCases
 {
+    using MyBudget.Core.Dtos;
     using MyBudget.Core.Dtos.Category;
     using MyBudget.Core.Entities;
     using MyBudget.Core.Exceptions.Category;
@@ -8,6 +9,7 @@
     using MyBudget.Core.Interfaces.Repositories;
     using MyBudget.Core.Interfaces.Services;
     using MyBudget.Core.Interfaces.UseCases;
+    using System.Collections.Generic;
 
     public sealed class CategoryUseCase : ICategoryUseCase
     {
@@ -36,6 +38,19 @@
             _cacheService.Remove(CacheKeys.Category);
 
             return category;
+        }
+
+        public async Task<IEnumerable<CategoryResponseDto>> GetAll(CancellationToken ctx)
+        {
+            var categories = await _categoryRepository.GetAllCategories(ctx);
+
+            var categoriesDto = categories.Select(category => new CategoryResponseDto
+            {
+                Id = category.Id,
+                Name = category.Name
+            });
+
+            return categoriesDto;
         }
     }
 }

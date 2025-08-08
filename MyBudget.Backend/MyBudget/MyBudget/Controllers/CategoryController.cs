@@ -1,7 +1,10 @@
 ﻿namespace MyBudget.Api.Controllers
 {
     using Microsoft.AspNetCore.Mvc;
+    using MyBudget.Core.Dtos;
     using MyBudget.Core.Dtos.Category;
+    using MyBudget.Core.Dtos.Income;
+    using MyBudget.Core.Enums;
     using MyBudget.Core.Interfaces.UseCases;
     using Swashbuckle.AspNetCore.Annotations;
     using System.ComponentModel.DataAnnotations;
@@ -41,6 +44,20 @@
             var uri = new Uri($"{BaseAddress}/v1");
 
             return Created(uri, result);
+        }
+
+        /// <summary> Consulta todas as categorias </summary>
+        /// <param name="categoryUseCase"> UseCase responsável por gerenciar as categorias </param>
+        /// <param name="ctx"> Token de cancelamento </param>
+        [HttpGet]
+        [SwaggerOperation(Summary = "Consulta todas as categorias", Tags = ["Categorias"])]
+        [ProducesResponseType(typeof(IEnumerable<IncomeResponseDto>), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
+        public async Task<IActionResult> GetAll([FromServices] ICategoryUseCase categoryUseCase, CancellationToken ctx)
+        {
+            var result = await categoryUseCase.GetAll(ctx);
+
+            return Ok(result);
         }
 
         private Uri BaseAddress => new($"https://{Request.Host}{Request.PathBase}");

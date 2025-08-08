@@ -5,5 +5,6 @@
     public interface ICategoryRepository
     {
         Task InsertCategory(Category category, CancellationToken ctx);
+        Task<IEnumerable<Category>> GetAllCategories(CancellationToken ctx);
     }
 }
