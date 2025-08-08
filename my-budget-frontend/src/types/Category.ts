@@ -18,3 +18,7 @@ export type CategoryTableProps = {
   onReload: () => void;
   onEdit: (category: Category) => void;
 };
+
+export interface UseCategoriesParams {
+  reloadTrigger?: number;
+}

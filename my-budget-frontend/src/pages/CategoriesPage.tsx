@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react";
-import { CategoryForm } from "../components";
+import { CategoryForm, CategoryTable } from "../components";
 import { AppLayout } from "../components/layout/AppLayout";
 import toast from "react-hot-toast";
 import { Category, CategoryInput } from "../types";
-import { IncomeTable } from "../components/income/IncomeTable";
 import { useCreateCategory } from "../hooks/category/useCreateCategory";
+import { useCategories } from "../hooks/category/useGetCategories";
 
 export function CategoriesPage() {
   const {
@@ -14,6 +14,12 @@ export function CategoriesPage() {
   } = useCreateCategory();
 
   const [reloadTrigger, setReloadTrigger] = useState(0);
+
+  const {
+    categories,
+    loading: loadingCategories,
+    error: errorCategories,
+  } = useCategories({reloadTrigger});
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
@@ -84,7 +90,7 @@ export function CategoriesPage() {
               Adicionar Categoria
             </button>
           </div>
-          {/* <div className="mt-6 overflow-visible">
+          <div className="mt-6 overflow-visible">
             {loadingCategories && (
               <p className="text-gray-600 italic">Carregando categorias...</p>
             )}
@@ -98,7 +104,7 @@ export function CategoriesPage() {
                 onEdit={openEditModal}
               />
             )}
-          </div> */}
+          </div>
 
           {isModalOpen && (
             <div
