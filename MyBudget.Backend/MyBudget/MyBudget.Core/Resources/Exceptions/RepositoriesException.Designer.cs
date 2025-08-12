@@ -61,6 +61,15 @@ namespace MyBudget.Core.Resources.Exceptions {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Não é possível excluir pois existem registros relacionados..
+        /// </summary>
+        internal static string CannotDeleteEntityWithRelationsException {
+            get {
+                return ResourceManager.GetString("CannotDeleteEntityWithRelationsException", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Entrada duplicada detectada no banco de dados..
         /// </summary>
         internal static string DuplicateEntryException {

@@ -93,6 +93,10 @@
             {
                 throw new ForeignKeyConstraintException();
             }
+            catch(MySqlException ex) when (ex.Number == MysqlErrorCodes.EntityWithRelationsException)
+            {
+                throw new CannotDeleteEntityWithRelationsException();
+            }
             finally
             {
                 await mySqlConnection.CloseAsync();

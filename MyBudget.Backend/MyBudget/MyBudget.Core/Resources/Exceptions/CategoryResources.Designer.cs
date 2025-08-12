@@ -68,5 +68,14 @@ namespace MyBudget.Core.Resources.Exceptions {
                 return ResourceManager.GetString("CategoryAlreadyExistsException", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A categoria {0} não foi encontrada na base de dados..
+        /// </summary>
+        internal static string CategoryIdNotFoundException {
+            get {
+                return ResourceManager.GetString("CategoryIdNotFoundException", resourceCulture);
+            }
+        }
     }
 }

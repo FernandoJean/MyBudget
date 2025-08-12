@@ -27,6 +27,7 @@
             {
                 typeof(CategoryAlreadyExistsException),
                 typeof(SubCategoryAlreadyExistsException),
+                typeof(CannotDeleteEntityWithRelationsException),
             };
 
             var notFoundExceptions = new HashSet<Type>
@@ -34,6 +35,7 @@
                 typeof(ForeignKeyConstraintException),
                 typeof(ExpenseIdNotFoundException),
                 typeof(IncomeIdNotFoundException),
+                typeof(CategoryIdNotFoundException),
             };
 
             var UnprocessableEntity = new HashSet<Type>
@@ -69,7 +71,10 @@
                 type = exception.GetType().Name,
                 message = exception.Message,
                 StatusCode = statusCode
-            });
+            })
+            {
+                StatusCode = statusCode
+            };
         }
     }
 }

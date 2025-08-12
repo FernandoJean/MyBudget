@@ -1,6 +1,5 @@
 ﻿namespace MyBudget.Core.UseCases
 {
-    using MyBudget.Core.Dtos;
     using MyBudget.Core.Dtos.Category;
     using MyBudget.Core.Entities;
     using MyBudget.Core.Exceptions.Category;
@@ -52,5 +51,21 @@
 
             return categoriesDto;
         }
+
+        public async Task Delete(Guid id, CancellationToken ctx)
+        {
+            var rowsAffected = await _categoryRepository.Delete(id, ctx);
+
+            if (rowsAffected == 0)
+            {
+                throw new CategoryIdNotFoundException(id);
+            }
+
+            var cacheKey = GetCacheKeyForCategory(id);
+            _cacheService.Remove(cacheKey);
+            _cacheService.Remove(CacheKeys.Category);
+        }
+
+        private static string GetCacheKeyForCategory(Guid id) => string.Format(CacheKeys.CategoryKey, id);
     }
 }

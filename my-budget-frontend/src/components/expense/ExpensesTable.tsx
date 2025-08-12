@@ -1,14 +1,12 @@
 import { ExpensesTableProps, SortByExpenses } from "../../types";
 import { formatDate, formatCurrency, getPaymentStatusClass } from "../../utils";
-import { useSortedExpenses } from "../../hooks";
+import { useDeleteExpense, usePatchExpense, useSortedExpenses } from "../../hooks";
 import { ContextualHelp } from "../ui/ContextualHelp";
 import { Pencil, Trash2 } from "lucide-react";
-import { useDeleteExpense } from "../../hooks/expense/useDeleteExpense";
 import { ConfirmModal } from "../ui/ConfirmModal";
 import { useState } from "react";
 import { PaymentStatus } from "../../enums";
 import { DropdownSelect } from "../ui/DropdownSelect";
-import { usePatchExpense } from "../../hooks/expense/usePatchExpense";
 
 export function ExpensesTable({
   expenses,

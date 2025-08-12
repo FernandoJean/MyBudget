@@ -6,5 +6,6 @@
     {
         Task InsertCategory(Category category, CancellationToken ctx);
         Task<IEnumerable<Category>> GetAllCategories(CancellationToken ctx);
+        Task<int> Delete(Guid id, CancellationToken ctx);
     }
 }

@@ -7,5 +7,6 @@
     {
         Task<Category> Post(CreateCategoryRequestDto createCategoryDto, CancellationToken ctx);
         Task<IEnumerable<CategoryResponseDto>> GetAll(CancellationToken ctx);
+        Task Delete(Guid id, CancellationToken ctx);
     }
 }

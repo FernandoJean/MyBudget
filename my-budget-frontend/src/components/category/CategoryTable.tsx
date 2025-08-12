@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CategoryTableProps, SortByCategories } from "../../types";
 import { Pencil, Trash2 } from "lucide-react";
 import { ConfirmModal } from "../ui/ConfirmModal";
-import { useSortedCategories } from "../../hooks";
+import { useDeleteCategory, useSortedCategories } from "../../hooks";
+import toast from "react-hot-toast";
 
 export function CategoryTable({
   categories,
@@ -11,7 +12,7 @@ export function CategoryTable({
 }: Readonly<CategoryTableProps>) {
   const { sortByCategories, sortDirection, handleSort, sortedCategories } =
     useSortedCategories(categories);
-  //const { handleDeleteIncome, loading: deleting } = useDeleteIncome();
+  const { handleDeleteCategory, loading: deleting, error } = useDeleteCategory();
   const [confirmId, setConfirmId] = useState<string | null>(null);
 
   function openDeleteModal(id: string) {
@@ -22,10 +23,17 @@ export function CategoryTable({
     setConfirmId(null);
   }
 
+  useEffect(() => {
+    if (error) {
+      toast.error(error);
+    }
+  }, [error]);
+
+
   async function confirmDelete() {
     if (!confirmId) return;
 
-    //await handleDeleteIncome(confirmId);
+    await handleDeleteCategory(confirmId);
     setConfirmId(null);
     onReload?.();
   }
@@ -101,7 +109,7 @@ export function CategoryTable({
                   </button>
                   <button
                     onClick={() => openDeleteModal(id)}
-                    //disabled={deleting}
+                    disabled={deleting}
                     className="text-gray-400 hover:text-red-500 transition-colors"
                     title="Excluir"
                   >

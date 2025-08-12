@@ -5,3 +5,6 @@ export * from './expense/useSortedExpenses';
 export * from './income/useCreateIncome';
 export * from './category/useSortedCategories';
 export * from './category/useGetCategories';
+export * from './category/useDeleteCategory';
+export * from './expense/useDeleteExpense';
+export * from './expense/usePatchExpense';

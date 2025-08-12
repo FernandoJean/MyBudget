@@ -1,5 +1,9 @@
 import { Category, CategoryInput } from "../types";
-import { API_BASE_URL, handleApiResponse } from "../utils";
+import {
+  API_BASE_URL,
+  handleApiNoContentResponse,
+  handleApiResponse,
+} from "../utils";
 
 export async function createCategory(category: CategoryInput) {
   const response = await fetch(`${API_BASE_URL}/v1/categories`, {
@@ -17,4 +21,12 @@ export async function getCategories(): Promise<Category[]> {
   const response = await fetch(`${API_BASE_URL}/v1/categories`);
 
   return handleApiResponse<Category[]>(response);
+}
+
+export async function deleteCategory(id: string) {
+  const response = await fetch(`${API_BASE_URL}/v1/categories/${id}`, {
+    method: "DELETE",
+  });
+
+  return handleApiNoContentResponse(response);
 }

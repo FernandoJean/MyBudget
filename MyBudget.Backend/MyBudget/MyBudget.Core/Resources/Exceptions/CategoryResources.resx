@@ -120,4 +120,7 @@
   <data name="CategoryAlreadyExistsException" xml:space="preserve">
     <value>A categoria {0} já existe na base de dados.</value>
   </data>
+  <data name="CategoryIdNotFoundException" xml:space="preserve">
+    <value>A categoria {0} não foi encontrada na base de dados.</value>
+  </data>
 </root>

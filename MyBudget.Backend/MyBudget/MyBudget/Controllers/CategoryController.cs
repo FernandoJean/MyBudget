@@ -1,10 +1,8 @@
 ﻿namespace MyBudget.Api.Controllers
 {
     using Microsoft.AspNetCore.Mvc;
-    using MyBudget.Core.Dtos;
     using MyBudget.Core.Dtos.Category;
     using MyBudget.Core.Dtos.Income;
-    using MyBudget.Core.Enums;
     using MyBudget.Core.Interfaces.UseCases;
     using Swashbuckle.AspNetCore.Annotations;
     using System.ComponentModel.DataAnnotations;
@@ -58,6 +56,22 @@
             var result = await categoryUseCase.GetAll(ctx);
 
             return Ok(result);
+        }
+
+        /// <summary> Excluir categoria </summary>
+        /// <param name="categoryUseCase"> UseCase responsável por gerenciar as categorias </param>
+        /// <param name="id"> Id da categoria </param>
+        /// <param name="ctx"> Token de cancelamento </param>
+        [HttpDelete]
+        [Route("{id}")]
+        [SwaggerOperation(Summary = "Exclui categoria por Id", Tags = ["Categorias"])]
+        [ProducesResponseType(204)]
+        [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
+        public async Task<IActionResult> Delete([FromServices] ICategoryUseCase categoryUseCase, [FromRoute, Required] Guid id, CancellationToken ctx)
+        {
+            await categoryUseCase.Delete(id, ctx);
+
+            return NoContent();
         }
 
         private Uri BaseAddress => new($"https://{Request.Host}{Request.PathBase}");
