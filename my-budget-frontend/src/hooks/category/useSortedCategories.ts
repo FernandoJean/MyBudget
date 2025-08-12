@@ -22,8 +22,8 @@ export function useSortedCategories(categories: Category[]) {
       let aValue = a[sortByCategories];
       let bValue = b[sortByCategories];
 
-      if (aValue ?? aValue === null) aValue = "";
-      if (bValue ?? bValue === null) bValue = "";
+      aValue ??= "";
+      bValue ??= "";
 
       aValue = String(aValue).toLowerCase();
       bValue = String(bValue).toLowerCase();
