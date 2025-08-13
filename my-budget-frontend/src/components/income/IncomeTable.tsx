@@ -2,9 +2,8 @@ import { useState } from "react";
 import { IncomeTableProps, SortByIncomes } from "../../types";
 import { formatCurrency, formatDate } from "../../utils";
 import { Pencil, Trash2 } from "lucide-react";
-import { ConfirmModal } from "../ui/ConfirmModal";
-import { useSortedIncomes } from "../../hooks/income/useSortedIncomes";
-import { useDeleteIncome } from "../../hooks/income/useDeleteIncome";
+import { ConfirmModal } from "..";
+import { useDeleteIncome, useSortedIncomes } from "../../hooks";
 
 export function IncomeTable({
   incomes,

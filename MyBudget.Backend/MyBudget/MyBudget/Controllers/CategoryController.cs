@@ -74,6 +74,23 @@
             return NoContent();
         }
 
+        /// <summary> Atualizar categoria </summary>
+        /// <param name="categoryUseCase"> UseCase responsável por gerenciar as categorias </param>
+        /// <param name="id"> Id da categoria </param>
+        /// <param name="updateCategoryDto"> Categoria </param>
+        /// <param name="ctx"> Token de cancelamento </param>
+        [HttpPut]
+        [Route("{id}")]
+        [SwaggerOperation(Summary = "Atualiza informações da categoria", Tags = ["Categorias"])]
+        [ProducesResponseType(204)]
+        [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
+        public async Task<IActionResult> Put([FromServices] ICategoryUseCase categoryUseCase, [FromRoute, Required] Guid id, [FromBody] UpdateCategoryDto updateCategoryDto, CancellationToken ctx)
+        {
+            await categoryUseCase.Put(id, updateCategoryDto, ctx);
+
+            return NoContent();
+        }
+
         private Uri BaseAddress => new($"https://{Request.Host}{Request.PathBase}");
     }
 }

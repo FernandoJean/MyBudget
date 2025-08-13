@@ -1,11 +1,10 @@
 import { useState, useEffect } from "react";
 import { ExpenseForm, ExpensesTable, PeriodFilter } from "../components";
 import { AppLayout } from "../components/layout/AppLayout";
-import { useCreateExpense, useExpenses, useSubCategories } from "../hooks";
+import { useCreateExpense, useExpenses, useSubCategories, useUpdateExpense } from "../hooks";
 import toast from "react-hot-toast";
 import { Expense, ExpenseInput } from "../types";
 import { FilterPeriodType } from "../enums";
-import { useUpdateExpense } from "../hooks/expense/useUpdateExpense";
 
 export function ExpensesPage() {
   const {

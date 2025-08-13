@@ -31,6 +31,13 @@
             <param name="id"> Id da categoria </param>
             <param name="ctx"> Token de cancelamento </param>
         </member>
+        <member name="M:MyBudget.Api.Controllers.CategoryController.Put(MyBudget.Core.Interfaces.UseCases.ICategoryUseCase,System.Guid,MyBudget.Core.Dtos.Category.UpdateCategoryDto,System.Threading.CancellationToken)">
+            <summary> Atualizar categoria </summary>
+            <param name="categoryUseCase"> UseCase responsável por gerenciar as categorias </param>
+            <param name="id"> Id da categoria </param>
+            <param name="updateCategoryDto"> Categoria </param>
+            <param name="ctx"> Token de cancelamento </param>
+        </member>
         <member name="T:MyBudget.Api.Controllers.ExpenseController">
             <summary>
             Controller para o gerênciamento custos

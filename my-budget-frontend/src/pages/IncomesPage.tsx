@@ -1,13 +1,11 @@
 import { useState, useEffect } from "react";
 import { IncomeForm, PeriodFilter } from "../components";
 import { AppLayout } from "../components/layout/AppLayout";
-import { useCreateIncome } from "../hooks";
+import { useCreateIncome, useIncomes, useUpdateIncome } from "../hooks";
 import toast from "react-hot-toast";
 import { Income, IncomeInput } from "../types";
 import { IncomeTable } from "../components/income/IncomeTable";
 import { FilterPeriodType } from "../enums";
-import { useIncomes } from "../hooks/income/useGetIncomes";
-import { useUpdateIncome } from "../hooks/income/useUpdateIncome";
 
 export function IncomesPage() {
   const {

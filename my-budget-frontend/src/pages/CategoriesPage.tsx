@@ -3,8 +3,7 @@ import { CategoryForm, CategoryTable } from "../components";
 import { AppLayout } from "../components/layout/AppLayout";
 import toast from "react-hot-toast";
 import { Category, CategoryInput } from "../types";
-import { useCreateCategory } from "../hooks/category/useCreateCategory";
-import { useCategories } from "../hooks/category/useGetCategories";
+import { useCategories, useCreateCategory, useUpdateCategory } from "../hooks";
 
 export function CategoriesPage() {
   const {
@@ -19,11 +18,11 @@ export function CategoriesPage() {
     categories,
     loading: loadingCategories,
     error: errorCategories,
-  } = useCategories({reloadTrigger});
+  } = useCategories({ reloadTrigger });
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
-  //const { handleUpdateCategory } = useUpdateCategory();
+  const { handleUpdateCategory } = useUpdateCategory();
 
   function openEditModal(category: Category) {
     setEditingCategory(category);
@@ -32,7 +31,7 @@ export function CategoriesPage() {
 
   async function handleSaveCategory(category: CategoryInput) {
     if (editingCategory) {
-      // await handleUpdateCategory(editingCategory.id, category);
+      await handleUpdateCategory(editingCategory.id, category);
       toast.success("Categoria atualizada com sucesso!");
     } else {
       const result = await handleCreateCategory(category);

@@ -1,6 +1,7 @@
 ﻿namespace MyBudget.Repositories.Mysql.Repositories
 {
     using Dapper;
+    using MyBudget.Core.Dtos.Category;
     using MyBudget.Core.Entities;
     using MyBudget.Core.Interfaces.Repositories;
     using System.Data;
@@ -39,6 +40,17 @@
 
             var parameter = new DynamicParameters();
             parameter.Add("@Id", id, DbType.Guid);
+
+            return await ExecuteAsyncWithRowCount(query, parameter, ctx);
+        }
+
+        public async Task<int> Put(Guid id, UpdateCategoryDto updateCategoryDto, CancellationToken ctx)
+        {
+            const string query = "UPDATE CATEGORIES SET name = @Name WHERE id = @Id";
+
+            var parameter = new DynamicParameters();
+            parameter.Add("@Id", id, DbType.Guid);
+            parameter.Add("@Name", updateCategoryDto.Name, DbType.String);
 
             return await ExecuteAsyncWithRowCount(query, parameter, ctx);
         }

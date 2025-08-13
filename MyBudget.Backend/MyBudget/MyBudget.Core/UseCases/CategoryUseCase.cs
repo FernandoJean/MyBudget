@@ -66,6 +66,20 @@
             _cacheService.Remove(CacheKeys.Category);
         }
 
+        public async Task Put(Guid id, UpdateCategoryDto updateCategoryDto, CancellationToken ctx)
+        {
+            var rowsAffected = await _categoryRepository.Put(id, updateCategoryDto, ctx);
+
+            if (rowsAffected == 0)
+            {
+                throw new CategoryIdNotFoundException(id);
+            }
+
+            var cacheKey = GetCacheKeyForCategory(id);
+            _cacheService.Remove(cacheKey);
+            _cacheService.Remove(CacheKeys.Category);
+        }
+
         private static string GetCacheKeyForCategory(Guid id) => string.Format(CacheKeys.CategoryKey, id);
     }
 }

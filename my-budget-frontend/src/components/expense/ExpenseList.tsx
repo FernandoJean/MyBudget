@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useExpenses } from "../../hooks";
 import { FilterPeriodType } from "../../enums";
-import { PeriodFilter } from "../ui/PeriodFilter";
+import { PeriodFilter } from "..";
 
 export function ExpenseList() {
   const [periodType, setPeriodType] = useState<FilterPeriodType>(

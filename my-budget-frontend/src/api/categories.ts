@@ -30,3 +30,15 @@ export async function deleteCategory(id: string) {
 
   return handleApiNoContentResponse(response);
 }
+
+export async function updateCategory(id: string, data: CategoryInput) {
+  const response = await fetch(`${API_BASE_URL}/v1/categories/${id}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
+  });
+
+  return handleApiNoContentResponse(response);
+}

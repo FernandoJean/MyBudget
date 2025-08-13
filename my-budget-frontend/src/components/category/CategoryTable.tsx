@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { CategoryTableProps, SortByCategories } from "../../types";
 import { Pencil, Trash2 } from "lucide-react";
-import { ConfirmModal } from "../ui/ConfirmModal";
 import { useDeleteCategory, useSortedCategories } from "../../hooks";
 import toast from "react-hot-toast";
+import { ConfirmModal } from "..";
 
 export function CategoryTable({
   categories,
