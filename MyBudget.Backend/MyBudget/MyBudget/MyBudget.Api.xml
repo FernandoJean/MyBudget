@@ -140,6 +140,13 @@
             <param name="subCategoryUseCase"> UseCase responsável por gerenciar as subcategorias de custos </param>
             <param name="ctx"> Token de cancelamento </param>
         </member>
+        <member name="M:MyBudget.Api.Controllers.SubCategoryController.Put(MyBudget.Core.Interfaces.UseCases.ISubCategoryUseCase,System.Guid,MyBudget.Core.Dtos.Subcategory.UpdateSubcategoryDto,System.Threading.CancellationToken)">
+            <summary> Atualizar subcategoria </summary>
+            <param name="subCategoryUseCase"> UseCase responsável por gerenciar as subcategorias </param>
+            <param name="id"> Id da subcategoria </param>
+            <param name="updateSubcategoryDto"> Subategoria </param>
+            <param name="ctx"> Token de cancelamento </param>
+        </member>
         <member name="T:MyBudget.Api.Middlewares.ApiResponseExceptionFilterAttribute">
             <summary>
             Filter for exceptions into Http Responses

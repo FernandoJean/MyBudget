@@ -1,6 +1,7 @@
 ﻿namespace MyBudget.Api.Controllers
 {
     using Microsoft.AspNetCore.Mvc;
+    using MyBudget.Core.Dtos.Category;
     using MyBudget.Core.Dtos.Subcategory;
     using MyBudget.Core.Entities;
     using MyBudget.Core.Interfaces.UseCases;
@@ -12,7 +13,7 @@
     /// Controller para o gerênciamento de subcategorias de custos
     /// </summary>
     [ApiController]
-    [Route("v1/sub-category")]
+    [Route("v1/subcategories")]
     public class SubCategoryController : ControllerBase
     {
         /// <summary>
@@ -56,6 +57,23 @@
             var result = await subCategoryUseCase.GetAll(ctx);
 
             return Ok(result);
+        }
+
+        /// <summary> Atualizar subcategoria </summary>
+        /// <param name="subCategoryUseCase"> UseCase responsável por gerenciar as subcategorias </param>
+        /// <param name="id"> Id da subcategoria </param>
+        /// <param name="updateSubcategoryDto"> Subategoria </param>
+        /// <param name="ctx"> Token de cancelamento </param>
+        [HttpPut]
+        [Route("{id}")]
+        [SwaggerOperation(Summary = "Atualiza informações da subcategoria", Tags = ["Subcategorias"])]
+        [ProducesResponseType(204)]
+        [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
+        public async Task<IActionResult> Put([FromServices] ISubCategoryUseCase subCategoryUseCase, [FromRoute, Required] Guid id, [FromBody] UpdateSubcategoryDto updateSubcategoryDto, CancellationToken ctx)
+        {
+            await subCategoryUseCase.Put(id, updateSubcategoryDto, ctx);
+
+            return NoContent();
         }
 
         private Uri BaseAddress => new($"https://{Request.Host}{Request.PathBase}");

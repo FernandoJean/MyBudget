@@ -1,6 +1,5 @@
 export * from './expense/useCreateExpense';
 export * from './expense/useGetExpenses';
-export * from './subcategory/useSubCategories';
 export * from './expense/useSortedExpenses';
 export * from './income/useCreateIncome';
 export * from './category/useSortedCategories';
@@ -16,3 +15,5 @@ export * from './income/useDeleteIncome';
 export * from './expense/useUpdateExpense';
 export * from './income/useUpdateIncome';
 export * from './income/useGetIncomes';
+export * from './subcategory/useGetSubcategories';
+export * from './subcategory/useUpdateSubcategory';

@@ -36,6 +36,7 @@
                 typeof(ExpenseIdNotFoundException),
                 typeof(IncomeIdNotFoundException),
                 typeof(CategoryIdNotFoundException),
+                typeof(SubcategoryIdNotFoundException),
             };
 
             var UnprocessableEntity = new HashSet<Type>

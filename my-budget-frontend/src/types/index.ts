@@ -1,5 +1,5 @@
 export * from "./Expense";
-export * from "./SubCategory";
+export * from "./Subcategory";
 export * from "./SortTypes";
 export * from "./Modal";
 export * from "./ContextualHelp";

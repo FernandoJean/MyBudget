@@ -1,20 +1,20 @@
 import { useEffect, useState } from "react";
-import { SubCategory } from "../../types";
-import { getAllSubCategories } from "../../api";
+import { Subcategory, UseSubcategoriesParams } from "../../types";
+import { getAllSubcategories } from "../../api";
 
-export function useSubCategories() {
-  const [subCategories, setSubCategories] = useState<SubCategory[]>([]);
+export function useSubcategories({ reloadTrigger }: UseSubcategoriesParams) {
+  const [subcategories, setSubcategories] = useState<Subcategory[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    async function fetchSubCategories() {
+    async function fetchSubcategories() {
       setLoading(true);
       setError(null);
 
       try {
-        const data = await getAllSubCategories();
-        setSubCategories(data);
+        const data = await getAllSubcategories();
+        setSubcategories(data);
       } catch (err: unknown) {
         if (err instanceof Error) {
           setError(err.message);
@@ -26,11 +26,11 @@ export function useSubCategories() {
       }
     }
 
-    fetchSubCategories();
-  }, []);
+    fetchSubcategories();
+  }, [reloadTrigger]);
 
   return {
-    subCategories,
+    subcategories,
     loading,
     error,
   };

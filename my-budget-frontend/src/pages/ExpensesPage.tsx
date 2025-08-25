@@ -1,7 +1,12 @@
 import { useState, useEffect } from "react";
 import { ExpenseForm, ExpensesTable, PeriodFilter } from "../components";
 import { AppLayout } from "../components/layout/AppLayout";
-import { useCreateExpense, useExpenses, useSubCategories, useUpdateExpense } from "../hooks";
+import {
+  useCreateExpense,
+  useExpenses,
+  useSubcategories,
+  useUpdateExpense,
+} from "../hooks";
 import toast from "react-hot-toast";
 import { Expense, ExpenseInput } from "../types";
 import { FilterPeriodType } from "../enums";
@@ -13,17 +18,16 @@ export function ExpensesPage() {
     error: createError,
   } = useCreateExpense();
 
-  const {
-    subCategories,
-    error: errorSubs,
-  } = useSubCategories();
-
   const [periodType, setPeriodType] = useState<FilterPeriodType>(
     FilterPeriodType.Last30Days
   );
   const [startDate, setStartDate] = useState<string>();
   const [endDate, setEndDate] = useState<string>();
   const [reloadTrigger, setReloadTrigger] = useState(0);
+
+  const { subcategories, error: errorSubcategories } = useSubcategories({
+    reloadTrigger,
+  });
 
   const {
     expenses,
@@ -75,13 +79,13 @@ export function ExpensesPage() {
     return () => document.removeEventListener("keydown", handleEsc);
   }, [isModalOpen]);
 
-  if (errorSubs)
+  if (errorSubcategories) {
     return (
       <p className="text-red-600">
-        Erro ao carregar subcategorias: {errorSubs}
+        Erro ao carregar subcategorias: {errorSubcategories}
       </p>
     );
-
+  }
   return (
     <AppLayout>
       <div className="min-h-screen flex flex-col items-center p-8 max-w-5xl mx-auto">
@@ -160,7 +164,7 @@ export function ExpensesPage() {
                 </h3>
 
                 <ExpenseForm
-                  subcategories={subCategories}
+                  subcategories={subcategories}
                   initialData={editingExpense ?? undefined}
                   onSubmit={handleSaveExpense}
                 />

@@ -1,6 +1,8 @@
 ﻿namespace MyBudget.Repositories.Mysql.Repositories
 {
     using Dapper;
+    using MyBudget.Core.Dtos.Category;
+    using MyBudget.Core.Dtos.Subcategory;
     using MyBudget.Core.Entities;
     using MyBudget.Core.Interfaces.Repositories;
     using System.Collections.Generic;
@@ -28,9 +30,21 @@
 
         public async Task<IEnumerable<SubCategory>> GetAll(CancellationToken ctx)
         {
-            const string query = @"SELECT id AS Id, name AS Name, category_id AS CategoryId FROM sub_categories";
+            const string query = @"SELECT sb.id AS Id, sb.name AS Name, sb.category_id AS CategoryId, c.name AS CategoryName FROM sub_categories sb INNER JOIN categories c ON c.id = sb.category_id";
 
             return await QueryAsync<SubCategory>(query, new DynamicParameters(), ctx);
+        }
+
+        public async Task<int> Put(Guid id, UpdateSubcategoryDto updateSubcategoryDto, CancellationToken ctx)
+        {
+            const string query = "UPDATE sub_categories SET name = @Name, category_id = @CategoryId WHERE id = @Id";
+
+            var parameter = new DynamicParameters();
+            parameter.Add("@Id", id, DbType.Guid);
+            parameter.Add("@Name", updateSubcategoryDto.Name, DbType.String);
+            parameter.Add("@CategoryId", updateSubcategoryDto.CategoryId, DbType.Guid);
+
+            return await ExecuteAsyncWithRowCount(query, parameter, ctx);
         }
     }
 }

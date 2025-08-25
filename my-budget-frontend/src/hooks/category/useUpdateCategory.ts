@@ -16,7 +16,7 @@ export function useUpdateCategory() {
       if (err instanceof Error) {
         setError(err.message);
       } else {
-        setError("Erro desconhecido ao atualizar despesa.");
+        setError("Erro desconhecido ao atualizar categoria.");
       }
     } finally {
       setLoading(false);

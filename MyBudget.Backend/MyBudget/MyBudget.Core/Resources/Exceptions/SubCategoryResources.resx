@@ -120,4 +120,7 @@
   <data name="SubCategoryAlreadyExistsException" xml:space="preserve">
     <value>A subcategoria {0} já existe na base de dados.</value>
   </data>
+  <data name="SubcategoryIdNotFoundException" xml:space="preserve">
+    <value>A subcategoria {0} não foi encontrada na base de dados.</value>
+  </data>
 </root>

@@ -7,6 +7,8 @@
     {
         Task<SubCategory> Post(CreateSubCategoryRequestDto createSubCategoryDto, CancellationToken ctx);
 
-        Task<IEnumerable<SubCategory>> GetAll(CancellationToken ctx);
+        Task<IEnumerable<SubcategoryResponseDto>> GetAll(CancellationToken ctx);
+
+        Task Put(Guid id, UpdateSubcategoryDto updateSubcategoryDto, CancellationToken ctx);
     }
 }

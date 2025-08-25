@@ -46,7 +46,7 @@
 
         public async Task<int> Put(Guid id, UpdateCategoryDto updateCategoryDto, CancellationToken ctx)
         {
-            const string query = "UPDATE CATEGORIES SET name = @Name WHERE id = @Id";
+            const string query = "UPDATE categories SET name = @Name WHERE id = @Id";
 
             var parameter = new DynamicParameters();
             parameter.Add("@Id", id, DbType.Guid);

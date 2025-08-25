@@ -8,3 +8,4 @@ export * from './income/IncomeForm';
 export * from './ui/PeriodFilter';
 export * from './category/CategoryForm';
 export * from './category/CategoryTable';
+export * from './subcategory/SubcategoryTable';

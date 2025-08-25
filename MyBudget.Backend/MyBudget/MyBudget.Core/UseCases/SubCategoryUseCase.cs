@@ -1,9 +1,10 @@
 ﻿namespace MyBudget.Core.UseCases
 {
+    using MyBudget.Core.Dtos;
     using MyBudget.Core.Dtos.Subcategory;
     using MyBudget.Core.Entities;
-    using MyBudget.Core.Exceptions.Category;
     using MyBudget.Core.Exceptions.Repositories;
+    using MyBudget.Core.Exceptions.SubCategory;
     using MyBudget.Core.Helpers;
     using MyBudget.Core.Interfaces.Repositories;
     using MyBudget.Core.Interfaces.Services;
@@ -30,7 +31,7 @@
             }
             catch (DuplicateEntryException)
             {
-                throw new CategoryAlreadyExistsException(subCategory.Name);
+                throw new SubCategoryAlreadyExistsException(subCategory.Name);
             }
 
             _cacheService.Remove(CacheKeys.SubCategoryKey);
@@ -38,20 +39,35 @@
             return subCategory;
         }
 
-        public async Task<IEnumerable<SubCategory>> GetAll(CancellationToken ctx)
+        public async Task<IEnumerable<SubcategoryResponseDto>> GetAll(CancellationToken ctx)
         {
-            var subCategory = _cacheService.Get<IEnumerable<SubCategory>>(CacheKeys.SubCategory);
+            var subcategories = await _subCategoryRepository.GetAll(ctx);
 
-            if(subCategory != null)
+            var subcategoryDto = subcategories.Select(subcategory => new SubcategoryResponseDto
             {
-                return subCategory;
+                Id = subcategory.Id,
+                Name = subcategory.Name,
+                CategoryId = subcategory.CategoryId,
+                CategoryName = subcategory.CategoryName
+            });
+
+            return subcategoryDto;
+        }
+
+        public async Task Put(Guid id, UpdateSubcategoryDto updateSubcategoryDto, CancellationToken ctx)
+        {
+            var rowsAffected = await _subCategoryRepository.Put(id, updateSubcategoryDto, ctx);
+
+            if (rowsAffected == 0)
+            {
+                throw new SubcategoryIdNotFoundException(id);
             }
 
-            var result = await _subCategoryRepository.GetAll(ctx);
-
-            _cacheService.Set(CacheKeys.SubCategory, result);
-
-            return result;
+            var cacheKey = GetCacheKeyForSubcategory(id);
+            _cacheService.Remove(cacheKey);
+            _cacheService.Remove(CacheKeys.Category);
         }
+
+        private static string GetCacheKeyForSubcategory(Guid id) => string.Format(CacheKeys.SubCategoryKey, id);
     }
 }

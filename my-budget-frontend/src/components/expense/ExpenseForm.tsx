@@ -23,7 +23,7 @@ export function ExpenseForm({
   const [paymentStatus, setPaymentStatus] = useState<PaymentStatus>(
     initialData?.paymentStatus ?? PaymentStatus.Unpaid
   );
-  const [subCategoryId, setSubCategoryId] = useState(
+  const [subCategoryId, setSubcategoryId] = useState(
     initialData?.subCategoryId ?? ""
   );
   const [observation, setObservation] = useState<string | null>(
@@ -110,7 +110,7 @@ export function ExpenseForm({
         <span className="mb-1 font-semibold text-gray-700">Subcategoria:</span>
         <select
           value={subCategoryId}
-          onChange={(e) => setSubCategoryId(e.target.value)}
+          onChange={(e) => setSubcategoryId(e.target.value)}
           className="block w-full rounded border border-gray-300 p-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"
           required
         >
