@@ -1,7 +1,6 @@
 ﻿namespace MyBudget.Repositories.Mysql.Repositories
 {
     using Dapper;
-    using MyBudget.Core.Dtos.Category;
     using MyBudget.Core.Dtos.Subcategory;
     using MyBudget.Core.Entities;
     using MyBudget.Core.Interfaces.Repositories;
@@ -43,6 +42,16 @@
             parameter.Add("@Id", id, DbType.Guid);
             parameter.Add("@Name", updateSubcategoryDto.Name, DbType.String);
             parameter.Add("@CategoryId", updateSubcategoryDto.CategoryId, DbType.Guid);
+
+            return await ExecuteAsyncWithRowCount(query, parameter, ctx);
+        }
+
+        public async Task<int> Delete(Guid id, CancellationToken ctx)
+        {
+            const string query = "DELETE FROM sub_categories WHERE id = @Id";
+
+            var parameter = new DynamicParameters();
+            parameter.Add("@Id", id, DbType.Guid);
 
             return await ExecuteAsyncWithRowCount(query, parameter, ctx);
         }

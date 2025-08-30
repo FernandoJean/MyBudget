@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SortBySubcategories, SubcategoryTableProps } from "../../types";
 import { ConfirmModal } from "..";
 import { useSortedSubcategories } from "../../hooks/subcategory/useSortedSubcategories";
-import { Pencil } from "lucide-react";
+import { Pencil, Trash2 } from "lucide-react";
+import { useDeleteSubcategory } from "../../hooks";
+import toast from "react-hot-toast";
 
 export function SubcategoryTable({
   subcategories,
@@ -15,7 +17,7 @@ export function SubcategoryTable({
     handleSort,
     sortedSubcategories,
   } = useSortedSubcategories(subcategories);
-  //const { handleDeleteCategory, loading: deleting, error } = useDeleteCategory();
+  const { handleDeleteSubcategory, loading: deleting, error } = useDeleteSubcategory();
   const [confirmId, setConfirmId] = useState<string | null>(null);
 
   function openDeleteModal(id: string) {
@@ -26,16 +28,16 @@ export function SubcategoryTable({
     setConfirmId(null);
   }
 
-  //   useEffect(() => {
-  //     if (error) {
-  //       toast.error(error);
-  //     }
-  //   }, [error]);
+    useEffect(() => {
+      if (error) {
+        toast.error(error);
+      }
+    }, [error]);
 
   async function confirmDelete() {
     if (!confirmId) return;
 
-    //await handleDeleteCategory(confirmId);
+    await handleDeleteSubcategory(confirmId);
     setConfirmId(null);
     onReload?.();
   }
@@ -111,8 +113,7 @@ export function SubcategoryTable({
                     title="Editar"
                   >
                     <Pencil size={18} />
-                  </button>
-                  {/*
+                  </button>   
                   <button
                     onClick={() => openDeleteModal(id)}
                     disabled={deleting}
@@ -120,7 +121,7 @@ export function SubcategoryTable({
                     title="Excluir"
                   >
                     <Trash2 size={18} />
-                  </button>*/}
+                  </button>
                 </div>
               </td>
             </tr>
@@ -131,7 +132,7 @@ export function SubcategoryTable({
       <ConfirmModal
         isOpen={!!confirmId}
         title="Confirmar exclusão"
-        message="Tem certeza que deseja excluir esta categoria? Esta ação não poderá ser desfeita."
+        message="Tem certeza que deseja excluir esta subcategoria? Esta ação não poderá ser desfeita."
         onConfirm={confirmDelete}
         onCancel={cancelDelete}
         confirmText="Excluir"

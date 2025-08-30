@@ -76,6 +76,22 @@
             return NoContent();
         }
 
+        /// <summary> Excluir subcategoria </summary>
+        /// <param name="subCategoryUseCase"> UseCase responsável por gerenciar as subcategorias </param>
+        /// <param name="id"> Id da subcategoria </param>
+        /// <param name="ctx"> Token de cancelamento </param>
+        [HttpDelete]
+        [Route("{id}")]
+        [SwaggerOperation(Summary = "Exclui subcategoria por Id", Tags = ["Subcategorias"])]
+        [ProducesResponseType(204)]
+        [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
+        public async Task<IActionResult> Delete([FromServices] ISubCategoryUseCase subCategoryUseCase, [FromRoute, Required] Guid id, CancellationToken ctx)
+        {
+            await subCategoryUseCase.Delete(id, ctx);
+
+            return NoContent();
+        }
+
         private Uri BaseAddress => new($"https://{Request.Host}{Request.PathBase}");
     }
 }

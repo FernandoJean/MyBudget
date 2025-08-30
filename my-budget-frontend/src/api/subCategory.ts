@@ -28,6 +28,14 @@ export async function getAllSubcategories(): Promise<Subcategory[]> {
   return handleApiResponse(response);
 }
 
+export async function deleteSubcategory(id: string) {
+  const response = await fetch(`${API_BASE_URL}/v1/subcategories/${id}`, {
+    method: "DELETE",
+  });
+
+  return handleApiNoContentResponse(response);
+}
+
 export async function updateSubcategory(id: string, data: SubcategoryInput) {
   const response = await fetch(`${API_BASE_URL}/v1/subcategories/${id}`, {
     method: "PUT",

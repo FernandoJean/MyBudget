@@ -1,6 +1,5 @@
 ﻿namespace MyBudget.Core.UseCases
 {
-    using MyBudget.Core.Dtos;
     using MyBudget.Core.Dtos.Subcategory;
     using MyBudget.Core.Entities;
     using MyBudget.Core.Exceptions.Repositories;
@@ -65,7 +64,21 @@
 
             var cacheKey = GetCacheKeyForSubcategory(id);
             _cacheService.Remove(cacheKey);
-            _cacheService.Remove(CacheKeys.Category);
+            _cacheService.Remove(CacheKeys.SubCategory);
+        }
+
+        public async Task Delete(Guid id, CancellationToken ctx)
+        {
+            var rowsAffected = await _subCategoryRepository.Delete(id, ctx);
+
+            if (rowsAffected == 0)
+            {
+                throw new SubcategoryIdNotFoundException(id);
+            }
+
+            var cacheKey = GetCacheKeyForSubcategory(id);
+            _cacheService.Remove(cacheKey);
+            _cacheService.Remove(CacheKeys.SubCategory);
         }
 
         private static string GetCacheKeyForSubcategory(Guid id) => string.Format(CacheKeys.SubCategoryKey, id);

@@ -17,3 +17,4 @@ export * from './income/useUpdateIncome';
 export * from './income/useGetIncomes';
 export * from './subcategory/useGetSubcategories';
 export * from './subcategory/useUpdateSubcategory';
+export * from './subcategory/useDeleteSubcategory';
