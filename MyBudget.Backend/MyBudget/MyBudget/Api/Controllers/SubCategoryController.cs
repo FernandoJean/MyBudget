@@ -1,7 +1,6 @@
-﻿namespace MyBudget.Api.Controllers
+﻿namespace MyBudget.Presentation.Api.Controllers
 {
     using Microsoft.AspNetCore.Mvc;
-    using MyBudget.Core.Dtos.Category;
     using MyBudget.Core.Dtos.Subcategory;
     using MyBudget.Core.Entities;
     using MyBudget.Core.Interfaces.UseCases;

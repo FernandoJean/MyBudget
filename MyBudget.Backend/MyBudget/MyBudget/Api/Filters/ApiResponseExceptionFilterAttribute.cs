@@ -1,0 +1,61 @@
+﻿namespace MyBudget.Presentation.Api.Filters
+{
+    using Microsoft.AspNetCore.Mvc;
+    using Microsoft.AspNetCore.Mvc.Filters;
+    using MyBudget.Core.Exceptions.Category;
+    using MyBudget.Core.Exceptions.Expense;
+    using MyBudget.Core.Exceptions.Income;
+    using MyBudget.Core.Exceptions.Repositories;
+    using MyBudget.Core.Exceptions.SubCategory;
+    using MyBudget.Presentation.Api.Responses;
+    using System.Net;
+
+    /// <summary>
+    /// Filter for exceptions into Http Responses
+    /// </summary>
+    [AttributeUsage(AttributeTargets.Class | AttributeTargets.Method)]
+    public sealed class ApiResponseExceptionFilterAttribute : ExceptionFilterAttribute
+    {
+        private static readonly Dictionary<Type, HttpStatusCode> ExceptionStatusCodes = new()
+        {
+            { typeof(CategoryAlreadyExistsException), HttpStatusCode.Conflict },
+            { typeof(SubCategoryAlreadyExistsException), HttpStatusCode.Conflict },
+            { typeof(CannotDeleteEntityWithRelationsException), HttpStatusCode.Conflict },
+            { typeof(ForeignKeyConstraintException), HttpStatusCode.NotFound },
+            { typeof(ExpenseIdNotFoundException), HttpStatusCode.NotFound },
+            { typeof(IncomeIdNotFoundException), HttpStatusCode.NotFound },
+            { typeof(CategoryIdNotFoundException), HttpStatusCode.NotFound },
+            { typeof(SubcategoryIdNotFoundException), HttpStatusCode.NotFound },
+            { typeof(DuplicateEntryException), HttpStatusCode.UnprocessableEntity }
+        };
+
+        /// <summary>
+        /// Called after exception
+        /// </summary>
+        /// <param name="context"></param>
+        public override void OnException(ExceptionContext context)
+        {
+            var exception = context.Exception;
+
+            var statusCode = ExceptionStatusCodes.TryGetValue(exception.GetType(), out var code)
+                ? (int)code
+                : (int)HttpStatusCode.InternalServerError;
+
+            context.Result = CreateErrorResponse(exception, statusCode);
+            base.OnException(context);
+        }
+
+        private static ObjectResult CreateErrorResponse(Exception exception, int statusCode)
+        {
+            return new ObjectResult(new ApiErrorResponse
+            {
+                Type = exception.GetType().Name,
+                Message = exception.Message,
+                StatusCode = statusCode
+            })
+            {
+                StatusCode = statusCode
+            };
+        }
+    }
+}

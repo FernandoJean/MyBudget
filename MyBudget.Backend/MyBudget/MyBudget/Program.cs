@@ -1,11 +1,11 @@
-using System.Text.Json.Serialization;
-using System.Text.Json;
-using Microsoft.OpenApi.Models;
 using Microsoft.AspNetCore.CookiePolicy;
+using Microsoft.OpenApi.Models;
 using MyBudget.Core;
-using MyBudget.Repositories.Mysql;
 using MyBudget.Core.Exceptions.Repositories;
-using MyBudget.Api.Middlewares;
+using MyBudget.Presentation.Api.Filters;
+using MyBudget.Repositories.Mysql;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -53,7 +53,6 @@ services
         swagger.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, "MyBudget.Api.xml"));
     }
 );
-
 
 services.Configure<CookiePolicyOptions>(options =>
 {

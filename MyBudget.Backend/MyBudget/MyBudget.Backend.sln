@@ -1,9 +1,9 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.12.35514.174 d17.12
+VisualStudioVersion = 17.12.35514.174
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyBudget.Api", "MyBudget\MyBudget.Api.csproj", "{9B5E8325-CC1B-489C-82FE-C56329B3E2D6}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyBudget.Presentation", "MyBudget\MyBudget.Presentation.csproj", "{9B5E8325-CC1B-489C-82FE-C56329B3E2D6}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyBudget.Core", "MyBudget.Core\MyBudget.Core.csproj", "{47E1B428-2E6E-40F5-A0B5-3CF9029EE3CB}"
 EndProject
