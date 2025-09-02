@@ -82,34 +82,30 @@
             Controller para o gerênciamento de receita
             </summary>
         </member>
-        <member name="M:MyBudget.Presentation.Api.Controllers.IncomeController.#ctor">
+        <member name="M:MyBudget.Presentation.Api.Controllers.IncomeController.#ctor(MyBudget.Application.UseCases.Incomes.Interfaces.ICreateIncomeUseCase,MyBudget.Application.UseCases.Incomes.Interfaces.IGetAllIncomesUseCase,MyBudget.Application.UseCases.Incomes.Interfaces.IDeleteIncomeUseCase,MyBudget.Application.UseCases.Incomes.Interfaces.IUpdateIncomeUseCase)">
             <summary>
-             Construtor do Controller Income
+            Controller para o gerênciamento de receita
             </summary>
         </member>
-        <member name="M:MyBudget.Presentation.Api.Controllers.IncomeController.Post(MyBudget.Domain.Interfaces.UseCases.IIncomeUseCase,MyBudget.Domain.Dtos.Income.CreateIncomeRequestDto,System.Threading.CancellationToken)">
+        <member name="M:MyBudget.Presentation.Api.Controllers.IncomeController.Create(MyBudget.Domain.Dtos.Income.CreateIncomeRequestDto,System.Threading.CancellationToken)">
             <summary> Inserir Receita </summary>
-            <param name="incomeUseCase"> UseCase responsável por gerenciar as receitas </param>
             <param name="createIncomeDto"> DTO de criação de receita </param>
             <param name="ctx"> Token de cancelamento </param>
         </member>
-        <member name="M:MyBudget.Presentation.Api.Controllers.IncomeController.GetAll(MyBudget.Domain.Interfaces.UseCases.IIncomeUseCase,System.Threading.CancellationToken,MyBudget.Domain.Enums.FilterPeriodType,System.Nullable{System.DateTime},System.Nullable{System.DateTime})">
+        <member name="M:MyBudget.Presentation.Api.Controllers.IncomeController.GetAll(System.Threading.CancellationToken,MyBudget.Domain.Enums.FilterPeriodType,System.Nullable{System.DateTime},System.Nullable{System.DateTime})">
             <summary> Consulta todas as receitas </summary>
-            <param name="incomeUseCase"> UseCase responsável por gerenciar as receitas </param>
             <param name="periodType"> Filtro de período </param>
             <param name="startDate"> Data de início </param>
             <param name="endDate"> Data de fim </param>
             <param name="ctx"> Token de cancelamento </param>
         </member>
-        <member name="M:MyBudget.Presentation.Api.Controllers.IncomeController.Delete(MyBudget.Domain.Interfaces.UseCases.IIncomeUseCase,System.Guid,System.Threading.CancellationToken)">
+        <member name="M:MyBudget.Presentation.Api.Controllers.IncomeController.Delete(System.Guid,System.Threading.CancellationToken)">
             <summary> Excluir receita </summary>
-            <param name="incomeUseCase"> UseCase responsável por gerenciar as receitas </param>
             <param name="id"> Id da receita </param>
             <param name="ctx"> Token de cancelamento </param>
         </member>
-        <member name="M:MyBudget.Presentation.Api.Controllers.IncomeController.Put(MyBudget.Domain.Interfaces.UseCases.IIncomeUseCase,System.Guid,MyBudget.Domain.Dtos.Income.UpdateIncomeDto,System.Threading.CancellationToken)">
+        <member name="M:MyBudget.Presentation.Api.Controllers.IncomeController.Update(System.Guid,MyBudget.Domain.Dtos.Income.UpdateIncomeDto,System.Threading.CancellationToken)">
             <summary> Atualizar receita </summary>
-            <param name="incomeUseCase"> UseCase responsável por gerenciar as receitas </param>
             <param name="id"> Id da despesa </param>
             <param name="updateIncomeDto"> Despesa </param>
             <param name="ctx"> Token de cancelamento </param>

@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using MyBudget.Application.UseCases.Incomes.Interfaces;
 using MyBudget.Domain.Dtos;
 using MyBudget.Domain.Dtos.Income;
 using MyBudget.Domain.Enums;
@@ -14,31 +15,28 @@ namespace MyBudget.Presentation.Api.Controllers
     /// </summary>
     [ApiController]
     [Route("v1/incomes")]
-    public class IncomeController : ControllerBase
+    public class IncomeController(ICreateIncomeUseCase createIncomeUseCase, IGetAllIncomesUseCase getAllIncomesUseCase, IDeleteIncomeUseCase deleteIncomeUseCase, IUpdateIncomeUseCase updateIncomeUseCase) : ControllerBase
     {
-        /// <summary>
-        ///  Construtor do Controller Income
-        /// </summary>
-        public IncomeController()
-        {
-        }
+        private readonly ICreateIncomeUseCase _createIncomeUseCase = createIncomeUseCase;
+        private readonly IGetAllIncomesUseCase _getAllIncomesUseCase = getAllIncomesUseCase;
+        private readonly IDeleteIncomeUseCase _deleteIncomeUseCase = deleteIncomeUseCase;
+        private readonly IUpdateIncomeUseCase _updateIncomeUseCase = updateIncomeUseCase;
 
         /// <summary> Inserir Receita </summary>
-        /// <param name="incomeUseCase"> UseCase responsável por gerenciar as receitas </param>
         /// <param name="createIncomeDto"> DTO de criação de receita </param>
         /// <param name="ctx"> Token de cancelamento </param>
         [HttpPost]
         [SwaggerOperation(Summary = "Adicionar receita", Tags = ["Receitas"])]
         [ProducesResponseType(typeof(string), 201)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
-        public async Task<IActionResult> Post([FromServices] IIncomeUseCase incomeUseCase, [FromBody, Required] CreateIncomeRequestDto createIncomeDto, CancellationToken ctx)
+        public async Task<IActionResult> Create([FromBody, Required] CreateIncomeRequestDto createIncomeDto, CancellationToken ctx)
         {
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
             }
 
-            var result = await incomeUseCase.Post(createIncomeDto, ctx);
+            var result = await _createIncomeUseCase.CreateIncome(createIncomeDto, ctx);
 
             var uri = new Uri($"{BaseAddress}/v1");
 
@@ -46,7 +44,6 @@ namespace MyBudget.Presentation.Api.Controllers
         }
 
         /// <summary> Consulta todas as receitas </summary>
-        /// <param name="incomeUseCase"> UseCase responsável por gerenciar as receitas </param>
         /// <param name="periodType"> Filtro de período </param>
         /// <param name="startDate"> Data de início </param>
         /// <param name="endDate"> Data de fim </param>
@@ -55,7 +52,7 @@ namespace MyBudget.Presentation.Api.Controllers
         [SwaggerOperation(Summary = "Consulta todas as receitas com filtro", Tags = ["Receitas"])]
         [ProducesResponseType(typeof(IEnumerable<IncomeResponseDto>), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
-        public async Task<IActionResult> GetAll([FromServices] IIncomeUseCase incomeUseCase, CancellationToken ctx, [FromQuery] FilterPeriodType periodType = FilterPeriodType.Last30Days, [FromQuery] DateTime? startDate = null, [FromQuery] DateTime? endDate = null)
+        public async Task<IActionResult> GetAll(CancellationToken ctx, [FromQuery] FilterPeriodType periodType = FilterPeriodType.Last30Days, [FromQuery] DateTime? startDate = null, [FromQuery] DateTime? endDate = null)
         {
             var incomeFilterDto = new FilterDateDto
             {
@@ -64,13 +61,12 @@ namespace MyBudget.Presentation.Api.Controllers
                 EndDate = endDate
             };
 
-            var result = await incomeUseCase.GetAll(incomeFilterDto, ctx);
+            var result = await _getAllIncomesUseCase.GetAllIncomes(incomeFilterDto, ctx);
 
             return Ok(result);
         }
 
         /// <summary> Excluir receita </summary>
-        /// <param name="incomeUseCase"> UseCase responsável por gerenciar as receitas </param>
         /// <param name="id"> Id da receita </param>
         /// <param name="ctx"> Token de cancelamento </param>
         [HttpDelete]
@@ -78,15 +74,14 @@ namespace MyBudget.Presentation.Api.Controllers
         [SwaggerOperation(Summary = "Exclui receita por Id", Tags = ["Receitas"])]
         [ProducesResponseType(204)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
-        public async Task<IActionResult> Delete([FromServices] IIncomeUseCase incomeUseCase, [FromRoute, Required] Guid id, CancellationToken ctx)
+        public async Task<IActionResult> Delete([FromRoute, Required] Guid id, CancellationToken ctx)
         {
-            await incomeUseCase.Delete(id, ctx);
+            await _deleteIncomeUseCase.DeleteIncome(id, ctx);
 
             return NoContent();
         }
 
         /// <summary> Atualizar receita </summary>
-        /// <param name="incomeUseCase"> UseCase responsável por gerenciar as receitas </param>
         /// <param name="id"> Id da despesa </param>
         /// <param name="updateIncomeDto"> Despesa </param>
         /// <param name="ctx"> Token de cancelamento </param>
@@ -95,9 +90,9 @@ namespace MyBudget.Presentation.Api.Controllers
         [SwaggerOperation(Summary = "Atualiza status de pagamento da receita", Tags = ["Receitas"])]
         [ProducesResponseType(204)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
-        public async Task<IActionResult> Put([FromServices] IIncomeUseCase incomeUseCase, [FromRoute, Required] Guid id, [FromBody] UpdateIncomeDto updateIncomeDto, CancellationToken ctx)
+        public async Task<IActionResult> Update([FromRoute, Required] Guid id, [FromBody] UpdateIncomeDto updateIncomeDto, CancellationToken ctx)
         {
-            await incomeUseCase.Put(id, updateIncomeDto, ctx);
+            await _updateIncomeUseCase.UpdateIncome(id, updateIncomeDto, ctx);
 
             return NoContent();
         }
