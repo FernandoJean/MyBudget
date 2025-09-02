@@ -1,9 +1,9 @@
 ﻿namespace MyBudget.Presentation.Api.Controllers
 {
     using Microsoft.AspNetCore.Mvc;
-    using MyBudget.Core.Dtos.Subcategory;
-    using MyBudget.Core.Entities;
-    using MyBudget.Core.Interfaces.UseCases;
+    using MyBudget.Domain.Dtos.Subcategory;
+    using MyBudget.Domain.Entities;
+    using MyBudget.Domain.Interfaces.UseCases;
     using Swashbuckle.AspNetCore.Annotations;
     using System.ComponentModel.DataAnnotations;
     using System.Net;

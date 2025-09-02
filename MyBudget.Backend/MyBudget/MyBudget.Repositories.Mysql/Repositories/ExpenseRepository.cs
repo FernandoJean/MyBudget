@@ -1,10 +1,10 @@
 ﻿namespace MyBudget.Repositories.Mysql.Repositories
 {
     using Dapper;
-    using MyBudget.Core.Dtos.Expense;
-    using MyBudget.Core.Entities;
-    using MyBudget.Core.Enums;
-    using MyBudget.Core.Interfaces.Repositories;
+    using MyBudget.Domain.Dtos.Expense;
+    using MyBudget.Domain.Entities;
+    using MyBudget.Domain.Enums;
+    using MyBudget.Domain.Interfaces.Repositories;
     using System.Data;
     using System.Diagnostics.CodeAnalysis;
     using System.Threading;

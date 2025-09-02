@@ -1,7 +1,8 @@
 using Microsoft.AspNetCore.CookiePolicy;
 using Microsoft.OpenApi.Models;
-using MyBudget.Core;
-using MyBudget.Core.Exceptions.Repositories;
+using MyBudget.Application.Extensions;
+using MyBudget.Domain;
+using MyBudget.Domain.Exceptions.Repositories;
 using MyBudget.Presentation.Api.Filters;
 using MyBudget.Repositories.Mysql;
 using System.Text.Json;
@@ -80,6 +81,7 @@ services.AddCors(options =>
 var mysqlConnectionString = configuration["ConnectionStrings:MYSQL_DATABASE"] ?? throw new MysqlConnectionStringException();
 builder.Services.AddMysqlServer(mysqlConnectionString);
 
+builder.Services.AddDomainUseCases();
 builder.Services.AddRepositoriesMysql();
 builder.Services.AddDomainUseCase();
 builder.Services.AddDomainServices();

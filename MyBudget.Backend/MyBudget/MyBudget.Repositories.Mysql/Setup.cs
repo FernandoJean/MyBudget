@@ -1,7 +1,7 @@
 ﻿namespace MyBudget.Repositories.Mysql
 {
     using Microsoft.Extensions.DependencyInjection;
-    using MyBudget.Core.Interfaces.Repositories;
+    using MyBudget.Domain.Interfaces.Repositories;
     using MyBudget.Repositories.Mysql.Repositories;
 
     public static class Setup

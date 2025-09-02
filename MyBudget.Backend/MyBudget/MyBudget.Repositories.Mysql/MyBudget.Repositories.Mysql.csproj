@@ -14,7 +14,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\MyBudget.Core\MyBudget.Core.csproj" />
+    <ProjectReference Include="..\MyBudget.Domain\MyBudget.Domain.csproj" />
   </ItemGroup>
 
 </Project>

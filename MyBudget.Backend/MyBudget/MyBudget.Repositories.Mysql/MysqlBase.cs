@@ -1,7 +1,7 @@
 ﻿namespace MyBudget.Repositories.Mysql
 {
     using Dapper;
-    using MyBudget.Core.Exceptions.Repositories;
+    using MyBudget.Domain.Exceptions.Repositories;
     using MySql.Data.MySqlClient;
 
     public class MysqlBase

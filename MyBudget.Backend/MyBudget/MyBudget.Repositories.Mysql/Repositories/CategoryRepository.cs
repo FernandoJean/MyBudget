@@ -1,9 +1,9 @@
 ﻿namespace MyBudget.Repositories.Mysql.Repositories
 {
     using Dapper;
-    using MyBudget.Core.Dtos.Category;
-    using MyBudget.Core.Entities;
-    using MyBudget.Core.Interfaces.Repositories;
+    using MyBudget.Domain.Dtos.Category;
+    using MyBudget.Domain.Entities;
+    using MyBudget.Domain.Interfaces.Repositories;
     using System.Data;
     using System.Diagnostics.CodeAnalysis;
 

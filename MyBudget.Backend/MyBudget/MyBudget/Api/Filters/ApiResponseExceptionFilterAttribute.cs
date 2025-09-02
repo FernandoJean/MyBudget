@@ -2,11 +2,11 @@
 {
     using Microsoft.AspNetCore.Mvc;
     using Microsoft.AspNetCore.Mvc.Filters;
-    using MyBudget.Core.Exceptions.Category;
-    using MyBudget.Core.Exceptions.Expense;
-    using MyBudget.Core.Exceptions.Income;
-    using MyBudget.Core.Exceptions.Repositories;
-    using MyBudget.Core.Exceptions.SubCategory;
+    using MyBudget.Application.UseCases.Expenses.Exceptions;
+    using MyBudget.Domain.Exceptions.Category;
+    using MyBudget.Domain.Exceptions.Income;
+    using MyBudget.Domain.Exceptions.Repositories;
+    using MyBudget.Domain.Exceptions.SubCategory;
     using MyBudget.Presentation.Api.Responses;
     using System.Net;
 

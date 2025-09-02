@@ -1,14 +1,14 @@
-﻿namespace MyBudget.Presentation.Api.Controllers
-{
-    using Microsoft.AspNetCore.Mvc;
-    using MyBudget.Core.Dtos;
-    using MyBudget.Core.Dtos.Income;
-    using MyBudget.Core.Enums;
-    using MyBudget.Core.Interfaces.UseCases;
-    using Swashbuckle.AspNetCore.Annotations;
-    using System.ComponentModel.DataAnnotations;
-    using System.Net;
+﻿using Microsoft.AspNetCore.Mvc;
+using MyBudget.Domain.Dtos;
+using MyBudget.Domain.Dtos.Income;
+using MyBudget.Domain.Enums;
+using MyBudget.Domain.Interfaces.UseCases;
+using Swashbuckle.AspNetCore.Annotations;
+using System.ComponentModel.DataAnnotations;
+using System.Net;
 
+namespace MyBudget.Presentation.Api.Controllers
+{
     /// <summary>
     /// Controller para o gerênciamento de receita
     /// </summary>
