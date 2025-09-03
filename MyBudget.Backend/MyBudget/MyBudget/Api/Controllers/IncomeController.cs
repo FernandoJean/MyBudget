@@ -3,7 +3,6 @@ using MyBudget.Application.UseCases.Incomes.Interfaces;
 using MyBudget.Domain.Dtos;
 using MyBudget.Domain.Dtos.Income;
 using MyBudget.Domain.Enums;
-using MyBudget.Domain.Interfaces.UseCases;
 using Swashbuckle.AspNetCore.Annotations;
 using System.ComponentModel.DataAnnotations;
 using System.Net;

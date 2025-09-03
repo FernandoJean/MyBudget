@@ -1,4 +1,4 @@
-﻿namespace MyBudget.Domain.Exceptions.Income
+﻿namespace MyBudget.Application.UseCases.Incomes.Exceptions
 {
     using System;
     using System.Text.Json.Serialization;
@@ -8,19 +8,14 @@
     /// <summary>
     /// A receita {0} não foi encontrada na base de dados.
     /// </summary>
-    public sealed class IncomeIdNotFoundException : ValidationException
+    /// <remarks>
+    /// A receita com o ID {0} não foi encontrada na base de dados.
+    /// </remarks>
+    /// <param name="income"</param>
+    public sealed class IncomeIdNotFoundException(Guid id) : ValidationException(string.Format(Resources.Exceptions.IncomeResources.IncomeIdNotFoundException, id))
     {
-        /// <summary>
-        /// A receita com o ID {0} não foi encontrada na base de dados.
-        /// </summary>
-        /// <param name="income"</param>
-        public IncomeIdNotFoundException(Guid id) : base(string.Format(Resources.Exceptions.IncomeResources.IncomeIdNotFoundException, id))
-        {
-            Id = id;
-        }
-
         [JsonPropertyName("id")]
-        public Guid Id { get; }
+        public Guid Id { get; } = id;
 
         public static string SerializeToJson(IncomeIdNotFoundException exception)
         {

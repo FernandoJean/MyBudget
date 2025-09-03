@@ -1,15 +1,15 @@
-﻿namespace MyBudget.Presentation.Api.Filters
-{
-    using Microsoft.AspNetCore.Mvc;
-    using Microsoft.AspNetCore.Mvc.Filters;
-    using MyBudget.Application.UseCases.Expenses.Exceptions;
-    using MyBudget.Domain.Exceptions.Category;
-    using MyBudget.Domain.Exceptions.Income;
-    using MyBudget.Domain.Exceptions.Repositories;
-    using MyBudget.Domain.Exceptions.SubCategory;
-    using MyBudget.Presentation.Api.Responses;
-    using System.Net;
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Filters;
+using MyBudget.Application.UseCases.Expenses.Exceptions;
+using MyBudget.Application.UseCases.Incomes.Exceptions;
+using MyBudget.Domain.Exceptions.Category;
+using MyBudget.Domain.Exceptions.Repositories;
+using MyBudget.Domain.Exceptions.SubCategory;
+using MyBudget.Presentation.Api.Responses;
+using System.Net;
 
+namespace MyBudget.Presentation.Api.Filters
+{
     /// <summary>
     /// Filter for exceptions into Http Responses
     /// </summary>

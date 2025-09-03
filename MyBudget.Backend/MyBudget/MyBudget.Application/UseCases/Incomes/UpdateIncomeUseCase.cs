@@ -1,6 +1,6 @@
-﻿using MyBudget.Application.UseCases.Incomes.Interfaces;
+﻿using MyBudget.Application.UseCases.Incomes.Exceptions;
+using MyBudget.Application.UseCases.Incomes.Interfaces;
 using MyBudget.Domain.Dtos.Income;
-using MyBudget.Domain.Exceptions.Income;
 using MyBudget.Domain.Helpers;
 using MyBudget.Domain.Interfaces.Repositories;
 using MyBudget.Domain.Interfaces.Services;

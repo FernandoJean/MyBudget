@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace MyBudget.Domain.Resources.Exceptions {
+namespace MyBudget.Application.Resources.Exceptions {
     using System;
     
     
@@ -39,7 +39,7 @@ namespace MyBudget.Domain.Resources.Exceptions {
         internal static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
-                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("MyBudget.Domain.Resources.Exceptions.IncomeResources", typeof(IncomeResources).Assembly);
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("MyBudget.Application.Resources.Exceptions.IncomeResources", typeof(IncomeResources).Assembly);
                     resourceMan = temp;
                 }
                 return resourceMan;
