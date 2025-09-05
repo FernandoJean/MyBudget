@@ -12,6 +12,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Update="Resources\Exceptions\CategoryResources.Designer.cs">
+      <DependentUpon>CategoryResources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
     <Compile Update="Resources\Exceptions\ExpenseResources.Designer.cs">
       <DependentUpon>ExpenseResources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
@@ -25,6 +30,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <EmbeddedResource Update="Resources\Exceptions\CategoryResources.resx">
+      <LastGenOutput>CategoryResources.Designer.cs</LastGenOutput>
+      <Generator>ResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
     <EmbeddedResource Update="Resources\Exceptions\ExpenseResources.resx">
       <LastGenOutput>ExpenseResources.Designer.cs</LastGenOutput>
       <Generator>ResXFileCodeGenerator</Generator>

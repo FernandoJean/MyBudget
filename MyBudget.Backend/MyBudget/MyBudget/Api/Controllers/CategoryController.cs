@@ -1,9 +1,9 @@
 ﻿namespace MyBudget.Presentation.Api.Controllers
 {
     using Microsoft.AspNetCore.Mvc;
+    using MyBudget.Application.UseCases.Categories.Interfaces;
     using MyBudget.Domain.Dtos.Category;
     using MyBudget.Domain.Dtos.Income;
-    using MyBudget.Domain.Interfaces.UseCases;
     using Swashbuckle.AspNetCore.Annotations;
     using System.ComponentModel.DataAnnotations;
     using System.Net;
@@ -13,31 +13,29 @@
     /// </summary>
     [ApiController]
     [Route("v1/categories")]
-    public class CategoryController : ControllerBase
+    public class CategoryController(ICreateCategoryUseCase createCategoryUseCase, IDeleteCategoryUseCase deleteCategoryUseCase, IGetAllCategoriesUseCase getAllCategoriesUseCase, IUpdateCategoryUseCase updateCategoryUseCase) : ControllerBase
     {
-        /// <summary>
-        ///  Construtor do Controller Category
-        /// </summary>
-        public CategoryController()
-        {
-        }
+        private readonly ICreateCategoryUseCase _createCategoryUseCase = createCategoryUseCase;
+        private readonly IDeleteCategoryUseCase _deleteCategoryUseCase = deleteCategoryUseCase;
+        private readonly IGetAllCategoriesUseCase _getAllCategoriesUseCase = getAllCategoriesUseCase;
+        private readonly IUpdateCategoryUseCase _updateCategoryUseCase = updateCategoryUseCase;
+
 
         /// <summary> Inserir Categoria </summary>
-        /// <param name="categoryUseCase"> UseCase responsável por gerenciar as categorias de custos </param>
         /// <param name="createCategoryDto"> DTO de criação de categoria </param>
         /// <param name="ctx"> Token de cancelamento </param>
         [HttpPost]
         [SwaggerOperation(Summary = "Cria uma nova categoria de despesa", Tags = ["Categorias"])]
         [ProducesResponseType(typeof(string), (int)HttpStatusCode.Created)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
-        public async Task<IActionResult> Post([FromServices] ICategoryUseCase categoryUseCase, [FromBody, Required] CreateCategoryRequestDto createCategoryDto, CancellationToken ctx)
+        public async Task<IActionResult> Post([FromBody, Required] CreateCategoryRequestDto createCategoryDto, CancellationToken ctx)
         {
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
             }
 
-            var result = await categoryUseCase.Post(createCategoryDto, ctx);
+            var result = await _createCategoryUseCase.CreateCategory(createCategoryDto, ctx);
 
             var uri = new Uri($"{BaseAddress}/v1");
 
@@ -45,21 +43,19 @@
         }
 
         /// <summary> Consulta todas as categorias </summary>
-        /// <param name="categoryUseCase"> UseCase responsável por gerenciar as categorias </param>
         /// <param name="ctx"> Token de cancelamento </param>
         [HttpGet]
         [SwaggerOperation(Summary = "Consulta todas as categorias", Tags = ["Categorias"])]
         [ProducesResponseType(typeof(IEnumerable<IncomeResponseDto>), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
-        public async Task<IActionResult> GetAll([FromServices] ICategoryUseCase categoryUseCase, CancellationToken ctx)
+        public async Task<IActionResult> GetAll(CancellationToken ctx)
         {
-            var result = await categoryUseCase.GetAll(ctx);
+            var result = await _getAllCategoriesUseCase.GetAllCategories(ctx);
 
             return Ok(result);
         }
 
         /// <summary> Excluir categoria </summary>
-        /// <param name="categoryUseCase"> UseCase responsável por gerenciar as categorias </param>
         /// <param name="id"> Id da categoria </param>
         /// <param name="ctx"> Token de cancelamento </param>
         [HttpDelete]
@@ -67,15 +63,14 @@
         [SwaggerOperation(Summary = "Exclui categoria por Id", Tags = ["Categorias"])]
         [ProducesResponseType(204)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
-        public async Task<IActionResult> Delete([FromServices] ICategoryUseCase categoryUseCase, [FromRoute, Required] Guid id, CancellationToken ctx)
+        public async Task<IActionResult> Delete([FromRoute, Required] Guid id, CancellationToken ctx)
         {
-            await categoryUseCase.Delete(id, ctx);
+            await _deleteCategoryUseCase.DeleteCategory(id, ctx);
 
             return NoContent();
         }
 
         /// <summary> Atualizar categoria </summary>
-        /// <param name="categoryUseCase"> UseCase responsável por gerenciar as categorias </param>
         /// <param name="id"> Id da categoria </param>
         /// <param name="updateCategoryDto"> Categoria </param>
         /// <param name="ctx"> Token de cancelamento </param>
@@ -84,9 +79,9 @@
         [SwaggerOperation(Summary = "Atualiza informações da categoria", Tags = ["Categorias"])]
         [ProducesResponseType(204)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
-        public async Task<IActionResult> Put([FromServices] ICategoryUseCase categoryUseCase, [FromRoute, Required] Guid id, [FromBody] UpdateCategoryDto updateCategoryDto, CancellationToken ctx)
+        public async Task<IActionResult> Put([FromRoute, Required] Guid id, [FromBody] UpdateCategoryDto updateCategoryDto, CancellationToken ctx)
         {
-            await categoryUseCase.Put(id, updateCategoryDto, ctx);
+            await _updateCategoryUseCase.UpdateCategory(id, updateCategoryDto, ctx);
 
             return NoContent();
         }

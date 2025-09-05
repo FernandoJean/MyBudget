@@ -1,4 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using MyBudget.Application.UseCases.Categories;
+using MyBudget.Application.UseCases.Categories.Interfaces;
 using MyBudget.Application.UseCases.Expenses;
 using MyBudget.Application.UseCases.Expenses.Interfaces;
 using MyBudget.Application.UseCases.Incomes;
@@ -19,6 +21,10 @@ namespace MyBudget.Application.Extensions
             services.AddScoped<IDeleteIncomeUseCase, DeleteIncomeUseCase>();
             services.AddScoped<IGetAllIncomesUseCase, GetAllIncomesUseCase>();
             services.AddScoped<IUpdateIncomeUseCase, UpdateIncomeUseCase>();
+            services.AddScoped<ICreateCategoryUseCase, CreateCategoryUseCase>();
+            services.AddScoped<IDeleteCategoryUseCase, DeleteCategoryUseCase>();
+            services.AddScoped<IGetAllCategoriesUseCase, GetAllCategoriesUseCase>();
+            services.AddScoped<IUpdateCategoryUseCase, UpdateCategoryUseCase>();
 
             return services;
         }

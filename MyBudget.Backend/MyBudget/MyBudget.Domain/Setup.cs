@@ -9,7 +9,6 @@
     {
         public static IServiceCollection AddDomainUseCase(this IServiceCollection services)
         {
-            services.AddScoped<ICategoryUseCase, CategoryUseCase>();
             services.AddScoped<ISubCategoryUseCase, SubCategoryUseCase>();
 
             return services;

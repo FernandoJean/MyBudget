@@ -9,31 +9,27 @@
             Controller para o gerênciamento de categorias de custos
             </summary>
         </member>
-        <member name="M:MyBudget.Presentation.Api.Controllers.CategoryController.#ctor">
+        <member name="M:MyBudget.Presentation.Api.Controllers.CategoryController.#ctor(MyBudget.Application.UseCases.Categories.Interfaces.ICreateCategoryUseCase,MyBudget.Application.UseCases.Categories.Interfaces.IDeleteCategoryUseCase,MyBudget.Application.UseCases.Categories.Interfaces.IGetAllCategoriesUseCase,MyBudget.Application.UseCases.Categories.Interfaces.IUpdateCategoryUseCase)">
             <summary>
-             Construtor do Controller Category
+            Controller para o gerênciamento de categorias de custos
             </summary>
         </member>
-        <member name="M:MyBudget.Presentation.Api.Controllers.CategoryController.Post(MyBudget.Domain.Interfaces.UseCases.ICategoryUseCase,MyBudget.Domain.Dtos.Category.CreateCategoryRequestDto,System.Threading.CancellationToken)">
+        <member name="M:MyBudget.Presentation.Api.Controllers.CategoryController.Post(MyBudget.Domain.Dtos.Category.CreateCategoryRequestDto,System.Threading.CancellationToken)">
             <summary> Inserir Categoria </summary>
-            <param name="categoryUseCase"> UseCase responsável por gerenciar as categorias de custos </param>
             <param name="createCategoryDto"> DTO de criação de categoria </param>
             <param name="ctx"> Token de cancelamento </param>
         </member>
-        <member name="M:MyBudget.Presentation.Api.Controllers.CategoryController.GetAll(MyBudget.Domain.Interfaces.UseCases.ICategoryUseCase,System.Threading.CancellationToken)">
+        <member name="M:MyBudget.Presentation.Api.Controllers.CategoryController.GetAll(System.Threading.CancellationToken)">
             <summary> Consulta todas as categorias </summary>
-            <param name="categoryUseCase"> UseCase responsável por gerenciar as categorias </param>
             <param name="ctx"> Token de cancelamento </param>
         </member>
-        <member name="M:MyBudget.Presentation.Api.Controllers.CategoryController.Delete(MyBudget.Domain.Interfaces.UseCases.ICategoryUseCase,System.Guid,System.Threading.CancellationToken)">
+        <member name="M:MyBudget.Presentation.Api.Controllers.CategoryController.Delete(System.Guid,System.Threading.CancellationToken)">
             <summary> Excluir categoria </summary>
-            <param name="categoryUseCase"> UseCase responsável por gerenciar as categorias </param>
             <param name="id"> Id da categoria </param>
             <param name="ctx"> Token de cancelamento </param>
         </member>
-        <member name="M:MyBudget.Presentation.Api.Controllers.CategoryController.Put(MyBudget.Domain.Interfaces.UseCases.ICategoryUseCase,System.Guid,MyBudget.Domain.Dtos.Category.UpdateCategoryDto,System.Threading.CancellationToken)">
+        <member name="M:MyBudget.Presentation.Api.Controllers.CategoryController.Put(System.Guid,MyBudget.Domain.Dtos.Category.UpdateCategoryDto,System.Threading.CancellationToken)">
             <summary> Atualizar categoria </summary>
-            <param name="categoryUseCase"> UseCase responsável por gerenciar as categorias </param>
             <param name="id"> Id da categoria </param>
             <param name="updateCategoryDto"> Categoria </param>
             <param name="ctx"> Token de cancelamento </param>

@@ -1,10 +1,9 @@
-﻿namespace MyBudget.Domain.Exceptions.Category
+﻿namespace MyBudget.Application.UseCases.Categories.Exceptions
 {
     using System;
     using System.ComponentModel.DataAnnotations;
     using System.Text.Json.Serialization;
     using System.Text.Json;
-    using MyBudget.Domain.Resources.Exceptions;
 
     /// <summary>
     /// A categoria {0} não foi encontrada na base de dados.

@@ -1,4 +1,4 @@
-﻿namespace MyBudget.Domain.Exceptions.Category
+﻿namespace MyBudget.Application.UseCases.Categories.Exceptions
 {
     using System.ComponentModel.DataAnnotations;
     using System.Text.Json;
