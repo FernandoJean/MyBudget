@@ -111,32 +111,28 @@
             Controller para o gerênciamento de subcategorias de custos
             </summary>
         </member>
-        <member name="M:MyBudget.Presentation.Api.Controllers.SubCategoryController.#ctor">
+        <member name="M:MyBudget.Presentation.Api.Controllers.SubCategoryController.#ctor(MyBudget.Application.UseCases.Subcategories.Interfaces.ICreateSubcategoryUseCase,MyBudget.Application.UseCases.Subcategories.Interfaces.IGetAllSubcategoriesUseCase,MyBudget.Application.UseCases.Subcategories.Interfaces.IUpdateSubcategoryUseCase,MyBudget.Application.UseCases.Subcategories.Interfaces.IDeleteSubcategoryUseCase)">
             <summary>
-             Construtor do Controller SubCategory
+            Controller para o gerênciamento de subcategorias de custos
             </summary>
         </member>
-        <member name="M:MyBudget.Presentation.Api.Controllers.SubCategoryController.Post(MyBudget.Domain.Interfaces.UseCases.ISubCategoryUseCase,MyBudget.Domain.Dtos.Subcategory.CreateSubCategoryRequestDto,System.Threading.CancellationToken)">
+        <member name="M:MyBudget.Presentation.Api.Controllers.SubCategoryController.Post(MyBudget.Domain.Dtos.Subcategory.CreateSubCategoryRequestDto,System.Threading.CancellationToken)">
             <summary> Inserir Subcategoria </summary>
-            <param name="subCategoryUseCase"> UseCase responsável por gerenciar as subcategorias de custos </param>
             <param name="createSubcategoryDto"> DTO de criação de sub categoria </param>
             <param name="ctx"> Token de cancelamento </param>
         </member>
-        <member name="M:MyBudget.Presentation.Api.Controllers.SubCategoryController.GetAll(MyBudget.Domain.Interfaces.UseCases.ISubCategoryUseCase,System.Threading.CancellationToken)">
+        <member name="M:MyBudget.Presentation.Api.Controllers.SubCategoryController.GetAll(System.Threading.CancellationToken)">
             <summary> Obter todas as Subcategorias </summary>
-            <param name="subCategoryUseCase"> UseCase responsável por gerenciar as subcategorias de custos </param>
             <param name="ctx"> Token de cancelamento </param>
         </member>
-        <member name="M:MyBudget.Presentation.Api.Controllers.SubCategoryController.Put(MyBudget.Domain.Interfaces.UseCases.ISubCategoryUseCase,System.Guid,MyBudget.Domain.Dtos.Subcategory.UpdateSubcategoryDto,System.Threading.CancellationToken)">
+        <member name="M:MyBudget.Presentation.Api.Controllers.SubCategoryController.Put(System.Guid,MyBudget.Domain.Dtos.Subcategory.UpdateSubcategoryDto,System.Threading.CancellationToken)">
             <summary> Atualizar subcategoria </summary>
-            <param name="subCategoryUseCase"> UseCase responsável por gerenciar as subcategorias </param>
             <param name="id"> Id da subcategoria </param>
             <param name="updateSubcategoryDto"> Subategoria </param>
             <param name="ctx"> Token de cancelamento </param>
         </member>
-        <member name="M:MyBudget.Presentation.Api.Controllers.SubCategoryController.Delete(MyBudget.Domain.Interfaces.UseCases.ISubCategoryUseCase,System.Guid,System.Threading.CancellationToken)">
+        <member name="M:MyBudget.Presentation.Api.Controllers.SubCategoryController.Delete(System.Guid,System.Threading.CancellationToken)">
             <summary> Excluir subcategoria </summary>
-            <param name="subCategoryUseCase"> UseCase responsável por gerenciar as subcategorias </param>
             <param name="id"> Id da subcategoria </param>
             <param name="ctx"> Token de cancelamento </param>
         </member>

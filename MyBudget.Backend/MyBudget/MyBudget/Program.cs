@@ -83,7 +83,6 @@ builder.Services.AddMysqlServer(mysqlConnectionString);
 
 builder.Services.AddDomainUseCases();
 builder.Services.AddRepositoriesMysql();
-builder.Services.AddDomainUseCase();
 builder.Services.AddDomainServices();
 
 builder.Services.AddMvc(options => { options.Filters.Add<ApiResponseExceptionFilterAttribute>(); });

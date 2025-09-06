@@ -5,6 +5,8 @@ using MyBudget.Application.UseCases.Expenses;
 using MyBudget.Application.UseCases.Expenses.Interfaces;
 using MyBudget.Application.UseCases.Incomes;
 using MyBudget.Application.UseCases.Incomes.Interfaces;
+using MyBudget.Application.UseCases.Subcategories;
+using MyBudget.Application.UseCases.Subcategories.Interfaces;
 
 namespace MyBudget.Application.Extensions
 {
@@ -25,6 +27,10 @@ namespace MyBudget.Application.Extensions
             services.AddScoped<IDeleteCategoryUseCase, DeleteCategoryUseCase>();
             services.AddScoped<IGetAllCategoriesUseCase, GetAllCategoriesUseCase>();
             services.AddScoped<IUpdateCategoryUseCase, UpdateCategoryUseCase>();
+            services.AddScoped<ICreateSubcategoryUseCase, CreateSubcategoryUseCase>();
+            services.AddScoped<IGetAllSubcategoriesUseCase, GetAllSubcategoriesUseCase>();
+            services.AddScoped<IUpdateSubcategoryUseCase, UpdateSubcategoryUseCase>();
+            services.AddScoped<IDeleteSubcategoryUseCase, DeleteSubcategoryUseCase>();
 
             return services;
         }

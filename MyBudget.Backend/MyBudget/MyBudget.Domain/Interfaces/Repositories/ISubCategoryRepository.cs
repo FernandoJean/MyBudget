@@ -3,7 +3,7 @@
     using MyBudget.Domain.Dtos.Subcategory;
     using MyBudget.Domain.Entities;
 
-    public interface ISubCategoryRepository
+    public interface ISubcategoryRepository
     {
         Task InsertSubCategory(SubCategory subCategory, CancellationToken ctx);
         Task<IEnumerable<SubCategory>> GetAll(CancellationToken ctx);

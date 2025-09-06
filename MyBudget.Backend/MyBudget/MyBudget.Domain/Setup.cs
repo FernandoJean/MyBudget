@@ -1,19 +1,11 @@
-﻿namespace MyBudget.Domain
+﻿using Microsoft.Extensions.DependencyInjection;
+using MyBudget.Domain.Interfaces.Services;
+using MyBudget.Domain.Services;
+
+namespace MyBudget.Domain
 {
-    using Microsoft.Extensions.DependencyInjection;
-    using MyBudget.Domain.Interfaces.Services;
-    using MyBudget.Domain.Interfaces.UseCases;
-    using MyBudget.Domain.Services;
-    using MyBudget.Domain.UseCases;
     public static class Setup
     {
-        public static IServiceCollection AddDomainUseCase(this IServiceCollection services)
-        {
-            services.AddScoped<ISubCategoryUseCase, SubCategoryUseCase>();
-
-            return services;
-        }
-
         public static IServiceCollection AddDomainServices(this IServiceCollection services)
         {
             services.AddScoped<ICacheService, CacheService>();

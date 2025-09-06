@@ -9,7 +9,7 @@
     using System.Diagnostics.CodeAnalysis;
 
     [ExcludeFromCodeCoverage]
-    public class SubCategoryRepository : MysqlBase, ISubCategoryRepository
+    public class SubCategoryRepository : MysqlBase, ISubcategoryRepository
     {
         public SubCategoryRepository(MysqlConfiguration mysqlConfiguration) : base(mysqlConfiguration.ConnectionString)
         {

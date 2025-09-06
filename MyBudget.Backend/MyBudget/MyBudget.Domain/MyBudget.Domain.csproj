@@ -18,21 +18,12 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>RepositoriesException.resx</DependentUpon>
     </Compile>
-    <Compile Update="Resources\Exceptions\SubCategoryResources.Designer.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>SubCategoryResources.resx</DependentUpon>
-    </Compile>
   </ItemGroup>
 
   <ItemGroup>
     <EmbeddedResource Update="Resources\Exceptions\RepositoriesException.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>RepositoriesException.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Update="Resources\Exceptions\SubCategoryResources.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>SubCategoryResources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
   </ItemGroup>
 

@@ -19,7 +19,7 @@
         {
             services.AddScoped<IExpenseRepository, ExpenseRepository>();
             services.AddScoped<ICategoryRepository, CategoryRepository>();
-            services.AddScoped<ISubCategoryRepository, SubCategoryRepository>();
+            services.AddScoped<ISubcategoryRepository, SubCategoryRepository>();
             services.AddScoped<IIncomeRepository, IncomeRepository>();
 
             return services;

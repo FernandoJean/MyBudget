@@ -2,24 +2,16 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace MyBudget.Domain.Exceptions.SubCategory
+namespace MyBudget.Application.UseCases.Subcategories.Exceptions
 {
     /// <summary>
     /// A subcategoria {0} não foi encontrada na base de dados.
     /// </summary>
-    public sealed class SubcategoryIdNotFoundException : ValidationException
+    /// <param name="category"</param>
+    public sealed class SubcategoryIdNotFoundException(Guid id) : ValidationException(string.Format(Resources.Exceptions.SubCategoryResources.SubcategoryIdNotFoundException, id))
     {
-        /// <summary>
-        /// A subcategoria com o ID {0} não foi encontrada na base de dados.
-        /// </summary>
-        /// <param name="category"</param>
-        public SubcategoryIdNotFoundException(Guid id) : base(string.Format(Resources.Exceptions.SubCategoryResources.SubcategoryIdNotFoundException, id))
-        {
-            Id = id;
-        }
-
         [JsonPropertyName("id")]
-        public Guid Id { get; }
+        public Guid Id { get; } = id;
 
         public static string SerializeToJson(SubcategoryIdNotFoundException exception)
         {
