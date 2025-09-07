@@ -19,7 +19,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             await ExecuteAsync(query, parameter, ctx);
         }
 
-        public async Task<IEnumerable<Category>> GetAllCategories( CancellationToken ctx)
+        public async Task<IEnumerable<Category>> GetAllCategories(CancellationToken ctx)
         {
             var query = "SELECT id AS Id, name AS Name FROM categories";
 

@@ -9,7 +9,7 @@ using MyBudget.Domain.Interfaces.Services;
 
 namespace MyBudget.Application.UseCases.Subcategories
 {
-    public sealed class CreateSubcategoryUseCase(ISubcategoryRepository subCategoryRepository, ICacheService cacheService): ICreateSubcategoryUseCase
+    public sealed class CreateSubcategoryUseCase(ISubcategoryRepository subCategoryRepository, ICacheService cacheService) : ICreateSubcategoryUseCase
     {
         private readonly ISubcategoryRepository _subCategoryRepository = subCategoryRepository;
         private readonly ICacheService _cacheService = cacheService;

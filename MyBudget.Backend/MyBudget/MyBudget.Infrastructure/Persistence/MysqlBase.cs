@@ -58,7 +58,7 @@ namespace MyBudget.Infrastructure.Persistence
             {
                 throw new ForeignKeyConstraintException();
             }
-            catch(MySqlException ex) when (ex.Number == MysqlErrorCodes.EntityWithRelationsException)
+            catch (MySqlException ex) when (ex.Number == MysqlErrorCodes.EntityWithRelationsException)
             {
                 throw new CannotDeleteEntityWithRelationsException();
             }

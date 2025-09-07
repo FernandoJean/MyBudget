@@ -1,9 +1,9 @@
 ﻿namespace MyBudget.Application.UseCases.Incomes.Exceptions
 {
     using System;
-    using System.Text.Json.Serialization;
-    using System.Text.Json;
     using System.ComponentModel.DataAnnotations;
+    using System.Text.Json;
+    using System.Text.Json.Serialization;
 
     /// <summary>
     /// A receita {0} não foi encontrada na base de dados.

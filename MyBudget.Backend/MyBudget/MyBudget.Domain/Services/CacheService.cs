@@ -1,7 +1,6 @@
 ﻿namespace MyBudget.Domain.Services
 {
     using Microsoft.Extensions.Caching.Memory;
-    using MyBudget.Domain.Helpers;
     using MyBudget.Domain.Interfaces.Services;
 
     public sealed class CacheService : ICacheService

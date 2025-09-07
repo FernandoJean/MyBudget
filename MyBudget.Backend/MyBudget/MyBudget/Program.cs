@@ -14,7 +14,7 @@ services.AddMemoryCache();
 
 services.AddCustomSecurity();
 
-var connectionString =((IConfiguration)builder.Configuration)["ConnectionStrings:MYSQL_DATABASE"] ?? throw new MysqlConnectionStringException();
+var connectionString = ((IConfiguration)builder.Configuration)["ConnectionStrings:MYSQL_DATABASE"] ?? throw new MysqlConnectionStringException();
 services.AddSingleton(sp => new DatabaseConnection(connectionString));
 
 builder.Services.AddRepositories();

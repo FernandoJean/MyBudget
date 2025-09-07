@@ -6,7 +6,7 @@ using MyBudget.Domain.Interfaces.Services;
 
 namespace MyBudget.Application.UseCases.Subcategories
 {
-    public sealed class DeleteSubcategoryUseCase(ISubcategoryRepository subcategoryRepository, ICacheService cacheService): IDeleteSubcategoryUseCase
+    public sealed class DeleteSubcategoryUseCase(ISubcategoryRepository subcategoryRepository, ICacheService cacheService) : IDeleteSubcategoryUseCase
     {
         private readonly ISubcategoryRepository _subCategoryRepository = subcategoryRepository;
         private readonly ICacheService _cacheService = cacheService;
