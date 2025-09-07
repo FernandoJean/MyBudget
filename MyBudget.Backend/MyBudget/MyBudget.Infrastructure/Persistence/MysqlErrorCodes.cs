@@ -1,4 +1,4 @@
-﻿namespace MyBudget.Repositories.Mysql
+﻿namespace MyBudget.Infrastructure.Persistence
 {
     public static class MysqlErrorCodes
     {

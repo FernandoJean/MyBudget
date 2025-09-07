@@ -1,20 +1,13 @@
-﻿namespace MyBudget.Repositories.Mysql.Repositories
+﻿using Dapper;
+using MyBudget.Domain.Dtos.Subcategory;
+using MyBudget.Domain.Entities;
+using MyBudget.Domain.Interfaces.Repositories;
+using System.Data;
+
+namespace MyBudget.Infrastructure.Persistence.Repositories
 {
-    using Dapper;
-    using MyBudget.Domain.Dtos.Subcategory;
-    using MyBudget.Domain.Entities;
-    using MyBudget.Domain.Interfaces.Repositories;
-    using System.Collections.Generic;
-    using System.Data;
-    using System.Diagnostics.CodeAnalysis;
-
-    [ExcludeFromCodeCoverage]
-    public class SubCategoryRepository : MysqlBase, ISubcategoryRepository
+    public sealed class SubCategoryRepository(DatabaseConnection databaseConnection) : MysqlBase(databaseConnection), ISubcategoryRepository
     {
-        public SubCategoryRepository(MysqlConfiguration mysqlConfiguration) : base(mysqlConfiguration.ConnectionString)
-        {
-        }
-
         public async Task InsertSubCategory(SubCategory subCategory, CancellationToken ctx)
         {
             const string query = @"INSERT INTO sub_categories (id, name, category_id) VALUES (@Id, @Name, @CategoryId)";

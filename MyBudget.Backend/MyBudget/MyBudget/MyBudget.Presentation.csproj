@@ -20,7 +20,7 @@
   <ItemGroup>
     <ProjectReference Include="..\MyBudget.Application\MyBudget.Application.csproj" />
     <ProjectReference Include="..\MyBudget.Domain\MyBudget.Domain.csproj" />
-    <ProjectReference Include="..\MyBudget.Repositories.Mysql\MyBudget.Repositories.Mysql.csproj" />
+    <ProjectReference Include="..\MyBudget.Infrastructure\MyBudget.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

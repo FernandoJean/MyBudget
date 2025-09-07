@@ -27,7 +27,7 @@
         [SwaggerOperation(Summary = "Cria uma nova subcategoria de despesa", Tags = ["Subcategorias"])]
         [ProducesResponseType(typeof(string), (int)HttpStatusCode.Created)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
-        public async Task<IActionResult> Post([FromBody, Required] CreateSubCategoryRequestDto createSubcategoryDto, CancellationToken ctx)
+        public async Task<IActionResult> Create([FromBody, Required] CreateSubCategoryRequestDto createSubcategoryDto, CancellationToken ctx)
         {
             if (!ModelState.IsValid)
             {
@@ -63,7 +63,7 @@
         [SwaggerOperation(Summary = "Atualiza informações da subcategoria", Tags = ["Subcategorias"])]
         [ProducesResponseType(204)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
-        public async Task<IActionResult> Put([FromRoute, Required] Guid id, [FromBody] UpdateSubcategoryDto updateSubcategoryDto, CancellationToken ctx)
+        public async Task<IActionResult> Update([FromRoute, Required] Guid id, [FromBody] UpdateSubcategoryDto updateSubcategoryDto, CancellationToken ctx)
         {
             await _updateUseCase.UpdateSubcategory(id, updateSubcategoryDto, ctx);
 

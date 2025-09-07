@@ -28,7 +28,7 @@
         [SwaggerOperation(Summary = "Cria uma nova categoria de despesa", Tags = ["Categorias"])]
         [ProducesResponseType(typeof(string), (int)HttpStatusCode.Created)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
-        public async Task<IActionResult> Post([FromBody, Required] CreateCategoryRequestDto createCategoryDto, CancellationToken ctx)
+        public async Task<IActionResult> Create([FromBody, Required] CreateCategoryRequestDto createCategoryDto, CancellationToken ctx)
         {
             if (!ModelState.IsValid)
             {
@@ -79,7 +79,7 @@
         [SwaggerOperation(Summary = "Atualiza informações da categoria", Tags = ["Categorias"])]
         [ProducesResponseType(204)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
-        public async Task<IActionResult> Put([FromRoute, Required] Guid id, [FromBody] UpdateCategoryDto updateCategoryDto, CancellationToken ctx)
+        public async Task<IActionResult> Update([FromRoute, Required] Guid id, [FromBody] UpdateCategoryDto updateCategoryDto, CancellationToken ctx)
         {
             await _updateCategoryUseCase.UpdateCategory(id, updateCategoryDto, ctx);
 

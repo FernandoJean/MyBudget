@@ -1,8 +1,8 @@
-﻿namespace MyBudget.Domain.Interfaces.Repositories
-{
-    using MyBudget.Domain.Dtos.Subcategory;
-    using MyBudget.Domain.Entities;
+﻿using MyBudget.Domain.Dtos.Subcategory;
+using MyBudget.Domain.Entities;
 
+namespace MyBudget.Domain.Interfaces.Repositories
+{
     public interface ISubcategoryRepository
     {
         Task InsertSubCategory(SubCategory subCategory, CancellationToken ctx);

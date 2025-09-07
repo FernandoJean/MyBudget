@@ -8,7 +8,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\MyBudget.Domain\MyBudget.Domain.csproj" />
-    <ProjectReference Include="..\MyBudget.Repositories.Mysql\MyBudget.Repositories.Mysql.csproj" />
   </ItemGroup>
 
   <ItemGroup>

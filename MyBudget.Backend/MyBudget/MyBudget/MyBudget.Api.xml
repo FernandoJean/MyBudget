@@ -14,7 +14,7 @@
             Controller para o gerênciamento de categorias de custos
             </summary>
         </member>
-        <member name="M:MyBudget.Presentation.Api.Controllers.CategoryController.Post(MyBudget.Domain.Dtos.Category.CreateCategoryRequestDto,System.Threading.CancellationToken)">
+        <member name="M:MyBudget.Presentation.Api.Controllers.CategoryController.Create(MyBudget.Domain.Dtos.Category.CreateCategoryRequestDto,System.Threading.CancellationToken)">
             <summary> Inserir Categoria </summary>
             <param name="createCategoryDto"> DTO de criação de categoria </param>
             <param name="ctx"> Token de cancelamento </param>
@@ -28,7 +28,7 @@
             <param name="id"> Id da categoria </param>
             <param name="ctx"> Token de cancelamento </param>
         </member>
-        <member name="M:MyBudget.Presentation.Api.Controllers.CategoryController.Put(System.Guid,MyBudget.Domain.Dtos.Category.UpdateCategoryDto,System.Threading.CancellationToken)">
+        <member name="M:MyBudget.Presentation.Api.Controllers.CategoryController.Update(System.Guid,MyBudget.Domain.Dtos.Category.UpdateCategoryDto,System.Threading.CancellationToken)">
             <summary> Atualizar categoria </summary>
             <param name="id"> Id da categoria </param>
             <param name="updateCategoryDto"> Categoria </param>
@@ -116,7 +116,7 @@
             Controller para o gerênciamento de subcategorias de custos
             </summary>
         </member>
-        <member name="M:MyBudget.Presentation.Api.Controllers.SubCategoryController.Post(MyBudget.Domain.Dtos.Subcategory.CreateSubCategoryRequestDto,System.Threading.CancellationToken)">
+        <member name="M:MyBudget.Presentation.Api.Controllers.SubCategoryController.Create(MyBudget.Domain.Dtos.Subcategory.CreateSubCategoryRequestDto,System.Threading.CancellationToken)">
             <summary> Inserir Subcategoria </summary>
             <param name="createSubcategoryDto"> DTO de criação de sub categoria </param>
             <param name="ctx"> Token de cancelamento </param>
@@ -125,7 +125,7 @@
             <summary> Obter todas as Subcategorias </summary>
             <param name="ctx"> Token de cancelamento </param>
         </member>
-        <member name="M:MyBudget.Presentation.Api.Controllers.SubCategoryController.Put(System.Guid,MyBudget.Domain.Dtos.Subcategory.UpdateSubcategoryDto,System.Threading.CancellationToken)">
+        <member name="M:MyBudget.Presentation.Api.Controllers.SubCategoryController.Update(System.Guid,MyBudget.Domain.Dtos.Subcategory.UpdateSubcategoryDto,System.Threading.CancellationToken)">
             <summary> Atualizar subcategoria </summary>
             <param name="id"> Id da subcategoria </param>
             <param name="updateSubcategoryDto"> Subategoria </param>
@@ -165,6 +165,46 @@
         <member name="P:MyBudget.Presentation.Api.Responses.ApiErrorResponse.StatusCode">
             <summary>
             HTTP status code associated with the error.
+            </summary>
+        </member>
+        <member name="T:MyBudget.Presentation.Extensions.ControllerExtensions">
+            <summary>
+            Extensões para configurar controllers personalizados na aplicação.
+            </summary>
+        </member>
+        <member name="M:MyBudget.Presentation.Extensions.ControllerExtensions.AddCustomControllers(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Adiciona controllers personalizados ao IServiceCollection, configurando filtros e opções JSON.
+            </summary>
+        </member>
+        <member name="T:MyBudget.Presentation.Extensions.SecurityExtensions">
+            <summary>
+            Extensões para configurar segurança da aplicação, incluindo políticas de cookies e HSTS.
+            </summary>
+        </member>
+        <member name="M:MyBudget.Presentation.Extensions.SecurityExtensions.AddCustomSecurity(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Adiciona serviços de segurança personalizados, configurando políticas de cookies e HSTS.
+            </summary>
+        </member>
+        <member name="M:MyBudget.Presentation.Extensions.SecurityExtensions.UseCustomSecurity(Microsoft.AspNetCore.Builder.IApplicationBuilder)">
+            <summary>
+            Adiciona o middleware de segurança personalizado na pipeline da aplicação, ativando HSTS e política de cookies.
+            </summary>
+        </member>
+        <member name="T:MyBudget.Presentation.Extensions.SwaggerExtensions">
+            <summary>
+            Extensões para configurar Swagger na aplicação, incluindo documentação e UI.
+            </summary>
+        </member>
+        <member name="M:MyBudget.Presentation.Extensions.SwaggerExtensions.AddCustomSwagger(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Adiciona serviços de Swagger personalizados à coleção de serviços, configurando documentação e UI.
+            </summary>
+        </member>
+        <member name="M:MyBudget.Presentation.Extensions.SwaggerExtensions.UseCustomSwagger(Microsoft.AspNetCore.Builder.WebApplication)">
+            <summary>
+            Adiciona o middleware de Swagger à pipeline da aplicação, habilitando a UI no ambiente de desenvolvimento.
             </summary>
         </member>
     </members>

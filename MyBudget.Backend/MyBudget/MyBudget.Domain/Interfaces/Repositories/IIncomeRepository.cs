@@ -1,8 +1,8 @@
-﻿namespace MyBudget.Domain.Interfaces.Repositories
-{
-    using MyBudget.Domain.Dtos.Income;
-    using MyBudget.Domain.Entities;
+﻿using MyBudget.Domain.Dtos.Income;
+using MyBudget.Domain.Entities;
 
+namespace MyBudget.Domain.Interfaces.Repositories
+{
     public interface IIncomeRepository
     {
         Task InsertIncome(Income income, CancellationToken ctx);

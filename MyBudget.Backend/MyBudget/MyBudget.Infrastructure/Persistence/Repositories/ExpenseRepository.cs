@@ -1,22 +1,14 @@
-﻿namespace MyBudget.Repositories.Mysql.Repositories
+﻿using Dapper;
+using MyBudget.Domain.Dtos.Expense;
+using MyBudget.Domain.Entities;
+using MyBudget.Domain.Enums;
+using MyBudget.Domain.Interfaces.Repositories;
+using System.Data;
+
+namespace MyBudget.Infrastructure.Persistence.Repositories
 {
-    using Dapper;
-    using MyBudget.Domain.Dtos.Expense;
-    using MyBudget.Domain.Entities;
-    using MyBudget.Domain.Enums;
-    using MyBudget.Domain.Interfaces.Repositories;
-    using System.Data;
-    using System.Diagnostics.CodeAnalysis;
-    using System.Threading;
-    using System.Threading.Tasks;
-
-    [ExcludeFromCodeCoverage]
-    public class ExpenseRepository : MysqlBase, IExpenseRepository
+    public sealed class ExpenseRepository(DatabaseConnection databaseConnection) : MysqlBase(databaseConnection), IExpenseRepository
     {
-        public ExpenseRepository(MysqlConfiguration mysqlConfiguration) : base(mysqlConfiguration.ConnectionString)
-        {
-        }
-
         public async Task InsertExpense(Expense expense, CancellationToken ctx)
         {
             const string query = @"INSERT INTO expenses (id, date, amount, description, payment_status, sub_category_id, observation) VALUES (@Id, @Date, @Amount, @Description, @PaymentStatus, @SubCategoryId, @Observation)";

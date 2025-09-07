@@ -1,19 +1,13 @@
-﻿namespace MyBudget.Repositories.Mysql.Repositories
+﻿using Dapper;
+using MyBudget.Domain.Dtos.Category;
+using MyBudget.Domain.Entities;
+using MyBudget.Domain.Interfaces.Repositories;
+using System.Data;
+
+namespace MyBudget.Infrastructure.Persistence.Repositories
 {
-    using Dapper;
-    using MyBudget.Domain.Dtos.Category;
-    using MyBudget.Domain.Entities;
-    using MyBudget.Domain.Interfaces.Repositories;
-    using System.Data;
-    using System.Diagnostics.CodeAnalysis;
-
-    [ExcludeFromCodeCoverage]
-    public class CategoryRepository : MysqlBase, ICategoryRepository
+    public sealed class CategoryRepository(DatabaseConnection databaseConnection) : MysqlBase(databaseConnection), ICategoryRepository
     {
-        public CategoryRepository(MysqlConfiguration mysqlConfiguration) : base(mysqlConfiguration.ConnectionString)
-        {
-        }
-
         public async Task InsertCategory(Category category, CancellationToken ctx)
         {
             const string query = @"INSERT INTO categories (id, name) VALUES (@Id, @Name)";

@@ -1,8 +1,8 @@
-﻿namespace MyBudget.Domain.Interfaces.Repositories
-{
-    using MyBudget.Domain.Dtos.Category;
-    using MyBudget.Domain.Entities;
+﻿using MyBudget.Domain.Dtos.Category;
+using MyBudget.Domain.Entities;
 
+namespace MyBudget.Domain.Interfaces.Repositories
+{
     public interface ICategoryRepository
     {
         Task InsertCategory(Category category, CancellationToken ctx);

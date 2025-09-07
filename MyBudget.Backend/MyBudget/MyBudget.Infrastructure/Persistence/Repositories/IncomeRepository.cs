@@ -1,19 +1,13 @@
-﻿namespace MyBudget.Repositories.Mysql.Repositories
+﻿using Dapper;
+using MyBudget.Domain.Dtos.Income;
+using MyBudget.Domain.Entities;
+using MyBudget.Domain.Interfaces.Repositories;
+using System.Data;
+
+namespace MyBudget.Infrastructure.Persistence.Repositories
 {
-    using Dapper;
-    using MyBudget.Domain.Dtos.Income;
-    using MyBudget.Domain.Entities;
-    using MyBudget.Domain.Interfaces.Repositories;
-    using System.Data;
-    using System.Diagnostics.CodeAnalysis;
-
-    [ExcludeFromCodeCoverage]
-    public class IncomeRepository : MysqlBase, IIncomeRepository
+    public class IncomeRepository(DatabaseConnection databaseConnection) : MysqlBase(databaseConnection), IIncomeRepository
     {
-        public IncomeRepository(MysqlConfiguration mysqlConfiguration) : base(mysqlConfiguration.ConnectionString)
-        {
-        }
-
         public async Task InsertIncome(Income income, CancellationToken ctx)
         {
             const string query = @"INSERT INTO incomes (id, date, description, amount) VALUES (@Id, @Date, @Description, @Amount)";

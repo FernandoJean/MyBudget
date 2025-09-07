@@ -5,11 +5,11 @@ VisualStudioVersion = 17.12.35514.174
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyBudget.Presentation", "MyBudget\MyBudget.Presentation.csproj", "{9B5E8325-CC1B-489C-82FE-C56329B3E2D6}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyBudget.Repositories.Mysql", "MyBudget.Repositories.Mysql\MyBudget.Repositories.Mysql.csproj", "{E21C1A42-7A44-485E-AA9D-D3A47D18A88C}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyBudget.Application", "MyBudget.Application\MyBudget.Application.csproj", "{68E586D5-42E0-47AB-8526-46F178725605}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyBudget.Domain", "MyBudget.Domain\MyBudget.Domain.csproj", "{43611CC0-84B6-7BF8-BE70-66EB4929F946}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyBudget.Infrastructure", "MyBudget.Infrastructure\MyBudget.Infrastructure.csproj", "{012ACA57-53D9-43F5-ABEE-C67335ADE106}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,10 +21,6 @@ Global
 		{9B5E8325-CC1B-489C-82FE-C56329B3E2D6}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9B5E8325-CC1B-489C-82FE-C56329B3E2D6}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9B5E8325-CC1B-489C-82FE-C56329B3E2D6}.Release|Any CPU.Build.0 = Release|Any CPU
-		{E21C1A42-7A44-485E-AA9D-D3A47D18A88C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{E21C1A42-7A44-485E-AA9D-D3A47D18A88C}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{E21C1A42-7A44-485E-AA9D-D3A47D18A88C}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{E21C1A42-7A44-485E-AA9D-D3A47D18A88C}.Release|Any CPU.Build.0 = Release|Any CPU
 		{68E586D5-42E0-47AB-8526-46F178725605}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{68E586D5-42E0-47AB-8526-46F178725605}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{68E586D5-42E0-47AB-8526-46F178725605}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -33,6 +29,10 @@ Global
 		{43611CC0-84B6-7BF8-BE70-66EB4929F946}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{43611CC0-84B6-7BF8-BE70-66EB4929F946}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{43611CC0-84B6-7BF8-BE70-66EB4929F946}.Release|Any CPU.Build.0 = Release|Any CPU
+		{012ACA57-53D9-43F5-ABEE-C67335ADE106}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{012ACA57-53D9-43F5-ABEE-C67335ADE106}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{012ACA57-53D9-43F5-ABEE-C67335ADE106}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{012ACA57-53D9-43F5-ABEE-C67335ADE106}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
