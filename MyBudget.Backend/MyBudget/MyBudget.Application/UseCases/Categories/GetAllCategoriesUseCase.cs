@@ -11,11 +11,13 @@ namespace MyBudget.Application.UseCases.Categories
         public async Task<IEnumerable<CategoryResponseDto>> GetAllCategories(CancellationToken ctx)
         {
             var categories = await categoryRepository.GetAllCategories(ctx);
+
             var categoriesDto = categories.Select(category => new CategoryResponseDto
             {
                 Id = category.Id,
                 Name = category.Name
             });
+
             return categoriesDto;
         }
     }

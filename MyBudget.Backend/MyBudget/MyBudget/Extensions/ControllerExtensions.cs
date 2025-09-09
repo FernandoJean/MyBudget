@@ -5,12 +5,12 @@ using System.Text.Json.Serialization;
 namespace MyBudget.Presentation.Extensions
 {
     /// <summary>
-    /// Extensões para configurar controllers personalizados na aplicação.
+    /// Extensions to configure custom controllers in the application
     /// </summary>
     public static class ControllerExtensions
     {
         /// <summary>
-        /// Adiciona controllers personalizados ao IServiceCollection, configurando filtros e opções JSON.
+        /// Adds custom controllers to the IServiceCollection, configuring filters and JSON options
         /// </summary>
         public static IServiceCollection AddCustomControllers(this IServiceCollection services)
         {

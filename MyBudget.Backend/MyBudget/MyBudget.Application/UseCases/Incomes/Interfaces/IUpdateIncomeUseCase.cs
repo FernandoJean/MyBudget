@@ -4,6 +4,6 @@ namespace MyBudget.Application.UseCases.Incomes.Interfaces
 {
     public interface IUpdateIncomeUseCase
     {
-        Task UpdateIncome(Guid id, UpdateIncomeDto updateIncomeDto, CancellationToken ctx);
+        Task UpdateIncome(Guid id, UpdateIncomeRequestDto updateIncomeDto, CancellationToken ctx);
     }
 }

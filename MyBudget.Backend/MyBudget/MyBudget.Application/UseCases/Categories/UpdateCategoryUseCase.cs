@@ -12,7 +12,7 @@ namespace MyBudget.Application.UseCases.Categories
         private readonly ICategoryRepository _categoryRepository = categoryRepository;
         private readonly ICacheService _cacheService = cacheService;
 
-        public async Task UpdateCategory(Guid id, UpdateCategoryDto updateCategoryDto, CancellationToken ctx)
+        public async Task UpdateCategory(Guid id, UpdateCategoryRequestDto updateCategoryDto, CancellationToken ctx)
         {
             var rowsAffected = await _categoryRepository.Put(id, updateCategoryDto, ctx);
 

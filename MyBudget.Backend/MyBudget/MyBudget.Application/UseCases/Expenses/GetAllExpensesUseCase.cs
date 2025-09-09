@@ -1,5 +1,6 @@
 ﻿using MyBudget.Application.UseCases.Expenses.Interfaces;
 using MyBudget.Domain.Dtos;
+using MyBudget.Domain.Dtos.Expense;
 using MyBudget.Domain.Helpers;
 using MyBudget.Domain.Interfaces.Repositories;
 
@@ -23,7 +24,7 @@ namespace MyBudget.Application.UseCases.Expenses
                 Description = expense.Description,
                 PaymentStatus = expense.PaymentStatus,
                 SubCategoryId = expense.SubCategoryId,
-                SubCategoryName = expense.SubCategoryName,
+                SubCategoryName = expense.SubCategoryName ?? string.Empty,
                 Observation = expense.Observation
             });
 

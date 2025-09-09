@@ -1,7 +1,7 @@
-﻿namespace MyBudget.Domain.Dtos.Category
-{
-    using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
+namespace MyBudget.Domain.Dtos.Category
+{
     public sealed class CreateCategoryRequestDto
     {
         [Required]

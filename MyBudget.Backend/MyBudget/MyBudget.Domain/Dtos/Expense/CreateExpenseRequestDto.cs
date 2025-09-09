@@ -1,8 +1,8 @@
-﻿namespace MyBudget.Domain.Dtos.Expense
-{
-    using MyBudget.Domain.Enums;
-    using System.ComponentModel.DataAnnotations;
+﻿using MyBudget.Domain.Enums;
+using System.ComponentModel.DataAnnotations;
 
+namespace MyBudget.Domain.Dtos.Expense
+{
     public sealed class CreateExpenseRequestDto
     {
         [Required]

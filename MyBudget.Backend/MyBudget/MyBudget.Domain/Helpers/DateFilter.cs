@@ -1,8 +1,8 @@
-﻿namespace MyBudget.Domain.Helpers
-{
-    using MyBudget.Domain.Dtos;
-    using MyBudget.Domain.Enums;
+﻿using MyBudget.Domain.Dtos;
+using MyBudget.Domain.Enums;
 
+namespace MyBudget.Domain.Helpers
+{
     public static class DateFilterHelper
     {
         public static (DateTime? StartDate, DateTime? EndDate) BuildDateRange(FilterDateDto filterDateDto)

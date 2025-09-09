@@ -1,15 +1,16 @@
-﻿namespace MyBudget.Presentation.Api.Controllers
-{
-    using Microsoft.AspNetCore.Mvc;
-    using MyBudget.Application.UseCases.Subcategories.Interfaces;
-    using MyBudget.Domain.Dtos.Subcategory;
-    using MyBudget.Domain.Entities;
-    using Swashbuckle.AspNetCore.Annotations;
-    using System.ComponentModel.DataAnnotations;
-    using System.Net;
+﻿using Microsoft.AspNetCore.Mvc;
+using MyBudget.Application.UseCases.Subcategories.Interfaces;
+using MyBudget.Domain.Dtos.Subcategory;
+using MyBudget.Domain.Entities;
+using MyBudget.Presentation.Api.Responses;
+using Swashbuckle.AspNetCore.Annotations;
+using System.ComponentModel.DataAnnotations;
+using System.Net;
 
+namespace MyBudget.Presentation.Api.Controllers
+{
     /// <summary>
-    /// Controller para o gerênciamento de subcategorias de custos
+    /// Controller for managing expense subcategories
     /// </summary>
     [ApiController]
     [Route("v1/subcategories")]
@@ -20,12 +21,12 @@
         private readonly IUpdateSubcategoryUseCase _updateUseCase = updateSubcategoryUseCase;
         private readonly IDeleteSubcategoryUseCase _deleteUseCase = deleteSubcategoryUseCase;
 
-        /// <summary> Inserir Subcategoria </summary>
-        /// <param name="createSubcategoryDto"> DTO de criação de sub categoria </param>
-        /// <param name="ctx"> Token de cancelamento </param>
+        /// <summary> Create a new subcategory </summary>
+        /// <param name="createSubcategoryDto"> DTO for creating a new subcategory </param>
+        /// <param name="ctx"> Cancellation token </param>
         [HttpPost]
-        [SwaggerOperation(Summary = "Cria uma nova subcategoria de despesa", Tags = ["Subcategorias"])]
-        [ProducesResponseType(typeof(string), (int)HttpStatusCode.Created)]
+        [SwaggerOperation(Summary = "Creates a new expense subcategory", Tags = ["Subcategories"])]
+        [ProducesResponseType(typeof(SubcategoryResponseDto), (int)HttpStatusCode.Created)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
         public async Task<IActionResult> Create([FromBody, Required] CreateSubCategoryRequestDto createSubcategoryDto, CancellationToken ctx)
         {
@@ -41,11 +42,11 @@
             return Created(uri, result);
         }
 
-        /// <summary> Obter todas as Subcategorias </summary>
-        /// <param name="ctx"> Token de cancelamento </param>
+        /// <summary> Get all subcategories </summary>
+        /// <param name="ctx"> Cancellation token </param>
         [HttpGet]
-        [SwaggerOperation(Summary = "Lista todas as subcategorias de despesa", Tags = ["Subcategorias"])]
-        [ProducesResponseType(typeof(IEnumerable<SubCategory>), (int)HttpStatusCode.OK)]
+        [SwaggerOperation(Summary = "Retrieves all expense subcategories", Tags = ["Subcategories"])]
+        [ProducesResponseType(typeof(IEnumerable<SubcategoryResponseDto>), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
         public async Task<IActionResult> GetAll(CancellationToken ctx)
         {
@@ -54,29 +55,36 @@
             return Ok(result);
         }
 
-        /// <summary> Atualizar subcategoria </summary>
-        /// <param name="id"> Id da subcategoria </param>
-        /// <param name="updateSubcategoryDto"> Subategoria </param>
-        /// <param name="ctx"> Token de cancelamento </param>
+        /// <summary> Update a subcategory </summary>
+        /// <param name="id"> Subcategory Id </param>
+        /// <param name="updateSubcategoryDto"> Subcategory data </param>
+        /// <param name="ctx"> Cancellation token </param>
         [HttpPut]
         [Route("{id}")]
-        [SwaggerOperation(Summary = "Atualiza informações da subcategoria", Tags = ["Subcategorias"])]
-        [ProducesResponseType(204)]
+        [SwaggerOperation(Summary = "Updates subcategory information", Tags = ["Subcategories"])]
+        [ProducesResponseType((int)HttpStatusCode.NoContent)]
+        [ProducesResponseType(typeof(ApiErrorResponse), (int)HttpStatusCode.NotFound)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
         public async Task<IActionResult> Update([FromRoute, Required] Guid id, [FromBody] UpdateSubcategoryDto updateSubcategoryDto, CancellationToken ctx)
         {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
             await _updateUseCase.UpdateSubcategory(id, updateSubcategoryDto, ctx);
 
             return NoContent();
         }
 
-        /// <summary> Excluir subcategoria </summary>
-        /// <param name="id"> Id da subcategoria </param>
-        /// <param name="ctx"> Token de cancelamento </param>
+        /// <summary> Delete a subcategory </summary>
+        /// <param name="id"> Subcategory Id </param>
+        /// <param name="ctx"> Cancellation token </param>
         [HttpDelete]
         [Route("{id}")]
-        [SwaggerOperation(Summary = "Exclui subcategoria por Id", Tags = ["Subcategorias"])]
-        [ProducesResponseType(204)]
+        [SwaggerOperation(Summary = "Deletes a subcategory by Id", Tags = ["Subcategories"])]
+        [ProducesResponseType((int)HttpStatusCode.NoContent)]
+        [ProducesResponseType(typeof(ApiErrorResponse), (int)HttpStatusCode.NotFound)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
         public async Task<IActionResult> Delete([FromRoute, Required] Guid id, CancellationToken ctx)
         {

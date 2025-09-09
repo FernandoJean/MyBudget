@@ -4,6 +4,6 @@ namespace MyBudget.Application.UseCases.Expenses.Interfaces
 {
     public interface IUpdateExpenseUseCase
     {
-        Task UpdateExpense(Guid id, UpdateExpenseDto updateExpenseDto, CancellationToken ctx);
+        Task UpdateExpense(Guid id, UpdateExpenseRequestDto updateExpenseDto, CancellationToken ctx);
     }
 }

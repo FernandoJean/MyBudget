@@ -54,7 +54,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
         }
 
 
-        public async Task<int> Put(Guid id, UpdateIncomeDto updateIncomeDto, CancellationToken ctx)
+        public async Task<int> Put(Guid id, UpdateIncomeRequestDto updateIncomeDto, CancellationToken ctx)
         {
             const string query = "UPDATE incomes SET description = @Description, date = @Date, amount = @Amount WHERE id = @Id";
 

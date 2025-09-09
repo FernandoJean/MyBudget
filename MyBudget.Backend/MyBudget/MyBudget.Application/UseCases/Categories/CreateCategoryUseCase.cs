@@ -14,7 +14,7 @@ namespace MyBudget.Application.UseCases.Categories
         private readonly ICategoryRepository _categoryRepository = categoryRepository;
         private readonly ICacheService _cacheService = cacheService;
 
-        public async Task<Category> CreateCategory(CreateCategoryRequestDto createCategoryDto, CancellationToken ctx)
+        public async Task<CategoryResponseDto> CreateCategory(CreateCategoryRequestDto createCategoryDto, CancellationToken ctx)
         {
             var category = new Category(createCategoryDto.Name);
 
@@ -29,7 +29,11 @@ namespace MyBudget.Application.UseCases.Categories
 
             _cacheService.Remove(CacheKeys.Category);
 
-            return category;
+            return new CategoryResponseDto
+            {
+                Id = category.Id,
+                Name = category.Name
+            };
         }
     }
 }

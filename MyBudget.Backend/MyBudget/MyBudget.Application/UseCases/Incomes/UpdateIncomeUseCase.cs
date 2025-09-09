@@ -12,7 +12,7 @@ namespace MyBudget.Application.UseCases.Incomes
         private readonly IIncomeRepository _incomeRepository = incomeRepository;
         private readonly ICacheService _cacheService = cacheService;
 
-        public async Task UpdateIncome(Guid id, UpdateIncomeDto updateIncomeDto, CancellationToken ctx)
+        public async Task UpdateIncome(Guid id, UpdateIncomeRequestDto updateIncomeDto, CancellationToken ctx)
         {
             var rowsAffected = await _incomeRepository.Put(id, updateIncomeDto, ctx);
 

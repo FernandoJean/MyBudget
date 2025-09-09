@@ -17,7 +17,7 @@ namespace MyBudget.Application.UseCases.Subcategories
                 Id = subcategory.Id,
                 Name = subcategory.Name,
                 CategoryId = subcategory.CategoryId,
-                CategoryName = subcategory.CategoryName
+                CategoryName = subcategory.CategoryName ?? string.Empty
             });
 
             return subcategoryDto;

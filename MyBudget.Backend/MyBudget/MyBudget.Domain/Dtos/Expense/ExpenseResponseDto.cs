@@ -1,7 +1,7 @@
-﻿namespace MyBudget.Domain.Dtos
-{
-    using MyBudget.Domain.Enums;
+﻿using MyBudget.Domain.Enums;
 
+namespace MyBudget.Domain.Dtos.Expense
+{
     public sealed class ExpenseResponseDto
     {
         public Guid Id { get; set; }

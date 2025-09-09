@@ -1,4 +1,5 @@
 ﻿using MyBudget.Domain.Dtos;
+using MyBudget.Domain.Dtos.Expense;
 
 namespace MyBudget.Application.UseCases.Expenses.Interfaces
 {

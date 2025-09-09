@@ -12,7 +12,7 @@ namespace MyBudget.Application.UseCases.Incomes
         private readonly IIncomeRepository _incomeRepository = incomeRepository;
         private readonly ICacheService _cacheService = cacheService;
 
-        public async Task<Income> CreateIncome(CreateIncomeRequestDto createIncomeDto, CancellationToken ctx)
+        public async Task<IncomeResponseDto> CreateIncome(CreateIncomeRequestDto createIncomeDto, CancellationToken ctx)
         {
             var income = new Income(createIncomeDto.Date, createIncomeDto.Description, createIncomeDto.Amount);
 
@@ -20,7 +20,13 @@ namespace MyBudget.Application.UseCases.Incomes
 
             _cacheService.Remove(CacheKeys.Income);
 
-            return income;
+            return new IncomeResponseDto
+            {
+                Id = income.Id,
+                Date = income.Date,
+                Description = income.Description,
+                Amount = income.Amount
+            };
         }
     }
 }

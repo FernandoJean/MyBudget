@@ -3,6 +3,7 @@ using MyBudget.Application.UseCases.Expenses.Interfaces;
 using MyBudget.Domain.Dtos;
 using MyBudget.Domain.Dtos.Expense;
 using MyBudget.Domain.Enums;
+using MyBudget.Presentation.Api.Responses;
 using Swashbuckle.AspNetCore.Annotations;
 using System.ComponentModel.DataAnnotations;
 using System.Net;
@@ -10,7 +11,7 @@ using System.Net;
 namespace MyBudget.Presentation.Api.Controllers
 {
     /// <summary>
-    /// Controller para o gerênciamento custos
+    /// Controller for managing expenses
     /// </summary>
     [ApiController]
     [Route("v1/expenses")]
@@ -22,12 +23,12 @@ namespace MyBudget.Presentation.Api.Controllers
         private readonly IUpdateExpenseStatusUseCase _updateExpenseStatus = updateExpenseStatus;
         private readonly IUpdateExpenseUseCase _updateExpenseUseCase = updateExpenseUseCase;
 
-        /// <summary> Inserir despesa </summary>
-        /// <param name="createExpenseDto"> DTO de criação de despesa </param>
-        /// <param name="ctx"> Token de cancelamento </param>
+        /// <summary> Create a new expense </summary>
+        /// <param name="createExpenseDto"> DTO with expense creation data </param>
+        /// <param name="ctx"> Cancellation token </param>
         [HttpPost]
-        [SwaggerOperation(Summary = "Cria uma nova despesa", Tags = ["Despesas"])]
-        [ProducesResponseType(typeof(string), (int)HttpStatusCode.Created)]
+        [SwaggerOperation(Summary = "Creates a new expense", Tags = ["Expenses"])]
+        [ProducesResponseType(typeof(CreateExpenseResponseDto), (int)HttpStatusCode.Created)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
         public async Task<IActionResult> Create([FromBody, Required] CreateExpenseRequestDto createExpenseDto, CancellationToken ctx)
         {
@@ -43,13 +44,13 @@ namespace MyBudget.Presentation.Api.Controllers
             return Created(uri, result);
         }
 
-        /// <summary> Consulta todas as despesas </summary>
-        /// <param name="periodType"> Filtro de período </param>
-        /// <param name="startDate"> Data de início </param>
-        /// <param name="endDate"> Data de fim </param>
-        /// <param name="ctx"> Token de cancelamento </param>
+        /// <summary> Get all expenses with filters </summary>
+        /// <param name="periodType"> Period filter </param>
+        /// <param name="startDate"> Start date </param>
+        /// <param name="endDate"> End date </param>
+        /// <param name="ctx"> Cancellation token </param>
         [HttpGet]
-        [SwaggerOperation(Summary = "Consulta todas as despesas com filtro", Tags = ["Despesas"])]
+        [SwaggerOperation(Summary = "Retrieves all expenses with filters", Tags = ["Expenses"])]
         [ProducesResponseType(typeof(IEnumerable<ExpenseResponseDto>), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
         public async Task<IActionResult> GetAll(CancellationToken ctx, [FromQuery] FilterPeriodType periodType = FilterPeriodType.Last30Days, [FromQuery] DateTime? startDate = null, [FromQuery] DateTime? endDate = null)
@@ -66,13 +67,14 @@ namespace MyBudget.Presentation.Api.Controllers
             return Ok(result);
         }
 
-        /// <summary> Excluir despesa </summary>
-        /// <param name="id"> Id da despesa </param>
-        /// <param name="ctx"> Token de cancelamento </param>
+        /// <summary> Delete expense by Id </summary>
+        /// <param name="id"> Expense Id </param>
+        /// <param name="ctx"> Cancellation token </param>
         [HttpDelete]
         [Route("{id}")]
-        [SwaggerOperation(Summary = "Exclui despesa por Id", Tags = ["Despesas"])]
-        [ProducesResponseType(204)]
+        [SwaggerOperation(Summary = "Deletes an expense by Id", Tags = ["Expenses"])]
+        [ProducesResponseType((int)HttpStatusCode.NoContent)]
+        [ProducesResponseType(typeof(ApiErrorResponse), (int)HttpStatusCode.NotFound)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
         public async Task<IActionResult> Delete([FromRoute, Required] Guid id, CancellationToken ctx)
         {
@@ -81,33 +83,40 @@ namespace MyBudget.Presentation.Api.Controllers
             return NoContent();
         }
 
-        /// <summary> Atualizar status de pagamento da despesa </summary>
-        /// <param name="id"> Id da despesa </param>
-        /// <param name="updateStatusDto"> Status da despesa </param>
-        /// <param name="ctx"> Token de cancelamento </param>
+        /// <summary> Update expense payment status </summary>
+        /// <param name="id"> Expense Id </param>
+        /// <param name="updateStatusDto"> Expense status data </param>
+        /// <param name="ctx"> Cancellation token </param>
         [HttpPatch]
         [Route("{id}/status")]
-        [SwaggerOperation(Summary = "Atualiza status de pagamento da despesa", Tags = ["Despesas"])]
-        [ProducesResponseType(204)]
+        [SwaggerOperation(Summary = "Updates the payment status of an expense", Tags = ["Expenses"])]
+        [ProducesResponseType((int)HttpStatusCode.NoContent)]
+        [ProducesResponseType(typeof(ApiErrorResponse), (int)HttpStatusCode.NotFound)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
-        public async Task<IActionResult> UpdateStatus([FromRoute, Required] Guid id, [FromBody] UpdateStatusDto updateStatusDto, CancellationToken ctx)
+        public async Task<IActionResult> UpdateStatus([FromRoute, Required] Guid id, [FromBody] UpdateStatusRequestDto updateStatusDto, CancellationToken ctx)
         {
             await _updateExpenseStatus.UpdateExpenseStatus(id, updateStatusDto, ctx);
 
             return NoContent();
         }
 
-        /// <summary> Atualizar despesa </summary>
-        /// <param name="id"> Id da despesa </param>
-        /// <param name="updateExpenseDto"> Despesa </param>
-        /// <param name="ctx"> Token de cancelamento </param>
+        /// <summary> Update expense information </summary>
+        /// <param name="id"> Expense Id </param>
+        /// <param name="updateExpenseDto"> Update expense data </param>
+        /// <param name="ctx"> Cancellation token </param>
         [HttpPut]
         [Route("{id}")]
-        [SwaggerOperation(Summary = "Atualiza status de pagamento da despesa", Tags = ["Despesas"])]
-        [ProducesResponseType(204)]
+        [SwaggerOperation(Summary = "Updates expense information", Tags = ["Expenses"])]
+        [ProducesResponseType((int)HttpStatusCode.NoContent)]
+        [ProducesResponseType(typeof(ApiErrorResponse), (int)HttpStatusCode.NotFound)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
-        public async Task<IActionResult> Update([FromRoute, Required] Guid id, [FromBody] UpdateExpenseDto updateExpenseDto, CancellationToken ctx)
+        public async Task<IActionResult> Update([FromRoute, Required] Guid id, [FromBody] UpdateExpenseRequestDto updateExpenseDto, CancellationToken ctx)
         {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
             await _updateExpenseUseCase.UpdateExpense(id, updateExpenseDto, ctx);
 
             return NoContent();

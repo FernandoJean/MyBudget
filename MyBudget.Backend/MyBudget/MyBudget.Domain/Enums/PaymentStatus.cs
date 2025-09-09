@@ -1,8 +1,8 @@
-﻿namespace MyBudget.Domain.Enums
-{
-    using System.Runtime.Serialization;
-    using System.Text.Json.Serialization;
+﻿using System.Runtime.Serialization;
+using System.Text.Json.Serialization;
 
+namespace MyBudget.Domain.Enums
+{
     [JsonConverter(typeof(JsonStringEnumConverter))]
     public enum PaymentStatus
     {

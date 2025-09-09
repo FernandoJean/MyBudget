@@ -3,12 +3,12 @@
 namespace MyBudget.Presentation.Extensions
 {
     /// <summary>
-    /// Extensões para configurar Swagger na aplicação, incluindo documentação e UI.
+    /// Extensions to configure Swagger in the application, including documentation and UI
     /// </summary>
     public static class SwaggerExtensions
     {
         /// <summary>
-        /// Adiciona serviços de Swagger personalizados à coleção de serviços, configurando documentação e UI.
+        /// Adds custom Swagger services to the service collection, configuring documentation and UI
         /// </summary>
         public static IServiceCollection AddCustomSwagger(this IServiceCollection services)
         {
@@ -21,7 +21,7 @@ namespace MyBudget.Presentation.Extensions
                     swagger.SwaggerDoc("v1", new OpenApiInfo
                     {
                         Title = "MyBudget",
-                        Description = "Sistema de gerênciamento de custos",
+                        Description = "Cost management system",
                         Version = "v1",
                     });
 
@@ -43,7 +43,7 @@ namespace MyBudget.Presentation.Extensions
         }
 
         /// <summary>
-        /// Adiciona o middleware de Swagger à pipeline da aplicação, habilitando a UI no ambiente de desenvolvimento.
+        /// Adds the Swagger middleware to the application pipeline, enabling the UI in the development environment
         /// </summary>
         public static WebApplication UseCustomSwagger(this WebApplication app)
         {

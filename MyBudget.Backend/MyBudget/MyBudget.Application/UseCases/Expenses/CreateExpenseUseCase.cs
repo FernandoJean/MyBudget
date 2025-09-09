@@ -20,7 +20,10 @@ namespace MyBudget.Application.UseCases.Expenses
 
             _cacheService.Remove(CacheKeys.Expense);
 
-            return new CreateExpenseResponseDto(expense.Id);
+            return new CreateExpenseResponseDto
+            {
+                Id = expense.Id
+            };
         }
     }
 }

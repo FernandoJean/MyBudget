@@ -68,7 +68,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             return await ExecuteAsyncWithRowCount(query, parameter, ctx);
         }
 
-        public async Task<int> Put(Guid id, UpdateExpenseDto updateExpenseDto, CancellationToken ctx)
+        public async Task<int> Put(Guid id, UpdateExpenseRequestDto updateExpenseDto, CancellationToken ctx)
         {
             const string query = "UPDATE expenses SET date = @Date, amount = @Amount, description = @Description, payment_status = @PaymentStatus, sub_category_id = @SubCategoryId, observation = @Observation WHERE id = @Id";
 

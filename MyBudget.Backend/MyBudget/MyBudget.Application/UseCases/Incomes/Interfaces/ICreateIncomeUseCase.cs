@@ -5,6 +5,6 @@ namespace MyBudget.Application.UseCases.Incomes.Interfaces
 {
     public interface ICreateIncomeUseCase
     {
-        Task<Income> CreateIncome(CreateIncomeRequestDto createIncomeDto, CancellationToken ctx);
+        Task<IncomeResponseDto> CreateIncome(CreateIncomeRequestDto createIncomeDto, CancellationToken ctx);
     }
 }

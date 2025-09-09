@@ -1,11 +1,16 @@
-﻿namespace MyBudget.Domain.Dtos.Expense
-{
-    using MyBudget.Domain.Enums;
+﻿using MyBudget.Domain.Enums;
+using System.ComponentModel.DataAnnotations;
 
-    public sealed class UpdateExpenseDto
+namespace MyBudget.Domain.Dtos.Expense
+{
+    public sealed class UpdateExpenseRequestDto
     {
         public DateOnly Date { get; set; }
+
+        [Range(0.01, double.MaxValue, ErrorMessage = "O valor da despesa deve ser maior do que zero.")]
         public decimal Amount { get; set; }
+
+        [MaxLength(255)]
         public string Description { get; set; } = string.Empty;
         public string SubCategoryId { get; set; } = string.Empty;
         public PaymentStatus PaymentStatus { get; set; }

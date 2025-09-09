@@ -14,7 +14,7 @@ namespace MyBudget.Application.UseCases.Subcategories
         private readonly ISubcategoryRepository _subCategoryRepository = subCategoryRepository;
         private readonly ICacheService _cacheService = cacheService;
 
-        public async Task<SubCategory> CreateSubcategory(CreateSubCategoryRequestDto createSubCategoryDto, CancellationToken ctx)
+        public async Task<SubcategoryResponseDto> CreateSubcategory(CreateSubCategoryRequestDto createSubCategoryDto, CancellationToken ctx)
         {
             var subCategory = new SubCategory(createSubCategoryDto.Name, createSubCategoryDto.CategoryId);
 
@@ -29,7 +29,12 @@ namespace MyBudget.Application.UseCases.Subcategories
 
             _cacheService.Remove(CacheKeys.SubCategoryKey);
 
-            return subCategory;
+            return new SubcategoryResponseDto
+            {
+                Id = subCategory.Id,
+                Name = subCategory.Name,
+                CategoryId = subCategory.CategoryId,
+            };
         }
     }
 }

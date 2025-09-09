@@ -3,12 +3,12 @@
 namespace MyBudget.Presentation.Extensions
 {
     /// <summary>
-    /// Extensões para configurar segurança da aplicação, incluindo políticas de cookies e HSTS.
+    /// Extensions to configure application security, including cookie policies and HSTS
     /// </summary>
     public static class SecurityExtensions
     {
         /// <summary>
-        /// Adiciona serviços de segurança personalizados, configurando políticas de cookies e HSTS.
+        ///  Adds custom security services, configuring cookie policies and HSTS
         /// </summary>
         public static IServiceCollection AddCustomSecurity(this IServiceCollection services)
         {
@@ -39,7 +39,7 @@ namespace MyBudget.Presentation.Extensions
         }
 
         /// <summary>
-        /// Adiciona o middleware de segurança personalizado na pipeline da aplicação, ativando HSTS e política de cookies.
+        /// Adds the custom security middleware to the application pipeline, enabling HSTS and cookie policies
         /// </summary>
         public static IApplicationBuilder UseCustomSecurity(this IApplicationBuilder app)
         {

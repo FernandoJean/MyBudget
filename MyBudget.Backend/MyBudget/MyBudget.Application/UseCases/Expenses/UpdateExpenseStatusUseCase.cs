@@ -12,7 +12,7 @@ namespace MyBudget.Application.UseCases.Expenses
         private readonly IExpenseRepository _expenseRepository = expenseRepository;
         private readonly ICacheService _cacheService = cacheService;
 
-        public async Task UpdateExpenseStatus(Guid id, UpdateStatusDto updateStatusDto, CancellationToken ctx)
+        public async Task UpdateExpenseStatus(Guid id, UpdateStatusRequestDto updateStatusDto, CancellationToken ctx)
         {
             var rowsAffected = await _expenseRepository.Patch(id, updateStatusDto.PaymentStatus, ctx);
 
