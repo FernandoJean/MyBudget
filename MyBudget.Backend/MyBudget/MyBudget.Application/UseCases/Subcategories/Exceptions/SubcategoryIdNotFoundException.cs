@@ -7,8 +7,8 @@ namespace MyBudget.Application.UseCases.Subcategories.Exceptions
     /// <summary>
     /// A subcategoria {0} não foi encontrada na base de dados.
     /// </summary>
-    /// <param name="category"</param>
-    public sealed class SubcategoryIdNotFoundException(Guid id) : ValidationException(string.Format(Resources.Exceptions.SubCategoryResources.SubcategoryIdNotFoundException, id))
+    /// <param name="id"> Subcategory Id </param>
+    public sealed class SubcategoryIdNotFoundException(Guid id) : ValidationException(string.Format(Resources.Exceptions.SubcategoryResources.SubcategoryIdNotFoundException, id))
     {
         [JsonPropertyName("id")]
         public Guid Id { get; } = id;

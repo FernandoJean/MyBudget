@@ -6,11 +6,11 @@ namespace MyBudget.Application.UseCases.Subcategories
 {
     public sealed class GetAllSubcategoriesUseCase(ISubcategoryRepository subcategoryRepository) : IGetAllSubcategoriesUseCase
     {
-        private readonly ISubcategoryRepository _subCategoryRepository = subcategoryRepository;
+        private readonly ISubcategoryRepository _subcategoryRepository = subcategoryRepository;
 
         public async Task<IEnumerable<SubcategoryResponseDto>> GetAllSubcategories(CancellationToken ctx)
         {
-            var subcategories = await _subCategoryRepository.GetAll(ctx);
+            var subcategories = await _subcategoryRepository.GetAll(ctx);
 
             var subcategoryDto = subcategories.Select(subcategory => new SubcategoryResponseDto
             {

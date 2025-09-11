@@ -1,25 +1,17 @@
-﻿namespace MyBudget.Application.UseCases.Categories.Exceptions
-{
-    using System.ComponentModel.DataAnnotations;
-    using System.Text.Json;
-    using System.Text.Json.Serialization;
+﻿using System.ComponentModel.DataAnnotations;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
+namespace MyBudget.Application.UseCases.Categories.Exceptions
+{
     /// <summary>
     /// A categoria {0} já existe na base de dados.
     /// </summary>
-    public sealed class CategoryAlreadyExistsException : ValidationException
+    /// <param name="name"> Category name </param>
+    public sealed class CategoryAlreadyExistsException(string name) : ValidationException(string.Format(Resources.Exceptions.CategoryResources.CategoryAlreadyExistsException, name))
     {
-        /// <summary>
-        /// A categoria {0} já existe na base de dados.
-        /// </summary>
-        /// <param name="name"> Extensão </param>
-        public CategoryAlreadyExistsException(string name) : base(string.Format(Resources.Exceptions.CategoryResources.CategoryAlreadyExistsException, name))
-        {
-            Name = name;
-        }
-
         [JsonPropertyName("name")]
-        public string Name { get; }
+        public string Name { get; } = name;
 
         public static string SerializeToJson(CategoryAlreadyExistsException exception)
         {

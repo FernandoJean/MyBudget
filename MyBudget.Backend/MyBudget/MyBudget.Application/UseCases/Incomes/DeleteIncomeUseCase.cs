@@ -1,5 +1,6 @@
 ﻿using MyBudget.Application.UseCases.Incomes.Exceptions;
 using MyBudget.Application.UseCases.Incomes.Interfaces;
+using MyBudget.Domain.Extensions;
 using MyBudget.Domain.Helpers;
 using MyBudget.Domain.Interfaces.Repositories;
 using MyBudget.Domain.Interfaces.Services;
@@ -20,11 +21,7 @@ namespace MyBudget.Application.UseCases.Incomes
                 throw new IncomeIdNotFoundException(id);
             }
 
-            var cacheKey = GetCacheKeyForIncome(id);
-            _cacheService.Remove(cacheKey);
-            _cacheService.Remove(CacheKeys.Income);
+            _cacheService.InvalidateEntity(CacheKeys.Income, CacheKeys.IncomeKey, id);
         }
-
-        private static string GetCacheKeyForIncome(Guid id) => string.Format(CacheKeys.IncomeKey, id);
     }
 }

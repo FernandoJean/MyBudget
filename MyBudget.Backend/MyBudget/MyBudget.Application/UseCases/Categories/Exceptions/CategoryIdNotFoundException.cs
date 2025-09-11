@@ -1,26 +1,17 @@
-﻿namespace MyBudget.Application.UseCases.Categories.Exceptions
-{
-    using System;
-    using System.ComponentModel.DataAnnotations;
-    using System.Text.Json;
-    using System.Text.Json.Serialization;
+﻿using System.ComponentModel.DataAnnotations;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
+namespace MyBudget.Application.UseCases.Categories.Exceptions
+{
     /// <summary>
     /// A categoria {0} não foi encontrada na base de dados.
     /// </summary>
-    public sealed class CategoryIdNotFoundException : ValidationException
+    /// <param name="id"> Category Id </param>
+    public sealed class CategoryIdNotFoundException(Guid id) : ValidationException(string.Format(Resources.Exceptions.CategoryResources.CategoryIdNotFoundException, id))
     {
-        /// <summary>
-        /// A categoria com o ID {0} não foi encontrada na base de dados.
-        /// </summary>
-        /// <param name="category"</param>
-        public CategoryIdNotFoundException(Guid id) : base(string.Format(Resources.Exceptions.CategoryResources.CategoryIdNotFoundException, id))
-        {
-            Id = id;
-        }
-
         [JsonPropertyName("id")]
-        public Guid Id { get; }
+        public Guid Id { get; } = id;
 
         public static string SerializeToJson(CategoryIdNotFoundException exception)
         {

@@ -7,10 +7,7 @@ namespace MyBudget.Application.UseCases.Expenses.Exceptions
     /// <summary>
     /// A despesa {0} não foi encontrada na base de dados.
     /// </summary>
-    /// <remarks>
-    /// A despesa com o ID {0} não foi encontrada na base de dados.
-    /// </remarks>
-    /// <param name="extension"</param>
+    /// <param name="id"> Expense Id </param>
     public sealed class ExpenseIdNotFoundException(Guid id) : ValidationException(string.Format(Resources.Exceptions.ExpenseResources.ExpenseIdNotFoundException, id))
     {
         [JsonPropertyName("id")]

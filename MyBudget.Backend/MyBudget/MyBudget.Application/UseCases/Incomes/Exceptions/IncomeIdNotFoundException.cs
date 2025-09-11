@@ -1,17 +1,13 @@
-﻿namespace MyBudget.Application.UseCases.Incomes.Exceptions
-{
-    using System;
-    using System.ComponentModel.DataAnnotations;
-    using System.Text.Json;
-    using System.Text.Json.Serialization;
+﻿using System.ComponentModel.DataAnnotations;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
+namespace MyBudget.Application.UseCases.Incomes.Exceptions
+{
     /// <summary>
     /// A receita {0} não foi encontrada na base de dados.
     /// </summary>
-    /// <remarks>
-    /// A receita com o ID {0} não foi encontrada na base de dados.
-    /// </remarks>
-    /// <param name="income"</param>
+    /// <param name="id"> Income Id </param>
     public sealed class IncomeIdNotFoundException(Guid id) : ValidationException(string.Format(Resources.Exceptions.IncomeResources.IncomeIdNotFoundException, id))
     {
         [JsonPropertyName("id")]

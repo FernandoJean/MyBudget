@@ -1,6 +1,7 @@
 ﻿using MyBudget.Application.UseCases.Expenses.Exceptions;
 using MyBudget.Application.UseCases.Expenses.Interfaces;
 using MyBudget.Domain.Dtos.Expense;
+using MyBudget.Domain.Extensions;
 using MyBudget.Domain.Helpers;
 using MyBudget.Domain.Interfaces.Repositories;
 using MyBudget.Domain.Interfaces.Services;
@@ -21,11 +22,7 @@ namespace MyBudget.Application.UseCases.Expenses
                 throw new ExpenseIdNotFoundException(id);
             }
 
-            var cacheKey = GetCacheKeyForExpense(id);
-            _cacheService.Remove(cacheKey);
-            _cacheService.Remove(CacheKeys.Expense);
+            _cacheService.InvalidateEntity(CacheKeys.Expense, CacheKeys.ExpenseKey, id);
         }
-
-        private static string GetCacheKeyForExpense(Guid id) => string.Format(CacheKeys.ExpenseKey, id);
     }
 }

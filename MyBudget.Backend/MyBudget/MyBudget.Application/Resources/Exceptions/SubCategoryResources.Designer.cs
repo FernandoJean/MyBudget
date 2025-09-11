@@ -22,14 +22,14 @@ namespace MyBudget.Application.Resources.Exceptions {
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    internal class SubCategoryResources {
+    internal class SubcategoryResources {
         
         private static global::System.Resources.ResourceManager resourceMan;
         
         private static global::System.Globalization.CultureInfo resourceCulture;
         
         [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
-        internal SubCategoryResources() {
+        internal SubcategoryResources() {
         }
         
         /// <summary>
@@ -39,7 +39,7 @@ namespace MyBudget.Application.Resources.Exceptions {
         internal static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
-                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("MyBudget.Application.Resources.Exceptions.SubCategoryResources", typeof(SubCategoryResources).Assembly);
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("MyBudget.Application.Resources.Exceptions.SubCategoryResources", typeof(SubcategoryResources).Assembly);
                     resourceMan = temp;
                 }
                 return resourceMan;
@@ -63,7 +63,7 @@ namespace MyBudget.Application.Resources.Exceptions {
         /// <summary>
         ///   Looks up a localized string similar to A subcategoria {0} já existe na base de dados..
         /// </summary>
-        internal static string SubCategoryAlreadyExistsException {
+        internal static string SubcategoryAlreadyExistsException {
             get {
                 return ResourceManager.GetString("SubCategoryAlreadyExistsException", resourceCulture);
             }

@@ -19,7 +19,7 @@ namespace MyBudget.Presentation.Api.Filters
         private static readonly Dictionary<Type, HttpStatusCode> ExceptionStatusCodes = new()
         {
             { typeof(CategoryAlreadyExistsException), HttpStatusCode.Conflict },
-            { typeof(SubCategoryAlreadyExistsException), HttpStatusCode.Conflict },
+            { typeof(SubcategoryAlreadyExistsException), HttpStatusCode.Conflict },
             { typeof(CannotDeleteEntityWithRelationsException), HttpStatusCode.Conflict },
             { typeof(ForeignKeyConstraintException), HttpStatusCode.NotFound },
             { typeof(ExpenseIdNotFoundException), HttpStatusCode.NotFound },

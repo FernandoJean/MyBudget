@@ -1,5 +1,4 @@
 ﻿using MyBudget.Domain.Dtos.Category;
-using MyBudget.Domain.Entities;
 
 namespace MyBudget.Application.UseCases.Categories.Interfaces
 {

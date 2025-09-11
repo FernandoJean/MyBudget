@@ -1,6 +1,7 @@
 ﻿using MyBudget.Application.UseCases.Categories.Exceptions;
 using MyBudget.Application.UseCases.Categories.Interfaces;
 using MyBudget.Domain.Dtos.Category;
+using MyBudget.Domain.Extensions;
 using MyBudget.Domain.Helpers;
 using MyBudget.Domain.Interfaces.Repositories;
 using MyBudget.Domain.Interfaces.Services;
@@ -21,11 +22,7 @@ namespace MyBudget.Application.UseCases.Categories
                 throw new CategoryIdNotFoundException(id);
             }
 
-            var cacheKey = GetCacheKeyForCategory(id);
-            _cacheService.Remove(cacheKey);
-            _cacheService.Remove(CacheKeys.Category);
+            _cacheService.InvalidateEntity(CacheKeys.Category, CacheKeys.CategoryKey, id);
         }
-
-        private static string GetCacheKeyForCategory(Guid id) => string.Format(CacheKeys.CategoryKey, id);
     }
 }

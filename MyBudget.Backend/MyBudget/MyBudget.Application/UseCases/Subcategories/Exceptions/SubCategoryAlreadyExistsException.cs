@@ -7,20 +7,20 @@ namespace MyBudget.Application.UseCases.Subcategories.Exceptions
     /// <summary>
     /// A subcategoria {0} já existe na base de dados.
     /// </summary>
-    /// <param name="name"> Extensão </param>
-    public sealed class SubCategoryAlreadyExistsException(string name) : ValidationException(string.Format(Resources.Exceptions.SubCategoryResources.SubCategoryAlreadyExistsException, name))
+    /// <param name="name"> Subcategory Name </param>
+    public sealed class SubcategoryAlreadyExistsException(string name) : ValidationException(string.Format(Resources.Exceptions.SubcategoryResources.SubcategoryAlreadyExistsException, name))
     {
         [JsonPropertyName("name")]
         public string Name { get; } = name;
 
-        public static string SerializeToJson(SubCategoryAlreadyExistsException exception)
+        public static string SerializeToJson(SubcategoryAlreadyExistsException exception)
         {
             return JsonSerializer.Serialize(exception);
         }
 
-        public static SubCategoryAlreadyExistsException DeserializeFromJson(string json)
+        public static SubcategoryAlreadyExistsException DeserializeFromJson(string json)
         {
-            return JsonSerializer.Deserialize<SubCategoryAlreadyExistsException>(json) ?? throw new InvalidOperationException("Falha na desserialização da exceção.");
+            return JsonSerializer.Deserialize<SubcategoryAlreadyExistsException>(json) ?? throw new InvalidOperationException("Falha na desserialização da exceção.");
         }
     }
 }

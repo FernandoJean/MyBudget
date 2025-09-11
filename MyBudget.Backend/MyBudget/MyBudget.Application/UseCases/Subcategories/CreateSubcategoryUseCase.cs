@@ -9,9 +9,9 @@ using MyBudget.Domain.Interfaces.Services;
 
 namespace MyBudget.Application.UseCases.Subcategories
 {
-    public sealed class CreateSubcategoryUseCase(ISubcategoryRepository subCategoryRepository, ICacheService cacheService) : ICreateSubcategoryUseCase
+    public sealed class CreateSubcategoryUseCase(ISubcategoryRepository subcategoryRepository, ICacheService cacheService) : ICreateSubcategoryUseCase
     {
-        private readonly ISubcategoryRepository _subCategoryRepository = subCategoryRepository;
+        private readonly ISubcategoryRepository _subcategoryRepository = subcategoryRepository;
         private readonly ICacheService _cacheService = cacheService;
 
         public async Task<SubcategoryResponseDto> CreateSubcategory(CreateSubCategoryRequestDto createSubCategoryDto, CancellationToken ctx)
@@ -20,14 +20,14 @@ namespace MyBudget.Application.UseCases.Subcategories
 
             try
             {
-                await _subCategoryRepository.InsertSubCategory(subCategory, ctx);
+                await _subcategoryRepository.InsertSubCategory(subCategory, ctx);
             }
             catch (DuplicateEntryException)
             {
-                throw new SubCategoryAlreadyExistsException(subCategory.Name);
+                throw new SubcategoryAlreadyExistsException(subCategory.Name);
             }
 
-            _cacheService.Remove(CacheKeys.SubCategoryKey);
+            _cacheService.Remove(CacheKeys.SubcategoryKey);
 
             return new SubcategoryResponseDto
             {
