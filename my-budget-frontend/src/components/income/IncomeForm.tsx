@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { IncomeFormProps } from "../../types";
+import { Button, FormField, Input } from "..";
 
 function formatDateInput(date?: string | Date) {
   if (!date) return "";
@@ -11,13 +12,12 @@ function formatDateInput(date?: string | Date) {
 export function IncomeForm({
   initialData,
   onSubmit,
-  submitLabel = "Salvar Receita",
 }: Readonly<IncomeFormProps>) {
-  const [date, setDate] = useState(formatDateInput(initialData?.date));
-  const [amount, setAmount] = useState(initialData?.amount ?? 0);
   const [description, setDescription] = useState(
     initialData?.description ?? ""
   );
+  const [amount, setAmount] = useState(initialData?.amount ?? 0);
+  const [date, setDate] = useState(formatDateInput(initialData?.date));
 
   function isValidForm() {
     return description && amount > 0 && date;
@@ -25,7 +25,6 @@ export function IncomeForm({
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-
     if (!isValidForm()) {
       alert("Preencha todos os campos corretamente.");
       return;
@@ -34,46 +33,41 @@ export function IncomeForm({
   }
 
   return (
-    <form className="space-y-4" onSubmit={handleSubmit}>
-      <label className="block text-gray-700 font-semibold mb-1">
-        <span className="mb-1 font-semibold text-gray-700">Descrição:</span>
-        <input
+    <form className="space-y-4 max-w-2xl mx-auto p-4" onSubmit={handleSubmit}>
+      <FormField label="Descrição" id="income-description">
+        <Input
+          id="income-description"
           type="text"
-          className="w-full border border-gray-300 rounded p-2"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           required
         />
-      </label>
+      </FormField>
 
-      <label className="block text-gray-700 font-semibold mb-1">
-        <span className="mb-1 font-semibold text-gray-700">Valor:</span>
-        <input
+      <FormField label="Valor" id="income-amount">
+        <Input
+          id="income-amount"
           type="number"
-          className="w-full border border-gray-300 rounded p-2"
+          step="any"
           value={amount}
           onChange={(e) => setAmount(parseFloat(e.target.value))}
           required
         />
-      </label>
+      </FormField>
 
-      <label className="block text-gray-700 font-semibold mb-1">
-        <span className="mb-1 font-semibold text-gray-700">Data:</span>
-        <input
+      <FormField label="Data" id="income-date">
+        <Input
+          id="income-date"
           type="date"
-          className="w-full border border-gray-300 rounded p-2"
           value={date}
           onChange={(e) => setDate(e.target.value)}
           required
         />
-      </label>
+      </FormField>
 
-      <button
-        type="submit"
-        className="bg-gray-800 text-white px-4 py-2 mt-4 rounded hover:bg-gray-700 transition"
-      >
-        {submitLabel}
-      </button>
+      <Button type="submit" variant="primary">
+        Salvar Receita
+      </Button>
     </form>
   );
 }

@@ -16,7 +16,7 @@ export interface ExpenseInput {
   amount: number;
   description: string;
   paymentStatus: PaymentStatus;
-  subCategoryId: string;
+  subcategoryId: string;
   observation?: string | null;
 }
 
@@ -45,7 +45,6 @@ export interface ExpenseFormProps {
   initialData?: Readonly<ExpenseInput>;
   onSubmit: (expense: ExpenseInput) => void;
   subcategories: ReadonlyArray<{ id: string; name: string }>;
-  submitLabel?: string;
 }
 
 export interface UseExpensesParams {

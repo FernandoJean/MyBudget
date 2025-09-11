@@ -10,7 +10,6 @@ export interface CategoryInput {
 export type CategoryFormProps = Readonly<{
   initialData?: Readonly<CategoryInput>;
   onSubmit: (category: CategoryInput) => void;
-  submitLabel?: string;
 }>;
 
 export type CategoryTableProps = {

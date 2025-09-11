@@ -22,7 +22,6 @@ export type IncomeTableProps = {
 export type IncomeFormProps = Readonly<{
   initialData?: Readonly<IncomeInput>;
   onSubmit: (income: IncomeInput) => void;
-  submitLabel?: string;
 }>;
 
 export interface GetIncomesParams {
