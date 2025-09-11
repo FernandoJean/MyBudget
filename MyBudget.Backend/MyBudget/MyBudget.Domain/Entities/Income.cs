@@ -18,7 +18,8 @@
             Amount = amount;
         }
 
-        public Income() { }
+        public Income()
+        { }
 
         public Guid Id { get; set; }
         public DateTime Date { get; set; }

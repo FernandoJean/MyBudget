@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using MyBudget.Application.UseCases.Subcategories.Interfaces;
 using MyBudget.Domain.Dtos.Subcategory;
-using MyBudget.Domain.Entities;
 using MyBudget.Presentation.Api.Responses;
 using Swashbuckle.AspNetCore.Annotations;
 using System.ComponentModel.DataAnnotations;

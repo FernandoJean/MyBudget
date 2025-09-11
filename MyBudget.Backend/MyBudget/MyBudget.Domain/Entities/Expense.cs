@@ -27,7 +27,8 @@
             Observation = observation;
         }
 
-        public Expense() { }
+        public Expense()
+        { }
 
         public Guid Id { get; set; }
         public DateTime Date { get; set; }

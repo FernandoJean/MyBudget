@@ -12,6 +12,7 @@ namespace MyBudget.Domain.Dtos.Expense
 
         [MaxLength(255)]
         public string Description { get; set; } = string.Empty;
+
         public string SubCategoryId { get; set; } = string.Empty;
         public PaymentStatus PaymentStatus { get; set; }
         public string? Observation { get; set; }
