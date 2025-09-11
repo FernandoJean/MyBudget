@@ -14,7 +14,7 @@ namespace MyBudget.Application.UseCases.Expenses
         {
             var (startDate, endDate) = DateFilterHelper.BuildDateRange(filterDateDto);
 
-            var expenses = await _expenseRepository.GetAllExpenses(startDate, endDate, ctx);
+            var expenses = await _expenseRepository.GetAllAsync(startDate, endDate, ctx);
 
             var expensesDto = expenses.Select(expense => new ExpenseResponseDto
             {

@@ -15,7 +15,7 @@ namespace MyBudget.Application.UseCases.Categories
 
         public async Task UpdateCategory(Guid id, UpdateCategoryRequestDto updateCategoryDto, CancellationToken ctx)
         {
-            var rowsAffected = await _categoryRepository.Put(id, updateCategoryDto, ctx);
+            var rowsAffected = await _categoryRepository.UpdateAsync(id, updateCategoryDto, ctx);
 
             if (rowsAffected == 0)
             {

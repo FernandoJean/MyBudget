@@ -8,7 +8,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
 {
     public class IncomeRepository(DatabaseConnection databaseConnection) : MysqlBase(databaseConnection), IIncomeRepository
     {
-        public async Task InsertIncome(Income income, CancellationToken ctx)
+        public async Task AddAsync(Income income, CancellationToken ctx)
         {
             const string query = @"INSERT INTO incomes (id, date, description, amount) VALUES (@Id, @Date, @Description, @Amount)";
 
@@ -21,7 +21,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             await ExecuteAsync(query, parameter, ctx);
         }
 
-        public async Task<IEnumerable<Income>> GetAllIncomes(DateTime? startDate, DateTime? endDate, CancellationToken ctx)
+        public async Task<IEnumerable<Income>> GetAllAsync(DateTime? startDate, DateTime? endDate, CancellationToken ctx)
         {
             var query = "SELECT id AS Id, date AS Date, amount AS Amount, description as Description FROM incomes WHERE 1=1";
 
@@ -43,7 +43,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             return await ExecuteMultiReaderResultAsync<Income>(query, parameters, ctx);
         }
 
-        public async Task<int> Delete(Guid id, CancellationToken ctx)
+        public async Task<int> DeleteAsync(Guid id, CancellationToken ctx)
         {
             const string query = "DELETE FROM incomes WHERE id = @Id";
 
@@ -53,8 +53,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             return await ExecuteAsyncWithRowCount(query, parameter, ctx);
         }
 
-
-        public async Task<int> Put(Guid id, UpdateIncomeRequestDto updateIncomeDto, CancellationToken ctx)
+        public async Task<int> UpdateAsync(Guid id, UpdateIncomeRequestDto updateIncomeDto, CancellationToken ctx)
         {
             const string query = "UPDATE incomes SET description = @Description, date = @Date, amount = @Amount WHERE id = @Id";
 

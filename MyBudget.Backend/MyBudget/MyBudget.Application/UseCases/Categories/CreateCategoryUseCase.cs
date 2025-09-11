@@ -20,7 +20,7 @@ namespace MyBudget.Application.UseCases.Categories
 
             try
             {
-                await _categoryRepository.InsertCategory(category, ctx);
+                await _categoryRepository.AddAsync(category, ctx);
             }
             catch (DuplicateEntryException)
             {

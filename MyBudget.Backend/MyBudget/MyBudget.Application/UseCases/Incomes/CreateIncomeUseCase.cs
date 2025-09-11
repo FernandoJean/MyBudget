@@ -16,7 +16,7 @@ namespace MyBudget.Application.UseCases.Incomes
         {
             var income = new Income(createIncomeDto.Date, createIncomeDto.Description, createIncomeDto.Amount);
 
-            await _incomeRepository.InsertIncome(income, ctx);
+            await _incomeRepository.AddAsync(income, ctx);
 
             _cacheService.Remove(CacheKeys.Income);
 

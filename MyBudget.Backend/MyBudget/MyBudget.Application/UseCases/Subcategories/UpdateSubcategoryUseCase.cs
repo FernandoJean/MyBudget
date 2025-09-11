@@ -15,7 +15,7 @@ namespace MyBudget.Application.UseCases.Subcategories
 
         public async Task UpdateSubcategory(Guid id, UpdateSubcategoryDto updateSubcategoryDto, CancellationToken ctx)
         {
-            var rowsAffected = await _subcategoryRepository.Put(id, updateSubcategoryDto, ctx);
+            var rowsAffected = await _subcategoryRepository.UpdateAsync(id, updateSubcategoryDto, ctx);
 
             if (rowsAffected == 0)
             {

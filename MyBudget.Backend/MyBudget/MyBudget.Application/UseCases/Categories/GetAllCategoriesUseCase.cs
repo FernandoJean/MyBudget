@@ -22,7 +22,7 @@ namespace MyBudget.Application.UseCases.Categories
                 return cached;
             }
 
-            var categories = await _categoryRepository.GetAllCategories(ctx);
+            var categories = await _categoryRepository.GetAllAsync(ctx);
 
             var categoriesDto = categories.Select(category => new CategoryResponseDto
             {

@@ -9,7 +9,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
 {
     public sealed class ExpenseRepository(DatabaseConnection databaseConnection) : MysqlBase(databaseConnection), IExpenseRepository
     {
-        public async Task InsertExpense(Expense expense, CancellationToken ctx)
+        public async Task AddAsync(Expense expense, CancellationToken ctx)
         {
             const string query = @"INSERT INTO expenses (id, date, amount, description, payment_status, sub_category_id, observation) VALUES (@Id, @Date, @Amount, @Description, @PaymentStatus, @SubCategoryId, @Observation)";
 
@@ -25,7 +25,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             await ExecuteAsync(query, parameter, ctx);
         }
 
-        public async Task<IEnumerable<Expense>> GetAllExpenses(DateTime? startDate, DateTime? endDate, CancellationToken ctx)
+        public async Task<IEnumerable<Expense>> GetAllAsync(DateTime? startDate, DateTime? endDate, CancellationToken ctx)
         {
             var query = "SELECT e.id AS Id, date AS Date, e.amount AS Amount, e.description as Description, e.payment_status AS PaymentStatus, e.sub_category_id AS SubCategoryId, sb.name AS SubCategoryName, e.observation AS Observation FROM expenses e INNER JOIN sub_categories sb ON sb.id = e.sub_category_id WHERE 1=1";
 
@@ -47,7 +47,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             return await ExecuteMultiReaderResultAsync<Expense>(query, parameters, ctx);
         }
 
-        public async Task<int> Delete(Guid id, CancellationToken ctx)
+        public async Task<int> DeleteAsync(Guid id, CancellationToken ctx)
         {
             const string query = "DELETE FROM expenses WHERE id = @Id";
 
@@ -57,7 +57,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             return await ExecuteAsyncWithRowCount(query, parameter, ctx);
         }
 
-        public async Task<int> Patch(Guid id, PaymentStatus paymentStatus, CancellationToken ctx)
+        public async Task<int> UpdateExpenseStatusAsync(Guid id, PaymentStatus paymentStatus, CancellationToken ctx)
         {
             const string query = "UPDATE expenses SET payment_status = @PaymentStatus WHERE id = @Id";
 
@@ -68,7 +68,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             return await ExecuteAsyncWithRowCount(query, parameter, ctx);
         }
 
-        public async Task<int> Put(Guid id, UpdateExpenseRequestDto updateExpenseDto, CancellationToken ctx)
+        public async Task<int> UpdateAsync(Guid id, UpdateExpenseRequestDto updateExpenseDto, CancellationToken ctx)
         {
             const string query = "UPDATE expenses SET date = @Date, amount = @Amount, description = @Description, payment_status = @PaymentStatus, sub_category_id = @SubCategoryId, observation = @Observation WHERE id = @Id";
 

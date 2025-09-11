@@ -10,7 +10,7 @@ namespace MyBudget.Application.UseCases.Subcategories
 
         public async Task<IEnumerable<SubcategoryResponseDto>> GetAllSubcategories(CancellationToken ctx)
         {
-            var subcategories = await _subcategoryRepository.GetAll(ctx);
+            var subcategories = await _subcategoryRepository.GetAllAsync(ctx);
 
             var subcategoryDto = subcategories.Select(subcategory => new SubcategoryResponseDto
             {

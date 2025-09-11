@@ -6,9 +6,9 @@ using System.Data;
 
 namespace MyBudget.Infrastructure.Persistence.Repositories
 {
-    public sealed class SubCategoryRepository(DatabaseConnection databaseConnection) : MysqlBase(databaseConnection), ISubcategoryRepository
+    public sealed class SubcategoryRepository(DatabaseConnection databaseConnection) : MysqlBase(databaseConnection), ISubcategoryRepository
     {
-        public async Task InsertSubCategory(SubCategory subCategory, CancellationToken ctx)
+        public async Task AddAsync(SubCategory subCategory, CancellationToken ctx)
         {
             const string query = @"INSERT INTO sub_categories (id, name, category_id) VALUES (@Id, @Name, @CategoryId)";
 
@@ -20,14 +20,14 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             await ExecuteAsync(query, parameter, ctx);
         }
 
-        public async Task<IEnumerable<SubCategory>> GetAll(CancellationToken ctx)
+        public async Task<IEnumerable<SubCategory>> GetAllAsync(CancellationToken ctx)
         {
             const string query = @"SELECT sb.id AS Id, sb.name AS Name, sb.category_id AS CategoryId, c.name AS CategoryName FROM sub_categories sb INNER JOIN categories c ON c.id = sb.category_id";
 
             return await QueryAsync<SubCategory>(query, new DynamicParameters(), ctx);
         }
 
-        public async Task<int> Put(Guid id, UpdateSubcategoryDto updateSubcategoryDto, CancellationToken ctx)
+        public async Task<int> UpdateAsync(Guid id, UpdateSubcategoryDto updateSubcategoryDto, CancellationToken ctx)
         {
             const string query = "UPDATE sub_categories SET name = @Name, category_id = @CategoryId WHERE id = @Id";
 
@@ -39,7 +39,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             return await ExecuteAsyncWithRowCount(query, parameter, ctx);
         }
 
-        public async Task<int> Delete(Guid id, CancellationToken ctx)
+        public async Task<int> DeleteAsync(Guid id, CancellationToken ctx)
         {
             const string query = "DELETE FROM sub_categories WHERE id = @Id";
 

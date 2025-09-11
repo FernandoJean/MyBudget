@@ -14,7 +14,7 @@ namespace MyBudget.Application.UseCases.Incomes
 
         public async Task DeleteIncome(Guid id, CancellationToken ctx)
         {
-            var rowsAffected = await _incomeRepository.Delete(id, ctx);
+            var rowsAffected = await _incomeRepository.DeleteAsync(id, ctx);
 
             if (rowsAffected == 0)
             {

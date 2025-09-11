@@ -15,7 +15,7 @@ namespace MyBudget.Application.UseCases.Expenses
 
         public async Task UpdateExpenseStatus(Guid id, UpdateStatusRequestDto updateStatusDto, CancellationToken ctx)
         {
-            var rowsAffected = await _expenseRepository.Patch(id, updateStatusDto.PaymentStatus, ctx);
+            var rowsAffected = await _expenseRepository.UpdateExpenseStatusAsync(id, updateStatusDto.PaymentStatus, ctx);
 
             if (rowsAffected == 0)
             {

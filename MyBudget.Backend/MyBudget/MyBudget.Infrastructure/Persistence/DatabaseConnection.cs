@@ -6,10 +6,10 @@ namespace MyBudget.Infrastructure.Persistence
     {
         private readonly string _connectionString = connectionString;
 
-        public MySqlConnection GetConnection()
+        public async Task<MySqlConnection> GetConnection(CancellationToken ctx)
         {
             var connection = new MySqlConnection(_connectionString);
-            connection.Open();
+            await connection.OpenAsync(ctx);
 
             return connection;
         }

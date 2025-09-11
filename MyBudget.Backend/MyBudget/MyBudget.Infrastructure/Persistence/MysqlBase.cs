@@ -12,7 +12,7 @@ namespace MyBudget.Infrastructure.Persistence
         {
             try
             {
-                await using var connection = _databaseConnection.GetConnection();
+                await using var connection = await _databaseConnection.GetConnection(ctx);
 
                 await connection.ExecuteAsync(query, parameter);
             }
@@ -28,14 +28,14 @@ namespace MyBudget.Infrastructure.Persistence
 
         protected async Task<IEnumerable<T>> QueryAsync<T>(string query, DynamicParameters parameter, CancellationToken ctx)
         {
-            await using var connection = _databaseConnection.GetConnection();
+            await using var connection = await _databaseConnection.GetConnection(ctx);
 
             return await connection.QueryAsync<T>(query, parameter);
         }
 
         protected async Task<List<T>> ExecuteMultiReaderResultAsync<T>(string query, DynamicParameters parameter, CancellationToken ctx)
         {
-            await using var connection = _databaseConnection.GetConnection();
+            await using var connection = await _databaseConnection.GetConnection(ctx);
 
             var multi = await connection.QueryMultipleAsync(query, parameter);
 
@@ -46,7 +46,7 @@ namespace MyBudget.Infrastructure.Persistence
         {
             try
             {
-                await using var connection = _databaseConnection.GetConnection();
+                await using var connection = await _databaseConnection.GetConnection(ctx);
 
                 return await connection.ExecuteAsync(query, parameter);
             }

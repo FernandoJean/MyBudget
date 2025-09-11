@@ -5,9 +5,9 @@ namespace MyBudget.Domain.Interfaces.Repositories
 {
     public interface ISubcategoryRepository
     {
-        Task InsertSubCategory(SubCategory subCategory, CancellationToken ctx);
-        Task<IEnumerable<SubCategory>> GetAll(CancellationToken ctx);
-        Task<int> Put(Guid id, UpdateSubcategoryDto updateSubcategoryDto, CancellationToken ctx);
-        Task<int> Delete(Guid id, CancellationToken ctx);
+        Task AddAsync(SubCategory subCategory, CancellationToken ctx);
+        Task<IEnumerable<SubCategory>> GetAllAsync(CancellationToken ctx);
+        Task<int> UpdateAsync(Guid id, UpdateSubcategoryDto updateSubcategoryDto, CancellationToken ctx);
+        Task<int> DeleteAsync(Guid id, CancellationToken ctx);
     }
 }

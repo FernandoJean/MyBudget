@@ -14,7 +14,7 @@ namespace MyBudget.Application.UseCases.Expenses
 
         public async Task DeleteExpense(Guid id, CancellationToken ctx)
         {
-            var rowsAffected = await _expenseRepository.Delete(id, ctx);
+            var rowsAffected = await _expenseRepository.DeleteAsync(id, ctx);
 
             if (rowsAffected == 0)
             {

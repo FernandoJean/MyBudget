@@ -10,7 +10,7 @@ namespace MyBudget.Infrastructure.Extensions
         {
             services.AddScoped<IExpenseRepository, ExpenseRepository>();
             services.AddScoped<ICategoryRepository, CategoryRepository>();
-            services.AddScoped<ISubcategoryRepository, SubCategoryRepository>();
+            services.AddScoped<ISubcategoryRepository, SubcategoryRepository>();
             services.AddScoped<IIncomeRepository, IncomeRepository>();
 
             return services;

@@ -14,7 +14,7 @@ namespace MyBudget.Application.UseCases.Categories
 
         public async Task DeleteCategory(Guid id, CancellationToken ctx)
         {
-            var rowsAffected = await _categoryRepository.Delete(id, ctx);
+            var rowsAffected = await _categoryRepository.DeleteAsync(id, ctx);
 
             if (rowsAffected == 0)
             {

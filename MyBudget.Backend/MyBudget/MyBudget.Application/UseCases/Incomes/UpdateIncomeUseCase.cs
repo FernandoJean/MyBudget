@@ -15,7 +15,7 @@ namespace MyBudget.Application.UseCases.Incomes
 
         public async Task UpdateIncome(Guid id, UpdateIncomeRequestDto updateIncomeDto, CancellationToken ctx)
         {
-            var rowsAffected = await _incomeRepository.Put(id, updateIncomeDto, ctx);
+            var rowsAffected = await _incomeRepository.UpdateAsync(id, updateIncomeDto, ctx);
 
             if (rowsAffected == 0)
             {

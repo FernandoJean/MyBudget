@@ -16,7 +16,7 @@ namespace MyBudget.Application.UseCases.Expenses
         {
             var expense = new Expense(createExpenseDto.Date, createExpenseDto.Amount, createExpenseDto.Description, createExpenseDto.PaymentStatus, createExpenseDto.SubCategoryId, createExpenseDto.Observation);
 
-            await _expenseRepository.InsertExpense(expense, ctx);
+            await _expenseRepository.AddAsync(expense, ctx);
 
             _cacheService.Remove(CacheKeys.Expense);
 
