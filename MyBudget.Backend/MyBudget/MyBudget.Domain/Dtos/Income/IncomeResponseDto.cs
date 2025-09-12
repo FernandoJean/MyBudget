@@ -1,6 +1,6 @@
 ﻿namespace MyBudget.Domain.Dtos.Income
 {
-    public sealed class IncomeResponseDto
+    public sealed record IncomeResponseDto
     {
         public Guid Id { get; set; }
         public DateTime Date { get; set; }

@@ -2,7 +2,7 @@
 
 namespace MyBudget.Domain.Dtos.Income
 {
-    public sealed class CreateIncomeRequestDto
+    public sealed record CreateIncomeRequestDto
     {
         [Required]
         public DateTime Date { get; set; }

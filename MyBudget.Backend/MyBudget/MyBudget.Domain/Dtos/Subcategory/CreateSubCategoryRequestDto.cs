@@ -2,7 +2,7 @@
 
 namespace MyBudget.Domain.Dtos.Subcategory
 {
-    public sealed class CreateSubCategoryRequestDto
+    public sealed record CreateSubCategoryRequestDto
     {
         [Required]
         [MaxLength(100)]

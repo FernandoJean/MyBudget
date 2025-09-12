@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace MyBudget.Domain.Dtos.Expense
 {
-    public sealed class CreateExpenseRequestDto
+    public sealed record CreateExpenseRequestDto
     {
         [Required]
         public DateTime Date { get; set; }

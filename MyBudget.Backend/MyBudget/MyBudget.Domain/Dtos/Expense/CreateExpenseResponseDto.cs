@@ -1,6 +1,6 @@
 ﻿namespace MyBudget.Domain.Dtos.Expense
 {
-    public sealed class CreateExpenseResponseDto
+    public sealed record CreateExpenseResponseDto
     {
         public Guid Id { get; set; }
     }

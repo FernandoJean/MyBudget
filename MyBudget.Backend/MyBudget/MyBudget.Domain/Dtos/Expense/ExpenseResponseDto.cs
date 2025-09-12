@@ -2,7 +2,7 @@
 
 namespace MyBudget.Domain.Dtos.Expense
 {
-    public sealed class ExpenseResponseDto
+    public sealed record ExpenseResponseDto
     {
         public Guid Id { get; set; }
         public DateTime Date { get; set; }

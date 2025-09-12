@@ -2,7 +2,7 @@
 
 namespace MyBudget.Domain.Dtos
 {
-    public sealed class FilterDateDto
+    public sealed record FilterDateDto
     {
         public FilterPeriodType PeriodType { get; set; }
         public DateTime? StartDate { get; set; }

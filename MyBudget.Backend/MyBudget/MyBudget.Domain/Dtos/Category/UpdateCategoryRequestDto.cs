@@ -2,7 +2,7 @@
 
 namespace MyBudget.Domain.Dtos.Category
 {
-    public sealed class UpdateCategoryRequestDto
+    public sealed record UpdateCategoryRequestDto
     {
         [Required]
         [MaxLength(100)]

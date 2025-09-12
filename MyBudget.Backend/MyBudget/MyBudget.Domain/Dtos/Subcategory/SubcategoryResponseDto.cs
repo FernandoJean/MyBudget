@@ -1,6 +1,6 @@
 ﻿namespace MyBudget.Domain.Dtos.Subcategory
 {
-    public sealed class SubcategoryResponseDto
+    public sealed record SubcategoryResponseDto
     {
         public Guid Id { get; set; }
         public string Name { get; set; } = string.Empty;

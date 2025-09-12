@@ -2,7 +2,7 @@
 
 namespace MyBudget.Domain.Dtos.Subcategory
 {
-    public sealed class UpdateSubcategoryDto
+    public sealed record UpdateSubcategoryDto
     {
         [MaxLength(100)]
         public string Name { get; set; } = string.Empty;
