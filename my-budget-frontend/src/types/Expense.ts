@@ -6,8 +6,8 @@ export interface Expense {
   amount: number;
   description: string;
   paymentStatus: PaymentStatus;
-  subCategoryId: string;
-  subCategoryName: string;
+  subcategoryId: string;
+  subcategoryName: string;
   observation?: string | null;
 }
 

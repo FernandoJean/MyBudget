@@ -75,7 +75,7 @@ export function ExpensesTable({
     },
     {
       label: "Subcategoria",
-      accessor: "subCategoryName",
+      accessor: "subcategoryName",
       sortable: true,
     },
     {

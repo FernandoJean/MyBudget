@@ -83,7 +83,10 @@ export function CategoriesPage() {
 
           <div className="flex justify-between mb-6 items-center">
             <button
-              onClick={() => setIsModalOpen(true)}
+              onClick={() => {
+                setEditingCategory(null);
+                setIsModalOpen(true);
+              }}
               className="bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-700 transition"
             >
               Adicionar Categoria
@@ -125,7 +128,7 @@ export function CategoriesPage() {
                 </button>
 
                 <h3 className="text-2xl font-semibold mb-4 text-center">
-                  Adicionar Categoria
+                  {editingCategory ? "Editar Categoria" : "Adicionar Categoria"}
                 </h3>
 
                 <CategoryForm

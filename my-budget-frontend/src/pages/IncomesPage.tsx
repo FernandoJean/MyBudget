@@ -90,7 +90,10 @@ export function IncomesPage() {
 
           <div className="flex justify-between mb-6 items-center">
             <button
-              onClick={() => setIsModalOpen(true)}
+              onClick={() => {
+                setEditingIncome(null);
+                setIsModalOpen(true);
+              }}
               className="bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-700 transition"
             >
               Adicionar Receita
@@ -144,7 +147,7 @@ export function IncomesPage() {
                 </button>
 
                 <h3 className="text-2xl font-semibold mb-4 text-center">
-                  Adicionar Receita
+                  {editingIncome ? "Editar Receita" : "Adicionar Receita"}
                 </h3>
 
                 <IncomeForm

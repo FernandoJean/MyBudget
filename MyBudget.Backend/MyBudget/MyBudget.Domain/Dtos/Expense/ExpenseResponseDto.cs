@@ -9,8 +9,8 @@ namespace MyBudget.Domain.Dtos.Expense
         public double Amount { get; set; }
         public string Description { get; set; } = string.Empty;
         public PaymentStatus PaymentStatus { get; set; }
-        public Guid SubCategoryId { get; set; }
-        public string SubCategoryName { get; set; } = string.Empty;
+        public Guid SubcategoryId { get; set; }
+        public string SubcategoryName { get; set; } = string.Empty;
         public string? Observation { get; set; }
     }
 }

@@ -23,8 +23,8 @@ namespace MyBudget.Application.UseCases.Expenses
                 Amount = expense.Amount,
                 Description = expense.Description,
                 PaymentStatus = expense.PaymentStatus,
-                SubCategoryId = expense.SubCategoryId,
-                SubCategoryName = expense.SubCategoryName ?? string.Empty,
+                SubcategoryId = expense.SubcategoryId,
+                SubcategoryName = expense.SubcategoryName ?? string.Empty,
                 Observation = expense.Observation
             });
 

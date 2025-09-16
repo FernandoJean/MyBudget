@@ -28,7 +28,7 @@ export function useSortedExpenses(expenses: Expense[]) {
         bValue = new Date(bValue).getTime();
       } else if (
         sortByExpenses === "description" ||
-        sortByExpenses === "subCategoryName" ||
+        sortByExpenses === "subcategoryName" ||
         sortByExpenses === "paymentStatus"
       ) {
         aValue = String(aValue).toLowerCase();

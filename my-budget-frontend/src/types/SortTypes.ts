@@ -2,7 +2,7 @@ export type SortByExpenses =
   | "date"
   | "description"
   | "amount"
-  | "subCategoryName"
+  | "subcategoryName"
   | "paymentStatus";
 
 export type SortDirection = "asc" | "desc";
