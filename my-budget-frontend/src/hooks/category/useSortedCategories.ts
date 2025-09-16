@@ -6,11 +6,14 @@ export function useSortedCategories(categories: Category[]) {
     useState<SortByCategories | null>(null);
   const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
 
-  function handleSort(column: SortByCategories) {
-    if (sortByCategories === column) {
+  function handleSort(column: keyof Category) {
+    if (column !== "name") return;
+    const typedColumn = column;
+
+    if (sortByCategories === typedColumn) {
       setSortDirection((prev) => (prev === "asc" ? "desc" : "asc"));
     } else {
-      setSortByCategories(column);
+      setSortByCategories(typedColumn);
       setSortDirection("asc");
     }
   }

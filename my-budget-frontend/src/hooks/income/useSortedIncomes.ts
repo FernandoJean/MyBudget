@@ -2,13 +2,13 @@ import { useMemo, useState } from "react";
 import { Income, SortByIncomes, SortDirection } from "../../types";
 
 export function useSortedIncomes(incomes: Income[]) {
-  const [SortByIncomes, setSortByIncomes] = useState<SortByIncomes | null>(
+  const [sortByIncomes, setSortByIncomes] = useState<SortByIncomes | null>(
     null
   );
   const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
 
   function handleSort(column: SortByIncomes) {
-    if (SortByIncomes === column) {
+    if (sortByIncomes === column) {
       setSortDirection(sortDirection === "asc" ? "desc" : "asc");
     } else {
       setSortByIncomes(column);
@@ -17,19 +17,19 @@ export function useSortedIncomes(incomes: Income[]) {
   }
 
   const sortedIncomes = useMemo(() => {
-    if (!SortByIncomes) return incomes;
+    if (!sortByIncomes) return incomes;
 
     const sorted = [...incomes].sort((a, b) => {
-      let aValue: any = a[SortByIncomes];
-      let bValue: any = b[SortByIncomes];
+      let aValue: any = a[sortByIncomes];
+      let bValue: any = b[sortByIncomes];
 
-      if (SortByIncomes === "date") {
+      if (sortByIncomes === "date") {
         aValue = new Date(aValue).getTime();
         bValue = new Date(bValue).getTime();
-      } else if (SortByIncomes === "description") {
+      } else if (sortByIncomes === "description") {
         aValue = String(aValue).toLowerCase();
         bValue = String(bValue).toLowerCase();
-      } else if (SortByIncomes === "amount") {
+      } else if (sortByIncomes === "amount") {
         aValue = Number(aValue);
         bValue = Number(bValue);
       }
@@ -40,7 +40,7 @@ export function useSortedIncomes(incomes: Income[]) {
     });
 
     return sorted;
-  }, [incomes, SortByIncomes, sortDirection]);
+  }, [incomes, sortByIncomes, sortDirection]);
 
-  return { SortByIncomes, sortDirection, handleSort, sortedIncomes };
+  return { sortByIncomes, sortDirection, handleSort, sortedIncomes };
 }

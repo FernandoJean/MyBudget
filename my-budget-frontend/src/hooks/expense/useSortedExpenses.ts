@@ -2,14 +2,14 @@ import { useMemo, useState } from "react";
 import { Expense, SortByExpenses, SortDirection } from "../../types";
 
 export function useSortedExpenses(expenses: Expense[]) {
-  const [SortByExpenses, setSortByExpenses] = useState<SortByExpenses | null>(
+  const [sortByExpenses, setSortByExpenses] = useState<SortByExpenses | null>(
     null
   );
   const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
 
   function handleSort(column: SortByExpenses) {
-    if (SortByExpenses === column) {
-      setSortDirection(sortDirection === "asc" ? "desc" : "asc");
+    if (sortByExpenses === column) {
+      setSortDirection((prev) => (prev === "asc" ? "desc" : "asc"));
     } else {
       setSortByExpenses(column);
       setSortDirection("asc");
@@ -17,23 +17,23 @@ export function useSortedExpenses(expenses: Expense[]) {
   }
 
   const sortedExpenses = useMemo(() => {
-    if (!SortByExpenses) return expenses;
+    if (!sortByExpenses) return expenses;
 
     const sorted = [...expenses].sort((a, b) => {
-      let aValue: any = a[SortByExpenses];
-      let bValue: any = b[SortByExpenses];
+      let aValue: string | number = a[sortByExpenses] as any;
+      let bValue: string | number = b[sortByExpenses] as any;
 
-      if (SortByExpenses === "date") {
+      if (sortByExpenses === "date") {
         aValue = new Date(aValue).getTime();
         bValue = new Date(bValue).getTime();
       } else if (
-        SortByExpenses === "description" ||
-        SortByExpenses === "subCategoryName" ||
-        SortByExpenses === "paymentStatus"
+        sortByExpenses === "description" ||
+        sortByExpenses === "subCategoryName" ||
+        sortByExpenses === "paymentStatus"
       ) {
         aValue = String(aValue).toLowerCase();
         bValue = String(bValue).toLowerCase();
-      } else if (SortByExpenses === "amount") {
+      } else if (sortByExpenses === "amount") {
         aValue = Number(aValue);
         bValue = Number(bValue);
       }
@@ -44,7 +44,7 @@ export function useSortedExpenses(expenses: Expense[]) {
     });
 
     return sorted;
-  }, [expenses, SortByExpenses, sortDirection]);
+  }, [expenses, sortByExpenses, sortDirection]);
 
-  return { SortByExpenses, sortDirection, handleSort, sortedExpenses };
+  return { sortByExpenses, sortDirection, handleSort, sortedExpenses };
 }

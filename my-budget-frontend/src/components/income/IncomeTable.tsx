@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { IncomeTableProps, SortByIncomes } from "../../types";
+import { IncomeTableProps, Income, SortByIncomes, Column } from "../../types";
 import { formatCurrency, formatDate } from "../../utils";
 import { Pencil, Trash2 } from "lucide-react";
-import { ConfirmModal } from "..";
+import { ConfirmModal, DataTable } from "..";
 import { useDeleteIncome, useSortedIncomes } from "../../hooks";
 
 export function IncomeTable({
@@ -10,8 +10,9 @@ export function IncomeTable({
   onEdit,
   onReload,
 }: Readonly<IncomeTableProps>) {
-  const { SortByIncomes, sortDirection, handleSort, sortedIncomes } =
+  const { sortByIncomes, sortDirection, handleSort, sortedIncomes } =
     useSortedIncomes(incomes);
+
   const { handleDeleteIncome, loading: deleting } = useDeleteIncome();
   const [confirmId, setConfirmId] = useState<string | null>(null);
 
@@ -31,97 +32,59 @@ export function IncomeTable({
     onReload?.();
   }
 
-  function renderSortIcon(column: SortByIncomes) {
-    const isActive = SortByIncomes === column;
-
-    return (
-      <span className="flex flex-col text-xs leading-none">
-        <span
-          className={
-            isActive && sortDirection === "asc" ? "text-white" : "text-gray-400"
-          }
-        >
-          ▲
-        </span>
-        <span
-          className={
-            isActive && sortDirection === "desc"
-              ? "text-white"
-              : "text-gray-400"
-          }
-        >
-          ▼
-        </span>
-      </span>
-    );
-  }
-
-  if (incomes.length === 0) {
-    return <p className="text-gray-500 italic">Nenhuma receita encontrada.</p>;
-  }
+  const columns: Column<Income, SortByIncomes>[] = [
+    {
+      label: "Data",
+      accessor: "date",
+      sortable: true,
+      render: (row) => formatDate(row.date),
+    },
+    {
+      label: "Descrição",
+      accessor: "description",
+      sortable: true,
+    },
+    {
+      label: "Valor (R$)",
+      accessor: "amount",
+      sortable: true,
+      render: (row) => formatCurrency(row.amount),
+    },
+    {
+      label: "Ações",
+      accessor: "actions",
+      render: (row) => (
+        <div className="flex gap-2">
+          <button
+            onClick={() => onEdit(row)}
+            className="text-gray-400 hover:text-yellow-500"
+            title="Editar"
+          >
+            <Pencil size={18} />
+          </button>
+          <button
+            onClick={() => openDeleteModal(row.id)}
+            disabled={deleting}
+            className="text-gray-400 hover:text-red-500"
+            title="Excluir"
+          >
+            <Trash2 size={18} />
+          </button>
+        </div>
+      ),
+    },
+  ];
 
   return (
     <>
-      <table className="min-w-full border-collapse border border-gray-300">
-        <thead className="bg-gray-800">
-          <tr>
-            {[
-              { label: "Data", column: "date" },
-              { label: "Descrição", column: "description" },
-              { label: "Valor (R$)", column: "amount" },
-              { label: "Ações", column: "actions" },
-            ].map(({ label, column }) => (
-              <th
-                key={column}
-                className="border border-gray-300 px-4 py-2 text-left text-white cursor-pointer select-none"
-                onClick={() =>
-                  column !== "actions" && handleSort(column as SortByIncomes)
-                }
-              >
-                <div className="flex justify-between items-center">
-                  <span>{label}</span>
-                  {column !== "actions" &&
-                    renderSortIcon(column as SortByIncomes)}
-                </div>
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {sortedIncomes.map(({ id, description, amount, date }) => (
-            <tr key={id} className="hover:bg-gray-100 group">
-              <td className="border border-gray-300 px-4 py-2">
-                {formatDate(date)}
-              </td>
-              <td className="border border-gray-300 px-4 py-2">
-                {description}
-              </td>
-              <td className="border border-gray-300 px-4 py-2">
-                {formatCurrency(amount)}
-              </td>
-              <td className="border border-gray-300 px-4 py-2">
-                <div className="flex gap-2">
-                  <button
-                    onClick={() => onEdit({ id, description, amount, date })}
-                    className="text-gray-400 hover:text-yellow-500 transition-colors"
-                    title="Editar"
-                  >
-                    <Pencil size={18} />
-                  </button>
-                  <button
-                    onClick={() => openDeleteModal(id)}
-                    disabled={deleting}
-                    className="text-gray-400 hover:text-red-500 transition-colors"
-                    title="Excluir"
-                  >
-                    <Trash2 size={18} />
-                  </button>
-                </div>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <DataTable<Income, SortByIncomes>
+        data={sortedIncomes}
+        columns={columns}
+        sortBy={sortByIncomes ?? undefined}
+        sortDirection={sortDirection}
+        onSort={handleSort}
+        emptyMessage="Nenhuma receita encontrada."
+      />
 
       <ConfirmModal
         isOpen={!!confirmId}
@@ -131,6 +94,7 @@ export function IncomeTable({
         onCancel={cancelDelete}
         confirmText="Excluir"
         cancelText="Cancelar"
+        loading={deleting}
       />
     </>
   );

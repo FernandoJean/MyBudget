@@ -1,5 +1,4 @@
 export * from './expense/ExpenseForm';
-export * from './expense/ExpenseList';
 export * from './expense/ExpensesTable';
 export * from './ui/ContextualHelp';
 export * from './ui/ConfirmModal';
@@ -14,3 +13,4 @@ export * from './ui/FormField';
 export * from './ui/Input';
 export * from './ui/Select';
 export * from './ui/Textarea';
+export * from './ui/DataTable';

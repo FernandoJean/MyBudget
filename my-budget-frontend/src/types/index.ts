@@ -12,3 +12,4 @@ export * from './Components/ui/FormField';
 export * from './Components/ui/Input';
 export * from './Components/ui/Select';
 export * from './Components/ui/Textarea';
+export * from './Components/ui/DataTable';
