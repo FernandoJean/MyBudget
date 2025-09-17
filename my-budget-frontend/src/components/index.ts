@@ -14,3 +14,4 @@ export * from './ui/Input';
 export * from './ui/Select';
 export * from './ui/Textarea';
 export * from './ui/DataTable';
+export * from './ui/Modal';

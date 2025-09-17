@@ -1,8 +1,9 @@
-import { useState, useEffect } from "react";
-import { ExpenseForm, ExpensesTable, PeriodFilter } from "../components";
+import { useState, useCallback } from "react";
+import { ExpenseForm, ExpensesTable, Modal, PeriodFilter } from "../components";
 import { AppLayout } from "../components/layout/AppLayout";
 import {
   useCreateExpense,
+  useEscKey,
   useExpenses,
   useSubcategories,
   useUpdateExpense,
@@ -17,6 +18,8 @@ export function ExpensesPage() {
     loading: createLoading,
     error: createError,
   } = useCreateExpense();
+
+  const { handleUpdateExpense } = useUpdateExpense();
 
   const [periodType, setPeriodType] = useState<FilterPeriodType>(
     FilterPeriodType.Last30Days
@@ -35,49 +38,63 @@ export function ExpensesPage() {
     error: errorExpenses,
   } = useExpenses({ periodType, startDate, endDate, reloadTrigger });
 
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [editingExpense, setEditingExpense] = useState<Expense | null>(null);
-  const { handleUpdateExpense } = useUpdateExpense();
+  const [modal, setModal] = useState<{
+    open: boolean;
+    expense: Expense | null;
+  }>({
+    open: false,
+    expense: null,
+  });
 
-  function openEditModal(expense: Expense) {
-    setEditingExpense(expense);
-    setIsModalOpen(true);
+  const openNewExpenseModal = useCallback(
+    () => setModal({ open: true, expense: null }),
+    []
+  );
+
+  const openEditModal = useCallback(
+    (expense: Expense) => setModal({ open: true, expense }),
+    []
+  );
+
+  const closeModal = useCallback(
+    () => setModal({ open: false, expense: null }),
+    []
+  );
+
+  async function handleCreate(expense: ExpenseInput) {
+    const result = await handleCreateExpense(expense);
+
+    if (!result) {
+      toast.error("Erro ao salvar despesa!");
+      return;
+    }
+
+    toast.success("Despesa salva com sucesso!");
+  }
+
+  async function handleUpdate(expense: ExpenseInput) {
+    if (!modal.expense) return;
+
+    await handleUpdateExpense(modal.expense.id, expense);
+    toast.success("Despesa atualizada com sucesso!");
   }
 
   async function handleSaveExpense(expense: ExpenseInput) {
-    if (editingExpense) {
-      await handleUpdateExpense(editingExpense.id, expense);
-      toast.success("Despesa atualizada com sucesso!");
+    if (modal.expense) {
+      await handleUpdate(expense);
     } else {
-      const result = await handleCreateExpense(expense);
-
-      if (!result) {
-        toast.error("Erro ao salvar despesa!");
-        return;
-      }
-      toast.success("Despesa salva com sucesso!");
+      await handleCreate(expense);
     }
 
-    setIsModalOpen(false);
-    setEditingExpense(null);
+    closeModal();
     reloadExpenses();
   }
 
-  function reloadExpenses() {
+  const reloadExpenses = useCallback(() => {
     setReloadTrigger((prev) => prev + 1);
-  }
+  }, []);
 
-  useEffect(() => {
-    function handleEsc(e: KeyboardEvent) {
-      if (e.key === "Escape") {
-        setIsModalOpen(false);
-      }
-    }
-    if (isModalOpen) {
-      document.addEventListener("keydown", handleEsc);
-    }
-    return () => document.removeEventListener("keydown", handleEsc);
-  }, [isModalOpen]);
+  useEscKey(closeModal, modal.open);
 
   if (errorSubcategories) {
     return (
@@ -106,10 +123,7 @@ export function ExpensesPage() {
 
           <div className="flex justify-between mb-6 items-center">
             <button
-              onClick={() => {
-                setEditingExpense(null);
-                setIsModalOpen(true);
-              }}
+              onClick={openNewExpenseModal}
               className="bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-700 transition"
             >
               Adicionar Despesa
@@ -134,7 +148,7 @@ export function ExpensesPage() {
             {errorExpenses && (
               <p className="text-red-600 font-semibold">{errorExpenses}</p>
             )}
-            {!loadingExpenses && !errorExpenses && (
+            {(!loadingExpenses && !errorExpenses) && (
               <ExpensesTable
                 expenses={expenses}
                 onReload={reloadExpenses}
@@ -143,37 +157,17 @@ export function ExpensesPage() {
             )}
           </div>
 
-          {isModalOpen && (
-            <div
-              aria-hidden="true"
-              className="fixed inset-0 bg-black/40 flex justify-center items-center z-50"
-              onClick={() => setIsModalOpen(false)}
-            >
-              <div
-                aria-hidden="true"
-                className="bg-white rounded-lg p-6 max-w-3xl w-full relative"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <button
-                  onClick={() => setIsModalOpen(false)}
-                  className="absolute top-3 right-3 text-gray-600 hover:text-gray-900 text-xl font-bold"
-                  aria-label="Fechar"
-                >
-                  &times;
-                </button>
-
-                <h3 className="text-2xl font-semibold mb-4 text-center">
-                  {editingExpense ? "Editar Despesa" : "Adicionar Despesa"}
-                </h3>
-
-                <ExpenseForm
-                  subcategories={subcategories}
-                  initialData={editingExpense ?? undefined}
-                  onSubmit={handleSaveExpense}
-                />
-              </div>
-            </div>
-          )}
+          <Modal
+            isOpen={modal.open}
+            onClose={closeModal}
+            title={modal.expense ? "Editar Despesa" : "Adicionar Despesa"}
+          >
+            <ExpenseForm
+              subcategories={subcategories}
+              initialData={modal.expense ?? undefined}
+              onSubmit={handleSaveExpense}
+            />
+          </Modal>
         </div>
       </div>
     </AppLayout>

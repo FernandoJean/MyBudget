@@ -1,9 +1,14 @@
-import { useState, useEffect } from "react";
-import { CategoryForm, CategoryTable } from "../components";
+import { useState, useCallback } from "react";
+import { CategoryForm, CategoryTable, Modal } from "../components";
 import { AppLayout } from "../components/layout/AppLayout";
 import toast from "react-hot-toast";
 import { Category, CategoryInput } from "../types";
-import { useCategories, useCreateCategory, useUpdateCategory } from "../hooks";
+import {
+  useCategories,
+  useCreateCategory,
+  useEscKey,
+  useUpdateCategory,
+} from "../hooks";
 
 export function CategoriesPage() {
   const {
@@ -11,6 +16,8 @@ export function CategoriesPage() {
     loading: createLoading,
     error: createError,
   } = useCreateCategory();
+  
+  const { handleUpdateCategory } = useUpdateCategory();
 
   const [reloadTrigger, setReloadTrigger] = useState(0);
 
@@ -20,49 +27,60 @@ export function CategoriesPage() {
     error: errorCategories,
   } = useCategories({ reloadTrigger });
 
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [editingCategory, setEditingCategory] = useState<Category | null>(null);
-  const { handleUpdateCategory } = useUpdateCategory();
+  const [modal, setModal] = useState<{
+    open: boolean;
+    category: Category | null;
+  }>({
+    open: false,
+    category: null,
+  });
 
-  function openEditModal(category: Category) {
-    setEditingCategory(category);
-    setIsModalOpen(true);
+  const openNewCategoryModal = useCallback(() => {
+    setModal({ open: true, category: null });
+  }, []);
+
+  const openEditModal = useCallback((category: Category) => {
+    setModal({ open: true, category });
+  }, []);
+
+  const closeModal = useCallback(() => {
+    setModal({ open: false, category: null });
+  }, []);
+
+  async function handleCreate(category: CategoryInput) {
+    const result = await handleCreateCategory(category);
+
+    if (!result) {
+      toast.error("Erro ao salvar categoria!");
+      return;
+    }
+
+    toast.success("Categoria salva com sucesso!");
+  }
+
+  async function handleUpdate(category: CategoryInput) {
+    if (!modal.category) return;
+
+    await handleUpdateCategory(modal.category.id, category);
+    toast.success("Categoria atualizada com sucesso!");
   }
 
   async function handleSaveCategory(category: CategoryInput) {
-    if (editingCategory) {
-      await handleUpdateCategory(editingCategory.id, category);
-      toast.success("Categoria atualizada com sucesso!");
+    if (modal.category) {
+      await handleUpdate(category);
     } else {
-      const result = await handleCreateCategory(category);
-
-      if (!result) {
-        toast.error("Erro ao salvar categoria!");
-        return;
-      }
-      toast.success("Categoria salva com sucesso!");
+      await handleCreate(category);
     }
 
-    setIsModalOpen(false);
-    setEditingCategory(null);
+    closeModal();
     reloadCategories();
   }
 
-  function reloadCategories() {
+  const reloadCategories = useCallback(() => {
     setReloadTrigger((prev) => prev + 1);
-  }
+  }, []);
 
-  useEffect(() => {
-    function handleEsc(e: KeyboardEvent) {
-      if (e.key === "Escape") {
-        setIsModalOpen(false);
-      }
-    }
-    if (isModalOpen) {
-      document.addEventListener("keydown", handleEsc);
-    }
-    return () => document.removeEventListener("keydown", handleEsc);
-  }, [isModalOpen]);
+  useEscKey(closeModal, modal.open);
 
   return (
     <AppLayout>
@@ -83,15 +101,13 @@ export function CategoriesPage() {
 
           <div className="flex justify-between mb-6 items-center">
             <button
-              onClick={() => {
-                setEditingCategory(null);
-                setIsModalOpen(true);
-              }}
+              onClick={openNewCategoryModal}
               className="bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-700 transition"
             >
               Adicionar Categoria
             </button>
           </div>
+
           <div className="mt-6 overflow-visible">
             {loadingCategories && (
               <p className="text-gray-600 italic">Carregando categorias...</p>
@@ -108,36 +124,16 @@ export function CategoriesPage() {
             )}
           </div>
 
-          {isModalOpen && (
-            <div
-              aria-hidden="true"
-              className="fixed inset-0 bg-black/40 flex justify-center items-center z-50"
-              onClick={() => setIsModalOpen(false)}
-            >
-              <div
-                aria-hidden="true"
-                className="bg-white rounded-lg p-6 max-w-3xl w-full relative"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <button
-                  onClick={() => setIsModalOpen(false)}
-                  className="absolute top-3 right-3 text-gray-600 hover:text-gray-900 text-xl font-bold"
-                  aria-label="Fechar"
-                >
-                  &times;
-                </button>
-
-                <h3 className="text-2xl font-semibold mb-4 text-center">
-                  {editingCategory ? "Editar Categoria" : "Adicionar Categoria"}
-                </h3>
-
-                <CategoryForm
-                  onSubmit={handleSaveCategory}
-                  initialData={editingCategory ?? undefined}
-                />
-              </div>
-            </div>
-          )}
+          <Modal
+            isOpen={modal.open}
+            onClose={closeModal}
+            title={modal.category ? "Editar Categoria" : "Adicionar Categoria"}
+          >
+            <CategoryForm
+              onSubmit={handleSaveCategory}
+              initialData={modal.category ?? undefined}
+            />
+          </Modal>
         </div>
       </div>
     </AppLayout>

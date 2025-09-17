@@ -1,15 +1,17 @@
-import { useState, useEffect } from "react";
+import { useState, useCallback } from "react";
 import { AppLayout } from "../components/layout/AppLayout";
 import toast from "react-hot-toast";
 import { Subcategory, SubcategoryInput } from "../types";
 import {
   useCategories,
+  useEscKey,
   useSubcategories,
   useUpdateSubcategory,
 } from "../hooks";
 import { useCreateSubcategory } from "../hooks/subcategory/useCreateSubcategories";
 import { SubcategoryTable } from "../components/subcategory/SubcategoryTable";
 import { SubcategoryForm } from "../components/subcategory/SubcategoryForm";
+import { Modal } from "../components";
 
 export function SubcategoriesPage() {
   const {
@@ -17,6 +19,8 @@ export function SubcategoriesPage() {
     loading: createLoading,
     error: createError,
   } = useCreateSubcategory();
+
+  const { handleUpdateSubcategory } = useUpdateSubcategory();
 
   const [reloadTrigger, setReloadTrigger] = useState(0);
 
@@ -30,50 +34,60 @@ export function SubcategoriesPage() {
     reloadTrigger,
   });
 
-  const [editingSubcategory, setEditingSubcategory] =
-    useState<Subcategory | null>(null);
-  const { handleUpdateSubcategory } = useUpdateSubcategory();
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [modal, setModal] = useState<{
+    open: boolean;
+    subcategory: Subcategory | null;
+  }>({
+    open: false,
+    subcategory: null,
+  });
 
-  function openEditModal(subcategory: Subcategory) {
-    setEditingSubcategory(subcategory);
-    setIsModalOpen(true);
+  const openNewSubcategoryModal = useCallback(() => {
+    setModal({ open: true, subcategory: null });
+  }, []);
+
+  const openEditModal = useCallback((subcategory: Subcategory) => {
+    setModal({ open: true, subcategory });
+  }, []);
+
+  const closeModal = useCallback(() => {
+    setModal({ open: false, subcategory: null });
+  }, []);
+
+  async function handleCreate(subcategory: SubcategoryInput) {
+    const result = await handleCreateSubcategory(subcategory);
+
+    if (!result) {
+      toast.error("Erro ao salvar subcategoria!");
+      return;
+    }
+
+    toast.success("Subcategoria salva com sucesso!");
+  }
+
+  async function handleUpdate(subcategory: SubcategoryInput) {
+    if (!modal.subcategory) return;
+
+    await handleUpdateSubcategory(modal.subcategory.id, subcategory);
+    toast.success("Subcategoria atualizada com sucesso!");
   }
 
   async function handleSaveSubcategory(subcategory: SubcategoryInput) {
-    if (editingSubcategory) {
-      await handleUpdateSubcategory(editingSubcategory.id, subcategory);
-      toast.success("Subcategoria atualizada com sucesso!");
+    if (modal.subcategory) {
+      await handleUpdate(subcategory);
     } else {
-      const result = await handleCreateSubcategory(subcategory);
-
-      if (!result) {
-        toast.error("Erro ao salvar subcategoria!");
-        return;
-      }
-      toast.success("Subcategoria salva com sucesso!");
+      await handleCreate(subcategory);
     }
 
-    setIsModalOpen(false);
-    setEditingSubcategory(null);
+    closeModal();
     reloadSubcategories();
   }
 
-  function reloadSubcategories() {
+  const reloadSubcategories = useCallback(() => {
     setReloadTrigger((prev) => prev + 1);
-  }
+  }, []);
 
-  useEffect(() => {
-    function handleEsc(e: KeyboardEvent) {
-      if (e.key === "Escape") {
-        setIsModalOpen(false);
-      }
-    }
-    if (isModalOpen) {
-      document.addEventListener("keydown", handleEsc);
-    }
-    return () => document.removeEventListener("keydown", handleEsc);
-  }, [isModalOpen]);
+  useEscKey(closeModal, modal.open);
 
   if (errorCategories) {
     return (
@@ -102,10 +116,7 @@ export function SubcategoriesPage() {
 
           <div className="flex justify-between mb-6 items-center">
             <button
-              onClick={() => {
-                setEditingSubcategory(null);
-                setIsModalOpen(true);
-              }}
+              onClick={openNewSubcategoryModal}
               className="bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-700 transition"
             >
               Adicionar Subcategoria
@@ -129,39 +140,21 @@ export function SubcategoriesPage() {
             )}
           </div>
 
-          {isModalOpen && (
-            <div
-              aria-hidden="true"
-              className="fixed inset-0 bg-black/40 flex justify-center items-center z-50"
-              onClick={() => setIsModalOpen(false)}
-            >
-              <div
-                aria-hidden="true"
-                className="bg-white rounded-lg p-6 max-w-3xl w-full relative"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <button
-                  onClick={() => setIsModalOpen(false)}
-                  className="absolute top-3 right-3 text-gray-600 hover:text-gray-900 text-xl font-bold"
-                  aria-label="Fechar"
-                >
-                  &times;
-                </button>
-
-                <h3 className="text-2xl font-semibold mb-4 text-center">
-                  {editingSubcategory
-                    ? "Editar Subcategoria"
-                    : "Adicionar Subcategoria"}
-                </h3>
-
-                <SubcategoryForm
-                  onSubmit={handleSaveSubcategory}
-                  categories={categories}
-                  initialData={editingSubcategory ?? undefined}
-                />
-              </div>
-            </div>
-          )}
+          <Modal
+            isOpen={modal.open}
+            onClose={closeModal}
+            title={
+              modal.subcategory
+                ? "Editar Subcategoria"
+                : "Adicionar Subcategoria"
+            }
+          >
+            <SubcategoryForm
+              onSubmit={handleSaveSubcategory}
+              categories={categories}
+              initialData={modal.subcategory ?? undefined}
+            />
+          </Modal>
         </div>
       </div>
     </AppLayout>

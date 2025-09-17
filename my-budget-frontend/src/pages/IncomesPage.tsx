@@ -1,7 +1,12 @@
-import { useState, useEffect } from "react";
-import { IncomeForm, PeriodFilter } from "../components";
+import { useState, useCallback } from "react";
+import { IncomeForm, Modal, PeriodFilter } from "../components";
 import { AppLayout } from "../components/layout/AppLayout";
-import { useCreateIncome, useIncomes, useUpdateIncome } from "../hooks";
+import {
+  useCreateIncome,
+  useEscKey,
+  useIncomes,
+  useUpdateIncome,
+} from "../hooks";
 import toast from "react-hot-toast";
 import { Income, IncomeInput } from "../types";
 import { IncomeTable } from "../components/income/IncomeTable";
@@ -13,6 +18,8 @@ export function IncomesPage() {
     loading: createLoading,
     error: createError,
   } = useCreateIncome();
+
+  const { handleUpdateIncome } = useUpdateIncome();
 
   const [periodType, setPeriodType] = useState<FilterPeriodType>(
     FilterPeriodType.Last30Days
@@ -27,49 +34,60 @@ export function IncomesPage() {
     error: errorIncomes,
   } = useIncomes({ periodType, startDate, endDate, reloadTrigger });
 
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [editingIncome, setEditingIncome] = useState<Income | null>(null);
-  const { handleUpdateIncome } = useUpdateIncome();
+  const [modal, setModal] = useState<{
+    open: boolean;
+    income: Income | null;
+  }>({
+    open: false,
+    income: null,
+  });
 
-  function openEditModal(income: Income) {
-    setEditingIncome(income);
-    setIsModalOpen(true);
+  const openNewIncomeModal = useCallback(() => {
+    setModal({ open: true, income: null });
+  }, []);
+
+  const openEditModal = useCallback((income: Income) => {
+    setModal({ open: true, income });
+  }, []);
+
+  const closeModal = useCallback(() => {
+    setModal({ open: false, income: null });
+  }, []);
+
+  async function handleCreate(income: IncomeInput) {
+    const result = await handleCreateIncome(income);
+
+    if (!result) {
+      toast.error("Erro ao salvar receita!");
+      return;
+    }
+
+    toast.success("Receita salva com sucesso!");
+  }
+
+  async function handleUpdate(income: IncomeInput) {
+    if (!modal.income) return;
+
+    await handleUpdateIncome(modal.income.id, income);
+    toast.success("Receita salva com sucesso!");
   }
 
   async function handleSaveIncome(income: IncomeInput) {
-    if (editingIncome) {
-      await handleUpdateIncome(editingIncome.id, income);
-      toast.success("Receita atualizada com sucesso!");
+    if (modal.income) {
+      await handleUpdate(income);
     } else {
-      const result = await handleCreateIncome(income);
-
-      if (!result) {
-        toast.error("Erro ao salvar receita!");
-        return;
-      }
-      toast.success("Receita salva com sucesso!");
+      await handleCreate(income);
     }
 
-    setIsModalOpen(false);
-    setEditingIncome(null);
+    closeModal();
     reloadIncomes();
   }
 
-  function reloadIncomes() {
+  const reloadIncomes = useCallback(() => {
     setReloadTrigger((prev) => prev + 1);
-  }
+  }, []);
 
-  useEffect(() => {
-    function handleEsc(e: KeyboardEvent) {
-      if (e.key === "Escape") {
-        setIsModalOpen(false);
-      }
-    }
-    if (isModalOpen) {
-      document.addEventListener("keydown", handleEsc);
-    }
-    return () => document.removeEventListener("keydown", handleEsc);
-  }, [isModalOpen]);
+  useEscKey(closeModal, modal.open);
 
   return (
     <AppLayout>
@@ -90,10 +108,7 @@ export function IncomesPage() {
 
           <div className="flex justify-between mb-6 items-center">
             <button
-              onClick={() => {
-                setEditingIncome(null);
-                setIsModalOpen(true);
-              }}
+              onClick={openNewIncomeModal}
               className="bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-700 transition"
             >
               Adicionar Receita
@@ -127,36 +142,16 @@ export function IncomesPage() {
             )}
           </div>
 
-          {isModalOpen && (
-            <div
-              aria-hidden="true"
-              className="fixed inset-0 bg-black/40 flex justify-center items-center z-50"
-              onClick={() => setIsModalOpen(false)}
-            >
-              <div
-                aria-hidden="true"
-                className="bg-white rounded-lg p-6 max-w-3xl w-full relative"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <button
-                  onClick={() => setIsModalOpen(false)}
-                  className="absolute top-3 right-3 text-gray-600 hover:text-gray-900 text-xl font-bold"
-                  aria-label="Fechar"
-                >
-                  &times;
-                </button>
-
-                <h3 className="text-2xl font-semibold mb-4 text-center">
-                  {editingIncome ? "Editar Receita" : "Adicionar Receita"}
-                </h3>
-
-                <IncomeForm
-                  onSubmit={handleSaveIncome}
-                  initialData={editingIncome ?? undefined}
-                />
-              </div>
-            </div>
-          )}
+          <Modal
+            isOpen={modal.open}
+            onClose={closeModal}
+            title={modal.income ? "Editar Receita" : "Adicionar Receita"}
+          >
+            <IncomeForm
+              onSubmit={handleSaveIncome}
+              initialData={modal.income ?? undefined}
+            />
+          </Modal>
         </div>
       </div>
     </AppLayout>
