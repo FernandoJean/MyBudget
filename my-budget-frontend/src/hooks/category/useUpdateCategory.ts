@@ -6,26 +6,28 @@ export function useUpdateCategory() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  async function handleUpdateCategory(id: string, data: CategoryInput) {
+  async function handleUpdateCategory(
+    id: string,
+    data: CategoryInput
+  ): Promise<boolean> {
     setLoading(true);
     setError(null);
 
     try {
       await updateCategory(id, data);
+      return true;
     } catch (err: unknown) {
-      if (err instanceof Error) {
-        setError(err.message);
-      } else {
-        setError("Erro desconhecido ao atualizar categoria.");
-      }
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Erro desconhecido ao atualizar categoria."
+      );
+
+      return false;
     } finally {
       setLoading(false);
     }
   }
 
-  return {
-    handleUpdateCategory,
-    loading,
-    error,
-  };
+  return { handleUpdateCategory, loading, error };
 }

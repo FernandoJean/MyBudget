@@ -67,7 +67,7 @@ export function CategoryTable({
       <DataTable<Category>
         data={sortedCategories}
         columns={columns}
-        sortBy={sortByCategories ?? undefined}
+        sortBy={sortByCategories}
         sortDirection={sortDirection}
         onSort={handleSort}
         emptyMessage="Nenhuma categoria encontrada."

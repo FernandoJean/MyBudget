@@ -13,7 +13,7 @@ export interface DataTableProps<
 > {
   data: T[];
   columns: Column<T, K>[];
-  sortBy?: K;
+  sortBy?: K | null;
   sortDirection?: "asc" | "desc";
   onSort?: (column: K) => void;
   emptyMessage?: string;
