@@ -4,6 +4,7 @@ import toast from "react-hot-toast";
 import { Subcategory, SubcategoryInput } from "../types";
 import {
   useCategories,
+  useErrorToast,
   useEscKey,
   useSubcategories,
   useUpdateSubcategory,
@@ -89,6 +90,8 @@ export function SubcategoriesPage() {
 
   useEscKey(closeModal, modal.open);
 
+  useErrorToast(createError);
+
   if (errorCategories) {
     return (
       <p className="text-red-600">
@@ -102,9 +105,6 @@ export function SubcategoriesPage() {
       <div className="min-h-screen flex flex-col items-center p-8 max-w-5xl mx-auto">
         {createLoading && (
           <p className="mb-4 text-gray-500">Salvando subcategoria...</p>
-        )}
-        {createError && (
-          <p className="mb-4 text-red-600">Erro: {createError}</p>
         )}
 
         <div className="mt-8 w-full bg-white rounded-2xl shadow-md p-6">

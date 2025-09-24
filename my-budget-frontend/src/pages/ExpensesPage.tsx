@@ -3,6 +3,7 @@ import { ExpenseForm, ExpensesTable, Modal, PeriodFilter } from "../components";
 import { AppLayout } from "../components/layout/AppLayout";
 import {
   useCreateExpense,
+  useErrorToast,
   useEscKey,
   useExpenses,
   useSubcategories,
@@ -96,6 +97,8 @@ export function ExpensesPage() {
 
   useEscKey(closeModal, modal.open);
 
+  useErrorToast(createError);
+
   if (errorSubcategories) {
     return (
       <p className="text-red-600">
@@ -108,10 +111,6 @@ export function ExpensesPage() {
       <div className="min-h-screen flex flex-col items-center p-8 max-w-5xl mx-auto">
         {createLoading && (
           <p className="mb-4 text-gray-500">Salvando despesa...</p>
-        )}
-
-        {createError && (
-          <p className="mb-4 text-red-600">Erro: {createError}</p>
         )}
 
         <div className="mt-8 w-full bg-white rounded-2xl shadow-md p-6">
@@ -148,7 +147,7 @@ export function ExpensesPage() {
             {errorExpenses && (
               <p className="text-red-600 font-semibold">{errorExpenses}</p>
             )}
-            {(!loadingExpenses && !errorExpenses) && (
+            {!loadingExpenses && !errorExpenses && (
               <ExpensesTable
                 expenses={expenses}
                 onReload={reloadExpenses}

@@ -3,6 +3,7 @@ import { IncomeForm, Modal, PeriodFilter } from "../components";
 import { AppLayout } from "../components/layout/AppLayout";
 import {
   useCreateIncome,
+  useErrorToast,
   useEscKey,
   useIncomes,
   useUpdateIncome,
@@ -89,14 +90,13 @@ export function IncomesPage() {
 
   useEscKey(closeModal, modal.open);
 
+  useErrorToast(createError);
+
   return (
     <AppLayout>
       <div className="min-h-screen flex flex-col items-center p-8 max-w-5xl mx-auto">
         {createLoading && (
           <p className="mb-4 text-gray-500">Salvando receita...</p>
-        )}
-        {createError && (
-          <p className="mb-4 text-red-600">Erro: {createError}</p>
         )}
 
         <div className="mt-8 w-full bg-white rounded-2xl shadow-md p-6">

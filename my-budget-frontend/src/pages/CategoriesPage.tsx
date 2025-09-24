@@ -6,6 +6,7 @@ import { Category, CategoryInput } from "../types";
 import {
   useCategories,
   useCreateCategory,
+  useErrorToast,
   useEscKey,
   useUpdateCategory,
 } from "../hooks";
@@ -16,7 +17,7 @@ export function CategoriesPage() {
     loading: createLoading,
     error: createError,
   } = useCreateCategory();
-  
+
   const { handleUpdateCategory } = useUpdateCategory();
 
   const [reloadTrigger, setReloadTrigger] = useState(0);
@@ -82,14 +83,13 @@ export function CategoriesPage() {
 
   useEscKey(closeModal, modal.open);
 
+  useErrorToast(createError);
+
   return (
     <AppLayout>
       <div className="min-h-screen flex flex-col items-center p-8 max-w-5xl mx-auto">
         {createLoading && (
           <p className="mb-4 text-gray-500">Salvando categoria...</p>
-        )}
-        {createError && (
-          <p className="mb-4 text-red-600">Erro: {createError}</p>
         )}
 
         <div className="mt-8 w-full bg-white rounded-2xl shadow-md p-6">
