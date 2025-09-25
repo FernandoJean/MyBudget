@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Income, UseIncomesParams } from "../../types";
 import { getIncomes } from "../../api";
 
@@ -12,27 +12,34 @@ export function useIncomes({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    async function fetchIncomes() {
-      setLoading(true);
-      setError(null);
+  const fetchIncomes = useCallback(async (): Promise<boolean> => {
+    setLoading(true);
+    setError(null);
 
-      try {
-        const data = await getIncomes({ periodType, startDate, endDate });
-        setIncomes(data);
-      } catch (err: unknown) {
-        if (err instanceof Error) {
-          setError(err.message);
-        } else {
-          setError("Erro desconhecido ao buscar despesas.");
-        }
-      } finally {
-        setLoading(false);
-      }
+    try {
+      const data = await getIncomes({ periodType, startDate, endDate });
+      setIncomes(data);
+      return true;
+    } catch (err: unknown) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Erro desconhecido ao buscar receita."
+      );
+
+      return false;
+    } finally {
+      setLoading(false);
     }
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
 
     fetchIncomes();
+
+    return () => controller.abort();
   }, [periodType, startDate, endDate, reloadTrigger]);
 
-  return { incomes, loading, error };
+  return { incomes, loading, error, fetchIncomes };
 }

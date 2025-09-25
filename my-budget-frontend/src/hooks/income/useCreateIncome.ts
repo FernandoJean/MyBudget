@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { createIncome } from "../../api";
 import { IncomeInput } from "../../types";
 
@@ -6,7 +6,7 @@ export function useCreateIncome() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  async function handleCreateIncome(income: IncomeInput) {
+  const handleCreateIncome = useCallback(async (income: IncomeInput) => {
     setLoading(true);
     setError(null);
 
@@ -14,15 +14,17 @@ export function useCreateIncome() {
       const result = await createIncome(income);
       return result;
     } catch (err: unknown) {
-      if (err instanceof Error) {
-        setError(err.message);
-      } else {
-        setError("Erro desconhecido ao criar receita.");
-      }
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Erro desconhecido ao criar receita."
+      );
+
+      return null;
     } finally {
       setLoading(false);
     }
-  }
+  }, []);
 
   return { handleCreateIncome, loading, error };
 }

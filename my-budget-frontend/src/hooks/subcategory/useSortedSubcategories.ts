@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { SortBySubcategories, SortDirection, Subcategory } from "../../types";
 
 export function useSortedSubcategories(subcategories: Subcategory[]) {
@@ -6,31 +6,35 @@ export function useSortedSubcategories(subcategories: Subcategory[]) {
     useState<SortBySubcategories | null>(null);
   const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
 
-  function handleSort(column: SortBySubcategories) {
-    if (sortBySubcategories === column) {
-      setSortDirection((prev) => (prev === "asc" ? "desc" : "asc"));
-    } else {
-      setSortBySubcategories(column);
-      setSortDirection("asc");
-    }
+  const handleSort = useCallback(
+    (column: SortBySubcategories) => {
+      if (sortBySubcategories === column) {
+        setSortDirection((prev) => (prev === "asc" ? "desc" : "asc"));
+      } else {
+        setSortBySubcategories(column);
+        setSortDirection("asc");
+      }
+    },
+    [sortBySubcategories]
+  );
+
+  function compareValues(a: any, b: any) {
+    const aStr = String(a ?? "").toLowerCase();
+    const bStr = String(b ?? "").toLowerCase();
+    if (aStr < bStr) return -1;
+    if (aStr > bStr) return 1;
+    return 0;
   }
 
   const sortedSubcategories = useMemo(() => {
     if (!sortBySubcategories) return subcategories;
 
     const sorted = [...subcategories].sort((a, b) => {
-      let aValue = a[sortBySubcategories];
-      let bValue = b[sortBySubcategories];
-
-      aValue ??= "";
-      bValue ??= "";
-
-      aValue = String(aValue).toLowerCase();
-      bValue = String(bValue).toLowerCase();
-
-      if (aValue < bValue) return sortDirection === "asc" ? -1 : 1;
-      if (aValue > bValue) return sortDirection === "asc" ? 1 : -1;
-      return 0;
+      const result = compareValues(
+        a[sortBySubcategories],
+        b[sortBySubcategories]
+      );
+      return sortDirection === "asc" ? result : -result;
     });
 
     return sorted;

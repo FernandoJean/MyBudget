@@ -1,26 +1,28 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { deleteSubcategory } from "../../api";
 
 export function useDeleteSubcategory() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  async function handleDeleteSubcategory(id: string) {
+  const handleDeleteSubcategory = useCallback(async (id: string) => {
     setLoading(true);
     setError(null);
 
     try {
       await deleteSubcategory(id);
     } catch (err: unknown) {
-      if (err instanceof Error) {
-        setError(err.message);
-      } else {
-        setError("Erro desconhecido ao excluir subcategoria.");
-      }
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Erro desconhecido ao excluir subcategoria."
+      );
+
+      return false;
     } finally {
       setLoading(false);
     }
-  }
+  }, []);
 
   return {
     handleDeleteSubcategory,
