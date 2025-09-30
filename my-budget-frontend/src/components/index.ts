@@ -15,3 +15,4 @@ export * from './ui/Select';
 export * from './ui/Textarea';
 export * from './ui/DataTable';
 export * from './ui/Modal';
+export * from './charts/Burndown';
