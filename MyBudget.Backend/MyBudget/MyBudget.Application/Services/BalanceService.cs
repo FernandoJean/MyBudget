@@ -8,7 +8,7 @@ namespace MyBudget.Application.Services
     {
         private readonly IGetBalanceUseCase _getBalanceUseCase = getBalanceUseCase;
 
-        public async Task ValidateSufficientBalance(double amount, CancellationToken ctx)
+        public async Task ValidateSufficientBalance(decimal amount, CancellationToken ctx)
         {
             var lastBalance = await _getBalanceUseCase.GetBalance(ctx);
 
@@ -18,7 +18,7 @@ namespace MyBudget.Application.Services
             }
         }
 
-        public async Task<double> CalculateBalanceAfterDebit(double amount, CancellationToken ctx)
+        public async Task<decimal> CalculateBalanceAfterDebit(decimal amount, CancellationToken ctx)
         {
             var lastBalance = await _getBalanceUseCase.GetBalance(ctx);
             var newBalance = lastBalance - amount;
@@ -26,7 +26,7 @@ namespace MyBudget.Application.Services
             return newBalance;
         }
 
-        public async Task<double> CalculateBalanceAfterCredit(double amount, CancellationToken ctx)
+        public async Task<decimal> CalculateBalanceAfterCredit(decimal amount, CancellationToken ctx)
         {
             var lastBalance = await _getBalanceUseCase.GetBalance(ctx);
             var newBalance = lastBalance + amount;

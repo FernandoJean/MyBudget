@@ -2,6 +2,6 @@
 {
     public interface IUpdateCashFlowUseCase
     {
-        Task UpdateCashFlow(Guid id, double amount, DateTime date, CancellationToken ctx);
+        Task UpdateCashFlow(Guid id, decimal amount, DateTime date, CancellationToken ctx);
     }
 }

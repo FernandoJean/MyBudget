@@ -13,7 +13,7 @@ namespace MyBudget.Application.UseCases.CashFlows
         private readonly IGetCashFlowByIdUseCase _getCashFlowByIdUseCase = getCashFlowByIdUseCase;
         private readonly ICacheService _cacheService = cacheService;
 
-        public async Task UpdateCashFlow(Guid id, double amount, DateTime date, CancellationToken ctx)
+        public async Task UpdateCashFlow(Guid id, decimal amount, DateTime date, CancellationToken ctx)
         {
             var cashFlow = await _getCashFlowByIdUseCase.GetCashFlowById(id, ctx);
 

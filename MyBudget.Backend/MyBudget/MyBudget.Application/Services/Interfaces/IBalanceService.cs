@@ -2,8 +2,8 @@
 {
     public interface IBalanceService
     {
-        Task ValidateSufficientBalance(double amount, CancellationToken ctx);
-        Task<double> CalculateBalanceAfterDebit(double amount, CancellationToken ctx);
-        Task<double> CalculateBalanceAfterCredit(double amount, CancellationToken ctx);
+        Task ValidateSufficientBalance(decimal amount, CancellationToken ctx);
+        Task<decimal> CalculateBalanceAfterDebit(decimal amount, CancellationToken ctx);
+        Task<decimal> CalculateBalanceAfterCredit(decimal amount, CancellationToken ctx);
     }
 }

@@ -22,7 +22,7 @@ namespace MyBudget.Application.UseCases.Incomes
 
             await _incomeRepository.AddAsync(income, ctx);
 
-            double newBalance = await _balanceService.CalculateBalanceAfterCredit(income.Amount, ctx);
+            decimal newBalance = await _balanceService.CalculateBalanceAfterCredit(income.Amount, ctx);
 
             var cashFlow = new CashFlow(income.Id, 0, income.Date, income.Amount, newBalance);
 

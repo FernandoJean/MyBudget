@@ -16,7 +16,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             parameter.Add("@Id", income.Id, DbType.Guid);
             parameter.Add("@Date", income.Date, DbType.Date);
             parameter.Add("@Description", income.Description, DbType.String);
-            parameter.Add("@Amount", income.Amount, DbType.Double);
+            parameter.Add("@Amount", income.Amount, DbType.Decimal);
 
             await ExecuteAsync(query, parameter, ctx);
         }

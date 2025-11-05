@@ -2,6 +2,6 @@
 {
     public interface IGetBalanceUseCase
     {
-        Task<double> GetBalance(CancellationToken ctx);
+        Task<decimal> GetBalance(CancellationToken ctx);
     }
 }

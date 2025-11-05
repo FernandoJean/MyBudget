@@ -30,7 +30,7 @@ namespace MyBudget.Application.UseCases.Expenses
 
             if (expense.PaymentStatus == PaymentStatus.Paid)
             {
-                double newBalance = await _balanceService.CalculateBalanceAfterDebit(expense.Amount, ctx);
+                decimal newBalance = await _balanceService.CalculateBalanceAfterDebit(expense.Amount, ctx);
 
                 var cashflow = new CashFlow(expense.Id, FlowType.Expense, expense.Date, expense.Amount, newBalance);
 

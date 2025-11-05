@@ -47,7 +47,7 @@ namespace MyBudget.Application.UseCases.Expenses
             {
                 await _balanceService.ValidateSufficientBalance(updateExpenseDto.Amount, ctx);
 
-                double newBalance = await _balanceService.CalculateBalanceAfterDebit(updateExpenseDto.Amount, ctx);
+                decimal newBalance = await _balanceService.CalculateBalanceAfterDebit(updateExpenseDto.Amount, ctx);
                 
                 var cashflow = new CashFlow(existingExpense.Id, FlowType.Expense, updateExpenseDto.Date, updateExpenseDto.Amount, newBalance);
 

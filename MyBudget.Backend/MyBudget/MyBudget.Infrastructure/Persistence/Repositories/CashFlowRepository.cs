@@ -22,11 +22,11 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             await ExecuteAsync(query, parameters, ctx);
         }
 
-        public async Task<double> GetBalanceAsync(CancellationToken ctx)
+        public async Task<decimal> GetBalanceAsync(CancellationToken ctx)
         {
             const string query = "SELECT balance_after FROM cash_flow ORDER BY date DESC, id DESC LIMIT 1";
 
-            var result = await QuerySingleOrDefaultAsync<double?>(query, null, ctx);
+            var result = await QuerySingleOrDefaultAsync<decimal?>(query, null, ctx);
             
             return result ?? 0;
         }
@@ -58,8 +58,8 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             var parameters = new DynamicParameters();
             parameters.Add("@Id", cashflow.Id, DbType.Guid);
             parameters.Add("@Date", cashflow.Date, DbType.Date);
-            parameters.Add("@Amount", cashflow.Amount, DbType.Double);
-            parameters.Add("@BalanceAfter", cashflow.BalanceAfter, DbType.Double);
+            parameters.Add("@Amount", cashflow.Amount, DbType.Decimal);
+            parameters.Add("@BalanceAfter", cashflow.BalanceAfter, DbType.Decimal);
             
 
             return await ExecuteAsyncWithRowCount(query, parameters, ctx);

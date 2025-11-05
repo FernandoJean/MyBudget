@@ -4,7 +4,7 @@ namespace MyBudget.Domain.Entities
 {
     public sealed class CashFlow
     {
-        public CashFlow(Guid referenceId, FlowType flowType, DateTime date, double amount, double balanceAfter)
+        public CashFlow(Guid referenceId, FlowType flowType, DateTime date, decimal amount, decimal balanceAfter)
         {
             Id = Guid.NewGuid();
             ReferenceId = referenceId;
@@ -20,11 +20,11 @@ namespace MyBudget.Domain.Entities
         public Guid ReferenceId { get; private set; }
         public FlowType FlowType { get; private set; }
         public DateTime Date { get; private set; }
-        public double Amount { get; private set; }
-        public double BalanceAfter { get; private set; }
+        public decimal Amount { get; private set; }
+        public decimal BalanceAfter { get; private set; }
 
-        public void SetAmount(double amount) => Amount = amount;
+        public void SetAmount(decimal amount) => Amount = amount;
         public void SetDate(DateTime date) => Date = date;
-        public void SetBalanceAfter(double newBalance) => BalanceAfter += newBalance;
+        public void SetBalanceAfter(decimal newBalance) => BalanceAfter += newBalance;
     }
 }

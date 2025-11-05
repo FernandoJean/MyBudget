@@ -1,4 +1,5 @@
 ﻿using MyBudget.Domain.Enums;
+using MyBudget.Domain.Validation;
 using System.ComponentModel.DataAnnotations;
 
 namespace MyBudget.Domain.Dtos.Expense
@@ -9,8 +10,8 @@ namespace MyBudget.Domain.Dtos.Expense
         public DateTime Date { get; set; }
 
         [Required]
-        [Range(0.01, double.MaxValue, ErrorMessage = "O valor da despesa deve ser maior do que zero.")]
-        public double Amount { get; set; }
+        [GreaterThanZero(ErrorMessage = "O valor da despesa deve ser maior do que zero.")]
+        public decimal Amount { get; set; }
 
         [Required]
         [MaxLength(255)]

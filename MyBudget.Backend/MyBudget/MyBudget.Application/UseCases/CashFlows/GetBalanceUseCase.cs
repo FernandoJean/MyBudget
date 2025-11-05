@@ -10,11 +10,11 @@ namespace MyBudget.Application.UseCases.CashFlows
         private readonly ICashFlowRepository _cashFlowRepository = cashFlowRepository;
         private readonly ICacheService _cacheService = cacheService;
 
-        public async Task<double> GetBalance(CancellationToken ctx)
+        public async Task<decimal> GetBalance(CancellationToken ctx)
         {
             var cacheKey = CacheKeys.CashFlow;
 
-            var cached = _cacheService.Get<double?>(cacheKey);
+            var cached = _cacheService.Get<decimal?>(cacheKey);
 
             if (cached.HasValue)
             {

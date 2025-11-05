@@ -18,7 +18,7 @@ namespace MyBudget.Application.UseCases.CashFlows
 
             if(affectedCashFlows is not null)
             {
-                double delta;
+                decimal delta;
 
                 if (cashFlow.FlowType == FlowType.Income)
                 {
