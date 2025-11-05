@@ -21,7 +21,8 @@ builder.Services.AddRepositories();
 
 services.AddCustomSwagger();
 
-builder.Services.AddDomainUseCases();
+builder.Services.AddUseCases();
+builder.Services.AddServices();
 
 builder.Services.AddDomainServices();
 

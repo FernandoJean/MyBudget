@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
+using MyBudget.Application.UseCases.CashFlows.Exceptions;
 using MyBudget.Application.UseCases.Categories.Exceptions;
 using MyBudget.Application.UseCases.Expenses.Exceptions;
 using MyBudget.Application.UseCases.Incomes.Exceptions;
@@ -26,7 +27,9 @@ namespace MyBudget.Presentation.Api.Filters
             { typeof(IncomeIdNotFoundException), HttpStatusCode.NotFound },
             { typeof(CategoryIdNotFoundException), HttpStatusCode.NotFound },
             { typeof(SubcategoryIdNotFoundException), HttpStatusCode.NotFound },
-            { typeof(DuplicateEntryException), HttpStatusCode.UnprocessableEntity }
+            { typeof(DuplicateEntryException), HttpStatusCode.UnprocessableEntity },
+            { typeof(InsufficientBalanceException), HttpStatusCode.UnprocessableEntity },
+            { typeof(CashFlowIdNotFoundException), HttpStatusCode.NotFound }
         };
 
         /// <summary>

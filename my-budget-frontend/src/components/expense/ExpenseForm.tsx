@@ -54,6 +54,20 @@ export function ExpenseForm({
   return (
     <form className="space-y-4 max-w-2xl mx-auto p-4" onSubmit={handleSubmit}>
       <div className="grid grid-cols-12 gap-4">
+        <FormField
+          label="Descrição"
+          id="expense-description"
+          className="col-span-12"
+        >
+          <Input
+            id="expense-description"
+            type="text"
+            maxLength={255}
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            required
+          />
+        </FormField>
         <FormField label="Data" id="expense-date" className="col-span-6">
           <Input
             id="expense-date"
@@ -71,21 +85,6 @@ export function ExpenseForm({
             step="any"
             value={amount}
             onChange={(e) => setAmount(parseFloat(e.target.value))}
-            required
-          />
-        </FormField>
-
-        <FormField
-          label="Descrição"
-          id="expense-description"
-          className="col-span-12"
-        >
-          <Input
-            id="expense-description"
-            type="text"
-            maxLength={255}
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
             required
           />
         </FormField>

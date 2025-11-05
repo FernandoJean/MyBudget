@@ -13,5 +13,8 @@
 
         public const string Income = "Income-All";
         public const string IncomeKey = "Income-{0}";
+
+        public const string CashFlow = "CashFlow-All";
+        public const string CashFlowKey = "CashFlow-{0}";
     }
 }

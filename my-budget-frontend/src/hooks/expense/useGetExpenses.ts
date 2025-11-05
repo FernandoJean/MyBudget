@@ -31,7 +31,7 @@ export function useExpenses({
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [periodType, startDate, endDate]);
 
   useEffect(() => {
     const controller = new AbortController();

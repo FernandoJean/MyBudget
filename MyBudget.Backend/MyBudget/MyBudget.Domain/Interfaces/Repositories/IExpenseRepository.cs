@@ -15,5 +15,7 @@ namespace MyBudget.Domain.Interfaces.Repositories
         Task<int> UpdateExpenseStatusAsync(Guid id, PaymentStatus paymentStatus, CancellationToken ctx);
 
         Task<int> UpdateAsync(Guid id, UpdateExpenseRequestDto updateExpenseDto, CancellationToken ctx);
+
+        Task<Expense?> GetByIdAsync(Guid id, CancellationToken ctx);
     }
 }

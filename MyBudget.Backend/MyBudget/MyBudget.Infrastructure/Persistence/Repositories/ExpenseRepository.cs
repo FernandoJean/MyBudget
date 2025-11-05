@@ -83,5 +83,15 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
 
             return await ExecuteAsyncWithRowCount(query, parameter, ctx);
         }
+
+        public async Task<Expense?> GetByIdAsync(Guid id, CancellationToken ctx)
+        {
+            const string query = @"SELECT id AS Id, date AS Date, amount AS Amount, description AS Description, payment_status AS PaymentStatus, sub_category_id AS SubcategoryId, observation AS Observation FROM expenses WHERE id = @Id";
+
+            var parameter = new DynamicParameters();
+            parameter.Add("@Id", id, DbType.Guid);
+
+            return await QuerySingleOrDefaultAsync<Expense>(query, parameter, ctx);
+        }
     }
 }

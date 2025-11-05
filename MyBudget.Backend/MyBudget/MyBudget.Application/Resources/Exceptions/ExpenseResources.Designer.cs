@@ -68,5 +68,14 @@ namespace MyBudget.Application.Resources.Exceptions {
                 return ResourceManager.GetString("ExpenseIdNotFoundException", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não há saldo suficiente para pagar esta despesa.
+        /// </summary>
+        internal static string InsufficientBalanceException {
+            get {
+                return ResourceManager.GetString("InsufficientBalanceException", resourceCulture);
+            }
+        }
     }
 }

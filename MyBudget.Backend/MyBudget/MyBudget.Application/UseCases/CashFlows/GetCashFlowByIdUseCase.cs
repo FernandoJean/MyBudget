@@ -1,0 +1,33 @@
+﻿using MyBudget.Application.UseCases.CashFlows.Exceptions;
+using MyBudget.Application.UseCases.CashFlows.Interfaces;
+using MyBudget.Domain.Entities;
+using MyBudget.Domain.Helpers;
+using MyBudget.Domain.Interfaces.Repositories;
+using MyBudget.Domain.Interfaces.Services;
+
+namespace MyBudget.Application.UseCases.CashFlows
+{
+    public sealed class GetCashFlowByIdUseCase(ICashFlowRepository cashFlowRepository, ICacheService cacheService) : IGetCashFlowByIdUseCase
+    {
+        private readonly ICashFlowRepository _cashFlowRepository = cashFlowRepository;
+        private readonly ICacheService _cacheService = cacheService;
+
+        public async Task<CashFlow> GetCashFlowById(Guid id, CancellationToken ctx)
+        {
+            var cacheKey = string.Format(CacheKeys.CashFlowKey, id);
+
+            var cached = _cacheService.Get<CashFlow>(cacheKey);
+
+            if (cached is not null)
+            {
+                return cached;
+            }
+
+            var cashFlow = await _cashFlowRepository.GetCashFlowById(id, ctx) ?? throw new CashFlowIdNotFoundException(id);
+            
+            _cacheService.Set(cacheKey, cashFlow);
+
+            return cashFlow;
+        }
+    }
+}

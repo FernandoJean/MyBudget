@@ -5,10 +5,10 @@ namespace MyBudget.Domain.Dtos.Expense
 {
     public sealed record UpdateExpenseRequestDto
     {
-        public DateOnly Date { get; set; }
+        public DateTime Date { get; set; }
 
         [Range(0.01, double.MaxValue, ErrorMessage = "O valor da despesa deve ser maior do que zero.")]
-        public decimal Amount { get; set; }
+        public double Amount { get; set; }
 
         [MaxLength(255)]
         public string Description { get; set; } = string.Empty;

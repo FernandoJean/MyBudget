@@ -63,5 +63,12 @@ namespace MyBudget.Infrastructure.Persistence
                 throw new CannotDeleteEntityWithRelationsException();
             }
         }
+
+        protected async Task<T> QuerySingleOrDefaultAsync<T>(string query, DynamicParameters? parameters, CancellationToken ctx)
+        {
+            await using var connection = await _databaseConnection.GetConnection(ctx);
+
+            return await connection.QuerySingleOrDefaultAsync<T>(query, parameters) ?? default!;
+        }
     }
 }
