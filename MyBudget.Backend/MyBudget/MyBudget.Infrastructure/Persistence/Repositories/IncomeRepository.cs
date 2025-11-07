@@ -14,7 +14,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
 
             var parameter = new DynamicParameters();
             parameter.Add("@Id", income.Id, DbType.Guid);
-            parameter.Add("@Date", income.Date, DbType.Date);
+            parameter.Add("@Date", income.Date, DbType.DateTime);
             parameter.Add("@Description", income.Description, DbType.String);
             parameter.Add("@Amount", income.Amount, DbType.Decimal);
 

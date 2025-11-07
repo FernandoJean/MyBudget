@@ -1,12 +1,12 @@
 CREATE SCHEMA IF NOT EXISTS mybudget;
 USE mybudget;
 
-DROP TABLE expenses;
+DROP TABLE cash_flow;
 
 -- Criação da tabela de despesas
 CREATE TABLE IF NOT EXISTS expenses (
     id CHAR(36) PRIMARY KEY,
-    date DATE NOT NULL,
+    date DATETIME NOT NULL,
     amount DECIMAL(10,2) NOT NULL,
     description VARCHAR(255) NOT NULL,
     payment_status TINYINT NOT NULL DEFAULT 0,
@@ -35,5 +35,17 @@ CREATE TABLE IF NOT EXISTS incomes (
     description VARCHAR(255) NOT NULL,
     date DATE NOT NULL,
     amount DECIMAL(10,2) NOT NULL CHECK (amount > 0)
+);
+
+-- Criação da tabela de fluxo de caixa
+CREATE TABLE cash_flow (
+  id CHAR(36) NOT NULL,
+  reference_id CHAR(36) NOT NULL, -- id da income ou expense
+  flow_type TINYINT NOT NULL, -- 0 = INCOME, 1 = EXPENSE
+  date DATETIME NOT NULL, -- data financeira (quando o evento ocorreu)
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP, -- data real de criação no sistema
+  amount DECIMAL(10,2) NOT NULL,
+  balance_after DECIMAL(10,2) NOT NULL, -- saldo acumulado após essa operação
+  PRIMARY KEY (id)
 );
 

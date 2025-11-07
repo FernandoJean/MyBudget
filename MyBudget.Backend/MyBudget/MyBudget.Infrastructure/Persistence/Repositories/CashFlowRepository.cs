@@ -24,7 +24,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
 
         public async Task<decimal> GetBalanceAsync(CancellationToken ctx)
         {
-            const string query = "SELECT balance_after FROM cash_flow ORDER BY date DESC, id DESC LIMIT 1";
+            const string query = "SELECT balance_after FROM cash_flow ORDER BY date DESC, created_at DESC, id DESC LIMIT 1";
 
             var result = await QuerySingleOrDefaultAsync<decimal?>(query, null, ctx);
             
@@ -57,7 +57,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
 
             var parameters = new DynamicParameters();
             parameters.Add("@Id", cashflow.Id, DbType.Guid);
-            parameters.Add("@Date", cashflow.Date, DbType.Date);
+            parameters.Add("@Date", cashflow.Date, DbType.DateTime);
             parameters.Add("@Amount", cashflow.Amount, DbType.Decimal);
             parameters.Add("@BalanceAfter", cashflow.BalanceAfter, DbType.Decimal);
             
@@ -67,7 +67,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
 
         public async Task<IEnumerable<CashFlow>> GetCashFlowsAfter(DateTime fromDate, CancellationToken ctx)
         {
-            const string query = @"SELECT id AS Id, reference_id AS ReferenceId, flow_type AS FlowType, date AS Date, amount AS Amount, balance_after AS BalanceAfter FROM cash_flow WHERE date > @Date ORDER BY date ASC, id ASC";
+            const string query = @"SELECT id AS Id, reference_id AS ReferenceId, flow_type AS FlowType, date AS Date, amount AS Amount, balance_after AS BalanceAfter FROM cash_flow WHERE date > @Date ORDER BY date ASC, created_at ASC, id ASC";
 
             var parameters = new DynamicParameters();
             parameters.Add("@Date", fromDate, DbType.DateTime);
