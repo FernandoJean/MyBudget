@@ -17,5 +17,7 @@ namespace MyBudget.Domain.Interfaces.Repositories
         Task<int> UpdateAsync(Guid id, UpdateExpenseRequestDto updateExpenseDto, CancellationToken ctx);
 
         Task<Expense?> GetByIdAsync(Guid id, CancellationToken ctx);
+
+        Task<IEnumerable<Expense>> GetByDateRangeAsync(DateTime startDate, DateTime endDate, CancellationToken ctx);
     }
 }

@@ -93,5 +93,29 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
 
             return await QuerySingleOrDefaultAsync<Expense>(query, parameter, ctx);
         }
+
+        public async Task<IEnumerable<Expense>> GetByDateRangeAsync(DateTime startDate, DateTime endDate, CancellationToken ctx)
+        {
+            const string query = @"
+                SELECT e.id AS Id,
+                       e.date AS Date,
+                       e.amount AS Amount,
+                       e.description AS Description,
+                       e.payment_status AS PaymentStatus,
+                       e.sub_category_id AS SubcategoryId,
+                       sb.name AS SubcategoryName,
+                       e.observation AS Observation
+                FROM expenses e
+                INNER JOIN sub_categories sb ON sb.id = e.sub_category_id
+                WHERE e.date >= @StartDate
+                  AND e.date <= @EndDate
+                ORDER BY e.date ASC";
+
+            var parameters = new DynamicParameters();
+            parameters.Add("@StartDate", startDate, DbType.DateTime);
+            parameters.Add("@EndDate", endDate, DbType.DateTime);
+
+            return await ExecuteMultiReaderResultAsync<Expense>(query, parameters, ctx);
+        }
     }
 }

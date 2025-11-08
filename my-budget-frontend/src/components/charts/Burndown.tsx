@@ -1,7 +1,3 @@
-import dayjs from "dayjs";
-import { useEffect, useMemo, useState } from "react";
-import { useExpenses, useIncomes } from "../../hooks";
-import { FilterPeriodType } from "../../enums";
 import {
   CartesianGrid,
   Legend,
@@ -13,76 +9,18 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { DailyData } from "../../types";
+import { useGetBurndownData } from "../../hooks";
 
 export function BurndownChart() {
-  const startOfMonth = useMemo(() => dayjs().startOf("month"), []);
-  const endOfMonth = useMemo(() => dayjs().endOf("month"), []);
-  const days = endOfMonth.diff(startOfMonth, "day") + 1;
+  const { data, loading, error } = useGetBurndownData();
 
-  const { expenses = [] } = useExpenses({
-    periodType: FilterPeriodType.Interval,
-    startDate: startOfMonth.format("YYYY-MM-DD"),
-    endDate: endOfMonth.format("YYYY-MM-DD"),
-    reloadTrigger: 0,
-  });
+  if (loading) {
+    return <p className="text-gray-500 italic">Carregando burndown...</p>;
+  }
 
-  const { incomes = [] } = useIncomes({
-    periodType: FilterPeriodType.Interval,
-    startDate: startOfMonth.format("YYYY-MM-DD"),
-    endDate: endOfMonth.format("YYYY-MM-DD"),
-    reloadTrigger: 0,
-  });
-
-  const [data, setData] = useState<DailyData[]>([]);
-
-  useEffect(() => {
-    const dailyData: DailyData[] & { isToday?: boolean }[] = [];
-    let salaryRemaining = 0;
-    let accumulatedPaid = 0;
-    let accumulatedUnpaid = 0;
-
-    const today = dayjs().startOf("day");
-
-    for (let i = 0; i < days; i++) {
-      const date = startOfMonth.add(i, "day");
-
-      const dailyIncome = incomes
-        .filter((inc) => dayjs(inc.date).isSame(date, "day"))
-        .reduce((sum, inc) => sum + inc.amount, 0);
-
-      salaryRemaining += dailyIncome;
-
-      const dailyPaidExpenses = expenses
-        .filter(
-          (exp) =>
-            dayjs(exp.date).isSame(date, "day") && exp.paymentStatus === "Paid"
-        )
-        .reduce((sum, exp) => sum + exp.amount, 0);
-
-      accumulatedPaid += dailyPaidExpenses;
-      salaryRemaining -= dailyPaidExpenses;
-
-      const dailyUnpaidExpenses = expenses
-        .filter(
-          (exp) =>
-            dayjs(exp.date).isSame(date, "day") && exp.paymentStatus !== "Paid"
-        )
-        .reduce((sum, exp) => sum + exp.amount, 0);
-
-      accumulatedUnpaid += dailyUnpaidExpenses;
-
-      dailyData.push({
-        date: date.format("DD/MM"),
-        salary: salaryRemaining,
-        cost: accumulatedPaid,
-        unpaidCost: accumulatedUnpaid,
-        isToday: date.isSame(today, "day"),
-      });
-    }
-
-    setData(dailyData);
-  }, [expenses, incomes, startOfMonth, days]);
+  if (error) {
+    return <p className="text-red-600 font-semibold">{error}</p>;
+  }
 
   return (
     <div style={{ width: "auto", height: 300 }}>

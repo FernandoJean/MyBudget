@@ -12,5 +12,7 @@ namespace MyBudget.Domain.Interfaces.Repositories
         Task<int> DeleteAsync(Guid id, CancellationToken ctx);
 
         Task<int> UpdateAsync(Guid id, UpdateIncomeRequestDto updateIncomeDto, CancellationToken ctx);
+
+        Task<IEnumerable<Income>> GetByDateRangeAsync(DateTime startDate, DateTime endDate, CancellationToken ctx);
     }
 }

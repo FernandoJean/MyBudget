@@ -50,7 +50,7 @@ export function IncomeForm({
           type="number"
           step="any"
           value={amount}
-          onChange={(e) => setAmount(parseFloat(e.target.value))}
+          onChange={(e) => setAmount(Number.parseFloat(e.target.value))}
           required
         />
       </FormField>

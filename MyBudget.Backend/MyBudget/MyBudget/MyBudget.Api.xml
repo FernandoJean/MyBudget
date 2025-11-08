@@ -34,6 +34,22 @@
             <param name="updateCategoryDto"> Updated category data </param>
             <param name="ctx"> Cancellation token </param>
         </member>
+        <member name="T:MyBudget.Presentation.Api.Controllers.ChartController">
+            <summary>
+            Controller for managing charts
+            </summary>
+        </member>
+        <member name="M:MyBudget.Presentation.Api.Controllers.ChartController.#ctor(MyBudget.Application.UseCases.Charts.Interfaces.IGetBurndownDataUseCase)">
+            <summary>
+            Controller for managing charts
+            </summary>
+        </member>
+        <member name="M:MyBudget.Presentation.Api.Controllers.ChartController.GetBurndownData(System.DateTime,System.DateTime,System.Threading.CancellationToken)">
+            <summary> Get a burndown data </summary>
+            <param name="startDate"> Start date </param>
+            <param name="endDate"> End date </param>
+            <param name="ctx"> Cancellation token </param>
+        </member>
         <member name="T:MyBudget.Presentation.Api.Controllers.ExpenseController">
             <summary>
             Controller for managing expenses

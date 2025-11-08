@@ -18,14 +18,6 @@ export function useSortedSubcategories(subcategories: Subcategory[]) {
     [sortBySubcategories]
   );
 
-  function compareValues(a: any, b: any) {
-    const aStr = String(a ?? "").toLowerCase();
-    const bStr = String(b ?? "").toLowerCase();
-    if (aStr < bStr) return -1;
-    if (aStr > bStr) return 1;
-    return 0;
-  }
-
   const sortedSubcategories = useMemo(() => {
     if (!sortBySubcategories) return subcategories;
 
@@ -46,4 +38,12 @@ export function useSortedSubcategories(subcategories: Subcategory[]) {
     handleSort,
     sortedSubcategories,
   };
+}
+
+function compareValues(a: any, b: any) {
+  const aStr = String(a ?? "").toLowerCase();
+  const bStr = String(b ?? "").toLowerCase();
+  if (aStr < bStr) return -1;
+  if (aStr > bStr) return 1;
+  return 0;
 }

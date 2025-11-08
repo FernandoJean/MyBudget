@@ -1,0 +1,33 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using MyBudget.Application.UseCases.Charts.Interfaces;
+using MyBudget.Domain.Dtos.Charts;
+using Swashbuckle.AspNetCore.Annotations;
+using System.Net;
+
+namespace MyBudget.Presentation.Api.Controllers
+{
+    /// <summary>
+    /// Controller for managing charts
+    /// </summary>
+    [ApiController]
+    [Route("v1/charts")]
+    public class ChartController(IGetBurndownDataUseCase getBurndownDataUseCase) : ControllerBase
+    {
+        private readonly IGetBurndownDataUseCase _burndownDataUseCase = getBurndownDataUseCase;
+
+        /// <summary> Get a burndown data </summary>
+        /// <param name="startDate"> Start date </param>
+        /// <param name="endDate"> End date </param>
+        /// <param name="ctx"> Cancellation token </param>
+        [HttpGet]
+        [Route("burndown")]
+        [SwaggerOperation(Summary = "Get burndown chart data", Tags = ["Charts"])]
+        [ProducesResponseType(typeof(BurndownChartResponseDto), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
+        public async Task<IActionResult> GetBurndownData([FromQuery] DateTime startDate, [FromQuery] DateTime endDate, CancellationToken ctx)
+        {
+            var result = await _burndownDataUseCase.GetBurndownData(startDate, endDate, ctx);
+            return Ok(result);
+        }
+    }
+}

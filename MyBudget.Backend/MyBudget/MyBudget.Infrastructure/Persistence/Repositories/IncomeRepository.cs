@@ -65,5 +65,16 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
 
             return await ExecuteAsyncWithRowCount(query, parameter, ctx);
         }
+
+        public async Task<IEnumerable<Income>> GetByDateRangeAsync(DateTime startDate, DateTime endDate, CancellationToken ctx)
+        {
+            const string query = @"SELECT id AS Id, date AS Date, amount AS Amount, description AS Description FROM incomes WHERE date >= @StartDate AND date <= @EndDate ORDER BY date ASC";
+
+            var parameters = new DynamicParameters();
+            parameters.Add("@StartDate", startDate, DbType.DateTime);
+            parameters.Add("@EndDate", endDate, DbType.DateTime);
+
+            return await ExecuteMultiReaderResultAsync<Income>(query, parameters, ctx);
+        }
     }
 }
