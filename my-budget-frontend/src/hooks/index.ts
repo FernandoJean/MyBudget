@@ -22,3 +22,4 @@ export * from "./subcategory/useSortedSubcategories";
 export * from "./useEscKey";
 export * from "./useErrorToast";
 export * from "./charts/useGetBurndownData";
+export * from "./dashboard/useGetDashboardSummary";

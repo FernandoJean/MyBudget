@@ -7,6 +7,8 @@ using MyBudget.Application.UseCases.Categories;
 using MyBudget.Application.UseCases.Categories.Interfaces;
 using MyBudget.Application.UseCases.Charts;
 using MyBudget.Application.UseCases.Charts.Interfaces;
+using MyBudget.Application.UseCases.Dashboards;
+using MyBudget.Application.UseCases.Dashboards.Interfaces;
 using MyBudget.Application.UseCases.Expenses;
 using MyBudget.Application.UseCases.Expenses.Interfaces;
 using MyBudget.Application.UseCases.Incomes;
@@ -44,6 +46,7 @@ namespace MyBudget.Application.Extensions
             services.AddScoped<IGetCashFlowByIdUseCase, GetCashFlowByIdUseCase>();
             services.AddScoped<IUpdateCashFlowUseCase, UpdateCashFlowUseCase>();
             services.AddScoped<IGetBurndownDataUseCase, GetBurndownDataUseCase>();
+            services.AddScoped<IGetDashboardSummaryUseCase, GetDashboardSummaryUseCase>();
 
             return services;
         }

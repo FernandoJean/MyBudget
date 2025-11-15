@@ -76,5 +76,16 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
 
             return await ExecuteMultiReaderResultAsync<Income>(query, parameters, ctx);
         }
+
+        public async Task<decimal> GetTotalIncomeAsync(int year, int month, CancellationToken ctx)
+        {
+            const string sql = @"SELECT COALESCE(SUM(amount), 0) FROM incomes WHERE YEAR(`date`) = @Year AND MONTH(`date`) = @Month";
+
+            var parameters = new DynamicParameters();
+            parameters.Add("@Year", year);
+            parameters.Add("@Month", month);
+
+            return await QuerySingleOrDefaultAsync<decimal>(sql, parameters, ctx);
+        }
     }
 }

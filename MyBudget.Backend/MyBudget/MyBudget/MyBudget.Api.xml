@@ -50,6 +50,20 @@
             <param name="endDate"> End date </param>
             <param name="ctx"> Cancellation token </param>
         </member>
+        <member name="T:MyBudget.Presentation.Api.Controllers.DashboardController">
+            <summary>
+            Controller for managing dashboards
+            </summary>
+        </member>
+        <member name="M:MyBudget.Presentation.Api.Controllers.DashboardController.#ctor(MyBudget.Application.UseCases.Dashboards.Interfaces.IGetDashboardSummaryUseCase)">
+            <summary>
+            Controller for managing dashboards
+            </summary>
+        </member>
+        <member name="M:MyBudget.Presentation.Api.Controllers.DashboardController.GetSummary(System.Threading.CancellationToken)">
+            <summary> Get a summary data </summary>
+            <param name="ctx"> Cancellation token </param>
+        </member>
         <member name="T:MyBudget.Presentation.Api.Controllers.ExpenseController">
             <summary>
             Controller for managing expenses

@@ -1,70 +1,38 @@
 import { AppLayout } from "../components/layout/AppLayout";
-import { Link } from "react-router-dom";
-import { DollarSign, BarChart2, Folder, Layers } from "lucide-react";
-import { BurndownChart } from "../components";
+import {
+  BurndownChart,
+  MonthlyBalanceCard,
+  MonthlyTotalsCard,
+  NavigationCards,
+} from "../components";
+import { useGetDashboardSummary } from "../hooks";
 
 export function Home() {
-  const cards = [
-    {
-      label: "Despesas",
-      icon: <DollarSign size={32} />,
-      to: "/expenses",
-      color: "bg-red-100 text-red-700 hover:bg-red-200",
-    },
-    {
-      label: "Receitas",
-      icon: <BarChart2 size={32} />,
-      to: "/incomes",
-      color: "bg-green-100 text-green-700 hover:bg-green-200",
-    },
-    {
-      label: "Categorias",
-      icon: <Folder size={32} />,
-      to: "/categories",
-      color: "bg-blue-100 text-blue-700 hover:bg-blue-200",
-    },
-    {
-      label: "Subcategorias",
-      icon: <Layers size={32} />,
-      to: "/subcategories",
-      color: "bg-purple-100 text-purple-700 hover:bg-purple-200",
-    },
-  ];
+  const { data } = useGetDashboardSummary();
 
   return (
     <AppLayout showSidebar={false} showHeader={false}>
-      <div className="flex flex-col items-center p-8 max-w-5xl mx-auto">
-        <div className="mt-8 w-full bg-white rounded-2xl shadow-md p-6">
-          <h2 className="text-gray-900 text-3xl font-semibold mb-6 text-center">
-            Bem-vindo ao Financeiro 💰
-          </h2>
+      <section className="max-w-5xl mx-auto px-8 pt-8 pb-12">
+        <NavigationCards />
+      </section>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
-            {cards.map(({ label, icon, to, color }) => (
-              <Link
-                key={label}
-                to={to}
-                className={`flex items-center justify-between p-6 rounded-xl shadow transition ${color} focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500`}
-              >
-                <div className="flex items-center gap-4">
-                  {icon}
-                  <span className="text-lg font-semibold">{label}</span>
-                </div>
-                <span className="text-sm font-medium">→</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </div>
+      <section className="max-w-5xl mx-auto px-8 py-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <MonthlyTotalsCard
+            totalExpenses={data?.totalExpenseMonth ?? 0}
+            totalIncomes={data?.totalIncomeMonth ?? 0}
+          />
 
-      <div className="flex flex-col items-center p-8 max-w-5xl mx-auto">
-        <div className="mt-8 w-full bg-white rounded-2xl shadow-md p-6">
-          <h3 className="text-xl font-semibold mb-4 text-center">
-            Burndown do mês
-          </h3>
-          <BurndownChart />
+          <MonthlyBalanceCard
+            currentBalance={data?.balanceMonth ?? 0}
+            previousBalance={data?.previousMonthBalance ?? 0}
+          />
         </div>
-      </div>
+      </section>
+
+      <section className="max-w-5xl mx-auto px-8 pt-6 pb-12">
+        <BurndownChart />
+      </section>
     </AppLayout>
   );
 }

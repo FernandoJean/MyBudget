@@ -19,5 +19,7 @@ namespace MyBudget.Domain.Interfaces.Repositories
         Task<Expense?> GetByIdAsync(Guid id, CancellationToken ctx);
 
         Task<IEnumerable<Expense>> GetByDateRangeAsync(DateTime startDate, DateTime endDate, CancellationToken ctx);
+
+        Task<decimal> GetTotalExpenseAsync(int year, int month, CancellationToken ctx);
     }
 }

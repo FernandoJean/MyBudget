@@ -1,0 +1,55 @@
+import { Link } from "react-router-dom";
+import { DollarSign, BarChart2, Folder, Layers } from "lucide-react";
+
+export function NavigationCards() {
+  const cards = [
+    {
+      label: "Despesas",
+      icon: <DollarSign size={32} />,
+      to: "/expenses",
+      color: "bg-red-100 text-red-700 hover:bg-red-200",
+    },
+    {
+      label: "Receitas",
+      icon: <BarChart2 size={32} />,
+      to: "/incomes",
+      color: "bg-green-100 text-green-700 hover:bg-green-200",
+    },
+    {
+      label: "Categorias",
+      icon: <Folder size={32} />,
+      to: "/categories",
+      color: "bg-blue-100 text-blue-700 hover:bg-blue-200",
+    },
+    {
+      label: "Subcategorias",
+      icon: <Layers size={32} />,
+      to: "/subcategories",
+      color: "bg-purple-100 text-purple-700 hover:bg-purple-200",
+    },
+  ];
+
+  return (
+    <div className="bg-white rounded-2xl shadow-md p-6">
+      <h2 className="text-gray-900 text-3xl font-semibold mb-6 text-center">
+        Bem-vindo ao Financeiro 💰
+      </h2>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        {cards.map(({ label, icon, to, color }) => (
+          <Link
+            key={label}
+            to={to}
+            className={`flex items-center justify-between p-6 rounded-xl shadow transition ${color} focus:outline-none`}
+          >
+            <div className="flex items-center gap-4">
+              {icon}
+              <span className="text-lg font-semibold">{label}</span>
+            </div>
+            <span className="text-sm font-medium">→</span>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
