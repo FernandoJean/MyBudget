@@ -18,3 +18,4 @@ export * from "./Components/charts/Burndown";
 export * from "./Components/dashboards/MonthlyBalanceCard";
 export * from "./Components/dashboards/MonthlyTotalsCard";
 export * from "./Components/dashboards/DashboardSummary";
+export * from "./Components/charts/ExpensesPie";

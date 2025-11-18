@@ -11,9 +11,10 @@ namespace MyBudget.Presentation.Api.Controllers
     /// </summary>
     [ApiController]
     [Route("v1/charts")]
-    public class ChartController(IGetBurndownDataUseCase getBurndownDataUseCase) : ControllerBase
+    public class ChartController(IGetBurndownDataUseCase getBurndownDataUseCase, IGetExpenseByCategoryUseCase getExpenseByCategoryUseCase) : ControllerBase
     {
         private readonly IGetBurndownDataUseCase _burndownDataUseCase = getBurndownDataUseCase;
+        private readonly IGetExpenseByCategoryUseCase _expensesByCategoryUseCase = getExpenseByCategoryUseCase;
 
         /// <summary> Get a burndown data </summary>
         /// <param name="startDate"> Start date </param>
@@ -27,6 +28,19 @@ namespace MyBudget.Presentation.Api.Controllers
         public async Task<IActionResult> GetBurndownData([FromQuery] DateTime startDate, [FromQuery] DateTime endDate, CancellationToken ctx)
         {
             var result = await _burndownDataUseCase.GetBurndownData(startDate, endDate, ctx);
+            return Ok(result);
+        }
+
+        /// <summary>Get monthly expenses grouped by category</summary>
+        /// <param name="startDate"> Start date </param>
+        /// <param name="endDate"> End date </param>
+        /// <param name="ctx"> Cancellation token </param>
+        [HttpGet("expenses-by-category")]
+        [SwaggerOperation(Summary = "Get monthly expenses grouped by category", Tags = ["Charts"])]
+        [ProducesResponseType(typeof(ExpensesByCategoryResponseDto), (int)HttpStatusCode.OK)]
+        public async Task<IActionResult> GetExpensesByCategory([FromQuery] DateTime startDate, [FromQuery] DateTime endDate, CancellationToken ctx)
+        {
+            var result = await _expensesByCategoryUseCase.GetExpensesByCategory(startDate, endDate, ctx);
             return Ok(result);
         }
     }

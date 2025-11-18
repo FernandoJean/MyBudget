@@ -1,4 +1,8 @@
-import { BurndownChartResponse, DailyData } from "../types";
+import {
+  BurndownChartResponse,
+  DailyData,
+  ExpensesByCategoryResponse,
+} from "../types";
 import { API_BASE_URL, handleApiResponse } from "../utils";
 
 export async function getBurndownData(
@@ -23,4 +27,28 @@ export async function getBurndownData(
   const result = await handleApiResponse<BurndownChartResponse>(response);
 
   return result.data;
+}
+
+export async function getExpensesByCategoryData(
+  startDate: string,
+  endDate: string
+): Promise<ExpensesByCategoryResponse> {
+  const queryParams = new URLSearchParams({
+    startDate,
+    endDate,
+  });
+
+  const response = await fetch(
+    `${API_BASE_URL}/v1/charts/expenses-by-category?${queryParams.toString()}`,
+    {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    }
+  );
+
+  const result = await handleApiResponse<ExpensesByCategoryResponse>(response);
+
+  return result;
 }

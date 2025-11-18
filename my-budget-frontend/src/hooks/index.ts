@@ -23,3 +23,4 @@ export * from "./useEscKey";
 export * from "./useErrorToast";
 export * from "./charts/useGetBurndownData";
 export * from "./dashboard/useGetDashboardSummary";
+export * from "./charts/useGetExpensesByCategory";

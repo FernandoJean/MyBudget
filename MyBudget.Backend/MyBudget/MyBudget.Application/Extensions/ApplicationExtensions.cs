@@ -47,6 +47,7 @@ namespace MyBudget.Application.Extensions
             services.AddScoped<IUpdateCashFlowUseCase, UpdateCashFlowUseCase>();
             services.AddScoped<IGetBurndownDataUseCase, GetBurndownDataUseCase>();
             services.AddScoped<IGetDashboardSummaryUseCase, GetDashboardSummaryUseCase>();
+            services.AddScoped<IGetExpenseByCategoryUseCase, GetExpenseByCategoryUseCase>();
 
             return services;
         }

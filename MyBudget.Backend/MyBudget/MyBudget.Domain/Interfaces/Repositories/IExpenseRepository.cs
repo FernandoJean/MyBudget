@@ -1,4 +1,5 @@
-﻿using MyBudget.Domain.Dtos.Expense;
+﻿using MyBudget.Domain.Dtos.Charts;
+using MyBudget.Domain.Dtos.Expense;
 using MyBudget.Domain.Entities;
 using MyBudget.Domain.Enums;
 
@@ -21,5 +22,7 @@ namespace MyBudget.Domain.Interfaces.Repositories
         Task<IEnumerable<Expense>> GetByDateRangeAsync(DateTime startDate, DateTime endDate, CancellationToken ctx);
 
         Task<decimal> GetTotalExpenseAsync(int year, int month, CancellationToken ctx);
+
+        Task<IEnumerable<CategoryExpenseDto>> GetExpensesByCategory(DateTime startDate, DateTime endDate, CancellationToken ctx);
     }
 }

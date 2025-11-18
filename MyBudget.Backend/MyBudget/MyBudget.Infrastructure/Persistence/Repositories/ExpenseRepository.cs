@@ -1,4 +1,5 @@
 ﻿using Dapper;
+using MyBudget.Domain.Dtos.Charts;
 using MyBudget.Domain.Dtos.Expense;
 using MyBudget.Domain.Entities;
 using MyBudget.Domain.Enums;
@@ -127,6 +128,28 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             parameters.Add("@Month", month);
 
             return await QuerySingleOrDefaultAsync<decimal>(sql, parameters, ctx);
+        }
+
+        public async Task<IEnumerable<CategoryExpenseDto>> GetExpensesByCategory(DateTime startDate, DateTime endDate, CancellationToken ctx)
+        {
+            const string sql = @"
+                SELECT
+                    c.id AS categoryId,
+                    c.name AS categoryName,
+                    SUM(e.amount) AS Total
+                FROM expenses e
+                INNER JOIN sub_categories sc ON sc.id = e.sub_category_id
+                INNER JOIN categories c ON c.id = sc.category_id
+                WHERE e.date BETWEEN @StartDate AND @EndDate
+                GROUP BY c.id, c.name
+                ORDER BY Total DESC;
+            ";
+
+            var parameters = new DynamicParameters();
+            parameters.Add("@StartDate", startDate, DbType.DateTime);
+            parameters.Add("@EndDate", endDate, DbType.DateTime);
+
+            return await ExecuteMultiReaderResultAsync<CategoryExpenseDto>(sql, parameters, ctx);
         }
     }
 }
