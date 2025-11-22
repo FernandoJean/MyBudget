@@ -1,24 +1,23 @@
-import dayjs from "dayjs";
 import { useEffect, useState } from "react";
 import { getExpensesByCategoryData } from "../../api";
-import { ExpensesByCategoryResponse } from "../../types";
+import {
+  ExpensesByCategoryResponse,
+  GetExpensesByCategoryParams,
+} from "../../types";
 
-export function useGetExpensesByCategory() {
+export function useGetExpensesByCategory({
+  startDate,
+  endDate,
+}: Readonly<GetExpensesByCategoryParams>) {
   const [data, setData] = useState<ExpensesByCategoryResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
-  const startOfMonth = dayjs().startOf("month").format("YYYY-MM-DD");
-  const endOfMonth = dayjs().endOf("month").format("YYYY-MM-DD");
 
   useEffect(() => {
     async function fetchData() {
       try {
         setLoading(true);
-        const result = await getExpensesByCategoryData(
-          startOfMonth,
-          endOfMonth
-        );
+        const result = await getExpensesByCategoryData(startDate, endDate);
         setData(result);
       } catch (err: unknown) {
         setError(
@@ -31,7 +30,7 @@ export function useGetExpensesByCategory() {
       }
     }
     fetchData();
-  }, [startOfMonth, endOfMonth]);
+  }, [startDate, endDate]);
 
   return { data, loading, error };
 }

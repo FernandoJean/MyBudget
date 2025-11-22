@@ -8,10 +8,29 @@ import {
   LabelList,
 } from "recharts";
 import { generateColor } from "../../utils";
+import { useState } from "react";
+import dayjs from "dayjs";
 import { useGetExpensesByCategory } from "../../hooks";
+import { DateFilter } from "..";
 
 export function ExpensePieChart() {
-  const { data, loading, error } = useGetExpensesByCategory();
+  const [startDate, setStartDate] = useState(
+    dayjs().startOf("month").format("YYYY-MM-DD")
+  );
+
+  const [endDate, setEndDate] = useState(
+    dayjs().endOf("month").format("YYYY-MM-DD")
+  );
+
+  const { data, loading, error } = useGetExpensesByCategory({
+    startDate,
+    endDate,
+  });
+
+  function handleFilterChange(start: string, end: string) {
+    setStartDate(start);
+    setEndDate(end);
+  }
 
   if (loading) {
     return (
@@ -32,16 +51,33 @@ export function ExpensePieChart() {
   const categories = data?.categories ?? [];
 
   if (!categories.length) {
+    const defaultStart = dayjs().startOf("month").format("YYYY-MM-DD");
+    const defaultEnd = dayjs().endOf("month").format("YYYY-MM-DD");
+
+    function resetFilter() {
+      setStartDate(defaultStart);
+      setEndDate(defaultEnd);
+      handleFilterChange(defaultStart, defaultEnd);
+    }
+
     return (
-      <div className="bg-white rounded-2xl shadow-md p-6 text-center">
+      <div className="bg-white rounded-2xl shadow-md p-6 text-center flex flex-col items-center gap-4">
         <p className="text-gray-500 italic">
           Nenhuma despesa encontrada para o período.
         </p>
+
+        <button
+          onClick={resetFilter}
+          className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700"
+        >
+          Limpar filtro
+        </button>
       </div>
     );
   }
 
   const total = categories.reduce((s, c) => s + Number(c.total ?? 0), 0);
+
   const enriched = categories.map((c) => ({
     ...c,
     total: Number(c.total ?? 0),
@@ -50,10 +86,10 @@ export function ExpensePieChart() {
 
   return (
     <div className="bg-white rounded-2xl shadow-md p-6">
-      <h3 className="text-xl font-semibold mb-4 text-center">
-        Gastos por categoria
-      </h3>
-
+      <div className="flex justify-between items-center mb-4">
+        <h3 className="text-xl font-semibold">Gastos por categoria</h3>
+        <DateFilter onChange={handleFilterChange} />
+      </div>
       <div style={{ width: "100%", height: 300 }}>
         <ResponsiveContainer>
           <PieChart>
@@ -80,12 +116,10 @@ export function ExpensePieChart() {
                 position="inside"
                 formatter={(val: any) => `${(Number(val) * 100).toFixed(0)}%`}
               />
-
               {enriched.map((_, index) => (
                 <Cell key={index} fill={generateColor(index)} />
               ))}
             </Pie>
-
             <Tooltip
               formatter={(value: any, _name: any, props: any) => {
                 const formattedValue = new Intl.NumberFormat("pt-BR", {

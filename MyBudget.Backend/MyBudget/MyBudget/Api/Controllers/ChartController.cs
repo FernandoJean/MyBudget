@@ -31,12 +31,12 @@ namespace MyBudget.Presentation.Api.Controllers
             return Ok(result);
         }
 
-        /// <summary>Get monthly expenses grouped by category</summary>
+        /// <summary>Get expenses grouped by category</summary>
         /// <param name="startDate"> Start date </param>
         /// <param name="endDate"> End date </param>
         /// <param name="ctx"> Cancellation token </param>
         [HttpGet("expenses-by-category")]
-        [SwaggerOperation(Summary = "Get monthly expenses grouped by category", Tags = ["Charts"])]
+        [SwaggerOperation(Summary = "Get expenses grouped by category", Tags = ["Charts"])]
         [ProducesResponseType(typeof(ExpensesByCategoryResponseDto), (int)HttpStatusCode.OK)]
         public async Task<IActionResult> GetExpensesByCategory([FromQuery] DateTime startDate, [FromQuery] DateTime endDate, CancellationToken ctx)
         {

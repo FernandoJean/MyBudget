@@ -30,13 +30,13 @@ export async function getBurndownData(
 }
 
 export async function getExpensesByCategoryData(
-  startDate: string,
-  endDate: string
+  startDate?: string,
+  endDate?: string
 ): Promise<ExpensesByCategoryResponse> {
-  const queryParams = new URLSearchParams({
-    startDate,
-    endDate,
-  });
+  const queryParams = new URLSearchParams();
+
+  if (startDate) queryParams.append("startDate", startDate);
+  if (endDate) queryParams.append("endDate", endDate);
 
   const response = await fetch(
     `${API_BASE_URL}/v1/charts/expenses-by-category?${queryParams.toString()}`,
