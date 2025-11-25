@@ -6,13 +6,13 @@ import {
 import { API_BASE_URL, handleApiResponse } from "../utils";
 
 export async function getBurndownData(
-  startDate: string,
-  endDate: string
+  startDate?: string,
+  endDate?: string
 ): Promise<DailyData[]> {
-  const queryParams = new URLSearchParams({
-    startDate,
-    endDate,
-  });
+  const queryParams = new URLSearchParams();
+
+  if (startDate) queryParams.append("startDate", startDate);
+  if (endDate) queryParams.append("endDate", endDate);
 
   const response = await fetch(
     `${API_BASE_URL}/v1/charts/burndown?${queryParams.toString()}`,

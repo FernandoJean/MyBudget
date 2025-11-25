@@ -51,7 +51,7 @@
             <param name="ctx"> Cancellation token </param>
         </member>
         <member name="M:MyBudget.Presentation.Api.Controllers.ChartController.GetExpensesByCategory(System.DateTime,System.DateTime,System.Threading.CancellationToken)">
-            <summary>Get monthly expenses grouped by category</summary>
+            <summary>Get expenses grouped by category</summary>
             <param name="startDate"> Start date </param>
             <param name="endDate"> End date </param>
             <param name="ctx"> Cancellation token </param>

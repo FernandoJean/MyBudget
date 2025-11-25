@@ -10,9 +10,28 @@ import {
   YAxis,
 } from "recharts";
 import { useGetBurndownData } from "../../hooks";
+import { useState } from "react";
+import dayjs from "dayjs";
+import { DateFilter } from "..";
 
 export function BurndownChart() {
-  const { data, loading, error } = useGetBurndownData();
+  const [startDate, setStartDate] = useState(
+    dayjs().startOf("month").format("YYYY-MM-DD")
+  );
+
+  const [endDate, setEndDate] = useState(
+    dayjs().endOf("month").format("YYYY-MM-DD")
+  );
+
+  const { data, loading, error } = useGetBurndownData({
+    startDate,
+    endDate,
+  });
+
+  function handleFilterChange(start: string, end: string) {
+    setStartDate(start);
+    setEndDate(end);
+  }
 
   if (loading) {
     return (
@@ -30,11 +49,40 @@ export function BurndownChart() {
     );
   }
 
+  const burndownData = data ?? [];
+
+  if (!burndownData.length) {
+    const defaultStart = dayjs().startOf("month").format("YYYY-MM-DD");
+    const defaultEnd = dayjs().endOf("month").format("YYYY-MM-DD");
+
+    function resetFilter() {
+      setStartDate(defaultStart);
+      setEndDate(defaultEnd);
+      handleFilterChange(defaultStart, defaultEnd);
+    }
+
+    return (
+      <div className="bg-white rounded-2xl shadow-md p-6 text-center flex flex-col items-center gap-4">
+        <p className="text-gray-500 italic">
+          Nenhuma dado encontrado para o período.
+        </p>
+
+        <button
+          onClick={resetFilter}
+          className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700"
+        >
+          Limpar filtro
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div className="bg-white rounded-2xl shadow-md p-6">
-      <h3 className="text-xl font-semibold mb-4 text-center">
-        Burndown do mês
-      </h3>
+      <div className="flex justify-between items-center mb-4">
+        <h3 className="text-xl font-semibold">Burndown do mês</h3>
+        <DateFilter onChange={handleFilterChange} />
+      </div>
 
       <div style={{ width: "100%", height: 300 }}>
         <ResponsiveContainer>

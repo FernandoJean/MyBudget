@@ -2,7 +2,7 @@ export type DateFilterProps = {
   onChange: (startDate: string, endDate: string) => void;
 };
 
-export type GetExpensesByCategoryParams = {
+export type DateFilterParams = {
   startDate?: string;
   endDate?: string;
-}
+};

@@ -1,21 +1,21 @@
 import dayjs from "dayjs";
 import { useEffect, useState } from "react";
 import { getBurndownData } from "../../api";
-import { DailyData } from "../../types";
+import { DailyData, DateFilterParams } from "../../types";
 
-export function useGetBurndownData() {
+export function useGetBurndownData({
+  startDate,
+  endDate,
+}: Readonly<DateFilterParams>) {
   const [data, setData] = useState<DailyData[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  const startOfMonth = dayjs().startOf("month").format("YYYY-MM-DD");
-  const endOfMonth = dayjs().endOf("month").format("YYYY-MM-DD");
 
   useEffect(() => {
     async function fetchData() {
       try {
         setLoading(true);
-        const result = await getBurndownData(startOfMonth, endOfMonth);
+        const result = await getBurndownData(startDate, endDate);
         setData(result);
       } catch (err: unknown) {
         setError(
@@ -27,7 +27,7 @@ export function useGetBurndownData() {
     }
 
     fetchData();
-  }, [startOfMonth, endOfMonth]);
+  }, [startDate, endDate]);
 
   return { data, loading, error };
 }

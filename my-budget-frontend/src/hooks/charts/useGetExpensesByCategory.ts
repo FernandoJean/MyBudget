@@ -1,14 +1,11 @@
 import { useEffect, useState } from "react";
 import { getExpensesByCategoryData } from "../../api";
-import {
-  ExpensesByCategoryResponse,
-  GetExpensesByCategoryParams,
-} from "../../types";
+import { DateFilterParams, ExpensesByCategoryResponse } from "../../types";
 
 export function useGetExpensesByCategory({
   startDate,
   endDate,
-}: Readonly<GetExpensesByCategoryParams>) {
+}: Readonly<DateFilterParams>) {
   const [data, setData] = useState<ExpensesByCategoryResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
