@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { IncomeFormProps } from "../../types";
 import { Button, FormField, Input } from "..";
+import { useCurrencyInput } from "../../hooks";
 
 function formatDateInput(date?: string | Date) {
   if (!date) return "";
@@ -16,11 +17,11 @@ export function IncomeForm({
   const [description, setDescription] = useState(
     initialData?.description ?? ""
   );
-  const [amount, setAmount] = useState(initialData?.amount ?? 0);
   const [date, setDate] = useState(formatDateInput(initialData?.date));
+  const amount = useCurrencyInput(initialData?.amount ?? 0);
 
   function isValidForm() {
-    return description && amount > 0 && date;
+    return description && amount.numericValue > 0 && date;
   }
 
   function handleSubmit(e: React.FormEvent) {
@@ -29,7 +30,7 @@ export function IncomeForm({
       alert("Preencha todos os campos corretamente.");
       return;
     }
-    onSubmit({ description, amount, date });
+    onSubmit({ description, amount: amount.numericValue, date });
   }
 
   return (
@@ -47,10 +48,9 @@ export function IncomeForm({
       <FormField label="Valor" id="income-amount">
         <Input
           id="income-amount"
-          type="number"
-          step="any"
-          value={amount}
-          onChange={(e) => setAmount(Number.parseFloat(e.target.value))}
+          type="text"
+          value={amount.value}
+          onChange={amount.onChange}
           required
         />
       </FormField>

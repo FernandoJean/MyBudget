@@ -2,6 +2,7 @@ import { useState } from "react";
 import { PaymentStatus } from "../../enums";
 import { ExpenseFormProps } from "../../types";
 import { Button, FormField, Input, Select, Textarea } from "..";
+import { useCurrencyInput } from "../../hooks";
 
 function formatDateInput(date?: string | Date) {
   if (!date) return "";
@@ -16,7 +17,6 @@ export function ExpenseForm({
   subcategories,
 }: Readonly<ExpenseFormProps>) {
   const [date, setDate] = useState(formatDateInput(initialData?.date));
-  const [amount, setAmount] = useState(initialData?.amount ?? 0);
   const [description, setDescription] = useState(
     initialData?.description ?? ""
   );
@@ -30,8 +30,10 @@ export function ExpenseForm({
     initialData?.observation ?? ""
   );
 
+  const amount = useCurrencyInput(initialData?.amount ?? 0);
+
   function isValidForm() {
-    return date && amount > 0 && description && subcategoryId;
+    return date && amount.numericValue > 0 && description && subcategoryId;
   }
 
   function handleSubmit(event: React.FormEvent) {
@@ -43,7 +45,7 @@ export function ExpenseForm({
 
     onSubmit({
       date,
-      amount,
+      amount: amount.numericValue,
       description,
       paymentStatus,
       subcategoryId,
@@ -81,10 +83,9 @@ export function ExpenseForm({
         <FormField label="Valor" id="expense-amount" className="col-span-6">
           <Input
             id="expense-amount"
-            type="number"
-            step="any"
-            value={amount}
-            onChange={(e) => setAmount(Number.parseFloat(e.target.value))}
+            type="text"
+            value={amount.value}
+            onChange={amount.onChange}
             required
           />
         </FormField>
