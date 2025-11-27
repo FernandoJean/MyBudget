@@ -1,4 +1,5 @@
 ﻿using MyBudget.Domain.Dtos.Category;
+using MyBudget.Domain.Dtos.Subcategory;
 using MyBudget.Domain.Entities;
 
 namespace MyBudget.Domain.Interfaces.Repositories
@@ -12,5 +13,7 @@ namespace MyBudget.Domain.Interfaces.Repositories
         Task<int> DeleteAsync(Guid id, CancellationToken ctx);
 
         Task<int> UpdateAsync(Guid id, UpdateCategoryRequestDto updateCategoryDto, CancellationToken ctx);
+
+        Task<Category?> GetByIdAsync(Guid id, CancellationToken ctx);
     }
 }

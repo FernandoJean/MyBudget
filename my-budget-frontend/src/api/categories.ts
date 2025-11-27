@@ -1,4 +1,4 @@
-import { Category, CategoryInput } from "../types";
+import { Category, CategoryInput, Subcategory } from "../types";
 import {
   API_BASE_URL,
   handleApiNoContentResponse,
@@ -41,4 +41,13 @@ export async function updateCategory(id: string, data: CategoryInput) {
   });
 
   return handleApiNoContentResponse(response);
+}
+
+export async function getSubcategoriesByCategoryId(
+  categoryId: string
+): Promise<Subcategory[]> {
+  const response = await fetch(
+    `${API_BASE_URL}/v1/categories/${categoryId}/subcategories`
+  );
+  return handleApiResponse<Subcategory[]>(response);
 }

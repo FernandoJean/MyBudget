@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { CategoryTableProps, Category, Column } from "../../types";
-import { Pencil, Trash2 } from "lucide-react";
+import { Eye, Pencil, Trash2 } from "lucide-react";
 import { useDeleteCategory, useSortedCategories } from "../../hooks";
 import toast from "react-hot-toast";
 import { ConfirmModal, DataTable } from "..";
@@ -9,6 +9,7 @@ export function CategoryTable({
   categories,
   onEdit,
   onReload,
+  onView,
 }: Readonly<CategoryTableProps>) {
   const { sortByCategories, sortDirection, handleSort, sortedCategories } =
     useSortedCategories(categories);
@@ -41,10 +42,22 @@ export function CategoryTable({
   const columns: Column<Category>[] = [
     { label: "Nome", accessor: "name", sortable: true },
     {
+      label: "Subcategorias",
+      accessor: "subCategoryCount",
+      sortable: true,
+      render: (row) => <span>{row.subCategoryCount}</span>,
+    },
+    {
       label: "Ações",
       accessor: "actions",
       render: (row) => (
         <div className="flex gap-2">
+          <button
+            onClick={() => onView(row)}
+            className="text-gray-400 hover:text-blue-500"
+          >
+            <Eye size={18} />
+          </button>
           <button
             onClick={() => onEdit(row)}
             className="text-gray-400 hover:text-yellow-500"

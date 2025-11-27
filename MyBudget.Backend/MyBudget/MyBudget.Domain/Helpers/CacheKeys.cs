@@ -16,5 +16,7 @@
 
         public const string CashFlow = "CashFlow-All";
         public const string CashFlowKey = "CashFlow-{0}";
+
+        public const string SubCategoryByCategory = "SubCategory-ByCategory-{0}";
     }
 }

@@ -1,6 +1,7 @@
 export interface Category {
   id: string;
   name: string;
+  subCategoryCount: number;
 }
 
 export interface CategoryInput {
@@ -16,6 +17,7 @@ export type CategoryTableProps = {
   categories: Category[];
   onReload: () => void;
   onEdit: (category: Category) => void;
+  onView: (category: Category) => void;
 };
 
 export interface UseCategoriesParams {

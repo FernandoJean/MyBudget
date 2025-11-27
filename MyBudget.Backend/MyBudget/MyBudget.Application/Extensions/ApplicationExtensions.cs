@@ -48,6 +48,8 @@ namespace MyBudget.Application.Extensions
             services.AddScoped<IGetBurndownDataUseCase, GetBurndownDataUseCase>();
             services.AddScoped<IGetDashboardSummaryUseCase, GetDashboardSummaryUseCase>();
             services.AddScoped<IGetExpenseByCategoryUseCase, GetExpenseByCategoryUseCase>();
+            services.AddScoped<IGetCategoryByIdUseCase, GetCategoryByIdUseCase>();
+            services.AddScoped<IGetSubcategoryByCategoryUseCase, GetSubcategoryByCategoryUseCase>();
 
             return services;
         }

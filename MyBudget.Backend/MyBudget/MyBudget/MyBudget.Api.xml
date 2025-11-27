@@ -147,7 +147,7 @@
             Controller for managing expense subcategories
             </summary>
         </member>
-        <member name="M:MyBudget.Presentation.Api.Controllers.SubCategoryController.#ctor(MyBudget.Application.UseCases.Subcategories.Interfaces.ICreateSubcategoryUseCase,MyBudget.Application.UseCases.Subcategories.Interfaces.IGetAllSubcategoriesUseCase,MyBudget.Application.UseCases.Subcategories.Interfaces.IUpdateSubcategoryUseCase,MyBudget.Application.UseCases.Subcategories.Interfaces.IDeleteSubcategoryUseCase)">
+        <member name="M:MyBudget.Presentation.Api.Controllers.SubCategoryController.#ctor(MyBudget.Application.UseCases.Subcategories.Interfaces.ICreateSubcategoryUseCase,MyBudget.Application.UseCases.Subcategories.Interfaces.IGetAllSubcategoriesUseCase,MyBudget.Application.UseCases.Subcategories.Interfaces.IUpdateSubcategoryUseCase,MyBudget.Application.UseCases.Subcategories.Interfaces.IDeleteSubcategoryUseCase,MyBudget.Application.UseCases.Subcategories.Interfaces.IGetSubcategoryByCategoryUseCase)">
             <summary>
             Controller for managing expense subcategories
             </summary>
@@ -170,6 +170,11 @@
         <member name="M:MyBudget.Presentation.Api.Controllers.SubCategoryController.Delete(System.Guid,System.Threading.CancellationToken)">
             <summary> Delete a subcategory </summary>
             <param name="id"> Subcategory Id </param>
+            <param name="ctx"> Cancellation token </param>
+        </member>
+        <member name="M:MyBudget.Presentation.Api.Controllers.SubCategoryController.GetSubcategoriesByCategoryId(System.Guid,System.Threading.CancellationToken)">
+            <summary> Get subcategories by category </summary>
+            <param name="categoryId"> Category Id </param>
             <param name="ctx"> Cancellation token </param>
         </member>
         <member name="T:MyBudget.Presentation.Api.Filters.ApiResponseExceptionFilterAttribute">

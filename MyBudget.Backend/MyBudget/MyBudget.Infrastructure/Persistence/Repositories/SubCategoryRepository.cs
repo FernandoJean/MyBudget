@@ -48,5 +48,25 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
 
             return await ExecuteAsyncWithRowCount(query, parameter, ctx);
         }
+
+        public async Task<IEnumerable<SubcategoryResponseDto>> GetSubcategoryByCategoryIdAsync(Guid categoryId, CancellationToken ctx)
+        {
+            const string query = @"
+                SELECT
+                    sc.id AS Id,
+                    sc.name AS Name,
+                    c.id AS CategoryId,
+                    c.name AS CategoryName
+                FROM sub_categories sc
+                INNER JOIN categories c ON c.id = sc.category_id
+                WHERE sc.category_id = @CategoryId
+                ORDER BY sc.name;
+            ";
+
+            var parameters = new DynamicParameters();
+            parameters.Add("@CategoryId", categoryId, DbType.Guid);
+
+            return await ExecuteMultiReaderResultAsync<SubcategoryResponseDto>(query, parameters, ctx);
+        }
     }
 }

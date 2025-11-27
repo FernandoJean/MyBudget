@@ -12,5 +12,7 @@ namespace MyBudget.Domain.Interfaces.Repositories
         Task<int> UpdateAsync(Guid id, UpdateSubcategoryDto updateSubcategoryDto, CancellationToken ctx);
 
         Task<int> DeleteAsync(Guid id, CancellationToken ctx);
+
+        Task<IEnumerable<SubcategoryResponseDto>> GetSubcategoryByCategoryIdAsync(Guid categoryId, CancellationToken ctx);
     }
 }

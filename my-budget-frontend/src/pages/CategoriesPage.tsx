@@ -8,6 +8,7 @@ import {
   useCreateCategory,
   useErrorToast,
   useEscKey,
+  useSubCategoriesByCategory,
   useUpdateCategory,
 } from "../hooks";
 
@@ -46,6 +47,26 @@ export function CategoriesPage() {
 
   const closeModal = useCallback(() => {
     setModal({ open: false, category: null });
+  }, []);
+
+  const [viewModal, setViewModal] = useState<{
+    open: boolean;
+    category: Category | null;
+  }>({
+    open: false,
+    category: null,
+  });
+
+  const { subCategories, loading } = useSubCategoriesByCategory(
+    viewModal.category?.id
+  );
+
+  const openViewModal = useCallback((category: Category) => {
+    setViewModal({ open: true, category });
+  }, []);
+
+  const closeViewModal = useCallback(() => {
+    setViewModal({ open: false, category: null });
   }, []);
 
   async function handleCreate(category: CategoryInput) {
@@ -120,6 +141,7 @@ export function CategoriesPage() {
                 categories={categories}
                 onReload={reloadCategories}
                 onEdit={openEditModal}
+                onView={openViewModal}
               />
             )}
           </div>
@@ -133,6 +155,52 @@ export function CategoriesPage() {
               onSubmit={handleSaveCategory}
               initialData={modal.category ?? undefined}
             />
+          </Modal>
+
+          <Modal
+            isOpen={viewModal.open}
+            onClose={closeViewModal}
+            title="Detalhes da Categoria"
+          >
+            {viewModal.category && (
+              <div className="space-y-6">
+                <div className="bg-gray-100 p-4 rounded-xl shadow-sm">
+                  <h3 className="font-semibold text-lg text-gray-800">
+                    Nome da Categoria
+                  </h3>
+                  <p className="text-gray-700 mt-1">
+                    {viewModal.category.name}
+                  </p>
+                </div>
+                <div className="bg-gray-100 p-4 rounded-xl shadow-sm">
+                  <h3 className="font-semibold text-lg text-gray-800">
+                    Subcategorias: {viewModal.category.subCategoryCount}
+                  </h3>
+                  {loading && (
+                    <p className="mt-2 text-gray-500 italic">
+                      Carregando subcategorias...
+                    </p>
+                  )}
+                  {!loading && subCategories.length > 0 && (
+                    <ul className="mt-3 space-y-2">
+                      {subCategories.map((s) => (
+                        <li
+                          key={s.id}
+                          className="bg-white border border-gray-300 rounded-lg px-3 py-2 shadow-sm text-gray-800"
+                        >
+                          {s.name}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {!loading && subCategories.length === 0 && (
+                    <p className="mt-3 text-gray-600 italic">
+                      Nenhuma subcategoria cadastrada.
+                    </p>
+                  )}
+                </div>
+              </div>
+            )}
           </Modal>
         </div>
       </div>

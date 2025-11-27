@@ -1,5 +1,6 @@
 ﻿using Dapper;
 using MyBudget.Domain.Dtos.Category;
+using MyBudget.Domain.Dtos.Subcategory;
 using MyBudget.Domain.Entities;
 using MyBudget.Domain.Interfaces.Repositories;
 using System.Data;
@@ -21,7 +22,16 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
 
         public async Task<IEnumerable<Category>> GetAllAsync(CancellationToken ctx)
         {
-            var query = "SELECT id AS Id, name AS Name FROM categories";
+            var query = @"
+                SELECT 
+                    c.id AS Id,
+                    c.name AS Name,
+                    COUNT(sc.id) AS SubCategoryCount
+                FROM categories c
+                LEFT JOIN sub_categories sc ON sc.category_id = c.id
+                GROUP BY c.id, c.name
+                ORDER BY c.name;
+            ";
 
             var parameters = new DynamicParameters();
 
@@ -47,6 +57,16 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             parameter.Add("@Name", updateCategoryDto.Name, DbType.String);
 
             return await ExecuteAsyncWithRowCount(query, parameter, ctx);
+        }
+
+        public async Task<Category?> GetByIdAsync(Guid id, CancellationToken ctx)
+        {
+            const string query = @"SELECT id AS Id, name AS Name FROM categories WHERE id = @Id";
+
+            var parameter = new DynamicParameters();
+            parameter.Add("@Id", id, DbType.Guid);
+
+            return await QuerySingleOrDefaultAsync<Category>(query, parameter, ctx);
         }
     }
 }

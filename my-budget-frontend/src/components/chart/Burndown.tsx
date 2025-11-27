@@ -51,7 +51,15 @@ export function BurndownChart() {
 
   const burndownData = data ?? [];
 
-  if (!burndownData.length) {
+  const hasNonZeroValue = burndownData.some((d) => {
+    return (
+      parseFloat(String(d.salary).replace(",", ".")) !== 0 ||
+      parseFloat(String(d.cost).replace(",", ".")) !== 0 ||
+      parseFloat(String(d.unpaidCost).replace(",", ".")) !== 0
+    );
+  });
+
+  if (!burndownData.length || !hasNonZeroValue) {
     const defaultStart = dayjs().startOf("month").format("YYYY-MM-DD");
     const defaultEnd = dayjs().endOf("month").format("YYYY-MM-DD");
 
@@ -62,20 +70,30 @@ export function BurndownChart() {
     }
 
     return (
-      <div className="bg-white rounded-2xl shadow-md p-6 text-center flex flex-col items-center gap-4">
-        <p className="text-gray-500 italic">
-          Nenhuma dado encontrado para o período.
-        </p>
+      <div className="bg-white rounded-2xl shadow-md p-6">
+        <div className="flex justify-between items-center mb-4">
+          <h3 className="text-xl font-semibold">Burndown do mês</h3>
+          <DateFilter onChange={handleFilterChange} />
+        </div>
 
-        <button
-          onClick={resetFilter}
-          className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700"
-        >
-          Limpar filtro
-        </button>
+        <div className="text-center flex flex-col items-center gap-4">
+          <p className="text-gray-500 italic">
+            Nenhum dado encontrado para o período.
+          </p>
+
+          <button
+            onClick={resetFilter}
+            className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700"
+          >
+            Limpar filtro
+          </button>
+        </div>
       </div>
     );
   }
+
+  const todayDatum = burndownData.find((d: any) => d.isToday);
+  const todayX = todayDatum?.date;
 
   return (
     <div className="bg-white rounded-2xl shadow-md p-6">
@@ -86,10 +104,11 @@ export function BurndownChart() {
 
       <div style={{ width: "100%", height: 300 }}>
         <ResponsiveContainer>
-          <LineChart margin={{ left: 10, top: 30 }} data={data}>
+          <LineChart margin={{ left: 10, top: 30 }} data={burndownData}>
             <CartesianGrid strokeDasharray="3 3" />
             <XAxis dataKey="date" scale="band" />
             <YAxis
+              domain={[0, "auto"]}
               tickFormatter={(value) =>
                 new Intl.NumberFormat("pt-BR", {
                   style: "currency",
@@ -120,9 +139,9 @@ export function BurndownChart() {
               name="Despesas Não Pagas"
             />
 
-            {data.find((d) => d.isToday) && (
+            {todayX && (
               <ReferenceLine
-                x={data.find((d) => d.isToday)?.date}
+                x={todayX}
                 stroke="#60a5fa"
                 strokeDasharray="3 3"
                 label={{

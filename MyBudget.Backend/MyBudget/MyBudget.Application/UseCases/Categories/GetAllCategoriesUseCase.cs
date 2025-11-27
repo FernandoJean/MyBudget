@@ -27,7 +27,8 @@ namespace MyBudget.Application.UseCases.Categories
             var categoriesDto = categories.Select(category => new CategoryResponseDto
             {
                 Id = category.Id,
-                Name = category.Name
+                Name = category.Name,
+                SubCategoryCount = category.SubCategoryCount
             });
 
             _cacheService.Set(cacheKey, categoriesDto);
