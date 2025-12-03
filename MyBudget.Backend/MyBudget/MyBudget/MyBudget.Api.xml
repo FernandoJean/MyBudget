@@ -39,7 +39,7 @@
             Controller for managing charts
             </summary>
         </member>
-        <member name="M:MyBudget.Presentation.Api.Controllers.ChartController.#ctor(MyBudget.Application.UseCases.Charts.Interfaces.IGetBurndownDataUseCase,MyBudget.Application.UseCases.Charts.Interfaces.IGetExpenseByCategoryUseCase)">
+        <member name="M:MyBudget.Presentation.Api.Controllers.ChartController.#ctor(MyBudget.Application.UseCases.Charts.Interfaces.IGetBurndownDataUseCase,MyBudget.Application.UseCases.Charts.Interfaces.IGetExpenseByCategoryUseCase,MyBudget.Application.UseCases.Charts.Interfaces.IGetExpenseBySubcategoryUseCase)">
             <summary>
             Controller for managing charts
             </summary>
@@ -52,6 +52,12 @@
         </member>
         <member name="M:MyBudget.Presentation.Api.Controllers.ChartController.GetExpensesByCategory(System.DateTime,System.DateTime,System.Threading.CancellationToken)">
             <summary>Get expenses grouped by category</summary>
+            <param name="startDate"> Start date </param>
+            <param name="endDate"> End date </param>
+            <param name="ctx"> Cancellation token </param>
+        </member>
+        <member name="M:MyBudget.Presentation.Api.Controllers.ChartController.GetExpensesBySubcategory(System.DateTime,System.DateTime,System.Threading.CancellationToken)">
+            <summary>Get expenses grouped by subcategory</summary>
             <param name="startDate"> Start date </param>
             <param name="endDate"> End date </param>
             <param name="ctx"> Cancellation token </param>

@@ -151,5 +151,26 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
 
             return await ExecuteMultiReaderResultAsync<CategoryExpenseDto>(sql, parameters, ctx);
         }
+
+        public async Task<IEnumerable<SubcategoryExpenseDto>> GetExpensesBySubcategory(DateTime startDate, DateTime endDate, CancellationToken ctx)
+        {
+            const string sql = @"
+                SELECT
+                    sc.id AS subcategoryId,
+                    sc.name AS subcategoryName,
+                    SUM(e.amount) AS Total
+                FROM expenses e
+                INNER JOIN sub_categories sc ON sc.id = e.sub_category_id
+                WHERE e.date BETWEEN @StartDate AND @EndDate
+                GROUP BY sc.id, sc.name
+                ORDER BY Total DESC;
+            ";
+
+            var parameters = new DynamicParameters();
+            parameters.Add("@StartDate", startDate, DbType.DateTime);
+            parameters.Add("@EndDate", endDate, DbType.DateTime);
+
+            return await ExecuteMultiReaderResultAsync<SubcategoryExpenseDto>(sql, parameters, ctx);
+        }
     }
 }

@@ -26,3 +26,4 @@ export * from "./dashboard/useGetDashboardSummary";
 export * from "./charts/useGetExpensesByCategory";
 export * from "./useCurrencyInput";
 export * from "./category/useSubcategoriesByCategory";
+export * from "./charts/useGetExpensesBySubcategory";

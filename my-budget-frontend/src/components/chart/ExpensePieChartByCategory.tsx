@@ -13,7 +13,7 @@ import dayjs from "dayjs";
 import { useGetExpensesByCategory } from "../../hooks";
 import { DateFilter } from "..";
 
-export function ExpensePieChart() {
+export function ExpensePieChartByCategory() {
   const [startDate, setStartDate] = useState(
     dayjs().startOf("month").format("YYYY-MM-DD")
   );
@@ -61,17 +61,24 @@ export function ExpensePieChart() {
     }
 
     return (
-      <div className="bg-white rounded-2xl shadow-md p-6 text-center flex flex-col items-center gap-4">
-        <p className="text-gray-500 italic">
-          Nenhuma despesa encontrada para o período.
-        </p>
+      <div className="bg-white rounded-2xl shadow-md p-6">
+        <div className="flex justify-between items-center mb-4">
+          <h3 className="text-xl font-semibold">Gastos por categoria</h3>
+          <DateFilter onChange={handleFilterChange} />
+        </div>
 
-        <button
-          onClick={resetFilter}
-          className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700"
-        >
-          Limpar filtro
-        </button>
+        <div className="text-center flex flex-col items-center gap-4">
+          <p className="text-gray-500 italic">
+            Nenhuma despesa encontrada para o período.
+          </p>
+
+          <button
+            onClick={resetFilter}
+            className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700"
+          >
+            Limpar filtro
+          </button>
+        </div>
       </div>
     );
   }

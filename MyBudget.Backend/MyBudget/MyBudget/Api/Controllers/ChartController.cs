@@ -11,10 +11,11 @@ namespace MyBudget.Presentation.Api.Controllers
     /// </summary>
     [ApiController]
     [Route("v1/charts")]
-    public class ChartController(IGetBurndownDataUseCase getBurndownDataUseCase, IGetExpenseByCategoryUseCase getExpenseByCategoryUseCase) : ControllerBase
+    public class ChartController(IGetBurndownDataUseCase getBurndownDataUseCase, IGetExpenseByCategoryUseCase getExpenseByCategoryUseCase, IGetExpenseBySubcategoryUseCase getExpenseBySubcategoryUseCase) : ControllerBase
     {
         private readonly IGetBurndownDataUseCase _burndownDataUseCase = getBurndownDataUseCase;
         private readonly IGetExpenseByCategoryUseCase _expensesByCategoryUseCase = getExpenseByCategoryUseCase;
+        private readonly IGetExpenseBySubcategoryUseCase _expensesBySubcategoryUseCase = getExpenseBySubcategoryUseCase;
 
         /// <summary> Get a burndown data </summary>
         /// <param name="startDate"> Start date </param>
@@ -41,6 +42,19 @@ namespace MyBudget.Presentation.Api.Controllers
         public async Task<IActionResult> GetExpensesByCategory([FromQuery] DateTime startDate, [FromQuery] DateTime endDate, CancellationToken ctx)
         {
             var result = await _expensesByCategoryUseCase.GetExpensesByCategory(startDate, endDate, ctx);
+            return Ok(result);
+        }
+
+        /// <summary>Get expenses grouped by subcategory</summary>
+        /// <param name="startDate"> Start date </param>
+        /// <param name="endDate"> End date </param>
+        /// <param name="ctx"> Cancellation token </param>
+        [HttpGet("expenses-by-subcategory")]
+        [SwaggerOperation(Summary = "Get expenses grouped by subcategory", Tags = ["Charts"])]
+        [ProducesResponseType(typeof(ExpensesBySubcategoryResponseDto), (int)HttpStatusCode.OK)]
+        public async Task<IActionResult> GetExpensesBySubcategory([FromQuery] DateTime startDate, [FromQuery] DateTime endDate, CancellationToken ctx)
+        {
+            var result = await _expensesBySubcategoryUseCase.GetExpensesBySubcategory(startDate, endDate, ctx);
             return Ok(result);
         }
     }

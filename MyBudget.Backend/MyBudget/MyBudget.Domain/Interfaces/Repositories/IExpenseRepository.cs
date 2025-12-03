@@ -24,5 +24,7 @@ namespace MyBudget.Domain.Interfaces.Repositories
         Task<decimal> GetTotalExpenseAsync(int year, int month, CancellationToken ctx);
 
         Task<IEnumerable<CategoryExpenseDto>> GetExpensesByCategory(DateTime startDate, DateTime endDate, CancellationToken ctx);
+
+        Task<IEnumerable<SubcategoryExpenseDto>> GetExpensesBySubcategory(DateTime startDate, DateTime endDate, CancellationToken ctx);
     }
 }

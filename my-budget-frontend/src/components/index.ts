@@ -19,5 +19,6 @@ export * from "./chart/Burndown";
 export * from "./dashboard/MonthlyTotalsCard";
 export * from "./dashboard/MonthlyBalanceCard";
 export * from "./Navigation/NavigationCards";
-export * from "./chart/ExpensePieChart";
+export * from "./chart/ExpensePieChartByCategory";
 export * from "./ui/DateFilter";
+export * from "./chart/ExpensePieChartBySubcategory";

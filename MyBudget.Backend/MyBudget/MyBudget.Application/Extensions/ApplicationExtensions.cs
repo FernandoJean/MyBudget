@@ -50,6 +50,7 @@ namespace MyBudget.Application.Extensions
             services.AddScoped<IGetExpenseByCategoryUseCase, GetExpenseByCategoryUseCase>();
             services.AddScoped<IGetCategoryByIdUseCase, GetCategoryByIdUseCase>();
             services.AddScoped<IGetSubcategoryByCategoryUseCase, GetSubcategoryByCategoryUseCase>();
+            services.AddScoped<IGetExpenseBySubcategoryUseCase, GetExpenseBySubcategoryUseCase>();
 
             return services;
         }

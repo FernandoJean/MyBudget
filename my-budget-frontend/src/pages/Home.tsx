@@ -1,7 +1,8 @@
 import { AppLayout } from "../components/layout/AppLayout";
 import {
   BurndownChart,
-  ExpensePieChart,
+  ExpensePieChartByCategory,
+  ExpensePieChartBySubcategory,
   MonthlyBalanceCard,
   MonthlyTotalsCard,
   NavigationCards,
@@ -36,7 +37,11 @@ export function Home() {
       </section>
 
       <section className="max-w-5xl mx-auto px-8 pt-6 pb-12">
-        <ExpensePieChart />
+        <ExpensePieChartByCategory />
+      </section>
+
+      <section className="max-w-5xl mx-auto px-8 pt-6 pb-12">
+        <ExpensePieChartBySubcategory />
       </section>
     </AppLayout>
   );
