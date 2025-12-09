@@ -3,7 +3,8 @@ export type SortByExpenses =
   | "description"
   | "amount"
   | "subcategoryName"
-  | "paymentStatus";
+  | "paymentStatus"
+  | "dueDate";
 
 export type SortDirection = "asc" | "desc";
 

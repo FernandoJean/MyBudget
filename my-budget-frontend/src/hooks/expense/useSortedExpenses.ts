@@ -20,12 +20,15 @@ export function useSortedExpenses(expenses: Expense[]) {
   );
 
   function compareValues(a: any, b: any, key: SortByExpenses) {
-    if (key === "date") {
-      return new Date(a).getTime() - new Date(b).getTime();
+    if (key === "date" || key === "dueDate") {
+      const dateA = a ? new Date(a).getTime() : 0;
+      const dateB = b ? new Date(b).getTime() : 0;
+      return dateA - dateB;
     }
     if (typeof a === "string" && typeof b === "string") {
       return a.toLowerCase().localeCompare(b.toLowerCase());
     }
+
     return Number(a) - Number(b);
   }
 

@@ -12,7 +12,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
     {
         public async Task AddAsync(Expense expense, CancellationToken ctx)
         {
-            const string query = @"INSERT INTO expenses (id, date, amount, description, payment_status, sub_category_id, observation) VALUES (@Id, @Date, @Amount, @Description, @PaymentStatus, @SubCategoryId, @Observation)";
+            const string query = @"INSERT INTO expenses (id, date, amount, description, payment_status, sub_category_id, observation, due_date) VALUES (@Id, @Date, @Amount, @Description, @PaymentStatus, @SubCategoryId, @Observation, @DueDate)";
 
             var parameter = new DynamicParameters();
             parameter.Add("@Id", expense.Id, DbType.Guid);
@@ -22,13 +22,14 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             parameter.Add("@PaymentStatus", expense.PaymentStatus, DbType.String);
             parameter.Add("@SubCategoryId", expense.SubcategoryId, DbType.Guid);
             parameter.Add("@Observation", expense.Observation, DbType.String);
+            parameter.Add("@DueDate", expense.DueDate, DbType.DateTime);
 
             await ExecuteAsync(query, parameter, ctx);
         }
 
         public async Task<IEnumerable<Expense>> GetAllAsync(DateTime? startDate, DateTime? endDate, CancellationToken ctx)
         {
-            var query = "SELECT e.id AS Id, date AS Date, e.amount AS Amount, e.description as Description, e.payment_status AS PaymentStatus, e.sub_category_id AS SubcategoryId, sb.name AS SubcategoryName, e.observation AS Observation FROM expenses e INNER JOIN sub_categories sb ON sb.id = e.sub_category_id WHERE 1=1";
+            var query = "SELECT e.id AS Id, date AS Date, e.amount AS Amount, e.description as Description, e.payment_status AS PaymentStatus, e.sub_category_id AS SubcategoryId, sb.name AS SubcategoryName, e.observation AS Observation, e.due_date AS DueDate FROM expenses e INNER JOIN sub_categories sb ON sb.id = e.sub_category_id WHERE 1=1";
 
             if (startDate.HasValue)
             {
@@ -71,7 +72,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
 
         public async Task<int> UpdateAsync(Guid id, UpdateExpenseRequestDto updateExpenseDto, CancellationToken ctx)
         {
-            const string query = "UPDATE expenses SET date = @Date, amount = @Amount, description = @Description, payment_status = @PaymentStatus, sub_category_id = @SubCategoryId, observation = @Observation WHERE id = @Id";
+            const string query = "UPDATE expenses SET date = @Date, amount = @Amount, description = @Description, payment_status = @PaymentStatus, sub_category_id = @SubCategoryId, observation = @Observation, due_date = @DueDate WHERE id = @Id";
 
             var parameter = new DynamicParameters();
             parameter.Add("@Id", id, DbType.Guid);
@@ -81,13 +82,14 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             parameter.Add("@PaymentStatus", updateExpenseDto.PaymentStatus, DbType.String);
             parameter.Add("@SubCategoryId", updateExpenseDto.SubCategoryId, DbType.Guid);
             parameter.Add("@Observation", updateExpenseDto.Observation, DbType.String);
+            parameter.Add("@DueDate", updateExpenseDto.DueDate, DbType.DateTime);
 
             return await ExecuteAsyncWithRowCount(query, parameter, ctx);
         }
 
         public async Task<Expense?> GetByIdAsync(Guid id, CancellationToken ctx)
         {
-            const string query = @"SELECT id AS Id, date AS Date, amount AS Amount, description AS Description, payment_status AS PaymentStatus, sub_category_id AS SubcategoryId, observation AS Observation FROM expenses WHERE id = @Id";
+            const string query = @"SELECT id AS Id, date AS Date, amount AS Amount, description AS Description, payment_status AS PaymentStatus, sub_category_id AS SubcategoryId, observation AS Observation, due_date AS DueDate FROM expenses WHERE id = @Id";
 
             var parameter = new DynamicParameters();
             parameter.Add("@Id", id, DbType.Guid);
@@ -105,7 +107,8 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
                        e.payment_status AS PaymentStatus,
                        e.sub_category_id AS SubcategoryId,
                        sb.name AS SubcategoryName,
-                       e.observation AS Observation
+                       e.observation AS Observation,
+                       e.due_date AS DueDate
                 FROM expenses e
                 INNER JOIN sub_categories sb ON sb.id = e.sub_category_id
                 WHERE e.date >= @StartDate

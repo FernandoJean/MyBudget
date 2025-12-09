@@ -30,18 +30,31 @@ export function ExpenseForm({
     initialData?.observation ?? ""
   );
 
+  const [dueDate, setDueDate] = useState<string>(
+    formatDateInput(initialData?.dueDate?.valueOf())
+  );
+
   const amount = useCurrencyInput(initialData?.amount ?? 0);
 
   function isValidForm() {
-    return date && amount.numericValue > 0 && description && subcategoryId;
+    if (!date || !amount.numericValue || !description || !subcategoryId) {
+      return false;
+    }
+
+    if (dueDate) {
+      const today = new Date().toISOString().split("T")[0];
+      if (dueDate < today) {
+        alert("A data de vencimento não pode ser anterior a hoje.");
+        return false;
+      }
+    }
+
+    return true;
   }
 
   function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
-    if (!isValidForm()) {
-      alert("Por favor, preencha todos os campos corretamente.");
-      return;
-    }
+    if (!isValidForm()) return;
 
     onSubmit({
       date,
@@ -50,6 +63,7 @@ export function ExpenseForm({
       paymentStatus,
       subcategoryId,
       observation: observation?.trim() ?? null,
+      dueDate: dueDate || null,
     });
   }
 
@@ -70,6 +84,7 @@ export function ExpenseForm({
             required
           />
         </FormField>
+
         <FormField label="Data" id="expense-date" className="col-span-6">
           <Input
             id="expense-date"
@@ -77,6 +92,20 @@ export function ExpenseForm({
             value={date}
             onChange={(e) => setDate(e.target.value)}
             required
+          />
+        </FormField>
+
+        <FormField
+          label="Data de Vencimento (Opcional)"
+          id="expense-due-date"
+          className="col-span-6"
+        >
+          <Input
+            id="expense-due-date"
+            type="date"
+            value={dueDate}
+            min={new Date().toISOString().split("T")[0]}
+            onChange={(e) => setDueDate(e.target.value)}
           />
         </FormField>
 
@@ -105,6 +134,7 @@ export function ExpenseForm({
             ]}
           />
         </FormField>
+
         <FormField
           label="Subcategoria"
           id="expense-subcategory"

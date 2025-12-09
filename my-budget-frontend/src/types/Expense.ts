@@ -9,6 +9,7 @@ export interface Expense {
   subcategoryId: string;
   subcategoryName: string;
   observation?: string | null;
+  dueDate?: string | null;
 }
 
 export interface ExpenseInput {
@@ -18,6 +19,7 @@ export interface ExpenseInput {
   paymentStatus: PaymentStatus;
   subcategoryId: string;
   observation?: string | null;
+  dueDate?: string | null;
 }
 
 export interface GetExpensesParams {

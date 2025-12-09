@@ -108,7 +108,7 @@ export function ExpensesPage() {
   }
   return (
     <AppLayout>
-      <div className="min-h-screen flex flex-col items-center p-8 max-w-5xl mx-auto">
+      <div className="min-h-screen flex flex-col items-center p-8 max-w-6xl mx-auto">
         {createLoading && (
           <p className="mb-4 text-gray-500">Salvando despesa...</p>
         )}

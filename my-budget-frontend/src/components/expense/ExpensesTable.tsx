@@ -1,7 +1,13 @@
-import { ExpensesTableProps, Expense, SortByExpenses, Column } from "../../types";
+import {
+  ExpensesTableProps,
+  Expense,
+  SortByExpenses,
+  Column,
+} from "../../types";
 import { formatDate, formatCurrency, getPaymentStatusClass } from "../../utils";
 import {
   useDeleteExpense,
+  useDueDateHelpers,
   usePatchExpense,
   useSortedExpenses,
 } from "../../hooks";
@@ -49,12 +55,44 @@ export function ExpensesTable({
     onReload();
   }
 
+  const { getTooltip, getColorClass } = useDueDateHelpers();
+
   const columns: Column<Expense, SortByExpenses>[] = [
     {
       label: "Data",
       accessor: "date",
       sortable: true,
       render: (row) => formatDate(row.date),
+    },
+    {
+      label: "Vencimento",
+      accessor: "dueDate",
+      sortable: true,
+      render: (row) => {
+        const hasDueDate = row.dueDate !== null && row.dueDate !== undefined;
+        const text = hasDueDate ? formatDate(row.dueDate as string) : "–";
+
+        const colorClass = getColorClass(
+          row.dueDate ?? undefined,
+          row.paymentStatus
+        );
+
+        const tooltip = getTooltip(row.dueDate, row.paymentStatus);
+
+        return (
+          <span
+            title={tooltip}
+            className={
+              (hasDueDate
+                ? "px-2 py-1 rounded-md inline-block"
+                : "block text-center w-full") +
+              (colorClass ? " " + colorClass : "")
+            }
+          >
+            {text}
+          </span>
+        );
+      },
     },
     {
       label: "Descrição",

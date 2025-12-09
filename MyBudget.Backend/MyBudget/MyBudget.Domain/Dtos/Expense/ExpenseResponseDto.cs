@@ -12,5 +12,6 @@ namespace MyBudget.Domain.Dtos.Expense
         public Guid SubcategoryId { get; set; }
         public string SubcategoryName { get; set; } = string.Empty;
         public string? Observation { get; set; }
+        public DateTime? DueDate { get; set; }
     }
 }

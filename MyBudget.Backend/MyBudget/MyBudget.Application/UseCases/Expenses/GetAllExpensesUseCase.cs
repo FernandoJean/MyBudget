@@ -25,7 +25,8 @@ namespace MyBudget.Application.UseCases.Expenses
                 PaymentStatus = expense.PaymentStatus,
                 SubcategoryId = expense.SubcategoryId,
                 SubcategoryName = expense.SubcategoryName ?? string.Empty,
-                Observation = expense.Observation
+                Observation = expense.Observation,
+                DueDate = expense.DueDate
             });
 
             return expensesDto;

@@ -24,5 +24,8 @@ namespace MyBudget.Domain.Dtos.Expense
         public Guid SubCategoryId { get; set; }
 
         public string? Observation { get; set; }
+
+        [NotPastDate(ErrorMessage = "A data de vencimento não pode ser anterior a hoje.")]
+        public DateTime? DueDate { get; set; }
     }
 }

@@ -19,7 +19,7 @@ namespace MyBudget.Application.UseCases.Expenses
 
         public async Task<CreateExpenseResponseDto> CreateExpense(CreateExpenseRequestDto createExpenseDto, CancellationToken ctx)
         {
-            var expense = new Expense(createExpenseDto.Date, createExpenseDto.Amount, createExpenseDto.Description, createExpenseDto.PaymentStatus, createExpenseDto.SubCategoryId, createExpenseDto.Observation);
+            var expense = new Expense(createExpenseDto.Date, createExpenseDto.Amount, createExpenseDto.Description, createExpenseDto.PaymentStatus, createExpenseDto.SubCategoryId, createExpenseDto.Observation, createExpenseDto.DueDate);
 
             if (expense.PaymentStatus == PaymentStatus.Paid)
             {
