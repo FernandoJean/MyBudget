@@ -20,13 +20,7 @@ export function Home() {
         <NavigationCards />
       </section>
 
-      <section className="max-w-5xl mx-auto px-8 -mt-6 pb-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <UpcomingBillsCard expenses={upComingBills ?? []} />
-        </div>
-      </section>
-
-      <section className="max-w-5xl mx-auto px-8 py-6">
+      <section className="max-w-5xl mx-auto px-8 py-6 pb-12">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <MonthlyTotalsCard
             totalExpenses={data?.totalExpenseMonth ?? 0}
@@ -38,6 +32,10 @@ export function Home() {
             previousBalance={data?.previousMonthBalance ?? 0}
           />
         </div>
+      </section>
+
+      <section className="max-w-5xl mx-auto px-8 -mt-6 pb-6 pt-6">
+        <UpcomingBillsCard expenses={upComingBills ?? []} />
       </section>
 
       <section className="max-w-5xl mx-auto px-8 pt-6 pb-12">

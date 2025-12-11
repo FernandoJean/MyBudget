@@ -13,7 +13,7 @@ export function UpcomingBillsCard({ expenses }: { expenses: UpComingBills[] }) {
   }
 
   return (
-    <div className="bg-white rounded-2xl shadow-md p-6">
+    <div className="bg-white rounded-2xl shadow-md p-6 max-w-xl mx-auto">
       <h3 className="text-xl font-semibold text-center mb-4 text-gray-900">
         Próximas contas a vencer
       </h3>
@@ -36,19 +36,16 @@ export function UpcomingBillsCard({ expenses }: { expenses: UpComingBills[] }) {
               `}
               title={tooltip}
             >
-              {/* ESQUERDA */}
               <div className="flex flex-col">
                 <span className="font-semibold text-gray-900">
                   {exp.description}
                 </span>
 
-                {/* A data agora está sem cor */}
                 <span className="text-xs mt-1 px-2 py-0.5 rounded-md font-medium">
                   {formatDate(exp.dueDate ?? "")}
                 </span>
               </div>
 
-              {/* DIREITA */}
               <span className="font-semibold text-gray-900">
                 {formatCurrency(exp.amount)}
               </span>
