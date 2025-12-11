@@ -175,5 +175,27 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
 
             return await ExecuteMultiReaderResultAsync<SubcategoryExpenseDto>(sql, parameters, ctx);
         }
+
+        public async Task<IEnumerable<GetUpComingBillsDto>> GetUpComingBills(CancellationToken ctx)
+        {
+            const string sql = @"
+                SELECT
+	                id AS Id,
+                    description AS description,
+                    due_date AS DueDate,
+                    amount AS Amount
+                FROM expenses 
+                WHERE
+                    payment_status = 0
+                    AND due_date IS NOT NULL
+                    AND due_date <= DATE_ADD(CURDATE(), INTERVAL 3 DAY)
+                ORDER BY 
+                    due_date ASC;
+            ";
+
+            var parameters = new DynamicParameters();
+
+            return await ExecuteMultiReaderResultAsync<GetUpComingBillsDto>(sql, parameters, ctx);
+        }
     }
 }

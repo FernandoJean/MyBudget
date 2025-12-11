@@ -81,7 +81,7 @@
             Controller for managing expenses
             </summary>
         </member>
-        <member name="M:MyBudget.Presentation.Api.Controllers.ExpenseController.#ctor(MyBudget.Application.UseCases.Expenses.Interfaces.ICreateExpenseUseCase,MyBudget.Application.UseCases.Expenses.Interfaces.IDeleteExpenseUseCase,MyBudget.Application.UseCases.Expenses.Interfaces.IGetAllExpensesUseCase,MyBudget.Application.UseCases.Expenses.Interfaces.IUpdateExpenseStatusUseCase,MyBudget.Application.UseCases.Expenses.Interfaces.IUpdateExpenseUseCase)">
+        <member name="M:MyBudget.Presentation.Api.Controllers.ExpenseController.#ctor(MyBudget.Application.UseCases.Expenses.Interfaces.ICreateExpenseUseCase,MyBudget.Application.UseCases.Expenses.Interfaces.IDeleteExpenseUseCase,MyBudget.Application.UseCases.Expenses.Interfaces.IGetAllExpensesUseCase,MyBudget.Application.UseCases.Expenses.Interfaces.IUpdateExpenseStatusUseCase,MyBudget.Application.UseCases.Expenses.Interfaces.IUpdateExpenseUseCase,MyBudget.Application.UseCases.Expenses.Interfaces.IGetUpComingBillsUseCase)">
             <summary>
             Controller for managing expenses
             </summary>
@@ -113,6 +113,10 @@
             <summary> Update expense information </summary>
             <param name="id"> Expense Id </param>
             <param name="updateExpenseDto"> Update expense data </param>
+            <param name="ctx"> Cancellation token </param>
+        </member>
+        <member name="M:MyBudget.Presentation.Api.Controllers.ExpenseController.GetUpComingBills(System.Threading.CancellationToken)">
+            <summary> Get all up coming bills </summary>
             <param name="ctx"> Cancellation token </param>
         </member>
         <member name="T:MyBudget.Presentation.Api.Controllers.IncomeController">

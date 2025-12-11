@@ -15,13 +15,14 @@ namespace MyBudget.Presentation.Api.Controllers
     /// </summary>
     [ApiController]
     [Route("v1/expenses")]
-    public class ExpenseController(ICreateExpenseUseCase createExpenseUseCase, IDeleteExpenseUseCase deleteExpenseUseCase, IGetAllExpensesUseCase getAllExpensesUseCase, IUpdateExpenseStatusUseCase updateExpenseStatus, IUpdateExpenseUseCase updateExpenseUseCase) : ControllerBase
+    public class ExpenseController(ICreateExpenseUseCase createExpenseUseCase, IDeleteExpenseUseCase deleteExpenseUseCase, IGetAllExpensesUseCase getAllExpensesUseCase, IUpdateExpenseStatusUseCase updateExpenseStatus, IUpdateExpenseUseCase updateExpenseUseCase, IGetUpComingBillsUseCase getUpComingBillsUseCase) : ControllerBase
     {
         private readonly ICreateExpenseUseCase _createExpenseUseCase = createExpenseUseCase;
         private readonly IDeleteExpenseUseCase _deleteExpenseUseCase = deleteExpenseUseCase;
         private readonly IGetAllExpensesUseCase _getAllExpensesUseCase = getAllExpensesUseCase;
         private readonly IUpdateExpenseStatusUseCase _updateExpenseStatus = updateExpenseStatus;
         private readonly IUpdateExpenseUseCase _updateExpenseUseCase = updateExpenseUseCase;
+        private readonly IGetUpComingBillsUseCase _getUpComingBillsUseCase = getUpComingBillsUseCase;
 
         /// <summary> Create a new expense </summary>
         /// <param name="createExpenseDto"> DTO with expense creation data </param>
@@ -120,6 +121,20 @@ namespace MyBudget.Presentation.Api.Controllers
             await _updateExpenseUseCase.UpdateExpense(id, updateExpenseDto, ctx);
 
             return NoContent();
+        }
+
+        /// <summary> Get all up coming bills </summary>
+        /// <param name="ctx"> Cancellation token </param>
+        [HttpGet]
+        [Route("upcoming")]
+        [SwaggerOperation(Summary = "Retrieves all up coming bills", Tags = ["Expenses"])]
+        [ProducesResponseType(typeof(IEnumerable<GetUpComingBillsDto>), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
+        public async Task<IActionResult> GetUpComingBills(CancellationToken ctx)
+        {
+            var result = await _getUpComingBillsUseCase.GetUpComingBills(ctx);
+
+            return Ok(result);
         }
 
         private Uri BaseAddress => new($"https://{Request.Host}{Request.PathBase}");

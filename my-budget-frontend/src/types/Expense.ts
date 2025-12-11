@@ -55,3 +55,10 @@ export interface UseExpensesParams {
   endDate?: string;
   reloadTrigger?: number;
 }
+
+export interface UpComingBills {
+  id: string;
+  amount: number;
+  description: string;
+  dueDate?: string | null;
+}

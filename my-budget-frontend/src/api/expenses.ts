@@ -1,5 +1,10 @@
 import { PaymentStatus } from "../enums";
-import { Expense, ExpenseInput, GetExpensesParams } from "../types";
+import {
+  Expense,
+  ExpenseInput,
+  GetExpensesParams,
+  UpComingBills,
+} from "../types";
 import {
   API_BASE_URL,
   handleApiNoContentResponse,
@@ -70,4 +75,10 @@ export async function updateExpense(id: string, data: ExpenseInput) {
   });
 
   return handleApiNoContentResponse(response);
+}
+
+export async function getUpComingBills(): Promise<UpComingBills[]> {
+  const response = await fetch(`${API_BASE_URL}/v1/expenses/upcoming`);
+
+  return handleApiResponse<UpComingBills[]>(response);
 }

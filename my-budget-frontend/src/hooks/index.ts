@@ -28,3 +28,4 @@ export * from "./useCurrencyInput";
 export * from "./category/useSubcategoriesByCategory";
 export * from "./charts/useGetExpensesBySubcategory";
 export * from "./expense/useDueDateHelpers";
+export * from "./expense/useGetUpComingBills";
