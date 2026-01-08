@@ -27,15 +27,11 @@ namespace MyBudget.Presentation.Api.Controllers
         [HttpPost]
         [SwaggerOperation(Summary = "Creates a new expense category", Tags = ["Categories"])]
         [ProducesResponseType(typeof(CategoryResponseDto), (int)HttpStatusCode.Created)]
+        [ProducesResponseType((int)HttpStatusCode.BadRequest)]
         [ProducesResponseType(typeof(ApiErrorResponse), (int)HttpStatusCode.Conflict)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
-        public async Task<IActionResult> Create([FromBody, Required] CreateCategoryRequestDto createCategoryDto, CancellationToken ctx)
+        public async Task<ActionResult<CategoryResponseDto>> Create([FromBody, Required] CreateCategoryRequestDto createCategoryDto, CancellationToken ctx)
         {
-            if (!ModelState.IsValid)
-            {
-                return BadRequest(ModelState);
-            }
-
             var result = await _createCategoryUseCase.CreateCategory(createCategoryDto, ctx);
 
             var uri = new Uri($"{BaseAddress}/v1");
@@ -49,7 +45,7 @@ namespace MyBudget.Presentation.Api.Controllers
         [SwaggerOperation(Summary = "Retrieves all categories", Tags = ["Categories"])]
         [ProducesResponseType(typeof(IEnumerable<IncomeResponseDto>), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
-        public async Task<IActionResult> GetAll(CancellationToken ctx)
+        public async Task<ActionResult<IEnumerable<IncomeResponseDto>>> GetAll(CancellationToken ctx)
         {
             var result = await _getAllCategoriesUseCase.GetAllCategories(ctx);
 
@@ -59,8 +55,7 @@ namespace MyBudget.Presentation.Api.Controllers
         /// <summary> Delete category by Id </summary>
         /// <param name="id"> Category Id </param>
         /// <param name="ctx"> Cancellation Token </param>
-        [HttpDelete]
-        [Route("{id}")]
+        [HttpDelete("{id:guid}")]
         [SwaggerOperation(Summary = "Deletes a category by Id", Tags = ["Categories"])]
         [ProducesResponseType((int)HttpStatusCode.NoContent)]
         [ProducesResponseType(typeof(ApiErrorResponse), (int)HttpStatusCode.NotFound)]
@@ -76,19 +71,14 @@ namespace MyBudget.Presentation.Api.Controllers
         /// <param name="id"> Category Id </param>
         /// <param name="updateCategoryDto"> Updated category data </param>
         /// <param name="ctx"> Cancellation token </param>
-        [HttpPut]
-        [Route("{id}")]
+        [HttpPut("{id:guid}")]
         [SwaggerOperation(Summary = "Updates category information", Tags = ["Categories"])]
         [ProducesResponseType((int)HttpStatusCode.NoContent)]
+        [ProducesResponseType((int)HttpStatusCode.BadRequest)]
         [ProducesResponseType(typeof(ApiErrorResponse), (int)HttpStatusCode.NotFound)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
         public async Task<IActionResult> Update([FromRoute, Required] Guid id, [FromBody] UpdateCategoryRequestDto updateCategoryDto, CancellationToken ctx)
         {
-            if (!ModelState.IsValid)
-            {
-                return BadRequest(ModelState);
-            }
-
             await _updateCategoryUseCase.UpdateCategory(id, updateCategoryDto, ctx);
 
             return NoContent();

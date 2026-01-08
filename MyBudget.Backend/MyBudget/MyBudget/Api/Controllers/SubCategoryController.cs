@@ -27,14 +27,10 @@ namespace MyBudget.Presentation.Api.Controllers
         [HttpPost]
         [SwaggerOperation(Summary = "Creates a new expense subcategory", Tags = ["Subcategories"])]
         [ProducesResponseType(typeof(SubcategoryResponseDto), (int)HttpStatusCode.Created)]
+        [ProducesResponseType((int)HttpStatusCode.BadRequest)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
-        public async Task<IActionResult> Create([FromBody, Required] CreateSubCategoryRequestDto createSubcategoryDto, CancellationToken ctx)
+        public async Task<ActionResult<SubcategoryResponseDto>> Create([FromBody, Required] CreateSubCategoryRequestDto createSubcategoryDto, CancellationToken ctx)
         {
-            if (!ModelState.IsValid)
-            {
-                return BadRequest(ModelState);
-            }
-
             var result = await _subCategoryUseCase.CreateSubcategory(createSubcategoryDto, ctx);
 
             var uri = new Uri($"{BaseAddress}/v1");
@@ -48,7 +44,7 @@ namespace MyBudget.Presentation.Api.Controllers
         [SwaggerOperation(Summary = "Retrieves all expense subcategories", Tags = ["Subcategories"])]
         [ProducesResponseType(typeof(IEnumerable<SubcategoryResponseDto>), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
-        public async Task<IActionResult> GetAll(CancellationToken ctx)
+        public async Task<ActionResult<IEnumerable<SubcategoryResponseDto>>> GetAll(CancellationToken ctx)
         {
             var result = await _getAllUseCase.GetAllSubcategories(ctx);
 
@@ -59,19 +55,14 @@ namespace MyBudget.Presentation.Api.Controllers
         /// <param name="id"> Subcategory Id </param>
         /// <param name="updateSubcategoryDto"> Subcategory data </param>
         /// <param name="ctx"> Cancellation token </param>
-        [HttpPut]
-        [Route("{id}")]
+        [HttpPut("{id:guid}")]
         [SwaggerOperation(Summary = "Updates subcategory information", Tags = ["Subcategories"])]
         [ProducesResponseType((int)HttpStatusCode.NoContent)]
+        [ProducesResponseType((int)HttpStatusCode.BadRequest)]
         [ProducesResponseType(typeof(ApiErrorResponse), (int)HttpStatusCode.NotFound)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
         public async Task<IActionResult> Update([FromRoute, Required] Guid id, [FromBody] UpdateSubcategoryDto updateSubcategoryDto, CancellationToken ctx)
         {
-            if (!ModelState.IsValid)
-            {
-                return BadRequest(ModelState);
-            }
-
             await _updateUseCase.UpdateSubcategory(id, updateSubcategoryDto, ctx);
 
             return NoContent();
@@ -80,8 +71,7 @@ namespace MyBudget.Presentation.Api.Controllers
         /// <summary> Delete a subcategory </summary>
         /// <param name="id"> Subcategory Id </param>
         /// <param name="ctx"> Cancellation token </param>
-        [HttpDelete]
-        [Route("{id}")]
+        [HttpDelete("{id:guid}")]
         [SwaggerOperation(Summary = "Deletes a subcategory by Id", Tags = ["Subcategories"])]
         [ProducesResponseType((int)HttpStatusCode.NoContent)]
         [ProducesResponseType(typeof(ApiErrorResponse), (int)HttpStatusCode.NotFound)]
@@ -96,12 +86,12 @@ namespace MyBudget.Presentation.Api.Controllers
         /// <summary> Get subcategories by category </summary>
         /// <param name="categoryId"> Category Id </param>
         /// <param name="ctx"> Cancellation token </param>
-        [HttpGet]
-        [Route("/v1/categories/{categoryId:guid}/subcategories")]
+        [HttpGet("/v1/categories/{categoryId:guid}/subcategories")]
         [SwaggerOperation(Summary = "Retrieves all subcategories by category", Tags = ["Subcategories"])]
         [ProducesResponseType(typeof(IEnumerable<SubcategoryResponseDto>), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
-        public async Task<IActionResult> GetSubcategoriesByCategoryId(Guid categoryId, CancellationToken ctx)
+        public async Task<ActionResult<IEnumerable<SubcategoryResponseDto>>> GetSubcategoriesByCategoryId(Guid categoryId, CancellationToken ctx)
         {
             var result = await _getSubcategoryByCategoryUseCase.GetSubcategoriesByCategoryId(categoryId, ctx);
 

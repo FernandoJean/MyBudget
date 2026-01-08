@@ -28,14 +28,10 @@ namespace MyBudget.Presentation.Api.Controllers
         [HttpPost]
         [SwaggerOperation(Summary = "Creates a new income", Tags = ["Incomes"])]
         [ProducesResponseType(typeof(IncomeResponseDto), (int)HttpStatusCode.Created)]
+        [ProducesResponseType((int)HttpStatusCode.BadRequest)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
-        public async Task<IActionResult> Create([FromBody, Required] CreateIncomeRequestDto createIncomeDto, CancellationToken ctx)
+        public async Task<ActionResult<IncomeResponseDto>> Create([FromBody, Required] CreateIncomeRequestDto createIncomeDto, CancellationToken ctx)
         {
-            if (!ModelState.IsValid)
-            {
-                return BadRequest(ModelState);
-            }
-
             var result = await _createIncomeUseCase.CreateIncome(createIncomeDto, ctx);
 
             var uri = new Uri($"{BaseAddress}/v1");
@@ -52,7 +48,7 @@ namespace MyBudget.Presentation.Api.Controllers
         [SwaggerOperation(Summary = "Retrieves all incomes with filters", Tags = ["Incomes"])]
         [ProducesResponseType(typeof(IEnumerable<IncomeResponseDto>), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
-        public async Task<IActionResult> GetAll(CancellationToken ctx, [FromQuery] FilterPeriodType periodType = FilterPeriodType.Last30Days, [FromQuery] DateTime? startDate = null, [FromQuery] DateTime? endDate = null)
+        public async Task<ActionResult<IEnumerable<IncomeResponseDto>>> GetAll(CancellationToken ctx, [FromQuery] FilterPeriodType periodType = FilterPeriodType.Last30Days, [FromQuery] DateTime? startDate = null, [FromQuery] DateTime? endDate = null)
         {
             var incomeFilterDto = new FilterDateDto
             {
@@ -69,8 +65,7 @@ namespace MyBudget.Presentation.Api.Controllers
         /// <summary> Delete income by Id </summary>
         /// <param name="id"> Income Id </param>
         /// <param name="ctx"> Cancellation token </param>
-        [HttpDelete]
-        [Route("{id}")]
+        [HttpDelete("{id:guid}")]
         [SwaggerOperation(Summary = "Deletes an income by Id", Tags = ["Incomes"])]
         [ProducesResponseType((int)HttpStatusCode.NoContent)]
         [ProducesResponseType(typeof(ApiErrorResponse), (int)HttpStatusCode.NotFound)]
@@ -86,19 +81,14 @@ namespace MyBudget.Presentation.Api.Controllers
         /// <param name="id"> Income Id </param>
         /// <param name="updateIncomeDto"> Updated income data </param>
         /// <param name="ctx"> Cancelation token </param>
-        [HttpPut]
-        [Route("{id}")]
+        [HttpPut("{id:guid}")]
         [SwaggerOperation(Summary = "Updates income information", Tags = ["Incomes"])]
         [ProducesResponseType((int)HttpStatusCode.NoContent)]
+        [ProducesResponseType((int)HttpStatusCode.BadRequest)]
         [ProducesResponseType(typeof(ApiErrorResponse), (int)HttpStatusCode.NotFound)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
         public async Task<IActionResult> Update([FromRoute, Required] Guid id, [FromBody] UpdateIncomeRequestDto updateIncomeDto, CancellationToken ctx)
         {
-            if (!ModelState.IsValid)
-            {
-                return BadRequest(ModelState);
-            }
-
             await _updateIncomeUseCase.UpdateIncome(id, updateIncomeDto, ctx);
 
             return NoContent();

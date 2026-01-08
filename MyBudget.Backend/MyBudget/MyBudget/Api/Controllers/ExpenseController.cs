@@ -30,14 +30,10 @@ namespace MyBudget.Presentation.Api.Controllers
         [HttpPost]
         [SwaggerOperation(Summary = "Creates a new expense", Tags = ["Expenses"])]
         [ProducesResponseType(typeof(CreateExpenseResponseDto), (int)HttpStatusCode.Created)]
+        [ProducesResponseType((int)HttpStatusCode.BadRequest)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
-        public async Task<IActionResult> Create([FromBody, Required] CreateExpenseRequestDto createExpenseDto, CancellationToken ctx)
+        public async Task<ActionResult<CreateExpenseResponseDto>> Create([FromBody, Required] CreateExpenseRequestDto createExpenseDto, CancellationToken ctx)
         {
-            if (!ModelState.IsValid)
-            {
-                return BadRequest(ModelState);
-            }
-
             var result = await _createExpenseUseCase.CreateExpense(createExpenseDto, ctx);
 
             var uri = new Uri($"{BaseAddress}/v1");
@@ -54,7 +50,7 @@ namespace MyBudget.Presentation.Api.Controllers
         [SwaggerOperation(Summary = "Retrieves all expenses with filters", Tags = ["Expenses"])]
         [ProducesResponseType(typeof(IEnumerable<ExpenseResponseDto>), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
-        public async Task<IActionResult> GetAll(CancellationToken ctx, [FromQuery] FilterPeriodType periodType = FilterPeriodType.Last30Days, [FromQuery] DateTime? startDate = null, [FromQuery] DateTime? endDate = null)
+        public async Task<ActionResult<IEnumerable<ExpenseResponseDto>>> GetAll(CancellationToken ctx, [FromQuery] FilterPeriodType periodType = FilterPeriodType.Last30Days, [FromQuery] DateTime? startDate = null, [FromQuery] DateTime? endDate = null)
         {
             var expenseFilterDto = new FilterDateDto
             {
@@ -71,8 +67,7 @@ namespace MyBudget.Presentation.Api.Controllers
         /// <summary> Delete expense by Id </summary>
         /// <param name="id"> Expense Id </param>
         /// <param name="ctx"> Cancellation token </param>
-        [HttpDelete]
-        [Route("{id}")]
+        [HttpDelete("{id:guid}")]
         [SwaggerOperation(Summary = "Deletes an expense by Id", Tags = ["Expenses"])]
         [ProducesResponseType((int)HttpStatusCode.NoContent)]
         [ProducesResponseType(typeof(ApiErrorResponse), (int)HttpStatusCode.NotFound)]
@@ -88,8 +83,7 @@ namespace MyBudget.Presentation.Api.Controllers
         /// <param name="id"> Expense Id </param>
         /// <param name="updateStatusDto"> Expense status data </param>
         /// <param name="ctx"> Cancellation token </param>
-        [HttpPatch]
-        [Route("{id}/status")]
+        [HttpPatch("{id:guid}/status")]
         [SwaggerOperation(Summary = "Updates the payment status of an expense", Tags = ["Expenses"])]
         [ProducesResponseType((int)HttpStatusCode.NoContent)]
         [ProducesResponseType(typeof(ApiErrorResponse), (int)HttpStatusCode.NotFound)]
@@ -105,19 +99,14 @@ namespace MyBudget.Presentation.Api.Controllers
         /// <param name="id"> Expense Id </param>
         /// <param name="updateExpenseDto"> Update expense data </param>
         /// <param name="ctx"> Cancellation token </param>
-        [HttpPut]
-        [Route("{id}")]
+        [HttpPut("{id:guid}")]
         [SwaggerOperation(Summary = "Updates expense information", Tags = ["Expenses"])]
         [ProducesResponseType((int)HttpStatusCode.NoContent)]
+        [ProducesResponseType((int)HttpStatusCode.BadRequest)]
         [ProducesResponseType(typeof(ApiErrorResponse), (int)HttpStatusCode.NotFound)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
         public async Task<IActionResult> Update([FromRoute, Required] Guid id, [FromBody] UpdateExpenseRequestDto updateExpenseDto, CancellationToken ctx)
         {
-            if (!ModelState.IsValid)
-            {
-                return BadRequest(ModelState);
-            }
-
             await _updateExpenseUseCase.UpdateExpense(id, updateExpenseDto, ctx);
 
             return NoContent();
@@ -125,12 +114,11 @@ namespace MyBudget.Presentation.Api.Controllers
 
         /// <summary> Get all up coming bills </summary>
         /// <param name="ctx"> Cancellation token </param>
-        [HttpGet]
-        [Route("upcoming")]
+        [HttpGet("upcoming")]
         [SwaggerOperation(Summary = "Retrieves all up coming bills", Tags = ["Expenses"])]
         [ProducesResponseType(typeof(IEnumerable<GetUpComingBillsDto>), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
-        public async Task<IActionResult> GetUpComingBills(CancellationToken ctx)
+        public async Task<ActionResult<IEnumerable<GetUpComingBillsDto>>> GetUpComingBills(CancellationToken ctx)
         {
             var result = await _getUpComingBillsUseCase.GetUpComingBills(ctx);
 

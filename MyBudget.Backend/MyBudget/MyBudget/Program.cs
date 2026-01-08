@@ -6,7 +6,7 @@ using MyBudget.Infrastructure.Persistence;
 using MyBudget.Presentation.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
-IServiceCollection services = builder.Services;
+var services = builder.Services;
 
 services.AddCustomControllers();
 
@@ -14,7 +14,7 @@ services.AddMemoryCache();
 
 services.AddCustomSecurity();
 
-var connectionString = ((IConfiguration)builder.Configuration)["ConnectionStrings:MYSQL_DATABASE"] ?? throw new MysqlConnectionStringException();
+var connectionString = builder.Configuration.GetConnectionString("MYSQL_DATABASE") ?? throw new MysqlConnectionStringException();
 services.AddSingleton(sp => new DatabaseConnection(connectionString));
 
 builder.Services.AddRepositories();
@@ -28,13 +28,27 @@ builder.Services.AddDomainServices();
 
 var app = builder.Build();
 
+if (app.Environment.IsDevelopment())
+{
+    app.UseDeveloperExceptionPage();
+}
+else
+{
+    app.UseExceptionHandler("/error");
+}
+
 app.UseCustomSecurity();
 
 app.UseCustomSwagger();
 
 app.UseHttpsRedirection();
+
+app.UseRouting();
+
 app.UseCors("AllowFrontend");
+
 app.UseAuthorization();
+
 app.MapControllers();
 
 await app.RunAsync();

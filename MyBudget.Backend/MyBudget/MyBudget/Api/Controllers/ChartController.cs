@@ -21,14 +21,14 @@ namespace MyBudget.Presentation.Api.Controllers
         /// <param name="startDate"> Start date </param>
         /// <param name="endDate"> End date </param>
         /// <param name="ctx"> Cancellation token </param>
-        [HttpGet]
-        [Route("burndown")]
+        [HttpGet("burndown")]
         [SwaggerOperation(Summary = "Get burndown chart data", Tags = ["Charts"])]
         [ProducesResponseType(typeof(BurndownChartResponseDto), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
-        public async Task<IActionResult> GetBurndownData([FromQuery] DateTime startDate, [FromQuery] DateTime endDate, CancellationToken ctx)
+        public async Task<ActionResult<BurndownChartResponseDto>> GetBurndownData([FromQuery] DateTime startDate, [FromQuery] DateTime endDate, CancellationToken ctx)
         {
             var result = await _burndownDataUseCase.GetBurndownData(startDate, endDate, ctx);
+
             return Ok(result);
         }
 
@@ -39,9 +39,10 @@ namespace MyBudget.Presentation.Api.Controllers
         [HttpGet("expenses-by-category")]
         [SwaggerOperation(Summary = "Get expenses grouped by category", Tags = ["Charts"])]
         [ProducesResponseType(typeof(ExpensesByCategoryResponseDto), (int)HttpStatusCode.OK)]
-        public async Task<IActionResult> GetExpensesByCategory([FromQuery] DateTime startDate, [FromQuery] DateTime endDate, CancellationToken ctx)
+        public async Task<ActionResult<ExpensesByCategoryResponseDto>> GetExpensesByCategory([FromQuery] DateTime startDate, [FromQuery] DateTime endDate, CancellationToken ctx)
         {
             var result = await _expensesByCategoryUseCase.GetExpensesByCategory(startDate, endDate, ctx);
+
             return Ok(result);
         }
 
@@ -52,9 +53,10 @@ namespace MyBudget.Presentation.Api.Controllers
         [HttpGet("expenses-by-subcategory")]
         [SwaggerOperation(Summary = "Get expenses grouped by subcategory", Tags = ["Charts"])]
         [ProducesResponseType(typeof(ExpensesBySubcategoryResponseDto), (int)HttpStatusCode.OK)]
-        public async Task<IActionResult> GetExpensesBySubcategory([FromQuery] DateTime startDate, [FromQuery] DateTime endDate, CancellationToken ctx)
+        public async Task<ActionResult<ExpensesBySubcategoryResponseDto>> GetExpensesBySubcategory([FromQuery] DateTime startDate, [FromQuery] DateTime endDate, CancellationToken ctx)
         {
             var result = await _expensesBySubcategoryUseCase.GetExpensesBySubcategory(startDate, endDate, ctx);
+
             return Ok(result);
         }
     }

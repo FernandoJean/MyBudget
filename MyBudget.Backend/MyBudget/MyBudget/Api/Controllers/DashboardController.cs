@@ -17,12 +17,11 @@ namespace MyBudget.Presentation.Api.Controllers
 
         /// <summary> Get a summary data </summary>
         /// <param name="ctx"> Cancellation token </param>
-        [HttpGet]
-        [Route("summary")]
+        [HttpGet("summary")]
         [SwaggerOperation(Summary = "Get dashboard summary data", Tags = ["Dashboards"])]
         [ProducesResponseType(typeof(DashboardSummaryResponseDto), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
-        public async Task<IActionResult> GetSummary(CancellationToken ctx)
+        public async Task<ActionResult<DashboardSummaryResponseDto>> GetSummary(CancellationToken ctx)
         {
             var result = await _getDashboardSummaryUseCase.GetDashboardSummary(ctx);
 
