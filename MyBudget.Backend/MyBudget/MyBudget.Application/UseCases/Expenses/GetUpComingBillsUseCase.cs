@@ -10,7 +10,7 @@ namespace MyBudget.Application.UseCases.Expenses
 
         public async Task<IEnumerable<GetUpComingBillsDto>> GetUpComingBills(CancellationToken ctx)
         {
-            var upComingBills = await _expenseRepository.GetUpComingBills(ctx);
+            var upComingBills = await _expenseRepository.GetUpComingBillsAsync(ctx);
 
             var upComingBillsDto = upComingBills.Select(bills => new GetUpComingBillsDto
             {

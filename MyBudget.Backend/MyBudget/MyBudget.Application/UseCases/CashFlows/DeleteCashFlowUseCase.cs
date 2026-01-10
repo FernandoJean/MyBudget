@@ -25,7 +25,7 @@ namespace MyBudget.Application.UseCases.CashFlows
                 throw new CashFlowIdNotFoundException(id);
             }
 
-            var affectedCashFlows = await _cashFlowRepository.GetCashFlowsAfter(cashFlow.Date, ctx);
+            var affectedCashFlows = await _cashFlowRepository.GetCashFlowsAfterAsync(cashFlow.Date, ctx);
 
             if (affectedCashFlows is not null)
             {
@@ -43,7 +43,7 @@ namespace MyBudget.Application.UseCases.CashFlows
                 foreach (var cf in affectedCashFlows)
                 {
                     cf.SetBalanceAfter(delta);
-                    await _cashFlowRepository.UpdateCashFlow(cf, ctx);
+                    await _cashFlowRepository.UpdateCashFlowAsync(cf, ctx);
                 }
             }
 

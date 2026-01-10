@@ -24,19 +24,19 @@ namespace MyBudget.Application.UseCases.CashFlows
             cashFlow.SetDate(date);
             cashFlow.SetBalanceAfter(delta);
 
-            var rowsAffected = await _cashFlowRepository.UpdateCashFlow(cashFlow, ctx);
+            var rowsAffected = await _cashFlowRepository.UpdateCashFlowAsync(cashFlow, ctx);
 
             if (rowsAffected == 0)
             {
                 throw new CashFlowIdNotFoundException(id);
             }
 
-            var affectedCashFlows = await _cashFlowRepository.GetCashFlowsAfter(cashFlow.Date, ctx);
+            var affectedCashFlows = await _cashFlowRepository.GetCashFlowsAfterAsync(cashFlow.Date, ctx);
             
             foreach (var cf in affectedCashFlows)
             {
                 cf.SetBalanceAfter(delta);
-                await _cashFlowRepository.UpdateCashFlow(cf, ctx);
+                await _cashFlowRepository.UpdateCashFlowAsync(cf, ctx);
             }
 
             _cacheService.InvalidateEntity(CacheKeys.CashFlow, CacheKeys.CashFlowKey, id);

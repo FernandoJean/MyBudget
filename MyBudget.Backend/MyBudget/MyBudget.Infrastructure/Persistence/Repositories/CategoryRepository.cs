@@ -1,6 +1,5 @@
 ﻿using Dapper;
 using MyBudget.Domain.Dtos.Category;
-using MyBudget.Domain.Dtos.Subcategory;
 using MyBudget.Domain.Entities;
 using MyBudget.Domain.Interfaces.Repositories;
 using System.Data;
@@ -23,7 +22,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
         public async Task<IEnumerable<Category>> GetAllAsync(CancellationToken ctx)
         {
             var query = @"
-                SELECT 
+                SELECT
                     c.id AS Id,
                     c.name AS Name,
                     COUNT(sc.id) AS SubCategoryCount
@@ -45,7 +44,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             var parameter = new DynamicParameters();
             parameter.Add("@Id", id, DbType.Guid);
 
-            return await ExecuteAsyncWithRowCount(query, parameter, ctx);
+            return await ExecuteWithRowCountAsync(query, parameter, ctx);
         }
 
         public async Task<int> UpdateAsync(Guid id, UpdateCategoryRequestDto updateCategoryDto, CancellationToken ctx)
@@ -56,7 +55,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             parameter.Add("@Id", id, DbType.Guid);
             parameter.Add("@Name", updateCategoryDto.Name, DbType.String);
 
-            return await ExecuteAsyncWithRowCount(query, parameter, ctx);
+            return await ExecuteWithRowCountAsync(query, parameter, ctx);
         }
 
         public async Task<Category?> GetByIdAsync(Guid id, CancellationToken ctx)

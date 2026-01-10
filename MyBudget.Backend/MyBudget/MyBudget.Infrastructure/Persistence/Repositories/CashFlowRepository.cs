@@ -27,7 +27,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             const string query = "SELECT balance_after FROM cash_flow ORDER BY date DESC, created_at DESC, id DESC LIMIT 1";
 
             var result = await QuerySingleOrDefaultAsync<decimal?>(query, null, ctx);
-            
+
             return result ?? 0;
         }
 
@@ -38,10 +38,10 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             var parameters = new DynamicParameters();
             parameters.Add("@Id", id, DbType.Guid);
 
-            return await ExecuteAsyncWithRowCount(query, parameters, ctx);
+            return await ExecuteWithRowCountAsync(query, parameters, ctx);
         }
 
-        public async Task<CashFlow> GetCashFlowById(Guid id, CancellationToken ctx)
+        public async Task<CashFlow?> GetCashFlowByIdAsync(Guid id, CancellationToken ctx)
         {
             const string query = @"SELECT id AS Id, reference_id AS ReferenceId, flow_type AS FlowType, date AS Date, amount AS Amount, balance_after AS BalanceAfter FROM cash_flow WHERE reference_id = @Id";
 
@@ -51,7 +51,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             return await QuerySingleOrDefaultAsync<CashFlow>(query, parameters, ctx);
         }
 
-        public async Task<int> UpdateCashFlow(CashFlow cashflow, CancellationToken ctx)
+        public async Task<int> UpdateCashFlowAsync(CashFlow cashflow, CancellationToken ctx)
         {
             const string query = @"UPDATE cash_flow SET date = @Date, amount = @Amount, balance_after = @BalanceAfter WHERE id = @Id";
 
@@ -60,12 +60,11 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             parameters.Add("@Date", cashflow.Date, DbType.DateTime);
             parameters.Add("@Amount", cashflow.Amount, DbType.Decimal);
             parameters.Add("@BalanceAfter", cashflow.BalanceAfter, DbType.Decimal);
-            
 
-            return await ExecuteAsyncWithRowCount(query, parameters, ctx);
+            return await ExecuteWithRowCountAsync(query, parameters, ctx);
         }
 
-        public async Task<IEnumerable<CashFlow>> GetCashFlowsAfter(DateTime fromDate, CancellationToken ctx)
+        public async Task<IEnumerable<CashFlow>> GetCashFlowsAfterAsync(DateTime fromDate, CancellationToken ctx)
         {
             const string query = @"SELECT id AS Id, reference_id AS ReferenceId, flow_type AS FlowType, date AS Date, amount AS Amount, balance_after AS BalanceAfter FROM cash_flow WHERE date > @Date ORDER BY date ASC, created_at ASC, id ASC";
 

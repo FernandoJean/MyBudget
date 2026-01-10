@@ -36,7 +36,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             parameter.Add("@Name", updateSubcategoryDto.Name, DbType.String);
             parameter.Add("@CategoryId", updateSubcategoryDto.CategoryId, DbType.Guid);
 
-            return await ExecuteAsyncWithRowCount(query, parameter, ctx);
+            return await ExecuteWithRowCountAsync(query, parameter, ctx);
         }
 
         public async Task<int> DeleteAsync(Guid id, CancellationToken ctx)
@@ -46,7 +46,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             var parameter = new DynamicParameters();
             parameter.Add("@Id", id, DbType.Guid);
 
-            return await ExecuteAsyncWithRowCount(query, parameter, ctx);
+            return await ExecuteWithRowCountAsync(query, parameter, ctx);
         }
 
         public async Task<IEnumerable<SubcategoryResponseDto>> GetSubcategoryByCategoryIdAsync(Guid categoryId, CancellationToken ctx)

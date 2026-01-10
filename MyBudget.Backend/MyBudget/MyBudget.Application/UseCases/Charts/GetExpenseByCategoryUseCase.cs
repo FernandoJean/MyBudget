@@ -10,7 +10,7 @@ namespace MyBudget.Application.UseCases.Charts
 
         public async Task<ExpensesByCategoryResponseDto> GetExpensesByCategory(DateTime startDate, DateTime endDate, CancellationToken ctx)
         {
-            var result = await _expenseRepository.GetExpensesByCategory(startDate, endDate, ctx);
+            var result = await _expenseRepository.GetExpensesByCategoryAsync(startDate, endDate, ctx);
 
             return new ExpensesByCategoryResponseDto
             {

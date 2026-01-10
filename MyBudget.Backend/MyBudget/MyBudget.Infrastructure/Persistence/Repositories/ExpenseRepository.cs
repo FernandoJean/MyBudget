@@ -56,7 +56,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             var parameter = new DynamicParameters();
             parameter.Add("@Id", id, DbType.Guid);
 
-            return await ExecuteAsyncWithRowCount(query, parameter, ctx);
+            return await ExecuteWithRowCountAsync(query, parameter, ctx);
         }
 
         public async Task<int> UpdateExpenseStatusAsync(Guid id, PaymentStatus paymentStatus, CancellationToken ctx)
@@ -67,7 +67,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             parameter.Add("@Id", id, DbType.Guid);
             parameter.Add("@PaymentStatus", paymentStatus, DbType.String);
 
-            return await ExecuteAsyncWithRowCount(query, parameter, ctx);
+            return await ExecuteWithRowCountAsync(query, parameter, ctx);
         }
 
         public async Task<int> UpdateAsync(Guid id, UpdateExpenseRequestDto updateExpenseDto, CancellationToken ctx)
@@ -84,7 +84,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             parameter.Add("@Observation", updateExpenseDto.Observation, DbType.String);
             parameter.Add("@DueDate", updateExpenseDto.DueDate, DbType.DateTime);
 
-            return await ExecuteAsyncWithRowCount(query, parameter, ctx);
+            return await ExecuteWithRowCountAsync(query, parameter, ctx);
         }
 
         public async Task<Expense?> GetByIdAsync(Guid id, CancellationToken ctx)
@@ -133,7 +133,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             return await QuerySingleOrDefaultAsync<decimal>(sql, parameters, ctx);
         }
 
-        public async Task<IEnumerable<CategoryExpenseDto>> GetExpensesByCategory(DateTime startDate, DateTime endDate, CancellationToken ctx)
+        public async Task<IEnumerable<CategoryExpenseDto>> GetExpensesByCategoryAsync(DateTime startDate, DateTime endDate, CancellationToken ctx)
         {
             const string sql = @"
                 SELECT
@@ -155,7 +155,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             return await ExecuteMultiReaderResultAsync<CategoryExpenseDto>(sql, parameters, ctx);
         }
 
-        public async Task<IEnumerable<SubcategoryExpenseDto>> GetExpensesBySubcategory(DateTime startDate, DateTime endDate, CancellationToken ctx)
+        public async Task<IEnumerable<SubcategoryExpenseDto>> GetExpensesBySubcategoryAsync(DateTime startDate, DateTime endDate, CancellationToken ctx)
         {
             const string sql = @"
                 SELECT
@@ -176,7 +176,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             return await ExecuteMultiReaderResultAsync<SubcategoryExpenseDto>(sql, parameters, ctx);
         }
 
-        public async Task<IEnumerable<GetUpComingBillsDto>> GetUpComingBills(CancellationToken ctx)
+        public async Task<IEnumerable<GetUpComingBillsDto>> GetUpComingBillsAsync(CancellationToken ctx)
         {
             const string sql = @"
                 SELECT
@@ -184,12 +184,12 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
                     description AS description,
                     due_date AS DueDate,
                     amount AS Amount
-                FROM expenses 
+                FROM expenses
                 WHERE
                     payment_status = 0
                     AND due_date IS NOT NULL
                     AND due_date <= DATE_ADD(CURDATE(), INTERVAL 3 DAY)
-                ORDER BY 
+                ORDER BY
                     due_date ASC;
             ";
 

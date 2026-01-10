@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using MyBudget.Domain.Interfaces.Repositories;
 using MyBudget.Infrastructure.Persistence.Repositories;
 
@@ -8,11 +9,11 @@ namespace MyBudget.Infrastructure.Extensions
     {
         public static IServiceCollection AddRepositories(this IServiceCollection services)
         {
-            services.AddScoped<IExpenseRepository, ExpenseRepository>();
-            services.AddScoped<ICategoryRepository, CategoryRepository>();
-            services.AddScoped<ISubcategoryRepository, SubcategoryRepository>();
-            services.AddScoped<IIncomeRepository, IncomeRepository>();
-            services.AddScoped<ICashFlowRepository, CashFlowRepository>();
+            services.TryAddScoped<IExpenseRepository, ExpenseRepository>();
+            services.TryAddScoped<ICategoryRepository, CategoryRepository>();
+            services.TryAddScoped<ISubcategoryRepository, SubcategoryRepository>();
+            services.TryAddScoped<IIncomeRepository, IncomeRepository>();
+            services.TryAddScoped<ICashFlowRepository, CashFlowRepository>();
 
             return services;
         }

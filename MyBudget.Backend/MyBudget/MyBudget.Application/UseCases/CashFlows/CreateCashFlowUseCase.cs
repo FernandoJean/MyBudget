@@ -14,7 +14,7 @@ namespace MyBudget.Application.UseCases.CashFlows
 
         public async Task CreateCashFlow(CashFlow cashFlow, CancellationToken ctx)
         {
-            var affectedCashFlows = await _cashFlowRepository.GetCashFlowsAfter(cashFlow.Date, ctx);
+            var affectedCashFlows = await _cashFlowRepository.GetCashFlowsAfterAsync(cashFlow.Date, ctx);
 
             if(affectedCashFlows is not null)
             {
@@ -32,7 +32,7 @@ namespace MyBudget.Application.UseCases.CashFlows
                 foreach (var cf in affectedCashFlows)
                 {
                     cf.SetBalanceAfter(delta);
-                    await _cashFlowRepository.UpdateCashFlow(cf, ctx);
+                    await _cashFlowRepository.UpdateCashFlowAsync(cf, ctx);
                 }
 
                 await _cashFlowRepository.AddAsync(cashFlow, ctx);

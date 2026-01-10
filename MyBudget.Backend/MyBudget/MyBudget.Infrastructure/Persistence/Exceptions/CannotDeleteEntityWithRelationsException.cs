@@ -7,10 +7,12 @@ namespace MyBudget.Infrastructure.Persistence.Exceptions
     /// </summary>
     public sealed class CannotDeleteEntityWithRelationsException : ValidationException
     {
+        private static readonly string DefaultMessage = Resources.Exceptions.RepositoriesException.CannotDeleteEntityWithRelationsException;
+
         /// <summary>
         /// Não é possível excluir pois existem registros relacionados.
         /// </summary>
-        public CannotDeleteEntityWithRelationsException() : base(string.Format(Resources.Exceptions.RepositoriesException.CannotDeleteEntityWithRelationsException))
+        public CannotDeleteEntityWithRelationsException() : base(DefaultMessage)
         {
         }
     }

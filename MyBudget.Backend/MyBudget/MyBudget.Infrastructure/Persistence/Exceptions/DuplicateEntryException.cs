@@ -7,10 +7,12 @@ namespace MyBudget.Infrastructure.Persistence.Exceptions
     /// </summary>
     public sealed class DuplicateEntryException : ValidationException
     {
+        private static readonly string DefaultMessage = Resources.Exceptions.RepositoriesException.DuplicateEntryException;
+        
         /// <summary>
         /// Entrada duplicada detectada no banco de dados.
         /// </summary>
-        public DuplicateEntryException() : base(string.Format(Resources.Exceptions.RepositoriesException.DuplicateEntryException))
+        public DuplicateEntryException() : base(DefaultMessage)
         {
         }
     }

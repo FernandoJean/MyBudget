@@ -50,7 +50,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             var parameter = new DynamicParameters();
             parameter.Add("@Id", id, DbType.Guid);
 
-            return await ExecuteAsyncWithRowCount(query, parameter, ctx);
+            return await ExecuteWithRowCountAsync(query, parameter, ctx);
         }
 
         public async Task<int> UpdateAsync(Guid id, UpdateIncomeRequestDto updateIncomeDto, CancellationToken ctx)
@@ -63,7 +63,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             parameter.Add("@Date", updateIncomeDto.Date, DbType.DateTime);
             parameter.Add("@Amount", updateIncomeDto.Amount, DbType.Decimal);
 
-            return await ExecuteAsyncWithRowCount(query, parameter, ctx);
+            return await ExecuteWithRowCountAsync(query, parameter, ctx);
         }
 
         public async Task<IEnumerable<Income>> GetByDateRangeAsync(DateTime startDate, DateTime endDate, CancellationToken ctx)

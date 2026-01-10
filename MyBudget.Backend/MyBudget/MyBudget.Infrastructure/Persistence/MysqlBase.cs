@@ -14,7 +14,8 @@ namespace MyBudget.Infrastructure.Persistence
             {
                 await using var connection = await _databaseConnection.GetConnection(ctx);
 
-                await connection.ExecuteAsync(query, parameter);
+                var cmd = new CommandDefinition(query, parameter, cancellationToken: ctx);
+                await connection.ExecuteAsync(cmd);
             }
             catch (MySqlException ex) when (ex.Number == MysqlErrorCodes.DuplicateEntry)
             {
@@ -29,26 +30,29 @@ namespace MyBudget.Infrastructure.Persistence
         protected async Task<IEnumerable<T>> QueryAsync<T>(string query, DynamicParameters parameter, CancellationToken ctx)
         {
             await using var connection = await _databaseConnection.GetConnection(ctx);
+            var cmd = new CommandDefinition(query, parameter, cancellationToken: ctx);
 
-            return await connection.QueryAsync<T>(query, parameter);
+            return await connection.QueryAsync<T>(cmd);
         }
 
         protected async Task<List<T>> ExecuteMultiReaderResultAsync<T>(string query, DynamicParameters parameter, CancellationToken ctx)
         {
             await using var connection = await _databaseConnection.GetConnection(ctx);
+            var cmd = new CommandDefinition(query, parameter, cancellationToken: ctx);
+            var multi = await connection.QueryMultipleAsync(cmd);
+            var read = await multi.ReadAsync<T>();
 
-            var multi = await connection.QueryMultipleAsync(query, parameter);
-
-            return multi.ReadAsync<T>().Result.ToList();
+            return read.ToList();
         }
 
-        protected async Task<int> ExecuteAsyncWithRowCount(string query, DynamicParameters parameter, CancellationToken ctx)
+        protected async Task<int> ExecuteWithRowCountAsync(string query, DynamicParameters parameter, CancellationToken ctx)
         {
             try
             {
                 await using var connection = await _databaseConnection.GetConnection(ctx);
+                var cmd = new CommandDefinition(query, parameter, cancellationToken: ctx);
 
-                return await connection.ExecuteAsync(query, parameter);
+                return await connection.ExecuteAsync(cmd);
             }
             catch (MySqlException ex) when (ex.Number == MysqlErrorCodes.DuplicateEntry)
             {
@@ -64,11 +68,13 @@ namespace MyBudget.Infrastructure.Persistence
             }
         }
 
-        protected async Task<T> QuerySingleOrDefaultAsync<T>(string query, DynamicParameters? parameters, CancellationToken ctx)
+        protected async Task<T?> QuerySingleOrDefaultAsync<T>(string query, DynamicParameters? parameters, CancellationToken ctx)
         {
             await using var connection = await _databaseConnection.GetConnection(ctx);
+            var cmd = new CommandDefinition(query, parameters, cancellationToken: ctx);
+            var result = await connection.QuerySingleOrDefaultAsync<T>(cmd);
 
-            return await connection.QuerySingleOrDefaultAsync<T>(query, parameters) ?? default!;
+            return result is null ? default! : result;
         }
     }
 }
