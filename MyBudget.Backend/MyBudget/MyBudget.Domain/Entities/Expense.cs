@@ -4,6 +4,9 @@
 
     public sealed class Expense
     {
+        public Expense()
+        { }
+
         public Expense(DateTime date, decimal amount, string description, PaymentStatus paymentStatus, Guid subcategoryId, string? observation, DateTime? dueDate)
         {
             Id = Guid.NewGuid();
@@ -28,9 +31,6 @@
             Observation = observation;
             DueDate = dueDate;
         }
-
-        public Expense()
-        { }
 
         public Guid Id { get; set; }
         public DateTime Date { get; set; }

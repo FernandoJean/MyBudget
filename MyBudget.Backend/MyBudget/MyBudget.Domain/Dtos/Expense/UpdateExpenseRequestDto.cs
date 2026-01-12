@@ -11,7 +11,7 @@ namespace MyBudget.Domain.Dtos.Expense
         [GreaterThanZero(ErrorMessage = "O valor da despesa deve ser maior do que zero.")]
         public decimal Amount { get; set; }
 
-        [MaxLength(255)]
+        [StringLength(255, MinimumLength = 1)]
         public string Description { get; set; } = string.Empty;
 
         public string SubCategoryId { get; set; } = string.Empty;

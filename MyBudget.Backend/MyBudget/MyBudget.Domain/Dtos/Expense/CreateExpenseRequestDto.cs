@@ -14,7 +14,7 @@ namespace MyBudget.Domain.Dtos.Expense
         public decimal Amount { get; set; }
 
         [Required]
-        [MaxLength(255)]
+        [StringLength(255, MinimumLength = 1)]
         public string Description { get; set; } = string.Empty;
 
         [Required]

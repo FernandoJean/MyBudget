@@ -1,16 +1,18 @@
-﻿namespace MyBudget.Domain.Exceptions.Repositories
-{
-    using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
+namespace MyBudget.Domain.Exceptions.Repositories
+{
     /// <summary>
     /// A connection string do Mysql não foi configurada corretamente.
     /// </summary>
     public sealed class MysqlConnectionStringException : ValidationException
     {
+        private static readonly string DefaultMessage = Resources.Exceptions.RepositoriesException.MysqlConnectionStringException;
+
         /// <summary>
         /// A connection string do Mysql não foi configurada corretamente.
         /// </summary>
-        public MysqlConnectionStringException() : base(string.Format(Resources.Exceptions.RepositoriesException.MysqlConnectionStringException))
+        public MysqlConnectionStringException() : base(DefaultMessage)
         {
         }
     }

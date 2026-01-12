@@ -1,5 +1,4 @@
 ﻿using MyBudget.Domain.Dtos.Category;
-using MyBudget.Domain.Dtos.Subcategory;
 using MyBudget.Domain.Entities;
 
 namespace MyBudget.Domain.Interfaces.Repositories

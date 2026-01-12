@@ -3,16 +3,10 @@
     using Microsoft.Extensions.Caching.Memory;
     using MyBudget.Domain.Interfaces.Services;
 
-    public sealed class CacheService : ICacheService
+    public sealed class CacheService(IMemoryCache memoryCache) : ICacheService
     {
-        private readonly IMemoryCache _memoryCache;
-        private readonly TimeSpan _defaultExpirationTime;
-
-        public CacheService(IMemoryCache memoryCache)
-        {
-            _memoryCache = memoryCache ?? throw new ArgumentNullException(nameof(memoryCache));
-            _defaultExpirationTime = TimeSpan.FromMinutes(360);
-        }
+        private readonly IMemoryCache _memoryCache = memoryCache ?? throw new ArgumentNullException(nameof(memoryCache));
+        private readonly TimeSpan _defaultExpirationTime = TimeSpan.FromMinutes(360);
 
         public void Set<T>(string cacheKey, T value, TimeSpan? expirationTime = null)
         {

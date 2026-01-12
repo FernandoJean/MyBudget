@@ -2,6 +2,9 @@
 {
     public sealed class Income
     {
+        public Income()
+        { }
+
         public Income(DateTime date, string description, decimal amount)
         {
             Id = Guid.NewGuid();
@@ -17,9 +20,6 @@
             Description = description;
             Amount = amount;
         }
-
-        public Income()
-        { }
 
         public Guid Id { get; set; }
         public DateTime Date { get; set; }

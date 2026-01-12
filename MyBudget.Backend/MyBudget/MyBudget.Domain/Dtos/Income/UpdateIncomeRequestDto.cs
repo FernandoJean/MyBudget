@@ -10,7 +10,7 @@ namespace MyBudget.Domain.Dtos.Income
         [GreaterThanZero(ErrorMessage = "O valor da receita deve ser maior do que zero")]
         public decimal Amount { get; set; }
 
-        [MaxLength(255)]
+        [StringLength(255, MinimumLength = 1)]
         public string Description { get; set; } = string.Empty;
     }
 }

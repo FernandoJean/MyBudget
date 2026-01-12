@@ -1,16 +1,18 @@
-﻿namespace MyBudget.Domain.Exceptions.Repositories
-{
-    using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
+namespace MyBudget.Domain.Exceptions.Repositories
+{
     /// <summary>
     /// Não é possível excluir pois existem registros relacionados.
     /// </summary>
     public sealed class CannotDeleteEntityWithRelationsException : ValidationException
     {
+        public static readonly string DefaultMessage = Resources.Exceptions.RepositoriesException.CannotDeleteEntityWithRelationsException;
+
         /// <summary>
         /// Não é possível excluir pois existem registros relacionados.
         /// </summary>
-        public CannotDeleteEntityWithRelationsException() : base(string.Format(Resources.Exceptions.RepositoriesException.CannotDeleteEntityWithRelationsException))
+        public CannotDeleteEntityWithRelationsException() : base(DefaultMessage)
         {
         }
     }

@@ -19,4 +19,3 @@ namespace MyBudget.Domain.Validation
         }
     }
 }
-

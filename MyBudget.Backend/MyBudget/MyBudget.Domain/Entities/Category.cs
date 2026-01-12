@@ -2,7 +2,8 @@
 {
     public sealed class Category
     {
-        public Category() { }
+        public Category()
+        { }
 
         public Category(string name)
         {
