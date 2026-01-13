@@ -24,7 +24,7 @@ namespace MyBudget.Application.UseCases.CashFlows
             }
 
             var cashFlow = await _cashFlowRepository.GetCashFlowByIdAsync(id, ctx) ?? throw new CashFlowIdNotFoundException(id);
-            
+
             _cacheService.Set(cacheKey, cashFlow);
 
             return cashFlow;

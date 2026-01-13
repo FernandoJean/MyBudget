@@ -7,7 +7,7 @@ using MyBudget.Domain.Interfaces.Services;
 
 namespace MyBudget.Application.UseCases.Categories
 {
-    public sealed class GetCategoryByIdUseCase(ICategoryRepository  categoryRepository, ICacheService cacheService) : IGetCategoryByIdUseCase
+    public sealed class GetCategoryByIdUseCase(ICategoryRepository categoryRepository, ICacheService cacheService) : IGetCategoryByIdUseCase
     {
         private readonly ICategoryRepository _categoryRepository = categoryRepository;
         private readonly ICacheService _cacheService = cacheService;

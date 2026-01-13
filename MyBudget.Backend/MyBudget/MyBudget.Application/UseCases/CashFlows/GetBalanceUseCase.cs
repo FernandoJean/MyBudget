@@ -28,5 +28,4 @@ namespace MyBudget.Application.UseCases.CashFlows
             return balance;
         }
     }
-
 }

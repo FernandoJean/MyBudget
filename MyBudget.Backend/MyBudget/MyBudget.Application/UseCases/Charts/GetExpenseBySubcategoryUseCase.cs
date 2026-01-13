@@ -4,7 +4,7 @@ using MyBudget.Domain.Interfaces.Repositories;
 
 namespace MyBudget.Application.UseCases.Charts
 {
-    public class GetExpenseBySubcategoryUseCase(IExpenseRepository expenseRepository) : IGetExpenseBySubcategoryUseCase
+    public sealed class GetExpenseBySubcategoryUseCase(IExpenseRepository expenseRepository) : IGetExpenseBySubcategoryUseCase
     {
         private readonly IExpenseRepository _expenseRepository = expenseRepository;
 

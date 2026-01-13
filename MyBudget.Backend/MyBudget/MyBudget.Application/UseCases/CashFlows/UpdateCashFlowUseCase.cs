@@ -32,7 +32,7 @@ namespace MyBudget.Application.UseCases.CashFlows
             }
 
             var affectedCashFlows = await _cashFlowRepository.GetCashFlowsAfterAsync(cashFlow.Date, ctx);
-            
+
             foreach (var cf in affectedCashFlows)
             {
                 cf.SetBalanceAfter(delta);

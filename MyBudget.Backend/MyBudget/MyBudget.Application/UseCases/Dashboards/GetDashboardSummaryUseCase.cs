@@ -15,8 +15,9 @@ namespace MyBudget.Application.UseCases.Dashboards
             int currentMonth = today.Month;
             int currentYear = today.Year;
 
-            var previousMonth = today.AddMonths(-1).Month;
-            var previousYear = today.AddMonths(-1).Year;
+            var previous = today.AddMonths(-1);
+            int previousMonth = previous.Month;
+            int previousYear = previous.Year;
 
             var incomeMonthTask = _incomeRepository.GetTotalIncomeAsync(currentYear, currentMonth, ctx);
             var expenseMonthTask = _expenseRepository.GetTotalExpenseAsync(currentYear, currentMonth, ctx);
@@ -25,10 +26,10 @@ namespace MyBudget.Application.UseCases.Dashboards
 
             await Task.WhenAll(incomeMonthTask, expenseMonthTask, incomePrevTask, expensePrevTask);
 
-            var incomeMonth = await incomeMonthTask;
-            var expenseMonth = await expenseMonthTask;
-            var incomePrev = await incomePrevTask;
-            var expensePrev = await expensePrevTask;
+            var incomeMonth = incomeMonthTask.Result;
+            var expenseMonth = expenseMonthTask.Result;
+            var incomePrev = incomePrevTask.Result;
+            var expensePrev = expensePrevTask.Result;
 
             return new DashboardSummaryResponseDto
             {

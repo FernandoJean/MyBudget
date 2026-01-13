@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using MyBudget.Application.Services;
 using MyBudget.Application.Services.Interfaces;
 using MyBudget.Application.UseCases.CashFlows;
@@ -22,43 +23,43 @@ namespace MyBudget.Application.Extensions
     {
         public static IServiceCollection AddUseCases(this IServiceCollection services)
         {
-            services.AddScoped<ICreateExpenseUseCase, CreateExpenseUseCase>();
-            services.AddScoped<IDeleteExpenseUseCase, DeleteExpenseUseCase>();
-            services.AddScoped<IGetExpenseByIdUseCase, GetExpenseByIdUseCase>();
-            services.AddScoped<IGetAllExpensesUseCase, GetAllExpensesUseCase>();
-            services.AddScoped<IUpdateExpenseStatusUseCase, UpdateExpenseStatusUseCase>();
-            services.AddScoped<IUpdateExpenseUseCase, UpdateExpenseUseCase>();
-            services.AddScoped<ICreateIncomeUseCase, CreateIncomeUseCase>();
-            services.AddScoped<IDeleteIncomeUseCase, DeleteIncomeUseCase>();
-            services.AddScoped<IGetAllIncomesUseCase, GetAllIncomesUseCase>();
-            services.AddScoped<IUpdateIncomeUseCase, UpdateIncomeUseCase>();
-            services.AddScoped<ICreateCategoryUseCase, CreateCategoryUseCase>();
-            services.AddScoped<IDeleteCategoryUseCase, DeleteCategoryUseCase>();
-            services.AddScoped<IGetAllCategoriesUseCase, GetAllCategoriesUseCase>();
-            services.AddScoped<IUpdateCategoryUseCase, UpdateCategoryUseCase>();
-            services.AddScoped<ICreateSubcategoryUseCase, CreateSubcategoryUseCase>();
-            services.AddScoped<IGetAllSubcategoriesUseCase, GetAllSubcategoriesUseCase>();
-            services.AddScoped<IUpdateSubcategoryUseCase, UpdateSubcategoryUseCase>();
-            services.AddScoped<IDeleteSubcategoryUseCase, DeleteSubcategoryUseCase>();
-            services.AddScoped<ICreateCashFlowUseCase, CreateCashFlowUseCase>();
-            services.AddScoped<IDeleteCashFlowUseCase, DeleteCashFlowUseCase>();
-            services.AddScoped<IGetBalanceUseCase, GetBalanceUseCase>();
-            services.AddScoped<IGetCashFlowByIdUseCase, GetCashFlowByIdUseCase>();
-            services.AddScoped<IUpdateCashFlowUseCase, UpdateCashFlowUseCase>();
-            services.AddScoped<IGetBurndownDataUseCase, GetBurndownDataUseCase>();
-            services.AddScoped<IGetDashboardSummaryUseCase, GetDashboardSummaryUseCase>();
-            services.AddScoped<IGetExpenseByCategoryUseCase, GetExpenseByCategoryUseCase>();
-            services.AddScoped<IGetCategoryByIdUseCase, GetCategoryByIdUseCase>();
-            services.AddScoped<IGetSubcategoryByCategoryUseCase, GetSubcategoryByCategoryUseCase>();
-            services.AddScoped<IGetExpenseBySubcategoryUseCase, GetExpenseBySubcategoryUseCase>();
-            services.AddScoped<IGetUpComingBillsUseCase, GetUpComingBillsUseCase>();
+            services.TryAddScoped<ICreateExpenseUseCase, CreateExpenseUseCase>();
+            services.TryAddScoped<IDeleteExpenseUseCase, DeleteExpenseUseCase>();
+            services.TryAddScoped<IGetExpenseByIdUseCase, GetExpenseByIdUseCase>();
+            services.TryAddScoped<IGetAllExpensesUseCase, GetAllExpensesUseCase>();
+            services.TryAddScoped<IUpdateExpenseStatusUseCase, UpdateExpenseStatusUseCase>();
+            services.TryAddScoped<IUpdateExpenseUseCase, UpdateExpenseUseCase>();
+            services.TryAddScoped<ICreateIncomeUseCase, CreateIncomeUseCase>();
+            services.TryAddScoped<IDeleteIncomeUseCase, DeleteIncomeUseCase>();
+            services.TryAddScoped<IGetAllIncomesUseCase, GetAllIncomesUseCase>();
+            services.TryAddScoped<IUpdateIncomeUseCase, UpdateIncomeUseCase>();
+            services.TryAddScoped<ICreateCategoryUseCase, CreateCategoryUseCase>();
+            services.TryAddScoped<IDeleteCategoryUseCase, DeleteCategoryUseCase>();
+            services.TryAddScoped<IGetAllCategoriesUseCase, GetAllCategoriesUseCase>();
+            services.TryAddScoped<IUpdateCategoryUseCase, UpdateCategoryUseCase>();
+            services.TryAddScoped<ICreateSubcategoryUseCase, CreateSubcategoryUseCase>();
+            services.TryAddScoped<IGetAllSubcategoriesUseCase, GetAllSubcategoriesUseCase>();
+            services.TryAddScoped<IUpdateSubcategoryUseCase, UpdateSubcategoryUseCase>();
+            services.TryAddScoped<IDeleteSubcategoryUseCase, DeleteSubcategoryUseCase>();
+            services.TryAddScoped<ICreateCashFlowUseCase, CreateCashFlowUseCase>();
+            services.TryAddScoped<IDeleteCashFlowUseCase, DeleteCashFlowUseCase>();
+            services.TryAddScoped<IGetBalanceUseCase, GetBalanceUseCase>();
+            services.TryAddScoped<IGetCashFlowByIdUseCase, GetCashFlowByIdUseCase>();
+            services.TryAddScoped<IUpdateCashFlowUseCase, UpdateCashFlowUseCase>();
+            services.TryAddScoped<IGetBurndownDataUseCase, GetBurndownDataUseCase>();
+            services.TryAddScoped<IGetDashboardSummaryUseCase, GetDashboardSummaryUseCase>();
+            services.TryAddScoped<IGetExpenseByCategoryUseCase, GetExpenseByCategoryUseCase>();
+            services.TryAddScoped<IGetCategoryByIdUseCase, GetCategoryByIdUseCase>();
+            services.TryAddScoped<IGetSubcategoryByCategoryUseCase, GetSubcategoryByCategoryUseCase>();
+            services.TryAddScoped<IGetExpenseBySubcategoryUseCase, GetExpenseBySubcategoryUseCase>();
+            services.TryAddScoped<IGetUpComingBillsUseCase, GetUpComingBillsUseCase>();
 
             return services;
         }
 
         public static IServiceCollection AddServices(this IServiceCollection services)
         {
-            services.AddScoped<IBalanceService, BalanceService>();
+            services.TryAddScoped<IBalanceService, BalanceService>();
 
             return services;
         }

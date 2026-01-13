@@ -17,7 +17,7 @@ namespace MyBudget.Application.UseCases.CashFlows
         public async Task DeleteCacheFlow(Guid id, CancellationToken ctx)
         {
             var cashFlow = await _getCashFlowByIdUseCase.GetCashFlowById(id, ctx);
-            
+
             var rowsAffected = await _cashFlowRepository.DeleteAsync(id, ctx);
 
             if (rowsAffected == 0)
@@ -29,16 +29,7 @@ namespace MyBudget.Application.UseCases.CashFlows
 
             if (affectedCashFlows is not null)
             {
-                decimal delta;
-
-                if (cashFlow.FlowType == FlowType.Income)
-                {
-                    delta = -cashFlow.Amount;
-                }
-                else
-                {
-                    delta = cashFlow.Amount;
-                }
+                decimal delta = cashFlow.FlowType == FlowType.Income ? -cashFlow.Amount : cashFlow.Amount;
 
                 foreach (var cf in affectedCashFlows)
                 {

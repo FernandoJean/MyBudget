@@ -16,18 +16,9 @@ namespace MyBudget.Application.UseCases.CashFlows
         {
             var affectedCashFlows = await _cashFlowRepository.GetCashFlowsAfterAsync(cashFlow.Date, ctx);
 
-            if(affectedCashFlows is not null)
+            if (affectedCashFlows is not null)
             {
-                decimal delta;
-
-                if (cashFlow.FlowType == FlowType.Income)
-                {
-                    delta = cashFlow.Amount;
-                }
-                else
-                {
-                    delta = -cashFlow.Amount;
-                }
+                decimal delta = cashFlow.FlowType == FlowType.Income ? cashFlow.Amount : -cashFlow.Amount;
 
                 foreach (var cf in affectedCashFlows)
                 {

@@ -29,14 +29,14 @@ namespace MyBudget.Application.UseCases.Expenses
             bool dateChanged = existingExpense.Date != updateExpenseDto.Date;
             bool amountChanged = existingExpense.Amount != updateExpenseDto.Amount;
 
-            if(!statusChanged && !dateChanged && !amountChanged)
+            if (!statusChanged && !dateChanged && !amountChanged)
             {
                 await UpdateValidExpense(id, updateExpenseDto, ctx);
                 _cacheService.InvalidateEntity(CacheKeys.Expense, CacheKeys.ExpenseKey, id);
                 return;
             }
 
-            if(existingExpense.PaymentStatus == PaymentStatus.Paid)
+            if (existingExpense.PaymentStatus == PaymentStatus.Paid)
             {
                 await _deleteCashFlowUseCase.DeleteCacheFlow(existingExpense.Id, ctx);
             }
@@ -48,7 +48,7 @@ namespace MyBudget.Application.UseCases.Expenses
                 await _balanceService.ValidateSufficientBalance(updateExpenseDto.Amount, ctx);
 
                 decimal newBalance = await _balanceService.CalculateBalanceAfterDebit(updateExpenseDto.Amount, ctx);
-                
+
                 var cashflow = new CashFlow(existingExpense.Id, FlowType.Expense, updateExpenseDto.Date, updateExpenseDto.Amount, newBalance);
 
                 await _createCashFlowUseCase.CreateCashFlow(cashflow, ctx);
