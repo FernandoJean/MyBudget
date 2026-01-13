@@ -8,6 +8,7 @@ namespace MyBudget.Infrastructure.Persistence.Exceptions
     public sealed class MysqlConnectionStringException : ValidationException
     {
         private static readonly string DefaultMessage = Resources.Exceptions.RepositoriesException.MysqlConnectionStringException;
+
         /// <summary>
         /// A connection string do Mysql não foi configurada corretamente.
         /// </summary>
