@@ -11,6 +11,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyBudget.Domain", "MyBudget
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyBudget.Infrastructure", "MyBudget.Infrastructure\MyBudget.Infrastructure.csproj", "{012ACA57-53D9-43F5-ABEE-C67335ADE106}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyBudget.Tests.Unit", "MyBudget.Tests.Unit\MyBudget.Tests.Unit.csproj", "{4CFC2BEB-FA10-4579-ADBC-645A1186647B}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -33,9 +37,16 @@ Global
 		{012ACA57-53D9-43F5-ABEE-C67335ADE106}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{012ACA57-53D9-43F5-ABEE-C67335ADE106}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{012ACA57-53D9-43F5-ABEE-C67335ADE106}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4CFC2BEB-FA10-4579-ADBC-645A1186647B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4CFC2BEB-FA10-4579-ADBC-645A1186647B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4CFC2BEB-FA10-4579-ADBC-645A1186647B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4CFC2BEB-FA10-4579-ADBC-645A1186647B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{4CFC2BEB-FA10-4579-ADBC-645A1186647B} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {DEA0F572-6EF8-47C1-BA4C-1B6D17F75744}
