@@ -1,4 +1,5 @@
 ﻿using Moq;
+using MyBudget.Application.Services.Interfaces;
 using MyBudget.Application.UseCases.Categories;
 using MyBudget.Application.UseCases.Categories.Exceptions;
 using MyBudget.Domain.Dtos.Category;
@@ -12,16 +13,25 @@ namespace MyBudget.Tests.Unit.UseCases.Categories
     {
         private readonly Mock<ICategoryRepository> _categoryRepositoryMock;
         private readonly Mock<ICacheService> _cacheServiceMock;
+        private readonly Mock<ICurrentUserService> _currentUserServiceMock;
         private readonly UpdateCategoryUseCase _useCase;
+
+        private readonly Guid _userId = Guid.NewGuid();
 
         public UpdateCategoryUseCaseTests()
         {
             _categoryRepositoryMock = new Mock<ICategoryRepository>();
             _cacheServiceMock = new Mock<ICacheService>();
+            _currentUserServiceMock = new Mock<ICurrentUserService>();
+
+            _currentUserServiceMock
+                .Setup(c => c.GetUserId())
+                .Returns(_userId);
 
             _useCase = new UpdateCategoryUseCase(
                 _categoryRepositoryMock.Object,
-                _cacheServiceMock.Object);
+                _cacheServiceMock.Object,
+                _currentUserServiceMock.Object);
         }
 
         [Fact]
@@ -37,7 +47,7 @@ namespace MyBudget.Tests.Unit.UseCases.Categories
             };
 
             _categoryRepositoryMock
-                .Setup(r => r.UpdateAsync(categoryId, dto, ctx))
+                .Setup(r => r.UpdateAsync(categoryId, _userId, dto, ctx))
                 .ReturnsAsync(1);
 
             // Act
@@ -45,12 +55,14 @@ namespace MyBudget.Tests.Unit.UseCases.Categories
 
             // Assert
             _categoryRepositoryMock.Verify(
-                r => r.UpdateAsync(categoryId, dto, ctx),
+                r => r.UpdateAsync(categoryId, _userId, dto, ctx),
                 Times.Once);
 
-            var itemKey = string.Format(CacheKeys.CategoryKey, categoryId);
+            var itemKey = string.Format(CacheKeys.CategoryById, categoryId, _userId);
+            var allKey = string.Format(CacheKeys.CategoryAll, _userId);
+
             _cacheServiceMock.Verify(c => c.Remove(itemKey), Times.Once);
-            _cacheServiceMock.Verify(c => c.Remove(CacheKeys.Category), Times.Once);
+            _cacheServiceMock.Verify(c => c.Remove(allKey), Times.Once);
         }
 
         [Fact]
@@ -66,7 +78,7 @@ namespace MyBudget.Tests.Unit.UseCases.Categories
             };
 
             _categoryRepositoryMock
-                .Setup(r => r.UpdateAsync(categoryId, dto, ctx))
+                .Setup(r => r.UpdateAsync(categoryId, _userId, dto, ctx))
                 .ReturnsAsync(0);
 
             // Act & Assert
@@ -74,7 +86,7 @@ namespace MyBudget.Tests.Unit.UseCases.Categories
                 _useCase.UpdateCategory(categoryId, dto, ctx));
 
             _categoryRepositoryMock.Verify(
-                r => r.UpdateAsync(categoryId, dto, ctx),
+                r => r.UpdateAsync(categoryId, _userId, dto, ctx),
                 Times.Once);
 
             _cacheServiceMock.Verify(c => c.Remove(It.IsAny<string>()), Times.Never);
@@ -93,7 +105,7 @@ namespace MyBudget.Tests.Unit.UseCases.Categories
             };
 
             _categoryRepositoryMock
-                .Setup(r => r.UpdateAsync(categoryId, dto, ctx))
+                .Setup(r => r.UpdateAsync(categoryId, _userId, dto, ctx))
                 .ThrowsAsync(new InvalidOperationException("db error"));
 
             // Act & Assert

@@ -1,4 +1,5 @@
 ﻿using Moq;
+using MyBudget.Application.Services.Interfaces;
 using MyBudget.Application.UseCases.CashFlows;
 using MyBudget.Application.UseCases.CashFlows.Exceptions;
 using MyBudget.Domain.Entities;
@@ -14,15 +15,22 @@ namespace MyBudget.Tests.Unit.UseCases.CashFlows
         private readonly Mock<ICashFlowRepository> _cashFlowRepositoryMock;
         private readonly Mock<ICacheService> _cacheServiceMock;
         private readonly GetCashFlowByIdUseCase _useCase;
+        private readonly Mock<ICurrentUserService> _currentUserServiceMock;
+        private readonly Guid _userId = Guid.NewGuid();
 
         public GetCashFlowByIdUseCaseTests()
         {
             _cashFlowRepositoryMock = new Mock<ICashFlowRepository>();
             _cacheServiceMock = new Mock<ICacheService>();
+            _currentUserServiceMock = new Mock<ICurrentUserService>();
+
+            _currentUserServiceMock
+                .Setup(s => s.GetUserId())
+                .Returns(_userId);
 
             _useCase = new GetCashFlowByIdUseCase(
                 _cashFlowRepositoryMock.Object,
-                _cacheServiceMock.Object);
+                _cacheServiceMock.Object, _currentUserServiceMock.Object);
         }
 
         [Fact]
@@ -31,9 +39,10 @@ namespace MyBudget.Tests.Unit.UseCases.CashFlows
             // Arrange
             var ctx = CancellationToken.None;
             var id = Guid.NewGuid();
-            var cacheKey = string.Format(CacheKeys.CashFlowKey, id);
+            var cacheKey = string.Format(CacheKeys.CashFlowById, id, _userId);
 
             var cachedCashFlow = new CashFlow(
+                _userId,
                 id,
                 FlowType.Income,
                 DateTime.UtcNow,
@@ -52,7 +61,7 @@ namespace MyBudget.Tests.Unit.UseCases.CashFlows
             Assert.Same(cachedCashFlow, result);
 
             _cashFlowRepositoryMock.Verify(
-                r => r.GetCashFlowByIdAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()),
+                r => r.GetCashFlowByIdAsync(_userId, It.IsAny<Guid>(), It.IsAny<CancellationToken>()),
                 Times.Never);
 
             _cacheServiceMock.Verify(
@@ -65,9 +74,10 @@ namespace MyBudget.Tests.Unit.UseCases.CashFlows
         {
             var ctx = CancellationToken.None;
             var id = Guid.NewGuid();
-            var cacheKey = string.Format(CacheKeys.CashFlowKey, id);
+            var cacheKey = string.Format(CacheKeys.CashFlowById, id, _userId);
 
             var cashFlowFromDb = new CashFlow(
+                _userId,
                 id,
                 FlowType.Expense,
                 DateTime.UtcNow,
@@ -79,7 +89,7 @@ namespace MyBudget.Tests.Unit.UseCases.CashFlows
                 .Returns((CashFlow?)null);
 
             _cashFlowRepositoryMock
-                .Setup(r => r.GetCashFlowByIdAsync(id, ctx))
+                .Setup(r => r.GetCashFlowByIdAsync(id, _userId, ctx))
                 .ReturnsAsync(cashFlowFromDb);
 
             var result = await _useCase.GetCashFlowById(id, ctx);
@@ -88,7 +98,7 @@ namespace MyBudget.Tests.Unit.UseCases.CashFlows
             Assert.Same(cashFlowFromDb, result);
 
             _cashFlowRepositoryMock.Verify(
-                r => r.GetCashFlowByIdAsync(id, ctx),
+                r => r.GetCashFlowByIdAsync(id, _userId, ctx),
                 Times.Once);
 
             _cacheServiceMock.Verify(
@@ -102,14 +112,14 @@ namespace MyBudget.Tests.Unit.UseCases.CashFlows
             // Arrange
             var ctx = CancellationToken.None;
             var id = Guid.NewGuid();
-            var cacheKey = string.Format(CacheKeys.CashFlowKey, id);
+            var cacheKey = string.Format(CacheKeys.CashFlowById, id, _userId);
 
             _cacheServiceMock
                 .Setup(c => c.Get<CashFlow>(cacheKey))
                 .Returns((CashFlow?)null);
 
             _cashFlowRepositoryMock
-                .Setup(r => r.GetCashFlowByIdAsync(id, ctx))
+                .Setup(r => r.GetCashFlowByIdAsync(id, _userId, ctx))
                 .ReturnsAsync((CashFlow?)null);
 
             // Act & Assert

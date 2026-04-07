@@ -6,14 +6,14 @@ namespace MyBudget.Domain.Interfaces.Repositories
     {
         Task AddAsync(CashFlow cashflow, CancellationToken ctx);
 
-        Task<decimal> GetBalanceAsync(CancellationToken ctx);
+        Task<decimal> GetBalanceAsync(Guid userId, CancellationToken ctx);
 
-        Task<int> DeleteAsync(Guid id, CancellationToken ctx);
+        Task<int> DeleteAsync(Guid id, Guid userId, CancellationToken ctx);
 
-        Task<CashFlow?> GetCashFlowByIdAsync(Guid id, CancellationToken ctx);
+        Task<CashFlow?> GetCashFlowByIdAsync(Guid id, Guid userId, CancellationToken ctx);
 
         Task<int> UpdateCashFlowAsync(CashFlow cashflow, CancellationToken ctx);
 
-        Task<IEnumerable<CashFlow>> GetCashFlowsAfterAsync(DateTime fromDate, CancellationToken ctx);
+        Task<IEnumerable<CashFlow>> GetCashFlowsAfterAsync(Guid userId, DateTime fromDate, CancellationToken ctx);
     }
 }

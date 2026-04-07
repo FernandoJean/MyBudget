@@ -20,6 +20,13 @@ namespace MyBudget.Tests.Unit.UseCases.Incomes
             var cacheMock = new Mock<ICacheService>();
             var cashFlowUseCaseMock = new Mock<ICreateCashFlowUseCase>();
             var balanceServiceMock = new Mock<IBalanceService>();
+            var currentUserServiceMock = new Mock<ICurrentUserService>();
+
+            var userId = Guid.NewGuid();
+
+            currentUserServiceMock
+                .Setup(x => x.GetUserId())
+                .Returns(userId);
 
             repoMock
                 .Setup(r => r.AddAsync(It.IsAny<Income>(), It.IsAny<CancellationToken>()))
@@ -38,11 +45,12 @@ namespace MyBudget.Tests.Unit.UseCases.Incomes
                 repoMock.Object,
                 cacheMock.Object,
                 cashFlowUseCaseMock.Object,
-                balanceServiceMock.Object);
+                balanceServiceMock.Object,
+                currentUserServiceMock.Object);
 
             var dto = new CreateIncomeRequestDto
             {
-                Date = new DateTime(2025, 1, 10, 0, 0, 0, DateTimeKind.Utc),
+                TransactionDate = new DateTime(2025, 1, 10, 0, 0, 0, DateTimeKind.Utc),
                 Description = "Freelance",
                 Amount = 500m
             };
@@ -52,7 +60,7 @@ namespace MyBudget.Tests.Unit.UseCases.Incomes
 
             // Assert - returned dto
             Assert.NotNull(result);
-            Assert.Equal(dto.Date, result.Date);
+            Assert.Equal(dto.TransactionDate, result.TransactionDate);
             Assert.Equal(dto.Description, result.Description);
             Assert.Equal(dto.Amount, result.Amount);
             Assert.NotEqual(Guid.Empty, result.Id);
@@ -60,7 +68,7 @@ namespace MyBudget.Tests.Unit.UseCases.Incomes
             repoMock.Verify(r => r.AddAsync(
                 It.Is<Income>(inc =>
                     inc.Id == result.Id &&
-                    inc.Date == dto.Date &&
+                    inc.TransactionDate == dto.TransactionDate &&
                     inc.Description == dto.Description &&
                     inc.Amount == dto.Amount),
                 It.IsAny<CancellationToken>()),
@@ -72,12 +80,12 @@ namespace MyBudget.Tests.Unit.UseCases.Incomes
                 It.Is<CashFlow>(cf =>
                     cf.ReferenceId == result.Id &&
                     cf.Amount == dto.Amount &&
-                    cf.Date == dto.Date &&
+                    cf.TransactionDate == dto.TransactionDate &&
                     cf.BalanceAfter == expectedNewBalance),
                 It.IsAny<CancellationToken>()),
                 Times.Once);
 
-            cacheMock.Verify(c => c.Remove(CacheKeys.Income), Times.Once);
+            cacheMock.Verify(c => c.Remove(string.Format(CacheKeys.IncomeAll, userId)), Times.Once);
         }
 
         [Fact]
@@ -88,6 +96,13 @@ namespace MyBudget.Tests.Unit.UseCases.Incomes
             var cacheMock = new Mock<ICacheService>();
             var cashFlowUseCaseMock = new Mock<ICreateCashFlowUseCase>();
             var balanceServiceMock = new Mock<IBalanceService>();
+            var currentUserServiceMock = new Mock<ICurrentUserService>();
+
+            var userId = Guid.NewGuid();
+
+            currentUserServiceMock
+                .Setup(x => x.GetUserId())
+                .Returns(userId);
 
             repoMock
                 .Setup(r => r.AddAsync(It.IsAny<Income>(), It.IsAny<CancellationToken>()))
@@ -97,11 +112,12 @@ namespace MyBudget.Tests.Unit.UseCases.Incomes
                 repoMock.Object,
                 cacheMock.Object,
                 cashFlowUseCaseMock.Object,
-                balanceServiceMock.Object);
+                balanceServiceMock.Object,
+                currentUserServiceMock.Object);
 
             var dto = new CreateIncomeRequestDto
             {
-                Date = DateTime.UtcNow,
+                TransactionDate = DateTime.UtcNow,
                 Description = "Test",
                 Amount = 100m
             };

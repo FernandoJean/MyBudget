@@ -1,4 +1,5 @@
 ﻿using Moq;
+using MyBudget.Application.Services.Interfaces;
 using MyBudget.Application.UseCases.CashFlows;
 using MyBudget.Domain.Helpers;
 using MyBudget.Domain.Interfaces.Repositories;
@@ -11,13 +12,20 @@ namespace MyBudget.Tests.Unit.UseCases.CashFlows
         private readonly Mock<ICashFlowRepository> _cashFlowRepositoryMock;
         private readonly Mock<ICacheService> _cacheServiceMock;
         private readonly GetBalanceUseCase _useCase;
+        private readonly Mock<ICurrentUserService> _currentUserServiceMock;
+        private readonly Guid _userId = Guid.NewGuid();
 
         public GetBalanceUseCaseTests()
         {
             _cashFlowRepositoryMock = new Mock<ICashFlowRepository>();
             _cacheServiceMock = new Mock<ICacheService>();
+            _currentUserServiceMock = new Mock<ICurrentUserService>();
 
-            _useCase = new GetBalanceUseCase(_cashFlowRepositoryMock.Object, _cacheServiceMock.Object);
+            _currentUserServiceMock
+                .Setup(s => s.GetUserId())
+                .Returns(_userId);
+
+            _useCase = new GetBalanceUseCase(_cashFlowRepositoryMock.Object, _cacheServiceMock.Object, _currentUserServiceMock.Object);
         }
 
         [Fact]
@@ -28,7 +36,7 @@ namespace MyBudget.Tests.Unit.UseCases.CashFlows
             var cachedBalance = 1500m;
 
             _cacheServiceMock
-                .Setup(c => c.Get<decimal?>(CacheKeys.CashFlow))
+                .Setup(c => c.Get<decimal?>(CacheKeys.CashFlowAll))
                 .Returns(cachedBalance);
 
             // Act
@@ -38,7 +46,7 @@ namespace MyBudget.Tests.Unit.UseCases.CashFlows
             Assert.Equal(cachedBalance, result);
 
             _cashFlowRepositoryMock.Verify(
-                r => r.GetBalanceAsync(It.IsAny<CancellationToken>()),
+                r => r.GetBalanceAsync(_userId, It.IsAny<CancellationToken>()),
                 Times.Never);
 
             _cacheServiceMock.Verify(
@@ -54,11 +62,11 @@ namespace MyBudget.Tests.Unit.UseCases.CashFlows
             var balanceFromDb = 3200m;
 
             _cacheServiceMock
-                .Setup(c => c.Get<decimal?>(CacheKeys.CashFlow))
+                .Setup(c => c.Get<decimal?>(CacheKeys.CashFlowAll))
                 .Returns((decimal?)null);
 
             _cashFlowRepositoryMock
-                .Setup(r => r.GetBalanceAsync(ctx))
+                .Setup(r => r.GetBalanceAsync(_userId, ctx))
                 .ReturnsAsync(balanceFromDb);
 
             // Act
@@ -68,12 +76,12 @@ namespace MyBudget.Tests.Unit.UseCases.CashFlows
             Assert.Equal(balanceFromDb, result);
 
             _cashFlowRepositoryMock.Verify(
-                r => r.GetBalanceAsync(ctx),
+                r => r.GetBalanceAsync(_userId, ctx),
                 Times.Once);
 
             _cacheServiceMock.Verify(
             c => c.Set(
-                CacheKeys.CashFlow,
+                CacheKeys.CashFlowAll,
                 balanceFromDb,
                 It.IsAny<TimeSpan?>()),
             Times.Once);
@@ -86,11 +94,11 @@ namespace MyBudget.Tests.Unit.UseCases.CashFlows
             var ctx = CancellationToken.None;
 
             _cacheServiceMock
-                .Setup(c => c.Get<decimal?>(CacheKeys.CashFlow))
+                .Setup(c => c.Get<decimal?>(CacheKeys.CashFlowAll))
                 .Returns((decimal?)null);
 
             _cashFlowRepositoryMock
-                .Setup(r => r.GetBalanceAsync(ctx))
+                .Setup(r => r.GetBalanceAsync(_userId, ctx))
                 .ThrowsAsync(new InvalidOperationException("db error"));
 
             // Act & Assert

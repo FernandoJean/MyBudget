@@ -2,21 +2,21 @@
 {
     public static class CacheKeys
     {
-        public const string Expense = "Expense-All";
-        public const string ExpenseKey = "Expense-{0}";
+        public const string ExpenseAll = "Expense-All-{0}";
+        public const string ExpenseById = "Expense-{0}-User-{1}";
 
-        public const string Category = "Category-All";
-        public const string CategoryKey = "Category-{0}";
+        public const string CategoryAll = "Category-All-{0}";
+        public const string CategoryById = "Category-{0}-User-{1}";
 
-        public const string Subcategory = "SubCategory-All";
-        public const string SubcategoryKey = "SubCategory-{0}";
+        public const string SubcategoryAll = "SubCategory-All-{0}";
+        public const string SubcategoryById = "SubCategory-{0}-User-{1}";
 
-        public const string Income = "Income-All";
-        public const string IncomeKey = "Income-{0}";
+        public const string IncomeAll = "Income-All-{0}";
+        public const string IncomeById = "Income-{0}-User-{1}";
 
-        public const string CashFlow = "CashFlow-All";
-        public const string CashFlowKey = "CashFlow-{0}";
+        public const string CashFlowAll = "CashFlow-All-{0}";
+        public const string CashFlowById = "CashFlow-{0}-{1}";
 
-        public const string SubCategoryByCategory = "SubCategory-ByCategory-{0}";
+        public const string SubCategoryByCategory = "SubCategory-ByCategory-{0}-User-{1}";
     }
 }

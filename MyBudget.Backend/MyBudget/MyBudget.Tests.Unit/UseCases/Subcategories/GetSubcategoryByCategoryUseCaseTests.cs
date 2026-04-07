@@ -1,4 +1,5 @@
 ﻿using Moq;
+using MyBudget.Application.Services.Interfaces;
 using MyBudget.Application.UseCases.Categories.Interfaces;
 using MyBudget.Application.UseCases.Subcategories;
 using MyBudget.Domain.Dtos.Subcategory;
@@ -16,36 +17,56 @@ namespace MyBudget.Tests.Unit.UseCases.Subcategories
         {
             // Arrange
             var categoryId = Guid.NewGuid();
-            var category = new Category(categoryId, "Transporte", 0);
+            var userId = Guid.NewGuid();
+
+            var category = new Category(categoryId, userId, "Transporte", 0);
 
             var repoMock = new Mock<ISubcategoryRepository>();
             var cacheMock = new Mock<ICacheService>();
             var getCategoryMock = new Mock<IGetCategoryByIdUseCase>();
+            var userMock = new Mock<ICurrentUserService>();
 
-            var cacheKey = string.Format(CacheKeys.SubCategoryByCategory, category.Id);
-
-            var cached = new List<SubcategoryResponseDto>
-            {
-                new() { Id = Guid.NewGuid(), Name = "Combustível", CategoryId = categoryId, CategoryName = "Transporte" }
-            };
+            userMock
+                .Setup(u => u.GetUserId())
+                .Returns(userId);
 
             getCategoryMock
                 .Setup(g => g.GetCategoryById(categoryId, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(category);
 
+            var cacheKey = string.Format(CacheKeys.SubCategoryByCategory, category.Id, userId);
+
+            var cached = new CategoryWithSubcategoriesDto
+            {
+                Id = categoryId,
+                Name = "Transporte",
+                Subcategories = new[] { new SubcategoryListItemDto { Id = Guid.NewGuid(), Name = "Combustível" } }
+            };
+
             cacheMock
-                .Setup(c => c.Get<IEnumerable<SubcategoryResponseDto>>(cacheKey))
+                .Setup(c => c.Get<CategoryWithSubcategoriesDto>(cacheKey))
                 .Returns(cached);
 
-            var useCase = new GetSubcategoryByCategoryUseCase(repoMock.Object, cacheMock.Object, getCategoryMock.Object);
+            var useCase = new GetSubcategoryByCategoryUseCase(
+                repoMock.Object,
+                cacheMock.Object,
+                getCategoryMock.Object,
+                userMock.Object
+            );
 
             // Act
             var result = await useCase.GetSubcategoriesByCategoryId(categoryId, CancellationToken.None);
 
             // Assert
             Assert.Same(cached, result);
-            repoMock.Verify(r => r.GetSubcategoryByCategoryIdAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()), Times.Never);
-            cacheMock.Verify(c => c.Get<IEnumerable<SubcategoryResponseDto>>(cacheKey), Times.Once);
+
+            repoMock.Verify(
+                r => r.GetSubcategoryByCategoryIdAsync(It.IsAny<Guid>(), It.IsAny<Guid>(), It.IsAny<CancellationToken>()),
+                Times.Never);
+
+            cacheMock.Verify(
+                c => c.Get<CategoryWithSubcategoriesDto>(cacheKey),
+                Times.Once);
         }
 
         [Fact]
@@ -53,51 +74,79 @@ namespace MyBudget.Tests.Unit.UseCases.Subcategories
         {
             // Arrange
             var categoryId = Guid.NewGuid();
-            var category = new Category(categoryId, "Alimentacao", 0);
+            var userId = Guid.NewGuid();
+
+            var category = new Category(categoryId, userId, "Alimentacao", 0);
 
             var repoMock = new Mock<ISubcategoryRepository>();
             var cacheMock = new Mock<ICacheService>();
             var getCategoryMock = new Mock<IGetCategoryByIdUseCase>();
+            var userMock = new Mock<ICurrentUserService>();
 
-            var cacheKey = string.Format(CacheKeys.SubCategoryByCategory, category.Id);
+            userMock
+                .Setup(u => u.GetUserId())
+                .Returns(userId);
 
             getCategoryMock
                 .Setup(g => g.GetCategoryById(categoryId, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(category);
 
+            var cacheKey = string.Format(CacheKeys.SubCategoryByCategory, category.Id, userId);
+
             cacheMock
-                .Setup(c => c.Get<IEnumerable<SubcategoryResponseDto>>(It.IsAny<string>()))
-                .Returns((IEnumerable<SubcategoryResponseDto>?)null);
+                .Setup(c => c.Get<CategoryWithSubcategoriesDto>(cacheKey))
+                .Returns((CategoryWithSubcategoriesDto?)null);
 
             var repoResult = new List<SubcategoryResponseDto>
             {
-                new() { Id = Guid.NewGuid(), Name = "Padaria", CategoryId = categoryId, CategoryName = "Padaria" },
-                new() { Id = Guid.NewGuid(), Name = "Carnes", CategoryId = categoryId, CategoryName = "Carnes" }
+                new()
+                {
+                    Id = Guid.NewGuid(),
+                    Name = "Padaria",
+                    CategoryId = categoryId,
+                    CategoryName = "Alimentacao"
+                },
+                new()
+                {
+                    Id = Guid.NewGuid(),
+                    Name = "Carnes",
+                    CategoryId = categoryId,
+                    CategoryName = "Alimentacao"
+                }
             };
 
             repoMock
-                .Setup(r => r.GetSubcategoryByCategoryIdAsync(categoryId, It.IsAny<CancellationToken>()))
+                .Setup(r => r.GetSubcategoryByCategoryIdAsync(categoryId, userId, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(repoResult);
 
-            var useCase = new GetSubcategoryByCategoryUseCase(repoMock.Object, cacheMock.Object, getCategoryMock.Object);
+            var useCase = new GetSubcategoryByCategoryUseCase(
+                repoMock.Object,
+                cacheMock.Object,
+                getCategoryMock.Object,
+                userMock.Object
+            );
 
             // Act
             var result = await useCase.GetSubcategoriesByCategoryId(categoryId, CancellationToken.None);
 
             // Assert
-            var list = Assert.IsType<List<SubcategoryResponseDto>>(result);
-            Assert.Equal(repoResult.Count, list.Count);
+            var items = result.Subcategories.ToList();
+
+            Assert.Equal(repoResult.Count, items.Count);
 
             for (int i = 0; i < repoResult.Count; i++)
             {
-                Assert.Equal(repoResult[i].Id, list[i].Id);
-                Assert.Equal(repoResult[i].Name, list[i].Name);
-                Assert.Equal(repoResult[i].CategoryId, list[i].CategoryId);
-                Assert.Equal(repoResult[i].CategoryName, list[i].CategoryName);
+                Assert.Equal(repoResult[i].Id, items[i].Id);
+                Assert.Equal(repoResult[i].Name, items[i].Name);
             }
 
-            repoMock.Verify(r => r.GetSubcategoryByCategoryIdAsync(categoryId, It.IsAny<CancellationToken>()), Times.Once);
-            cacheMock.Verify(c => c.Set(cacheKey, It.IsAny<IEnumerable<SubcategoryResponseDto>>(), It.IsAny<TimeSpan?>()), Times.Once);
+            repoMock.Verify(
+                r => r.GetSubcategoryByCategoryIdAsync(categoryId, userId, It.IsAny<CancellationToken>()),
+                Times.Once);
+
+            cacheMock.Verify(
+                c => c.Set(cacheKey, It.IsAny<CategoryWithSubcategoriesDto>(), It.IsAny<TimeSpan?>()),
+                Times.Once);
         }
     }
 }

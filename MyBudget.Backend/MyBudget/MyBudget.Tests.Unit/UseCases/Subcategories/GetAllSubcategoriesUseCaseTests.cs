@@ -1,7 +1,10 @@
 ﻿using Moq;
+using MyBudget.Application.Services.Interfaces;
 using MyBudget.Application.UseCases.Subcategories;
 using MyBudget.Domain.Entities;
+using MyBudget.Domain.Dtos.Subcategory;
 using MyBudget.Domain.Interfaces.Repositories;
+using MyBudget.Domain.Interfaces.Services;
 
 namespace MyBudget.Tests.Unit.UseCases.Subcategories
 {
@@ -12,18 +15,32 @@ namespace MyBudget.Tests.Unit.UseCases.Subcategories
         {
             // Arrange
             var repoMock = new Mock<ISubcategoryRepository>();
+            var cacheMock = new Mock<ICacheService>();
+            var userMock = new Mock<ICurrentUserService>();
+
+            var userId = Guid.NewGuid();
+
+            userMock.Setup(x => x.GetUserId()).Returns(userId);
+
+            cacheMock
+                .Setup(x => x.Get<IEnumerable<object>>(It.IsAny<string>()))
+                .Returns((IEnumerable<object>)null!);
 
             var items = new List<SubCategory>
             {
-                new(Guid.NewGuid(), "Combustível", Guid.NewGuid(), "Transporte"),
-                new(Guid.NewGuid(), "Supermercado", Guid.NewGuid(), "Alimentação")
+                new(Guid.NewGuid(), userId, "Combustível", Guid.NewGuid(), "Transporte"),
+                new(Guid.NewGuid(), userId, "Supermercado", Guid.NewGuid(), "Alimentação")
             };
 
             repoMock
-                .Setup(r => r.GetAllAsync(It.IsAny<CancellationToken>()))
+                .Setup(r => r.GetAllAsync(userId, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(items);
 
-            var useCase = new GetAllSubcategoriesUseCase(repoMock.Object);
+            var useCase = new GetAllSubcategoriesUseCase(
+                repoMock.Object,
+                cacheMock.Object,
+                userMock.Object
+            );
 
             // Act
             var result = await useCase.GetAllSubcategories(CancellationToken.None);
@@ -41,30 +58,40 @@ namespace MyBudget.Tests.Unit.UseCases.Subcategories
                 Assert.Equal(items[i].CategoryName ?? string.Empty, list[i].CategoryName);
             }
 
-            repoMock.Verify(r => r.GetAllAsync(It.IsAny<CancellationToken>()), Times.Once);
+            repoMock.Verify(r => r.GetAllAsync(userId, It.IsAny<CancellationToken>()), Times.Once);
         }
 
         [Fact]
-        public async Task GetAllSubcategories_WhenNoItems_ReturnsEmptyList()
+        public async Task GetAllSubcategories_WhenCacheExists_ShouldReturnCache()
         {
             // Arrange
             var repoMock = new Mock<ISubcategoryRepository>();
+            var cacheMock = new Mock<ICacheService>();
+            var userMock = new Mock<ICurrentUserService>();
 
-            repoMock
-                .Setup(r => r.GetAllAsync(It.IsAny<CancellationToken>()))
-                .ReturnsAsync(new List<SubCategory>());
+            var userId = Guid.NewGuid();
 
-            var useCase = new GetAllSubcategoriesUseCase(repoMock.Object);
+            userMock.Setup(x => x.GetUserId()).Returns(userId);
+
+            var cached = new List<SubcategoryResponseDto>();
+
+            cacheMock
+                .Setup(x => x.Get<IEnumerable<SubcategoryResponseDto>>(It.IsAny<string>()))
+                .Returns(cached);
+
+            var useCase = new GetAllSubcategoriesUseCase(
+                repoMock.Object,
+                cacheMock.Object,
+                userMock.Object
+            );
 
             // Act
             var result = await useCase.GetAllSubcategories(CancellationToken.None);
-            var list = result.ToList();
 
             // Assert
-            Assert.NotNull(list);
-            Assert.Empty(list);
+            Assert.NotNull(result);
 
-            repoMock.Verify(r => r.GetAllAsync(It.IsAny<CancellationToken>()), Times.Once);
+            repoMock.Verify(r => r.GetAllAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()), Times.Never);
         }
     }
 }

@@ -1,10 +1,12 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
+using MyBudget.Application.UseCases.Auth.Exceptions;
 using MyBudget.Application.UseCases.CashFlows.Exceptions;
 using MyBudget.Application.UseCases.Categories.Exceptions;
 using MyBudget.Application.UseCases.Expenses.Exceptions;
 using MyBudget.Application.UseCases.Incomes.Exceptions;
 using MyBudget.Application.UseCases.Subcategories.Exceptions;
+using MyBudget.Application.UseCases.Users.Exceptions;
 using MyBudget.Domain.Exceptions.Repositories;
 using MyBudget.Presentation.Api.Responses;
 using System.Net;
@@ -29,7 +31,9 @@ namespace MyBudget.Presentation.Api.Filters
             { typeof(SubcategoryIdNotFoundException), HttpStatusCode.NotFound },
             { typeof(DuplicateEntryException), HttpStatusCode.UnprocessableEntity },
             { typeof(InsufficientBalanceException), HttpStatusCode.UnprocessableEntity },
-            { typeof(CashFlowIdNotFoundException), HttpStatusCode.NotFound }
+            { typeof(CashFlowIdNotFoundException), HttpStatusCode.NotFound },
+            { typeof(UserAlreadyExistsException), HttpStatusCode.Conflict },
+            { typeof(InvalidCredentialsException), HttpStatusCode.Unauthorized }
         };
 
         /// <summary>

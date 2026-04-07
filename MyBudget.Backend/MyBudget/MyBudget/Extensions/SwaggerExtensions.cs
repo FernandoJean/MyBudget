@@ -27,10 +27,30 @@ namespace MyBudget.Presentation.Extensions
 
                     swagger.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
                     {
-                        In = ParameterLocation.Header,
-                        Description = "JWT Authorization header using the Bearer scheme.",
                         Name = "Authorization",
-                        Type = SecuritySchemeType.ApiKey
+                        Type = SecuritySchemeType.Http,
+                        Scheme = "bearer",
+                        BearerFormat = "JWT",
+                        In = ParameterLocation.Header,
+                        Description = "Insira o token JWT no formato: Bearer {seu token}"
+                    });
+
+                    swagger.AddSecurityRequirement(new OpenApiSecurityRequirement
+                    {
+                        {
+                            new OpenApiSecurityScheme
+                            {
+                                Reference = new OpenApiReference
+                                {
+                                    Type = ReferenceType.SecurityScheme,
+                                    Id = "Bearer"
+                                },
+                                Scheme = "bearer",
+                                Name = "Authorization",
+                                In = ParameterLocation.Header,
+                            },
+                            new List<string>()
+                        }
                     });
 
                     swagger.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, "MyBudget.Api.xml"));

@@ -1,7 +1,9 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using MyBudget.Application.UseCases.Categories.Interfaces;
+using MyBudget.Application.UseCases.Subcategories.Interfaces;
 using MyBudget.Domain.Dtos.Category;
 using MyBudget.Domain.Dtos.Income;
+using MyBudget.Domain.Dtos.Subcategory;
 using MyBudget.Presentation.Api.Responses;
 using Swashbuckle.AspNetCore.Annotations;
 using System.ComponentModel.DataAnnotations;
@@ -14,12 +16,13 @@ namespace MyBudget.Presentation.Api.Controllers
     /// </summary>
     [ApiController]
     [Route("v1/categories")]
-    public class CategoryController(ICreateCategoryUseCase createCategoryUseCase, IDeleteCategoryUseCase deleteCategoryUseCase, IGetAllCategoriesUseCase getAllCategoriesUseCase, IUpdateCategoryUseCase updateCategoryUseCase) : ControllerBase
+    public class CategoryController(ICreateCategoryUseCase createCategoryUseCase, IDeleteCategoryUseCase deleteCategoryUseCase, IGetAllCategoriesUseCase getAllCategoriesUseCase, IUpdateCategoryUseCase updateCategoryUseCase, IGetSubcategoryByCategoryUseCase getSubcategoryByCategoryUseCase) : ControllerBase
     {
         private readonly ICreateCategoryUseCase _createCategoryUseCase = createCategoryUseCase;
         private readonly IDeleteCategoryUseCase _deleteCategoryUseCase = deleteCategoryUseCase;
         private readonly IGetAllCategoriesUseCase _getAllCategoriesUseCase = getAllCategoriesUseCase;
         private readonly IUpdateCategoryUseCase _updateCategoryUseCase = updateCategoryUseCase;
+        private readonly IGetSubcategoryByCategoryUseCase _getSubcategoryByCategoryUseCase = getSubcategoryByCategoryUseCase;
 
         /// <summary> Create a new category </summary>
         /// <param name="createCategoryDto"> DTO with category creation data </param>
@@ -82,6 +85,21 @@ namespace MyBudget.Presentation.Api.Controllers
             await _updateCategoryUseCase.UpdateCategory(id, updateCategoryDto, ctx);
 
             return NoContent();
+        }
+
+        /// <summary> Get subcategories by category </summary>
+        /// <param name="id"> Category Id </param>
+        /// <param name="ctx"> Cancellation token </param>
+        [HttpGet("{id:guid}/subcategories")]
+        [SwaggerOperation(Summary = "Retrieves all subcategories by category", Tags = ["Categories"])]
+        [ProducesResponseType(typeof(MyBudget.Domain.Dtos.Subcategory.CategoryWithSubcategoriesDto), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
+        public async Task<ActionResult<MyBudget.Domain.Dtos.Subcategory.CategoryWithSubcategoriesDto>> GetSubcategoriesByCategoryId(Guid id, CancellationToken ctx)
+        {
+            var result = await _getSubcategoryByCategoryUseCase.GetSubcategoriesByCategoryId(id, ctx);
+
+            return Ok(result);
         }
 
         private Uri BaseAddress => new($"https://{Request.Host}{Request.PathBase}");

@@ -7,12 +7,12 @@ namespace MyBudget.Domain.Interfaces.Repositories
     {
         Task AddAsync(Category category, CancellationToken ctx);
 
-        Task<IEnumerable<Category>> GetAllAsync(CancellationToken ctx);
+        Task<IEnumerable<Category>> GetAllAsync(Guid userId, CancellationToken ctx);
 
-        Task<int> DeleteAsync(Guid id, CancellationToken ctx);
+        Task<int> DeleteAsync(Guid id, Guid userId, CancellationToken ctx);
 
-        Task<int> UpdateAsync(Guid id, UpdateCategoryRequestDto updateCategoryDto, CancellationToken ctx);
+        Task<int> UpdateAsync(Guid id, Guid userId, UpdateCategoryRequestDto updateCategoryDto, CancellationToken ctx);
 
-        Task<Category?> GetByIdAsync(Guid id, CancellationToken ctx);
+        Task<Category?> GetByIdAsync(Guid id, Guid userId, CancellationToken ctx);
     }
 }

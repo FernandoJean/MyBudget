@@ -4,7 +4,6 @@ using MyBudget.Domain.Dtos.Expense;
 using MyBudget.Domain.Entities;
 using MyBudget.Domain.Enums;
 using MyBudget.Domain.Interfaces.Repositories;
-using System.Data;
 
 namespace MyBudget.Infrastructure.Persistence.Repositories
 {
@@ -12,87 +11,93 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
     {
         public async Task AddAsync(Expense expense, CancellationToken ctx)
         {
-            const string query = @"INSERT INTO expenses (id, date, amount, description, payment_status, sub_category_id, observation, due_date) VALUES (@Id, @Date, @Amount, @Description, @PaymentStatus, @SubCategoryId, @Observation, @DueDate)";
+            const string query = @"INSERT INTO expenses (id, user_id, transaction_date, amount, description, payment_status, sub_category_id, observation, due_date) VALUES (@Id, @UserId, @TransactionDate, @Amount, @Description, @PaymentStatus, @SubCategoryId, @Observation, @DueDate)";
 
             var parameter = new DynamicParameters();
-            parameter.Add("@Id", expense.Id, DbType.Guid);
-            parameter.Add("@Date", expense.Date, DbType.DateTime);
-            parameter.Add("@Amount", expense.Amount, DbType.Decimal);
-            parameter.Add("@Description", expense.Description, DbType.String);
-            parameter.Add("@PaymentStatus", expense.PaymentStatus, DbType.String);
-            parameter.Add("@SubCategoryId", expense.SubcategoryId, DbType.Guid);
-            parameter.Add("@Observation", expense.Observation, DbType.String);
-            parameter.Add("@DueDate", expense.DueDate, DbType.DateTime);
+            parameter.Add("@Id", expense.Id);
+            parameter.Add("@UserId", expense.UserId);
+            parameter.Add("@TransactionDate", expense.TransactionDate);
+            parameter.Add("@Amount", expense.Amount);
+            parameter.Add("@Description", expense.Description);
+            parameter.Add("@PaymentStatus", expense.PaymentStatus);
+            parameter.Add("@SubCategoryId", expense.SubcategoryId);
+            parameter.Add("@Observation", expense.Observation);
+            parameter.Add("@DueDate", expense.DueDate);
 
             await ExecuteAsync(query, parameter, ctx);
         }
 
-        public async Task<IEnumerable<Expense>> GetAllAsync(DateTime? startDate, DateTime? endDate, CancellationToken ctx)
+        public async Task<IEnumerable<Expense>> GetAllAsync(Guid userId, DateTime? startDate, DateTime? endDate, CancellationToken ctx)
         {
-            var query = "SELECT e.id AS Id, date AS Date, e.amount AS Amount, e.description as Description, e.payment_status AS PaymentStatus, e.sub_category_id AS SubcategoryId, sb.name AS SubcategoryName, e.observation AS Observation, e.due_date AS DueDate FROM expenses e INNER JOIN sub_categories sb ON sb.id = e.sub_category_id WHERE 1=1";
+            var query = "SELECT e.id AS Id, transaction_date AS TransactionDate, e.amount AS Amount, e.description as Description, e.payment_status AS PaymentStatus, e.sub_category_id AS SubcategoryId, sb.name AS SubcategoryName, e.observation AS Observation, e.due_date AS DueDate FROM expenses e INNER JOIN sub_categories sb ON sb.id = e.sub_category_id WHERE sb.user_id = @UserId";
 
             if (startDate.HasValue)
             {
-                query += " AND date >= @StartDate";
+                query += " AND transaction_date >= @StartDate";
             }
             if (endDate.HasValue)
             {
-                query += " AND date <= @EndDate";
+                query += " AND transaction_date <= @EndDate";
             }
 
-            query += " ORDER BY date DESC";
+            query += " ORDER BY transaction_date DESC";
 
             var parameters = new DynamicParameters();
+            parameters.Add("@UserId", userId);
             parameters.Add("StartDate", startDate);
             parameters.Add("EndDate", endDate);
 
             return await ExecuteMultiReaderResultAsync<Expense>(query, parameters, ctx);
         }
 
-        public async Task<int> DeleteAsync(Guid id, CancellationToken ctx)
+        public async Task<int> DeleteAsync(Guid id, Guid userId, CancellationToken ctx)
         {
-            const string query = "DELETE FROM expenses WHERE id = @Id";
+            const string query = "DELETE FROM expenses WHERE id = @Id AND user_id = @UserId";
 
             var parameter = new DynamicParameters();
-            parameter.Add("@Id", id, DbType.Guid);
+            parameter.Add("@Id", id);
+            parameter.Add("@UserId", userId);
 
             return await ExecuteWithRowCountAsync(query, parameter, ctx);
         }
 
-        public async Task<int> UpdateExpenseStatusAsync(Guid id, PaymentStatus paymentStatus, CancellationToken ctx)
+        public async Task<int> UpdateExpenseStatusAsync(Guid id, Guid userId, PaymentStatus paymentStatus, CancellationToken ctx)
         {
-            const string query = "UPDATE expenses SET payment_status = @PaymentStatus WHERE id = @Id";
+            const string query = "UPDATE expenses SET payment_status = @PaymentStatus WHERE id = @Id AND user_id = @UserId";
 
             var parameter = new DynamicParameters();
-            parameter.Add("@Id", id, DbType.Guid);
-            parameter.Add("@PaymentStatus", paymentStatus, DbType.String);
+            parameter.Add("@Id", id);
+            parameter.Add("@UserId", userId);
+            parameter.Add("@PaymentStatus", paymentStatus);
 
             return await ExecuteWithRowCountAsync(query, parameter, ctx);
         }
 
-        public async Task<int> UpdateAsync(Guid id, UpdateExpenseRequestDto updateExpenseDto, CancellationToken ctx)
+        public async Task<int> UpdateAsync(Guid id, Guid userId, UpdateExpenseRequestDto updateExpenseDto, CancellationToken ctx)
         {
-            const string query = "UPDATE expenses SET date = @Date, amount = @Amount, description = @Description, payment_status = @PaymentStatus, sub_category_id = @SubCategoryId, observation = @Observation, due_date = @DueDate WHERE id = @Id";
+            const string query = "UPDATE expenses SET transaction_date = @TransactionDate, amount = @Amount, description = @Description, payment_status = @PaymentStatus, sub_category_id = @SubCategoryId, observation = @Observation, due_date = @DueDate WHERE id = @Id AND user_id = @UserId";
 
             var parameter = new DynamicParameters();
-            parameter.Add("@Id", id, DbType.Guid);
-            parameter.Add("@Date", updateExpenseDto.Date, DbType.DateTime);
-            parameter.Add("@Amount", updateExpenseDto.Amount, DbType.Decimal);
-            parameter.Add("@Description", updateExpenseDto.Description, DbType.String);
-            parameter.Add("@PaymentStatus", updateExpenseDto.PaymentStatus, DbType.String);
-            parameter.Add("@SubCategoryId", updateExpenseDto.SubCategoryId, DbType.Guid);
-            parameter.Add("@Observation", updateExpenseDto.Observation, DbType.String);
-            parameter.Add("@DueDate", updateExpenseDto.DueDate, DbType.DateTime);
+            parameter.Add("@Id", id);
+            parameter.Add("@UserId", userId);
+            parameter.Add("@TransactionDate", updateExpenseDto.TransactionDate);
+            parameter.Add("@Amount", updateExpenseDto.Amount);
+            parameter.Add("@Description", updateExpenseDto.Description);
+            parameter.Add("@PaymentStatus", updateExpenseDto.PaymentStatus);
+            parameter.Add("@SubCategoryId", updateExpenseDto.SubCategoryId);
+            parameter.Add("@Observation", updateExpenseDto.Observation);
+            parameter.Add("@DueDate", updateExpenseDto.DueDate);
 
             return await ExecuteWithRowCountAsync(query, parameter, ctx);
         }
 
-        public async Task<Expense?> GetByIdAsync(Guid id, CancellationToken ctx)
+        public async Task<Expense?> GetByIdAsync(Guid id, Guid userId, CancellationToken ctx)
         {
-            const string query = @"SELECT id AS Id, date AS Date, amount AS Amount, description AS Description, payment_status AS PaymentStatus, sub_category_id AS SubcategoryId, observation AS Observation, due_date AS DueDate FROM expenses WHERE id = @Id";
+            const string query = @"SELECT id AS Id, transaction_date AS TransactionDate, amount AS Amount, description AS Description, payment_status AS PaymentStatus, sub_category_id AS SubcategoryId, observation AS Observation, due_date AS DueDate FROM expenses WHERE id = @Id AND user_id = @UserId";
 
             var parameter = new DynamicParameters();
-            parameter.Add("@Id", id, DbType.Guid);
+            parameter.Add("@Id", id);
+            parameter.Add("@UserId", userId);
 
             return await QuerySingleOrDefaultAsync<Expense>(query, parameter, ctx);
         }
@@ -101,7 +106,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
         {
             const string query = @"
                 SELECT e.id AS Id,
-                       e.date AS Date,
+                       e.transaction_date AS TransactionDate,
                        e.amount AS Amount,
                        e.description AS Description,
                        e.payment_status AS PaymentStatus,
@@ -111,20 +116,20 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
                        e.due_date AS DueDate
                 FROM expenses e
                 INNER JOIN sub_categories sb ON sb.id = e.sub_category_id
-                WHERE e.date >= @StartDate
-                  AND e.date <= @EndDate
-                ORDER BY e.date ASC";
+                WHERE e.transaction_date >= @StartDate
+                  AND e.transaction_date <= @EndDate
+                ORDER BY e.transaction_date ASC";
 
             var parameters = new DynamicParameters();
-            parameters.Add("@StartDate", startDate, DbType.DateTime);
-            parameters.Add("@EndDate", endDate, DbType.DateTime);
+            parameters.Add("@StartDate", startDate);
+            parameters.Add("@EndDate", endDate);
 
             return await ExecuteMultiReaderResultAsync<Expense>(query, parameters, ctx);
         }
 
         public async Task<decimal> GetTotalExpenseAsync(int year, int month, CancellationToken ctx)
         {
-            const string sql = @"SELECT COALESCE(SUM(amount), 0) FROM expenses WHERE YEAR(`date`) = @Year AND MONTH(`date`) = @Month";
+            const string sql = @"SELECT COALESCE(SUM(amount), 0) FROM expenses WHERE YEAR(`transaction_date`) = @Year AND MONTH(`transaction_date`) = @Month";
 
             var parameters = new DynamicParameters();
             parameters.Add("@Year", year);
@@ -143,14 +148,14 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
                 FROM expenses e
                 INNER JOIN sub_categories sc ON sc.id = e.sub_category_id
                 INNER JOIN categories c ON c.id = sc.category_id
-                WHERE e.date BETWEEN @StartDate AND @EndDate
+                WHERE e.transaction_date BETWEEN @StartDate AND @EndDate
                 GROUP BY c.id, c.name
                 ORDER BY Total DESC;
             ";
 
             var parameters = new DynamicParameters();
-            parameters.Add("@StartDate", startDate, DbType.DateTime);
-            parameters.Add("@EndDate", endDate, DbType.DateTime);
+            parameters.Add("@StartDate", startDate);
+            parameters.Add("@EndDate", endDate);
 
             return await ExecuteMultiReaderResultAsync<CategoryExpenseDto>(sql, parameters, ctx);
         }
@@ -164,19 +169,19 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
                     SUM(e.amount) AS Total
                 FROM expenses e
                 INNER JOIN sub_categories sc ON sc.id = e.sub_category_id
-                WHERE e.date BETWEEN @StartDate AND @EndDate
+                WHERE e.transaction_date BETWEEN @StartDate AND @EndDate
                 GROUP BY sc.id, sc.name
                 ORDER BY Total DESC;
             ";
 
             var parameters = new DynamicParameters();
-            parameters.Add("@StartDate", startDate, DbType.DateTime);
-            parameters.Add("@EndDate", endDate, DbType.DateTime);
+            parameters.Add("@StartDate", startDate);
+            parameters.Add("@EndDate", endDate);
 
             return await ExecuteMultiReaderResultAsync<SubcategoryExpenseDto>(sql, parameters, ctx);
         }
 
-        public async Task<IEnumerable<GetUpComingBillsDto>> GetUpComingBillsAsync(CancellationToken ctx)
+        public async Task<IEnumerable<GetUpComingBillsDto>> GetUpComingBillsAsync(Guid userId, CancellationToken ctx)
         {
             const string sql = @"
                 SELECT
@@ -189,11 +194,13 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
                     payment_status = 0
                     AND due_date IS NOT NULL
                     AND due_date <= DATE_ADD(CURDATE(), INTERVAL 3 DAY)
+                    AND user_id = @UserId
                 ORDER BY
                     due_date ASC;
             ";
 
             var parameters = new DynamicParameters();
+            parameters.Add("@UserId", userId);
 
             return await ExecuteMultiReaderResultAsync<GetUpComingBillsDto>(sql, parameters, ctx);
         }

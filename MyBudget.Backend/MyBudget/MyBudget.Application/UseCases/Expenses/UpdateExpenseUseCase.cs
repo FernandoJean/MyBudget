@@ -12,7 +12,7 @@ using MyBudget.Domain.Interfaces.Services;
 
 namespace MyBudget.Application.UseCases.Expenses
 {
-    public sealed class UpdateExpenseUseCase(IExpenseRepository expenseRepository, ICacheService cacheService, IGetExpenseByIdUseCase getExpenseByIdUseCase, ICreateCashFlowUseCase createCashFlowUseCase, IDeleteCashFlowUseCase deleteCashFlowUseCase, IBalanceService balanceService) : IUpdateExpenseUseCase
+    public sealed class UpdateExpenseUseCase(IExpenseRepository expenseRepository, ICacheService cacheService, IGetExpenseByIdUseCase getExpenseByIdUseCase, ICreateCashFlowUseCase createCashFlowUseCase, IDeleteCashFlowUseCase deleteCashFlowUseCase, IBalanceService balanceService, ICurrentUserService currentUserService) : IUpdateExpenseUseCase
     {
         private readonly IExpenseRepository _expenseRepository = expenseRepository;
         private readonly ICacheService _cacheService = cacheService;
@@ -20,19 +20,29 @@ namespace MyBudget.Application.UseCases.Expenses
         private readonly ICreateCashFlowUseCase _createCashFlowUseCase = createCashFlowUseCase;
         private readonly IDeleteCashFlowUseCase _deleteCashFlowUseCase = deleteCashFlowUseCase;
         private readonly IBalanceService _balanceService = balanceService;
+        private readonly ICurrentUserService _currentUserService = currentUserService;
 
         public async Task UpdateExpense(Guid id, UpdateExpenseRequestDto updateExpenseDto, CancellationToken ctx)
         {
+            var userId = _currentUserService.GetUserId();
+
             var existingExpense = await _getExpenseByIdUseCase.GetExpensesById(id, ctx);
 
             bool statusChanged = existingExpense.PaymentStatus != updateExpenseDto.PaymentStatus;
-            bool dateChanged = existingExpense.Date != updateExpenseDto.Date;
+            bool dateChanged = existingExpense.TransactionDate != updateExpenseDto.TransactionDate;
             bool amountChanged = existingExpense.Amount != updateExpenseDto.Amount;
+
+            var allKey = CacheKeys.ExpenseAll;
+            var formattedAllKey = string.Format(CacheKeys.ExpenseAll, userId);
+            var itemKey = string.Format(CacheKeys.ExpenseById, id, userId);
 
             if (!statusChanged && !dateChanged && !amountChanged)
             {
-                await UpdateValidExpense(id, updateExpenseDto, ctx);
-                _cacheService.InvalidateEntity(CacheKeys.Expense, CacheKeys.ExpenseKey, id);
+                await UpdateValidExpense(id, userId, updateExpenseDto, ctx);
+
+                _cacheService.Remove(itemKey);
+                _cacheService.Remove(allKey);
+                _cacheService.Remove(formattedAllKey);
                 return;
             }
 
@@ -41,7 +51,7 @@ namespace MyBudget.Application.UseCases.Expenses
                 await _deleteCashFlowUseCase.DeleteCacheFlow(existingExpense.Id, ctx);
             }
 
-            await UpdateValidExpense(id, updateExpenseDto, ctx);
+            await UpdateValidExpense(id, userId, updateExpenseDto, ctx);
 
             if (updateExpenseDto.PaymentStatus == PaymentStatus.Paid)
             {
@@ -49,17 +59,19 @@ namespace MyBudget.Application.UseCases.Expenses
 
                 decimal newBalance = await _balanceService.CalculateBalanceAfterDebit(updateExpenseDto.Amount, ctx);
 
-                var cashflow = new CashFlow(existingExpense.Id, FlowType.Expense, updateExpenseDto.Date, updateExpenseDto.Amount, newBalance);
+                var cashflow = new CashFlow(userId, existingExpense.Id, FlowType.Expense, updateExpenseDto.TransactionDate, updateExpenseDto.Amount, newBalance);
 
                 await _createCashFlowUseCase.CreateCashFlow(cashflow, ctx);
             }
 
-            _cacheService.InvalidateEntity(CacheKeys.Expense, CacheKeys.ExpenseKey, id);
+            _cacheService.Remove(itemKey);
+            _cacheService.Remove(allKey);
+            _cacheService.Remove(formattedAllKey);
         }
 
-        private async Task UpdateValidExpense(Guid id, UpdateExpenseRequestDto updateExpenseDto, CancellationToken ctx)
+        private async Task UpdateValidExpense(Guid id, Guid userId, UpdateExpenseRequestDto updateExpenseDto, CancellationToken ctx)
         {
-            var rowsAffected = await _expenseRepository.UpdateAsync(id, updateExpenseDto, ctx);
+            var rowsAffected = await _expenseRepository.UpdateAsync(id, userId, updateExpenseDto, ctx);
 
             if (rowsAffected == 0)
             {

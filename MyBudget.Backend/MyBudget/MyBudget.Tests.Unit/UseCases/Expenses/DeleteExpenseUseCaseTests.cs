@@ -1,4 +1,5 @@
 ﻿using Moq;
+using MyBudget.Application.Services.Interfaces;
 using MyBudget.Application.UseCases.CashFlows.Interfaces;
 using MyBudget.Application.UseCases.Expenses;
 using MyBudget.Application.UseCases.Expenses.Exceptions;
@@ -17,11 +18,17 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
             var repoMock = new Mock<IExpenseRepository>();
             var cacheMock = new Mock<ICacheService>();
             var deleteCashFlowUseCaseMock = new Mock<IDeleteCashFlowUseCase>();
+            var userMock = new Mock<ICurrentUserService>();
 
             var expenseId = Guid.NewGuid();
+            var userId = Guid.NewGuid();
+
+            userMock
+                .Setup(u => u.GetUserId())
+                .Returns(userId);
 
             repoMock
-                .Setup(r => r.DeleteAsync(expenseId, It.IsAny<CancellationToken>()))
+                .Setup(r => r.DeleteAsync(expenseId, userId, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(1);
 
             deleteCashFlowUseCaseMock
@@ -31,23 +38,26 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
             var useCase = new DeleteExpenseUseCase(
                 repoMock.Object,
                 cacheMock.Object,
-                deleteCashFlowUseCaseMock.Object);
+                deleteCashFlowUseCaseMock.Object,
+                userMock.Object);
+
+            var allKey = string.Format(CacheKeys.ExpenseAll, userId);
+            var itemKey = string.Format(CacheKeys.ExpenseById, expenseId, userId);
 
             // Act
             await useCase.DeleteExpense(expenseId, CancellationToken.None);
 
             // Assert
             repoMock.Verify(
-                r => r.DeleteAsync(expenseId, It.IsAny<CancellationToken>()),
+                r => r.DeleteAsync(expenseId, userId, It.IsAny<CancellationToken>()),
                 Times.Once);
 
             deleteCashFlowUseCaseMock.Verify(
                 c => c.DeleteCacheFlow(expenseId, It.IsAny<CancellationToken>()),
                 Times.Once);
 
-            var itemKey = string.Format(CacheKeys.ExpenseKey, expenseId);
+            cacheMock.Verify(c => c.Remove(allKey), Times.Once);
             cacheMock.Verify(c => c.Remove(itemKey), Times.Once);
-            cacheMock.Verify(c => c.Remove(CacheKeys.Expense), Times.Once);
         }
 
         [Fact]
@@ -57,19 +67,26 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
             var repoMock = new Mock<IExpenseRepository>();
             var cacheMock = new Mock<ICacheService>();
             var deleteCashFlowUseCaseMock = new Mock<IDeleteCashFlowUseCase>();
+            var userMock = new Mock<ICurrentUserService>();
 
             var expenseId = Guid.NewGuid();
+            var userId = Guid.NewGuid();
+
+            userMock
+                .Setup(u => u.GetUserId())
+                .Returns(userId);
 
             repoMock
-                .Setup(r => r.DeleteAsync(expenseId, It.IsAny<CancellationToken>()))
+                .Setup(r => r.DeleteAsync(expenseId, userId, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(0);
 
             var useCase = new DeleteExpenseUseCase(
                 repoMock.Object,
                 cacheMock.Object,
-                deleteCashFlowUseCaseMock.Object);
+                deleteCashFlowUseCaseMock.Object,
+                userMock.Object);
 
-            // Act & Assert
+            // Act + Assert
             await Assert.ThrowsAsync<ExpenseIdNotFoundException>(() =>
                 useCase.DeleteExpense(expenseId, CancellationToken.None));
 

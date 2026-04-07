@@ -23,27 +23,27 @@ namespace MyBudget.Application.UseCases.Charts
             for (var date = startDate.Date; date <= endDate.Date; date = date.AddDays(1))
             {
                 var dailyIncome = incomes
-                    .Where(inc => inc.Date.Date == date.Date)
+                    .Where(inc => inc.TransactionDate.Date == date.Date)
                     .Sum(inc => inc.Amount);
 
                 salaryRemaining += dailyIncome;
 
                 var dailyPaidExpenses = expenses
-                    .Where(exp => exp.Date.Date == date.Date && exp.PaymentStatus == PaymentStatus.Paid)
+                    .Where(exp => exp.TransactionDate.Date == date.Date && exp.PaymentStatus == PaymentStatus.Paid)
                     .Sum(exp => exp.Amount);
 
                 accumulatedPaid += dailyPaidExpenses;
                 salaryRemaining -= dailyPaidExpenses;
 
                 var dailyUnpaidExpenses = expenses
-                    .Where(exp => exp.Date.Date == date.Date && exp.PaymentStatus == PaymentStatus.Unpaid)
+                    .Where(exp => exp.TransactionDate.Date == date.Date && exp.PaymentStatus == PaymentStatus.Unpaid)
                     .Sum(exp => exp.Amount);
 
                 accumulatedUnpaid += dailyUnpaidExpenses;
 
                 dailyData.Add(new DailyDataDto
                 {
-                    Date = date.ToString("dd/MM"),
+                    TransactionDate = date.ToString("dd/MM"),
                     Salary = salaryRemaining,
                     Cost = accumulatedPaid,
                     UnpaidCost = accumulatedUnpaid,
@@ -51,7 +51,7 @@ namespace MyBudget.Application.UseCases.Charts
                 });
             }
 
-            return new BurndownChartResponseDto { Data = dailyData };
+            return new BurndownChartResponseDto { TransactionDate = dailyData };
         }
     }
 }

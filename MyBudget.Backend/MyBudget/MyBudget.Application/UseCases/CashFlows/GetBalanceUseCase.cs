@@ -1,18 +1,22 @@
-﻿using MyBudget.Application.UseCases.CashFlows.Interfaces;
+﻿using MyBudget.Application.Services.Interfaces;
+using MyBudget.Application.UseCases.CashFlows.Interfaces;
 using MyBudget.Domain.Helpers;
 using MyBudget.Domain.Interfaces.Repositories;
 using MyBudget.Domain.Interfaces.Services;
 
 namespace MyBudget.Application.UseCases.CashFlows
 {
-    public sealed class GetBalanceUseCase(ICashFlowRepository cashFlowRepository, ICacheService cacheService) : IGetBalanceUseCase
+    public sealed class GetBalanceUseCase(ICashFlowRepository cashFlowRepository, ICacheService cacheService, ICurrentUserService currentUserService) : IGetBalanceUseCase
     {
         private readonly ICashFlowRepository _cashFlowRepository = cashFlowRepository;
         private readonly ICacheService _cacheService = cacheService;
+        private readonly ICurrentUserService _currentUserService = currentUserService;
 
         public async Task<decimal> GetBalance(CancellationToken ctx)
         {
-            var cacheKey = CacheKeys.CashFlow;
+            var userId = _currentUserService.GetUserId();
+
+            var cacheKey = CacheKeys.CashFlowAll;
 
             var cached = _cacheService.Get<decimal?>(cacheKey);
 
@@ -21,7 +25,7 @@ namespace MyBudget.Application.UseCases.CashFlows
                 return cached.Value;
             }
 
-            var balance = await _cashFlowRepository.GetBalanceAsync(ctx);
+            var balance = await _cashFlowRepository.GetBalanceAsync(userId, ctx);
 
             _cacheService.Set(cacheKey, balance);
 

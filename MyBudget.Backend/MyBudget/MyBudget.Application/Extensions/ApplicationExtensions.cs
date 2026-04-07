@@ -2,6 +2,8 @@
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using MyBudget.Application.Services;
 using MyBudget.Application.Services.Interfaces;
+using MyBudget.Application.UseCases.Auth;
+using MyBudget.Application.UseCases.Auth.Interfaces;
 using MyBudget.Application.UseCases.CashFlows;
 using MyBudget.Application.UseCases.CashFlows.Interfaces;
 using MyBudget.Application.UseCases.Categories;
@@ -16,6 +18,9 @@ using MyBudget.Application.UseCases.Incomes;
 using MyBudget.Application.UseCases.Incomes.Interfaces;
 using MyBudget.Application.UseCases.Subcategories;
 using MyBudget.Application.UseCases.Subcategories.Interfaces;
+using MyBudget.Application.UseCases.Users;
+using MyBudget.Application.UseCases.Users.Interfaces;
+using MyBudget.Domain.Interfaces.Services;
 
 namespace MyBudget.Application.Extensions
 {
@@ -53,6 +58,8 @@ namespace MyBudget.Application.Extensions
             services.TryAddScoped<IGetSubcategoryByCategoryUseCase, GetSubcategoryByCategoryUseCase>();
             services.TryAddScoped<IGetExpenseBySubcategoryUseCase, GetExpenseBySubcategoryUseCase>();
             services.TryAddScoped<IGetUpComingBillsUseCase, GetUpComingBillsUseCase>();
+            services.TryAddScoped<ICreateUserUseCase, CreateUserUseCase>();
+            services.TryAddScoped<IAuthenticateUserUseCase, AuthenticateUserUseCase>();
 
             return services;
         }
@@ -60,7 +67,9 @@ namespace MyBudget.Application.Extensions
         public static IServiceCollection AddServices(this IServiceCollection services)
         {
             services.TryAddScoped<IBalanceService, BalanceService>();
-
+            services.TryAddScoped<IPasswordHasher, PasswordHasher>();
+            services.TryAddScoped<ITokenService, TokenService>();
+            services.TryAddScoped<ICurrentUserService, CurrentUserService>();
             return services;
         }
     }

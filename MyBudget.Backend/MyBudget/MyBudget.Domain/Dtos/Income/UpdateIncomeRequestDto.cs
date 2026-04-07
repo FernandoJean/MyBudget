@@ -5,7 +5,7 @@ namespace MyBudget.Domain.Dtos.Income
 {
     public sealed record UpdateIncomeRequestDto
     {
-        public DateTime Date { get; set; }
+        public DateTime TransactionDate { get; set; }
 
         [GreaterThanZero(ErrorMessage = "O valor da receita deve ser maior do que zero")]
         public decimal Amount { get; set; }

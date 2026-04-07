@@ -10,16 +10,19 @@ using MyBudget.Domain.Interfaces.Services;
 
 namespace MyBudget.Application.UseCases.Expenses
 {
-    public sealed class CreateExpenseUseCase(IExpenseRepository expenseRepository, ICacheService cacheService, ICreateCashFlowUseCase createCashFlowUseCase, IBalanceService balanceService) : ICreateExpenseUseCase
+    public sealed class CreateExpenseUseCase(IExpenseRepository expenseRepository, ICacheService cacheService, ICreateCashFlowUseCase createCashFlowUseCase, IBalanceService balanceService, ICurrentUserService currentUserService) : ICreateExpenseUseCase
     {
         private readonly IExpenseRepository _expenseRepository = expenseRepository;
         private readonly ICacheService _cacheService = cacheService;
         private readonly ICreateCashFlowUseCase _createCashFlowUseCase = createCashFlowUseCase;
         private readonly IBalanceService _balanceService = balanceService;
+        private readonly ICurrentUserService _currentUserService = currentUserService;
 
         public async Task<CreateExpenseResponseDto> CreateExpense(CreateExpenseRequestDto createExpenseDto, CancellationToken ctx)
         {
-            var expense = new Expense(createExpenseDto.Date, createExpenseDto.Amount, createExpenseDto.Description, createExpenseDto.PaymentStatus, createExpenseDto.SubCategoryId, createExpenseDto.Observation, createExpenseDto.DueDate);
+            var userId = _currentUserService.GetUserId();
+
+            var expense = new Expense(userId, createExpenseDto.TransactionDate, createExpenseDto.Amount, createExpenseDto.Description, createExpenseDto.PaymentStatus, createExpenseDto.SubCategoryId, createExpenseDto.Observation, createExpenseDto.DueDate);
 
             if (expense.PaymentStatus == PaymentStatus.Paid)
             {
@@ -32,12 +35,14 @@ namespace MyBudget.Application.UseCases.Expenses
             {
                 decimal newBalance = await _balanceService.CalculateBalanceAfterDebit(expense.Amount, ctx);
 
-                var cashflow = new CashFlow(expense.Id, FlowType.Expense, expense.Date, expense.Amount, newBalance);
+                var cashflow = new CashFlow(userId,expense.Id, FlowType.Expense, expense.TransactionDate, expense.Amount, newBalance);
 
                 await _createCashFlowUseCase.CreateCashFlow(cashflow, ctx);
             }
 
-            _cacheService.Remove(CacheKeys.Expense);
+            var allKey = string.Format(CacheKeys.ExpenseAll, userId);
+
+            _cacheService.Remove(allKey);
 
             return new CreateExpenseResponseDto
             {

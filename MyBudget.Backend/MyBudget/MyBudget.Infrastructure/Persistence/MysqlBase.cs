@@ -1,7 +1,6 @@
 ﻿using Dapper;
 using MyBudget.Domain.Exceptions.Repositories;
-using MyBudget.Infrastructure.Persistence.Exceptions;
-using MySql.Data.MySqlClient;
+using MySqlConnector;
 
 namespace MyBudget.Infrastructure.Persistence
 {

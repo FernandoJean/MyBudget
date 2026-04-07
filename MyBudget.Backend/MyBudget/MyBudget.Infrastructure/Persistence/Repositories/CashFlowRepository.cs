@@ -1,7 +1,6 @@
 ﻿using Dapper;
 using MyBudget.Domain.Entities;
 using MyBudget.Domain.Interfaces.Repositories;
-using System.Data;
 
 namespace MyBudget.Infrastructure.Persistence.Repositories
 {
@@ -9,67 +8,73 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
     {
         public async Task AddAsync(CashFlow cashflow, CancellationToken ctx)
         {
-            const string query = @"INSERT INTO cash_flow (id, reference_id, flow_type, date, amount, balance_after) VALUES (@Id, @ReferenceId, @FlowType, @Date, @Amount, @BalanceAfter)";
+            const string query = @"INSERT INTO cash_flow (id, user_id, reference_id, flow_type, transaction_date, amount, balance_after) VALUES (@Id, @UserId, @ReferenceId, @FlowType, @TransactionDate, @Amount, @BalanceAfter)";
 
             var parameters = new DynamicParameters();
-            parameters.Add("@Id", cashflow.Id, DbType.Guid);
-            parameters.Add("@ReferenceId", cashflow.ReferenceId, DbType.Guid);
-            parameters.Add("@FlowType", cashflow.FlowType, DbType.Int64);
-            parameters.Add("@Date", cashflow.Date, DbType.DateTime);
-            parameters.Add("@Amount", cashflow.Amount, DbType.Decimal);
-            parameters.Add("@BalanceAfter", cashflow.BalanceAfter, DbType.Decimal);
+            parameters.Add("@Id", cashflow.Id);
+            parameters.Add("@UserId", cashflow.UserId);
+            parameters.Add("@ReferenceId", cashflow.ReferenceId);
+            parameters.Add("@FlowType", cashflow.FlowType);
+            parameters.Add("@TransactionDate", cashflow.TransactionDate);
+            parameters.Add("@Amount", cashflow.Amount);
+            parameters.Add("@BalanceAfter", cashflow.BalanceAfter);
 
             await ExecuteAsync(query, parameters, ctx);
         }
 
-        public async Task<decimal> GetBalanceAsync(CancellationToken ctx)
+        public async Task<decimal> GetBalanceAsync(Guid userId, CancellationToken ctx)
         {
-            const string query = "SELECT balance_after FROM cash_flow ORDER BY date DESC, created_at DESC, id DESC LIMIT 1";
+            const string query = "SELECT balance_after FROM cash_flow WHERE user_id = @UserId ORDER BY transaction_date DESC, created_at DESC, id DESC LIMIT 1";
 
-            var result = await QuerySingleOrDefaultAsync<decimal?>(query, null, ctx);
+            var parameters = new DynamicParameters();
+            parameters.Add("@UserId", userId);
+            var result = await QuerySingleOrDefaultAsync<decimal?>(query, parameters, ctx);
 
             return result ?? 0;
         }
 
-        public async Task<int> DeleteAsync(Guid id, CancellationToken ctx)
+        public async Task<int> DeleteAsync(Guid id, Guid userId, CancellationToken ctx)
         {
-            const string query = @"DELETE FROM cash_flow WHERE reference_id = @Id";
+            const string query = @"DELETE FROM cash_flow WHERE reference_id = @Id AND user_id = @UserId";
 
             var parameters = new DynamicParameters();
-            parameters.Add("@Id", id, DbType.Guid);
+            parameters.Add("@Id", id);
+            parameters.Add("@UserId", userId);
 
             return await ExecuteWithRowCountAsync(query, parameters, ctx);
         }
 
-        public async Task<CashFlow?> GetCashFlowByIdAsync(Guid id, CancellationToken ctx)
+        public async Task<CashFlow?> GetCashFlowByIdAsync(Guid id, Guid userId, CancellationToken ctx)
         {
-            const string query = @"SELECT id AS Id, reference_id AS ReferenceId, flow_type AS FlowType, date AS Date, amount AS Amount, balance_after AS BalanceAfter FROM cash_flow WHERE reference_id = @Id";
+            const string query = @"SELECT id AS Id, reference_id AS ReferenceId, flow_type AS FlowType, transaction_date AS TransactionDate, amount AS Amount, balance_after AS BalanceAfter FROM cash_flow WHERE reference_id = @Id AND user_id = @UserId";
 
             var parameters = new DynamicParameters();
-            parameters.Add("@Id", id, DbType.Guid);
+            parameters.Add("@Id", id);
+            parameters.Add("@UserId", userId);
 
             return await QuerySingleOrDefaultAsync<CashFlow>(query, parameters, ctx);
         }
 
         public async Task<int> UpdateCashFlowAsync(CashFlow cashflow, CancellationToken ctx)
         {
-            const string query = @"UPDATE cash_flow SET date = @Date, amount = @Amount, balance_after = @BalanceAfter WHERE id = @Id";
+            const string query = @"UPDATE cash_flow SET transaction_date = @TransactionDate, amount = @Amount, balance_after = @BalanceAfter WHERE id = @Id";
 
             var parameters = new DynamicParameters();
-            parameters.Add("@Id", cashflow.Id, DbType.Guid);
-            parameters.Add("@Date", cashflow.Date, DbType.DateTime);
-            parameters.Add("@Amount", cashflow.Amount, DbType.Decimal);
-            parameters.Add("@BalanceAfter", cashflow.BalanceAfter, DbType.Decimal);
+            parameters.Add("@Id", cashflow.Id);
+            parameters.Add("@TransactionDate", cashflow.TransactionDate);
+            parameters.Add("@Amount", cashflow.Amount);
+            parameters.Add("@BalanceAfter", cashflow.BalanceAfter);
 
             return await ExecuteWithRowCountAsync(query, parameters, ctx);
         }
 
-        public async Task<IEnumerable<CashFlow>> GetCashFlowsAfterAsync(DateTime fromDate, CancellationToken ctx)
+        public async Task<IEnumerable<CashFlow>> GetCashFlowsAfterAsync(Guid userId, DateTime fromDate, CancellationToken ctx)
         {
-            const string query = @"SELECT id AS Id, reference_id AS ReferenceId, flow_type AS FlowType, date AS Date, amount AS Amount, balance_after AS BalanceAfter FROM cash_flow WHERE date > @Date ORDER BY date ASC, created_at ASC, id ASC";
+            const string query = @"SELECT id AS Id, reference_id AS ReferenceId, flow_type AS FlowType, transaction_date AS TransactionDate, amount AS Amount, balance_after AS BalanceAfter FROM cash_flow WHERE transaction_date > @TransactionDate AND user_id = @UserId ORDER BY transaction_date ASC, created_at ASC, id ASC";
 
             var parameters = new DynamicParameters();
-            parameters.Add("@Date", fromDate, DbType.DateTime);
+            parameters.Add("@UserId", userId);
+            parameters.Add("@TransactionDate", fromDate);
 
             return await QueryAsync<CashFlow>(query, parameters, ctx);
         }

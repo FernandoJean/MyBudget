@@ -6,7 +6,7 @@ namespace MyBudget.Domain.Dtos.Income
     public sealed record CreateIncomeRequestDto
     {
         [Required]
-        public DateTime Date { get; set; }
+        public DateTime TransactionDate { get; set; }
 
         [Required]
         [StringLength(255, MinimumLength = 1)]

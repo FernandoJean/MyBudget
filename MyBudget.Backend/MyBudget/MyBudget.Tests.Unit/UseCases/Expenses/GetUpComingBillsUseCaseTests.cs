@@ -1,4 +1,5 @@
 ﻿using Moq;
+using MyBudget.Application.Services.Interfaces;
 using MyBudget.Application.UseCases.Expenses;
 using MyBudget.Domain.Dtos.Expense;
 using MyBudget.Domain.Interfaces.Repositories;
@@ -9,11 +10,16 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
     {
         private readonly Mock<IExpenseRepository> _expenseRepositoryMock;
         private readonly GetUpComingBillsUseCase _useCase;
+        private readonly Mock<ICurrentUserService> _currentUserServiceMock;
 
         public GetUpComingBillsUseCaseTests()
         {
             _expenseRepositoryMock = new Mock<IExpenseRepository>();
-            _useCase = new GetUpComingBillsUseCase(_expenseRepositoryMock.Object);
+            _currentUserServiceMock = new Mock<ICurrentUserService>();
+
+            _useCase = new GetUpComingBillsUseCase(
+                _expenseRepositoryMock.Object,
+                _currentUserServiceMock.Object);
         }
 
         [Fact]
@@ -38,8 +44,14 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
                 }
             };
 
+            var userId = Guid.NewGuid();
+
+            _currentUserServiceMock
+                .Setup(x => x.GetUserId())
+                .Returns(userId);
+
             _expenseRepositoryMock
-                .Setup(r => r.GetUpComingBillsAsync(It.IsAny<CancellationToken>()))
+                .Setup(r => r.GetUpComingBillsAsync(userId, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(bills);
 
             // Act
@@ -59,16 +71,22 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
             }
 
             _expenseRepositoryMock.Verify(
-                r => r.GetUpComingBillsAsync(It.IsAny<CancellationToken>()),
+                r => r.GetUpComingBillsAsync(userId, It.IsAny<CancellationToken>()),
                 Times.Once);
         }
 
         [Fact]
         public async Task GetUpComingBills_WhenRepositoryReturnsEmptyList_ShouldReturnEmptyEnumerable()
         {
+            var userId = Guid.NewGuid();
+
+            _currentUserServiceMock
+                .Setup(x => x.GetUserId())
+                .Returns(userId);
+
             // Arrange
             _expenseRepositoryMock
-                .Setup(r => r.GetUpComingBillsAsync(It.IsAny<CancellationToken>()))
+                .Setup(r => r.GetUpComingBillsAsync(userId, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(Enumerable.Empty<GetUpComingBillsDto>());
 
             // Act
@@ -79,16 +97,22 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
             Assert.Empty(result);
 
             _expenseRepositoryMock.Verify(
-                r => r.GetUpComingBillsAsync(It.IsAny<CancellationToken>()),
+                r => r.GetUpComingBillsAsync(userId, It.IsAny<CancellationToken>()),
                 Times.Once);
         }
 
         [Fact]
         public async Task GetUpComingBills_WhenRepositoryThrows_ExceptionIsPropagated()
         {
+            var userId = Guid.NewGuid();
+
+            _currentUserServiceMock
+                .Setup(x => x.GetUserId())
+                .Returns(userId);
+
             // Arrange
             _expenseRepositoryMock
-                .Setup(r => r.GetUpComingBillsAsync(It.IsAny<CancellationToken>()))
+                .Setup(r => r.GetUpComingBillsAsync(userId, It.IsAny<CancellationToken>()))
                 .ThrowsAsync(new InvalidOperationException("db error"));
 
             // Act & Assert
@@ -96,7 +120,7 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
                 _useCase.GetUpComingBills(CancellationToken.None));
 
             _expenseRepositoryMock.Verify(
-                r => r.GetUpComingBillsAsync(It.IsAny<CancellationToken>()),
+                r => r.GetUpComingBillsAsync(userId, It.IsAny<CancellationToken>()),
                 Times.Once);
         }
     }

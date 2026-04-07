@@ -14,7 +14,7 @@ namespace MyBudget.Application.UseCases.CashFlows
 
         public async Task CreateCashFlow(CashFlow cashFlow, CancellationToken ctx)
         {
-            var affectedCashFlows = await _cashFlowRepository.GetCashFlowsAfterAsync(cashFlow.Date, ctx);
+            var affectedCashFlows = await _cashFlowRepository.GetCashFlowsAfterAsync(cashFlow.UserId, cashFlow.TransactionDate, ctx);
 
             if (affectedCashFlows is not null)
             {
@@ -29,7 +29,8 @@ namespace MyBudget.Application.UseCases.CashFlows
                 await _cashFlowRepository.AddAsync(cashFlow, ctx);
             }
 
-            _cacheService.Remove(CacheKeys.CashFlow);
+            var key = string.Format(CacheKeys.CashFlowAll, cashFlow.UserId);
+            _cacheService.Remove(key);
         }
     }
 }

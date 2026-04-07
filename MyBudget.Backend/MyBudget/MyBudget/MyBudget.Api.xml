@@ -4,12 +4,27 @@
         <name>MyBudget.Presentation</name>
     </assembly>
     <members>
+        <member name="T:MyBudget.Presentation.Api.Controllers.AuthController">
+            <summary>
+            Controller for auth
+            </summary>
+        </member>
+        <member name="M:MyBudget.Presentation.Api.Controllers.AuthController.#ctor(MyBudget.Application.UseCases.Auth.Interfaces.IAuthenticateUserUseCase)">
+            <summary>
+            Controller for auth
+            </summary>
+        </member>
+        <member name="M:MyBudget.Presentation.Api.Controllers.AuthController.Login(MyBudget.Domain.Dtos.Auth.LoginRequestDto,System.Threading.CancellationToken)">
+            <summary> Authenticate User </summary>
+            <param name="loginRequestDto"> DTO with user login </param>
+            <param name="ctx"> Cancellation token </param>
+        </member>
         <member name="T:MyBudget.Presentation.Api.Controllers.CategoryController">
             <summary>
             Controller for managing expense categories
             </summary>
         </member>
-        <member name="M:MyBudget.Presentation.Api.Controllers.CategoryController.#ctor(MyBudget.Application.UseCases.Categories.Interfaces.ICreateCategoryUseCase,MyBudget.Application.UseCases.Categories.Interfaces.IDeleteCategoryUseCase,MyBudget.Application.UseCases.Categories.Interfaces.IGetAllCategoriesUseCase,MyBudget.Application.UseCases.Categories.Interfaces.IUpdateCategoryUseCase)">
+        <member name="M:MyBudget.Presentation.Api.Controllers.CategoryController.#ctor(MyBudget.Application.UseCases.Categories.Interfaces.ICreateCategoryUseCase,MyBudget.Application.UseCases.Categories.Interfaces.IDeleteCategoryUseCase,MyBudget.Application.UseCases.Categories.Interfaces.IGetAllCategoriesUseCase,MyBudget.Application.UseCases.Categories.Interfaces.IUpdateCategoryUseCase,MyBudget.Application.UseCases.Subcategories.Interfaces.IGetSubcategoryByCategoryUseCase)">
             <summary>
             Controller for managing expense categories
             </summary>
@@ -32,6 +47,11 @@
             <summary> Update category information </summary>
             <param name="id"> Category Id </param>
             <param name="updateCategoryDto"> Updated category data </param>
+            <param name="ctx"> Cancellation token </param>
+        </member>
+        <member name="M:MyBudget.Presentation.Api.Controllers.CategoryController.GetSubcategoriesByCategoryId(System.Guid,System.Threading.CancellationToken)">
+            <summary> Get subcategories by category </summary>
+            <param name="id"> Category Id </param>
             <param name="ctx"> Cancellation token </param>
         </member>
         <member name="T:MyBudget.Presentation.Api.Controllers.ChartController">
@@ -157,7 +177,7 @@
             Controller for managing expense subcategories
             </summary>
         </member>
-        <member name="M:MyBudget.Presentation.Api.Controllers.SubCategoryController.#ctor(MyBudget.Application.UseCases.Subcategories.Interfaces.ICreateSubcategoryUseCase,MyBudget.Application.UseCases.Subcategories.Interfaces.IGetAllSubcategoriesUseCase,MyBudget.Application.UseCases.Subcategories.Interfaces.IUpdateSubcategoryUseCase,MyBudget.Application.UseCases.Subcategories.Interfaces.IDeleteSubcategoryUseCase,MyBudget.Application.UseCases.Subcategories.Interfaces.IGetSubcategoryByCategoryUseCase)">
+        <member name="M:MyBudget.Presentation.Api.Controllers.SubCategoryController.#ctor(MyBudget.Application.UseCases.Subcategories.Interfaces.ICreateSubcategoryUseCase,MyBudget.Application.UseCases.Subcategories.Interfaces.IGetAllSubcategoriesUseCase,MyBudget.Application.UseCases.Subcategories.Interfaces.IUpdateSubcategoryUseCase,MyBudget.Application.UseCases.Subcategories.Interfaces.IDeleteSubcategoryUseCase)">
             <summary>
             Controller for managing expense subcategories
             </summary>
@@ -182,9 +202,19 @@
             <param name="id"> Subcategory Id </param>
             <param name="ctx"> Cancellation token </param>
         </member>
-        <member name="M:MyBudget.Presentation.Api.Controllers.SubCategoryController.GetSubcategoriesByCategoryId(System.Guid,System.Threading.CancellationToken)">
-            <summary> Get subcategories by category </summary>
-            <param name="categoryId"> Category Id </param>
+        <member name="T:MyBudget.Presentation.Api.Controllers.UserController">
+            <summary>
+            Controller for managing users
+            </summary>
+        </member>
+        <member name="M:MyBudget.Presentation.Api.Controllers.UserController.#ctor(MyBudget.Application.UseCases.Users.Interfaces.ICreateUserUseCase)">
+            <summary>
+            Controller for managing users
+            </summary>
+        </member>
+        <member name="M:MyBudget.Presentation.Api.Controllers.UserController.Create(MyBudget.Domain.Dtos.User.CreateUserRequestDto,System.Threading.CancellationToken)">
+            <summary> Create a new user </summary>
+            <param name="createUserDto"> DTO with user creation data </param>
             <param name="ctx"> Cancellation token </param>
         </member>
         <member name="T:MyBudget.Presentation.Api.Filters.ApiResponseExceptionFilterAttribute">
@@ -233,7 +263,7 @@
             Extensions to configure application security, including cookie policies and HSTS
             </summary>
         </member>
-        <member name="M:MyBudget.Presentation.Extensions.SecurityExtensions.AddCustomSecurity(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+        <member name="M:MyBudget.Presentation.Extensions.SecurityExtensions.AddCustomSecurity(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfiguration)">
             <summary>
              Adds custom security services, configuring cookie policies and HSTS
             </summary>

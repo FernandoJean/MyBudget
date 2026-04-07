@@ -7,11 +7,11 @@ namespace MyBudget.Domain.Interfaces.Repositories
     {
         Task AddAsync(Income income, CancellationToken ctx);
 
-        Task<IEnumerable<Income>> GetAllAsync(DateTime? startDate, DateTime? endDate, CancellationToken ctx);
+        Task<IEnumerable<Income>> GetAllAsync(Guid userId, DateTime? startDate, DateTime? endDate, CancellationToken ctx);
 
-        Task<int> DeleteAsync(Guid id, CancellationToken ctx);
+        Task<int> DeleteAsync(Guid id, Guid userId, CancellationToken ctx);
 
-        Task<int> UpdateAsync(Guid id, UpdateIncomeRequestDto updateIncomeDto, CancellationToken ctx);
+        Task<int> UpdateAsync(Guid id, Guid userId, UpdateIncomeRequestDto updateIncomeDto, CancellationToken ctx);
 
         Task<IEnumerable<Income>> GetByDateRangeAsync(DateTime startDate, DateTime endDate, CancellationToken ctx);
 

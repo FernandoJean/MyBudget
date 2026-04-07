@@ -21,6 +21,13 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
             var cacheMock = new Mock<ICacheService>();
             var cashFlowUseCaseMock = new Mock<ICreateCashFlowUseCase>();
             var balanceServiceMock = new Mock<IBalanceService>();
+            var userMock = new Mock<ICurrentUserService>();
+
+            var userId = Guid.NewGuid();
+
+            userMock
+                .Setup(u => u.GetUserId())
+                .Returns(userId);
 
             repoMock
                 .Setup(r => r.AddAsync(It.IsAny<Expense>(), It.IsAny<CancellationToken>()))
@@ -31,6 +38,7 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
                 .Returns(Task.CompletedTask);
 
             const decimal expectedNewBalance = 900m;
+
             balanceServiceMock
                 .Setup(b => b.CalculateBalanceAfterDebit(It.IsAny<decimal>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(expectedNewBalance);
@@ -43,23 +51,26 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
                 repoMock.Object,
                 cacheMock.Object,
                 cashFlowUseCaseMock.Object,
-                balanceServiceMock.Object);
+                balanceServiceMock.Object,
+                userMock.Object);
 
             var dto = new CreateExpenseRequestDto
             {
-                Date = new DateTime(2025, 1, 10, 0, 0, 0, DateTimeKind.Utc),
+                TransactionDate = new DateTime(2025, 1, 10),
                 Amount = 100m,
                 Description = "Aluguel",
                 PaymentStatus = PaymentStatus.Paid,
                 SubCategoryId = Guid.NewGuid(),
                 Observation = "Janeiro",
-                DueDate = new DateTime(2025, 1, 15, 0, 0, 0, DateTimeKind.Utc)
+                DueDate = new DateTime(2025, 1, 15)
             };
+
+            var cacheKey = string.Format(CacheKeys.ExpenseAll, userId);
 
             // Act
             var result = await useCase.CreateExpense(dto, CancellationToken.None);
 
-            // Assert - returned dto
+            // Assert
             Assert.NotNull(result);
             Assert.NotEqual(Guid.Empty, result.Id);
 
@@ -70,7 +81,8 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
             repoMock.Verify(r => r.AddAsync(
                 It.Is<Expense>(e =>
                     e.Id == result.Id &&
-                    e.Date == dto.Date &&
+                    e.UserId == userId &&
+                    e.TransactionDate == dto.TransactionDate &&
                     e.Amount == dto.Amount &&
                     e.Description == dto.Description &&
                     e.PaymentStatus == dto.PaymentStatus),
@@ -86,12 +98,12 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
                     cf.ReferenceId == result.Id &&
                     cf.FlowType == FlowType.Expense &&
                     cf.Amount == dto.Amount &&
-                    cf.Date == dto.Date &&
+                    cf.TransactionDate == dto.TransactionDate &&
                     cf.BalanceAfter == expectedNewBalance),
                 It.IsAny<CancellationToken>()),
                 Times.Once);
 
-            cacheMock.Verify(c => c.Remove(CacheKeys.Expense), Times.Once);
+            cacheMock.Verify(c => c.Remove(cacheKey), Times.Once);
         }
 
         [Fact]
@@ -107,15 +119,25 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
                 .Setup(r => r.AddAsync(It.IsAny<Expense>(), It.IsAny<CancellationToken>()))
                 .Returns(Task.CompletedTask);
 
+            var userMock = new Mock<ICurrentUserService>();
+            var userId = Guid.NewGuid();
+
+            userMock
+                .Setup(u => u.GetUserId())
+                .Returns(userId);
+
             var useCase = new CreateExpenseUseCase(
                 repoMock.Object,
                 cacheMock.Object,
                 cashFlowUseCaseMock.Object,
-                balanceServiceMock.Object);
+                balanceServiceMock.Object,
+                userMock.Object);
+
+            var cacheKey = string.Format(CacheKeys.ExpenseAll, userId);
 
             var dto = new CreateExpenseRequestDto
             {
-                Date = DateTime.UtcNow,
+                TransactionDate = DateTime.UtcNow,
                 Amount = 200m,
                 Description = "Conta de luz",
                 PaymentStatus = PaymentStatus.Unpaid,
@@ -145,7 +167,7 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
                 c => c.CreateCashFlow(It.IsAny<CashFlow>(), It.IsAny<CancellationToken>()),
                 Times.Never);
 
-            cacheMock.Verify(c => c.Remove(CacheKeys.Expense), Times.Once);
+            cacheMock.Verify(c => c.Remove(cacheKey), Times.Once);
         }
 
         [Fact]
@@ -161,15 +183,22 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
                 .Setup(r => r.AddAsync(It.IsAny<Expense>(), It.IsAny<CancellationToken>()))
                 .ThrowsAsync(new InvalidOperationException("db error"));
 
+            var userMock = new Mock<ICurrentUserService>();
+
+            userMock
+                .Setup(u => u.GetUserId())
+                .Returns(Guid.NewGuid());
+
             var useCase = new CreateExpenseUseCase(
                 repoMock.Object,
                 cacheMock.Object,
                 cashFlowUseCaseMock.Object,
-                balanceServiceMock.Object);
+                balanceServiceMock.Object,
+                userMock.Object);
 
             var dto = new CreateExpenseRequestDto
             {
-                Date = DateTime.UtcNow,
+                TransactionDate = DateTime.UtcNow,
                 Amount = 50m,
                 Description = "Erro",
                 PaymentStatus = PaymentStatus.Paid,

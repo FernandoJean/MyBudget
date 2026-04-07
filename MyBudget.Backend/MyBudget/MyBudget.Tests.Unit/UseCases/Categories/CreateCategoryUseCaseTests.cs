@@ -1,4 +1,5 @@
 ﻿using Moq;
+using MyBudget.Application.Services.Interfaces;
 using MyBudget.Application.UseCases.Categories;
 using MyBudget.Application.UseCases.Categories.Exceptions;
 using MyBudget.Domain.Dtos.Category;
@@ -18,12 +19,13 @@ namespace MyBudget.Tests.Unit.UseCases.Categories
             // Arrange
             var repoMock = new Mock<ICategoryRepository>();
             var cacheMock = new Mock<ICacheService>();
+            var currentUserServiceMock = new Mock<ICurrentUserService>();
 
             repoMock
                 .Setup(r => r.AddAsync(It.IsAny<Category>(), It.IsAny<CancellationToken>()))
                 .Returns(Task.CompletedTask);
 
-            var useCase = new CreateCategoryUseCase(repoMock.Object, cacheMock.Object);
+            var useCase = new CreateCategoryUseCase(repoMock.Object, cacheMock.Object, currentUserServiceMock.Object);
 
             var dto = new CreateCategoryRequestDto
             {
@@ -44,7 +46,7 @@ namespace MyBudget.Tests.Unit.UseCases.Categories
                     It.IsAny<CancellationToken>()),
                 Times.Once);
 
-            cacheMock.Verify(c => c.Remove(CacheKeys.Category), Times.Once);
+            cacheMock.Verify(c => c.Remove(CacheKeys.CategoryAll), Times.Once);
         }
 
         [Fact]
@@ -53,12 +55,13 @@ namespace MyBudget.Tests.Unit.UseCases.Categories
             // Arrange
             var repoMock = new Mock<ICategoryRepository>();
             var cacheMock = new Mock<ICacheService>();
+            var currentUserServiceMock = new Mock<ICurrentUserService>();
 
             repoMock
                 .Setup(r => r.AddAsync(It.IsAny<Category>(), It.IsAny<CancellationToken>()))
                 .ThrowsAsync(new DuplicateEntryException());
 
-            var useCase = new CreateCategoryUseCase(repoMock.Object, cacheMock.Object);
+            var useCase = new CreateCategoryUseCase(repoMock.Object, cacheMock.Object, currentUserServiceMock.Object);
 
             var dto = new CreateCategoryRequestDto
             {

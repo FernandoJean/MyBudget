@@ -7,10 +7,11 @@
         public Expense()
         { }
 
-        public Expense(DateTime date, decimal amount, string description, PaymentStatus paymentStatus, Guid subcategoryId, string? observation, DateTime? dueDate)
+        public Expense(Guid userId, DateTime date, decimal amount, string description, PaymentStatus paymentStatus, Guid subcategoryId, string? observation, DateTime? dueDate)
         {
             Id = Guid.NewGuid();
-            Date = date;
+            UserId = userId;
+            TransactionDate = date;
             Amount = amount;
             Description = description;
             PaymentStatus = paymentStatus;
@@ -19,10 +20,11 @@
             DueDate = dueDate;
         }
 
-        public Expense(DateTime date, decimal amount, string description, PaymentStatus paymentStatus, Guid subcategoryId, string subcategoryName, string? observation, DateTime? dueDate)
+        public Expense(Guid userId, DateTime date, decimal amount, string description, PaymentStatus paymentStatus, Guid subcategoryId, string subcategoryName, string? observation, DateTime? dueDate)
         {
             Id = Guid.NewGuid();
-            Date = date;
+            UserId = userId;
+            TransactionDate = date;
             Amount = amount;
             Description = description;
             PaymentStatus = paymentStatus;
@@ -33,7 +35,8 @@
         }
 
         public Guid Id { get; set; }
-        public DateTime Date { get; set; }
+        public Guid UserId { get; set; }
+        public DateTime TransactionDate { get; set; }
         public decimal Amount { get; set; }
         public string Description { get; set; } = string.Empty;
         public PaymentStatus PaymentStatus { get; set; }

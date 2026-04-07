@@ -4,6 +4,6 @@ namespace MyBudget.Application.UseCases.Subcategories.Interfaces
 {
     public interface IGetSubcategoryByCategoryUseCase
     {
-        Task<IEnumerable<SubcategoryResponseDto>> GetSubcategoriesByCategoryId(Guid categoryId, CancellationToken ctx);
+        Task<CategoryWithSubcategoriesDto> GetSubcategoriesByCategoryId(Guid categoryId, CancellationToken ctx);
     }
 }

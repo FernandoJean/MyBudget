@@ -1,4 +1,7 @@
-﻿using Microsoft.AspNetCore.CookiePolicy;
+﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.CookiePolicy;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
 
 namespace MyBudget.Presentation.Extensions
 {
@@ -10,7 +13,7 @@ namespace MyBudget.Presentation.Extensions
         /// <summary>
         ///  Adds custom security services, configuring cookie policies and HSTS
         /// </summary>
-        public static IServiceCollection AddCustomSecurity(this IServiceCollection services)
+        public static IServiceCollection AddCustomSecurity(this IServiceCollection services, IConfiguration configuration)
         {
             services.Configure<CookiePolicyOptions>(options =>
             {
@@ -35,6 +38,28 @@ namespace MyBudget.Presentation.Extensions
                     .AllowAnyMethod();
                 });
             });
+
+            var key = configuration["Jwt:Key"]!;
+
+            services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+                .AddJwtBearer(options =>
+                {
+                    options.TokenValidationParameters = new()
+                    {
+                        ValidateIssuer = true,
+                        ValidateAudience = true,
+                        ValidateLifetime = true,
+                        ValidateIssuerSigningKey = true,
+
+                        ValidIssuer = configuration["Jwt:Issuer"],
+                        ValidAudience = configuration["Jwt:Audience"],
+                        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(key)),
+
+                        ClockSkew = TimeSpan.Zero
+                    };
+                });
+
+            services.AddAuthorization();
 
             return services;
         }

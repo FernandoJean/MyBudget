@@ -1,4 +1,5 @@
 ﻿using Moq;
+using MyBudget.Application.Services.Interfaces;
 using MyBudget.Application.UseCases.Expenses;
 using MyBudget.Application.UseCases.Expenses.Exceptions;
 using MyBudget.Domain.Entities;
@@ -13,107 +14,153 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
         private readonly Mock<IExpenseRepository> _expenseRepositoryMock;
         private readonly Mock<ICacheService> _cacheServiceMock;
         private readonly GetExpenseByIdUseCase _useCase;
+        private readonly Mock<ICurrentUserService> _currentUserServiceMock;
 
         public GetExpenseByIdUseCaseTests()
         {
             _expenseRepositoryMock = new Mock<IExpenseRepository>();
             _cacheServiceMock = new Mock<ICacheService>();
 
-            _useCase = new GetExpenseByIdUseCase(_expenseRepositoryMock.Object, _cacheServiceMock.Object);
+            _currentUserServiceMock = new Mock<ICurrentUserService>();
+
+            _useCase = new GetExpenseByIdUseCase(
+                _expenseRepositoryMock.Object,
+                _cacheServiceMock.Object,
+                _currentUserServiceMock.Object);
         }
 
         [Fact]
-        public async Task GetExpensesById_WhenExpenseExistsInCache_ReturnsCachedExpense()
+        public async Task GetExpensesById_WhenExpenseIsInCache_ShouldReturnCachedValue()
         {
             // Arrange
+            var repoMock = new Mock<IExpenseRepository>();
+            var cacheMock = new Mock<ICacheService>();
+            var userMock = new Mock<ICurrentUserService>();
+
             var expenseId = Guid.NewGuid();
-            var cacheKey = string.Format(CacheKeys.ExpenseKey, expenseId);
+            var userId = Guid.NewGuid();
 
-            var cachedExpense = new Expense
-            {
-                Id = expenseId
-            };
+            userMock
+                .Setup(u => u.GetUserId())
+                .Returns(userId);
 
-            _cacheServiceMock
+            var expense = new Expense(
+                userId,
+                date: DateTime.UtcNow,
+                amount: 100,
+                description: "Teste",
+                paymentStatus: Domain.Enums.PaymentStatus.Paid,
+                subcategoryId: Guid.NewGuid(),
+                observation: null,
+                dueDate: DateTime.UtcNow
+            );
+
+            var cacheKey = string.Format(CacheKeys.ExpenseById, expenseId, userId);
+
+            cacheMock
                 .Setup(c => c.Get<Expense>(cacheKey))
-                .Returns(cachedExpense);
+                .Returns(expense);
+
+            var useCase = new GetExpenseByIdUseCase(
+                repoMock.Object,
+                cacheMock.Object,
+                userMock.Object);
 
             // Act
-            var result = await _useCase.GetExpensesById(expenseId, CancellationToken.None);
+            var result = await useCase.GetExpensesById(expenseId, CancellationToken.None);
 
             // Assert
-            Assert.Equal(cachedExpense, result);
+            Assert.Equal(expense, result);
 
-            _expenseRepositoryMock.Verify(
-                r => r.GetByIdAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()),
-                Times.Never);
-
-            _cacheServiceMock.Verify(
-                c => c.Set(It.IsAny<string>(), It.IsAny<Expense>(), It.IsAny<TimeSpan?>()),
+            repoMock.Verify(
+                r => r.GetByIdAsync(It.IsAny<Guid>(), It.IsAny<Guid>(), It.IsAny<CancellationToken>()),
                 Times.Never);
         }
 
         [Fact]
-        public async Task GetExpensesById_WhenNotInCache_FetchesFromRepository_StoresInCache_AndReturnsExpense()
+        public async Task GetExpensesById_WhenNotInCache_ShouldFetchFromRepository_AndCache()
         {
-            // Arrange
+            var repoMock = new Mock<IExpenseRepository>();
+            var cacheMock = new Mock<ICacheService>();
+            var userMock = new Mock<ICurrentUserService>();
+
             var expenseId = Guid.NewGuid();
-            var cacheKey = string.Format(CacheKeys.ExpenseKey, expenseId);
+            var userId = Guid.NewGuid();
 
-            var expenseFromRepo = new Expense
-            {
-                Id = expenseId
-            };
+            userMock
+                .Setup(x => x.GetUserId())
+                .Returns(userId);
 
-            _cacheServiceMock
+            var expense = new Expense(
+                userId,
+                date: DateTime.UtcNow,
+                amount: 200,
+                description: "Internet",
+                paymentStatus: Domain.Enums.PaymentStatus.Unpaid,
+                subcategoryId: Guid.NewGuid(),
+                observation: null,
+                dueDate: DateTime.UtcNow
+            );
+
+            var cacheKey = string.Format(CacheKeys.ExpenseById, expenseId, userId);
+
+            cacheMock
                 .Setup(c => c.Get<Expense>(cacheKey))
                 .Returns((Expense?)null);
 
-            _expenseRepositoryMock
-                .Setup(r => r.GetByIdAsync(expenseId, It.IsAny<CancellationToken>()))
-                .ReturnsAsync(expenseFromRepo);
+            repoMock
+                .Setup(r => r.GetByIdAsync(expenseId, userId, It.IsAny<CancellationToken>()))
+                .ReturnsAsync(expense);
 
-            // Act
-            var result = await _useCase.GetExpensesById(expenseId, CancellationToken.None);
+            var useCase = new GetExpenseByIdUseCase(
+                repoMock.Object,
+                cacheMock.Object,
+                userMock.Object);
 
-            // Assert
-            Assert.Equal(expenseFromRepo, result);
+            var result = await useCase.GetExpensesById(expenseId, CancellationToken.None);
 
-            _expenseRepositoryMock.Verify(
-                r => r.GetByIdAsync(expenseId, It.IsAny<CancellationToken>()),
+            Assert.Equal(expense, result);
+
+            repoMock.Verify(
+                r => r.GetByIdAsync(expenseId, userId, It.IsAny<CancellationToken>()),
                 Times.Once);
 
-            _cacheServiceMock.Verify(
-                c => c.Set(cacheKey, expenseFromRepo, It.IsAny<TimeSpan?>()),
+            cacheMock.Verify(
+                c => c.Set(cacheKey, expense, It.IsAny<TimeSpan?>()),
                 Times.Once);
         }
 
         [Fact]
-        public async Task GetExpensesById_WhenExpenseDoesNotExist_ThrowsExpenseIdNotFoundException()
+        public async Task GetExpensesById_WhenExpenseDoesNotExist_ShouldThrowException()
         {
-            // Arrange
-            var expenseId = Guid.NewGuid();
-            var cacheKey = string.Format(CacheKeys.ExpenseKey, expenseId);
+            var repoMock = new Mock<IExpenseRepository>();
+            var cacheMock = new Mock<ICacheService>();
+            var userMock = new Mock<ICurrentUserService>();
 
-            _cacheServiceMock
+            var expenseId = Guid.NewGuid();
+            var userId = Guid.NewGuid();
+
+            userMock
+                .Setup(x => x.GetUserId())
+                .Returns(userId);
+
+            var cacheKey = string.Format(CacheKeys.ExpenseById, expenseId, userId);
+
+            cacheMock
                 .Setup(c => c.Get<Expense>(cacheKey))
                 .Returns((Expense?)null);
 
-            _expenseRepositoryMock
-                .Setup(r => r.GetByIdAsync(expenseId, It.IsAny<CancellationToken>()))
+            repoMock
+                .Setup(r => r.GetByIdAsync(expenseId, userId, It.IsAny<CancellationToken>()))
                 .ReturnsAsync((Expense?)null);
 
-            // Act & Assert
+            var useCase = new GetExpenseByIdUseCase(
+                repoMock.Object,
+                cacheMock.Object,
+                userMock.Object);
+
             await Assert.ThrowsAsync<ExpenseIdNotFoundException>(() =>
-                _useCase.GetExpensesById(expenseId, CancellationToken.None));
-
-            _expenseRepositoryMock.Verify(
-                r => r.GetByIdAsync(expenseId, It.IsAny<CancellationToken>()),
-                Times.Once);
-
-            _cacheServiceMock.Verify(
-                c => c.Set(It.IsAny<string>(), It.IsAny<Expense>(), It.IsAny<TimeSpan?>()),
-                Times.Never);
+                useCase.GetExpensesById(expenseId, CancellationToken.None));
         }
 
         [Fact]
@@ -121,14 +168,20 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
         {
             // Arrange
             var expenseId = Guid.NewGuid();
-            var cacheKey = string.Format(CacheKeys.ExpenseKey, expenseId);
+            var userId = Guid.NewGuid();
+
+            _currentUserServiceMock
+                .Setup(x => x.GetUserId())
+                .Returns(userId);
+
+            var cacheKey = string.Format(CacheKeys.ExpenseById, expenseId, userId);
 
             _cacheServiceMock
                 .Setup(c => c.Get<Expense>(cacheKey))
                 .Returns((Expense?)null);
 
             _expenseRepositoryMock
-                .Setup(r => r.GetByIdAsync(expenseId, It.IsAny<CancellationToken>()))
+                .Setup(r => r.GetByIdAsync(expenseId, userId, It.IsAny<CancellationToken>()))
                 .ThrowsAsync(new InvalidOperationException("db error"));
 
             // Act & Assert

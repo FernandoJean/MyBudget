@@ -1,4 +1,5 @@
 ﻿using Moq;
+using MyBudget.Application.Services.Interfaces;
 using MyBudget.Application.UseCases.CashFlows;
 using MyBudget.Application.UseCases.CashFlows.Exceptions;
 using MyBudget.Application.UseCases.CashFlows.Interfaces;
@@ -15,6 +16,8 @@ namespace MyBudget.Tests.Unit.UseCases.CashFlows
         private readonly Mock<ICashFlowRepository> _cashFlowRepositoryMock;
         private readonly Mock<IGetCashFlowByIdUseCase> _getCashFlowByIdUseCaseMock;
         private readonly Mock<ICacheService> _cacheServiceMock;
+        private readonly Mock<ICurrentUserService> _currentUserServiceMock;
+        private readonly Guid _userId = Guid.NewGuid();
 
         private readonly UpdateCashFlowUseCase _useCase;
 
@@ -23,11 +26,17 @@ namespace MyBudget.Tests.Unit.UseCases.CashFlows
             _cashFlowRepositoryMock = new Mock<ICashFlowRepository>();
             _getCashFlowByIdUseCaseMock = new Mock<IGetCashFlowByIdUseCase>();
             _cacheServiceMock = new Mock<ICacheService>();
+            _currentUserServiceMock = new Mock<ICurrentUserService>();
+
+            _currentUserServiceMock
+                .Setup(s => s.GetUserId())
+                .Returns(_userId);
 
             _useCase = new UpdateCashFlowUseCase(
                 _cashFlowRepositoryMock.Object,
                 _getCashFlowByIdUseCaseMock.Object,
-                _cacheServiceMock.Object);
+                _cacheServiceMock.Object,
+                _currentUserServiceMock.Object);
         }
 
         [Fact]
@@ -41,14 +50,15 @@ namespace MyBudget.Tests.Unit.UseCases.CashFlows
             var newDate = new DateTime(2025, 01, 15, 0, 0, 0, DateTimeKind.Utc);
 
             var cashFlow = new CashFlow(
+                _userId,
                 id,
                 FlowType.Income,
                 originalDate,
                 100,
                 1000);
 
-            var affected1 = new CashFlow(Guid.NewGuid(), FlowType.Income, newDate.AddDays(1), 50, 1050);
-            var affected2 = new CashFlow(Guid.NewGuid(), FlowType.Expense, newDate.AddDays(2), 30, 1020);
+            var affected1 = new CashFlow(_userId, Guid.NewGuid(), FlowType.Income, newDate.AddDays(1), 50, 1050);
+            var affected2 = new CashFlow(_userId, Guid.NewGuid(), FlowType.Expense, newDate.AddDays(2), 30, 1020);
 
             _getCashFlowByIdUseCaseMock
                 .Setup(g => g.GetCashFlowById(id, ctx))
@@ -59,7 +69,7 @@ namespace MyBudget.Tests.Unit.UseCases.CashFlows
                 .ReturnsAsync(1);
 
             _cashFlowRepositoryMock
-                .Setup(r => r.GetCashFlowsAfterAsync(newDate, ctx))
+                .Setup(r => r.GetCashFlowsAfterAsync(_userId, newDate, ctx))
                 .ReturnsAsync(new[] { affected1, affected2 });
 
             // Act
@@ -68,11 +78,11 @@ namespace MyBudget.Tests.Unit.UseCases.CashFlows
             // Assert
             _cashFlowRepositoryMock.Verify(
                 r => r.UpdateCashFlowAsync(It.IsAny<CashFlow>(), ctx),
-                Times.Exactly(3)); // principal + 2 afetados
+                Times.Exactly(3));
 
-            var itemKey = string.Format(CacheKeys.CashFlowKey, id);
+            var itemKey = string.Format(CacheKeys.CashFlowById, id, _userId);
             _cacheServiceMock.Verify(c => c.Remove(itemKey), Times.Once);
-            _cacheServiceMock.Verify(c => c.Remove(CacheKeys.CashFlow), Times.Once);
+            _cacheServiceMock.Verify(c => c.Remove(string.Format(CacheKeys.CashFlowAll, _userId)), Times.Once);
         }
 
         [Fact]
@@ -83,6 +93,7 @@ namespace MyBudget.Tests.Unit.UseCases.CashFlows
             var id = Guid.NewGuid();
 
             var cashFlow = new CashFlow(
+                _userId,
                 id,
                 FlowType.Expense,
                 DateTime.UtcNow,
@@ -114,6 +125,7 @@ namespace MyBudget.Tests.Unit.UseCases.CashFlows
             var date = new DateTime(2025, 01, 10, 0, 0, 0, DateTimeKind.Utc);
 
             var cashFlow = new CashFlow(
+                _userId,
                 id,
                 FlowType.Income,
                 date,
@@ -129,7 +141,7 @@ namespace MyBudget.Tests.Unit.UseCases.CashFlows
                 .ReturnsAsync(1);
 
             _cashFlowRepositoryMock
-                .Setup(r => r.GetCashFlowsAfterAsync(date, ctx))
+                .Setup(r => r.GetCashFlowsAfterAsync(_userId, date, ctx))
                 .ReturnsAsync(Enumerable.Empty<CashFlow>());
 
             // Act
@@ -141,7 +153,7 @@ namespace MyBudget.Tests.Unit.UseCases.CashFlows
                 Times.Once);
 
             _cacheServiceMock.Verify(
-                c => c.Remove(CacheKeys.CashFlow),
+                c => c.Remove(string.Format(CacheKeys.CashFlowAll, _userId)),
                 Times.Once);
         }
     }

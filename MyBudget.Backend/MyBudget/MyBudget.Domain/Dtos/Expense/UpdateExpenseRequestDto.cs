@@ -6,7 +6,7 @@ namespace MyBudget.Domain.Dtos.Expense
 {
     public sealed record UpdateExpenseRequestDto
     {
-        public DateTime Date { get; set; }
+        public DateTime TransactionDate { get; set; }
 
         [GreaterThanZero(ErrorMessage = "O valor da despesa deve ser maior do que zero.")]
         public decimal Amount { get; set; }
@@ -14,7 +14,7 @@ namespace MyBudget.Domain.Dtos.Expense
         [StringLength(255, MinimumLength = 1)]
         public string Description { get; set; } = string.Empty;
 
-        public string SubCategoryId { get; set; } = string.Empty;
+        public Guid SubCategoryId { get; set; } = Guid.NewGuid();
         public PaymentStatus PaymentStatus { get; set; }
         public string? Observation { get; set; }
         public DateTime? DueDate { get; set; }

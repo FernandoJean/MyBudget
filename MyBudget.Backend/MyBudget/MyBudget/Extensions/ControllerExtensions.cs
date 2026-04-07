@@ -1,4 +1,6 @@
-﻿using MyBudget.Presentation.Api.Filters;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc.Authorization;
+using MyBudget.Presentation.Api.Filters;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -19,6 +21,9 @@ namespace MyBudget.Presentation.Extensions
             services
                 .AddControllers(options =>
                 {
+                    var policy = new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build();
+                    options.Filters.Add(new AuthorizeFilter(policy));
+
                     options.Filters.Add<ApiResponseExceptionFilterAttribute>();
                 })
                 .AddJsonOptions(options =>

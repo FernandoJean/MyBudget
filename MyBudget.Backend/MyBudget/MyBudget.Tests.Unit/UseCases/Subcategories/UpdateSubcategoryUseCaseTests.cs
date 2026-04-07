@@ -1,4 +1,5 @@
 ﻿using Moq;
+using MyBudget.Application.Services.Interfaces;
 using MyBudget.Application.UseCases.Subcategories;
 using MyBudget.Application.UseCases.Subcategories.Exceptions;
 using MyBudget.Domain.Dtos.Subcategory;
@@ -15,14 +16,25 @@ namespace MyBudget.Tests.Unit.UseCases.Subcategories
         {
             // Arrange
             var id = Guid.NewGuid();
+            var userId = Guid.NewGuid();
+
             var repoMock = new Mock<ISubcategoryRepository>();
             var cacheMock = new Mock<ICacheService>();
+            var userMock = new Mock<ICurrentUserService>();
+
+            userMock
+                .Setup(x => x.GetUserId())
+                .Returns(userId);
 
             repoMock
-                .Setup(r => r.UpdateAsync(id, It.IsAny<UpdateSubcategoryDto>(), It.IsAny<CancellationToken>()))
+                .Setup(r => r.UpdateAsync(id, userId, It.IsAny<UpdateSubcategoryDto>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(1);
 
-            var useCase = new UpdateSubcategoryUseCase(repoMock.Object, cacheMock.Object);
+            var useCase = new UpdateSubcategoryUseCase(
+                repoMock.Object,
+                cacheMock.Object,
+                userMock.Object
+            );
 
             var dto = new UpdateSubcategoryDto
             {
@@ -34,11 +46,15 @@ namespace MyBudget.Tests.Unit.UseCases.Subcategories
             await useCase.UpdateSubcategory(id, dto, CancellationToken.None);
 
             // Assert
-            repoMock.Verify(r => r.UpdateAsync(id, It.IsAny<UpdateSubcategoryDto>(), It.IsAny<CancellationToken>()), Times.Once);
+            repoMock.Verify(
+                r => r.UpdateAsync(id, userId, It.IsAny<UpdateSubcategoryDto>(), It.IsAny<CancellationToken>()),
+                Times.Once);
 
-            var itemKey = string.Format(CacheKeys.SubcategoryKey, id);
+            var allKey = string.Format(CacheKeys.SubcategoryAll, userId);
+            var itemKey = string.Format(CacheKeys.SubcategoryById, id, userId);
+
             cacheMock.Verify(c => c.Remove(itemKey), Times.Once);
-            cacheMock.Verify(c => c.Remove(CacheKeys.Subcategory), Times.Once);
+            cacheMock.Verify(c => c.Remove(allKey), Times.Once);
         }
 
         [Fact]
@@ -46,14 +62,25 @@ namespace MyBudget.Tests.Unit.UseCases.Subcategories
         {
             // Arrange
             var id = Guid.NewGuid();
+            var userId = Guid.NewGuid();
+
             var repoMock = new Mock<ISubcategoryRepository>();
             var cacheMock = new Mock<ICacheService>();
+            var userMock = new Mock<ICurrentUserService>();
+
+            userMock
+                .Setup(x => x.GetUserId())
+                .Returns(userId);
 
             repoMock
-                .Setup(r => r.UpdateAsync(id, It.IsAny<UpdateSubcategoryDto>(), It.IsAny<CancellationToken>()))
+                .Setup(r => r.UpdateAsync(id, userId, It.IsAny<UpdateSubcategoryDto>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(0);
 
-            var useCase = new UpdateSubcategoryUseCase(repoMock.Object, cacheMock.Object);
+            var useCase = new UpdateSubcategoryUseCase(
+                repoMock.Object,
+                cacheMock.Object,
+                userMock.Object
+            );
 
             var dto = new UpdateSubcategoryDto
             {
@@ -61,10 +88,14 @@ namespace MyBudget.Tests.Unit.UseCases.Subcategories
                 CategoryId = Guid.NewGuid()
             };
 
-            // Act & Assert
-            await Assert.ThrowsAsync<SubcategoryIdNotFoundException>(() => useCase.UpdateSubcategory(id, dto, CancellationToken.None));
+            // Act + Assert
+            await Assert.ThrowsAsync<SubcategoryIdNotFoundException>(
+                () => useCase.UpdateSubcategory(id, dto, CancellationToken.None));
 
-            repoMock.Verify(r => r.UpdateAsync(id, It.IsAny<UpdateSubcategoryDto>(), It.IsAny<CancellationToken>()), Times.Once);
+            repoMock.Verify(
+                r => r.UpdateAsync(id, userId, It.IsAny<UpdateSubcategoryDto>(), It.IsAny<CancellationToken>()),
+                Times.Once);
+
             cacheMock.Verify(c => c.Remove(It.IsAny<string>()), Times.Never);
         }
     }

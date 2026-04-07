@@ -5,24 +5,27 @@
         public Income()
         { }
 
-        public Income(DateTime date, string description, decimal amount)
+        public Income(Guid userId, DateTime date, string description, decimal amount)
         {
             Id = Guid.NewGuid();
-            Date = date;
+            UserId = userId;
+            TransactionDate = date;
             Description = description;
             Amount = amount;
         }
 
-        public Income(Guid id, DateTime date, string description, decimal amount)
+        public Income(Guid id, Guid userId, DateTime date, string description, decimal amount)
         {
             Id = id;
-            Date = date;
+            UserId = userId;
+            TransactionDate = date;
             Description = description;
             Amount = amount;
         }
 
         public Guid Id { get; set; }
-        public DateTime Date { get; set; }
+        public Guid UserId { get; set; }
+        public DateTime TransactionDate { get; set; }
         public string Description { get; set; } = string.Empty;
         public decimal Amount { get; set; }
     }

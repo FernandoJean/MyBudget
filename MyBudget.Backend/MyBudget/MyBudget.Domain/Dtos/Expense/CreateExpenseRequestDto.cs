@@ -7,7 +7,7 @@ namespace MyBudget.Domain.Dtos.Expense
     public sealed record CreateExpenseRequestDto
     {
         [Required]
-        public DateTime Date { get; set; }
+        public DateTime TransactionDate { get; set; }
 
         [Required]
         [GreaterThanZero(ErrorMessage = "O valor da despesa deve ser maior do que zero.")]

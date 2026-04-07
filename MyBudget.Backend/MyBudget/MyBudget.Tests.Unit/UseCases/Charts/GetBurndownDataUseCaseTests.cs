@@ -35,27 +35,27 @@ namespace MyBudget.Tests.Unit.UseCases.Charts
 
             var incomes = new List<Income>
             {
-                new() { Date = new DateTime(2025, 1, 1, 0, 0, 0, DateTimeKind.Utc), Amount = 3000 },
-                new() { Date = new DateTime(2025, 1, 2, 0, 0, 0, DateTimeKind.Utc), Amount = 2000 }
+                new() { TransactionDate = new DateTime(2025, 1, 1, 0, 0, 0, DateTimeKind.Utc), Amount = 3000 },
+                new() { TransactionDate = new DateTime(2025, 1, 2, 0, 0, 0, DateTimeKind.Utc), Amount = 2000 }
             };
 
             var expenses = new List<Expense>
             {
                 new Expense
                 {
-                    Date = new DateTime(2025, 1, 1, 0, 0, 0, DateTimeKind.Utc),
+                    TransactionDate = new DateTime(2025, 1, 1, 0, 0, 0, DateTimeKind.Utc),
                     Amount = 1000,
                     PaymentStatus = PaymentStatus.Paid
                 },
                 new Expense
                 {
-                    Date = new DateTime(2025, 1, 2, 0, 0, 0, DateTimeKind.Utc),
+                    TransactionDate = new DateTime(2025, 1, 2, 0, 0, 0, DateTimeKind.Utc),
                     Amount = 500,
                     PaymentStatus = PaymentStatus.Unpaid
                 },
                 new Expense
                 {
-                    Date = new DateTime(2025, 1, 3, 0, 0, 0, DateTimeKind.Utc),
+                    TransactionDate = new DateTime(2025, 1, 3, 0, 0, 0, DateTimeKind.Utc),
                     Amount = 700,
                     PaymentStatus = PaymentStatus.Paid
                 }
@@ -75,25 +75,25 @@ namespace MyBudget.Tests.Unit.UseCases.Charts
 
             // Assert
             Assert.NotNull(result);
-            Assert.Equal(3, result.Data.Count);
+            Assert.Equal(3, result.TransactionDate.Count);
 
             // Dia 01
-            Assert.Equal("01/01", result.Data[0].Date);
-            Assert.Equal(2000, result.Data[0].Salary);
-            Assert.Equal(1000, result.Data[0].Cost);
-            Assert.Equal(0, result.Data[0].UnpaidCost);
+            Assert.Equal("01/01", result.TransactionDate[0].TransactionDate);
+            Assert.Equal(2000, result.TransactionDate[0].Salary);
+            Assert.Equal(1000, result.TransactionDate[0].Cost);
+            Assert.Equal(0, result.TransactionDate[0].UnpaidCost);
 
             // Dia 02
-            Assert.Equal("02/01", result.Data[1].Date);
-            Assert.Equal(4000, result.Data[1].Salary);
-            Assert.Equal(1000, result.Data[1].Cost);
-            Assert.Equal(500, result.Data[1].UnpaidCost);
+            Assert.Equal("02/01", result.TransactionDate[1].TransactionDate);
+            Assert.Equal(4000, result.TransactionDate[1].Salary);
+            Assert.Equal(1000, result.TransactionDate[1].Cost);
+            Assert.Equal(500, result.TransactionDate[1].UnpaidCost);
 
             // Dia 03
-            Assert.Equal("03/01", result.Data[2].Date);
-            Assert.Equal(3300, result.Data[2].Salary);
-            Assert.Equal(1700, result.Data[2].Cost);
-            Assert.Equal(500, result.Data[2].UnpaidCost);
+            Assert.Equal("03/01", result.TransactionDate[2].TransactionDate);
+            Assert.Equal(3300, result.TransactionDate[2].Salary);
+            Assert.Equal(1700, result.TransactionDate[2].Cost);
+            Assert.Equal(500, result.TransactionDate[2].UnpaidCost);
         }
 
         [Fact]
@@ -118,9 +118,9 @@ namespace MyBudget.Tests.Unit.UseCases.Charts
 
             // Assert
             Assert.NotNull(result);
-            Assert.Equal(2, result.Data.Count);
+            Assert.Equal(2, result.TransactionDate.Count);
 
-            foreach (var day in result.Data)
+            foreach (var day in result.TransactionDate)
             {
                 Assert.Equal(0, day.Salary);
                 Assert.Equal(0, day.Cost);

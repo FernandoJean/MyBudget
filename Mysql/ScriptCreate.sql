@@ -1,52 +1,88 @@
 CREATE SCHEMA IF NOT EXISTS mybudget;
 USE mybudget;
 
-DROP TABLE expenses;
+-- 1. Usuários
+CREATE TABLE IF NOT EXISTS users (
+    id BINARY(16) PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    is_active TINYINT(1) NOT NULL DEFAULT 1,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
 
--- Criação da tabela de despesas
+-- 2. Categorias
+CREATE TABLE IF NOT EXISTS categories (
+    id BINARY(16) PRIMARY KEY,
+    user_id BINARY(16) NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_categories_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    UNIQUE KEY idx_user_category_name (user_id, name)
+);
+
+-- 3. Sub-categorias
+CREATE TABLE IF NOT EXISTS sub_categories (
+    id BINARY(16) PRIMARY KEY,
+    user_id BINARY(16) NOT NULL,
+    category_id BINARY(16) NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_sub_categories_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    CONSTRAINT fk_sub_categories_cat FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE CASCADE,
+    UNIQUE KEY idx_user_subcategory_name (category_id, name)
+);
+
+-- 4. Despesas
 CREATE TABLE IF NOT EXISTS expenses (
-    id CHAR(36) PRIMARY KEY,
-    date DATETIME NOT NULL,
+    id BINARY(16) PRIMARY KEY,
+    user_id BINARY(16) NOT NULL,
+    sub_category_id BINARY(16) NOT NULL,
+    transaction_date DATETIME NOT NULL,
     amount DECIMAL(10,2) NOT NULL,
     description VARCHAR(255) NOT NULL,
     payment_status TINYINT NOT NULL DEFAULT 0,
-	sub_category_id CHAR(36) NOT NULL,
     observation TEXT,
     due_date DATE NULL,
-    FOREIGN KEY (sub_category_id) REFERENCES sub_categories(id) ON DELETE RESTRICT
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_expenses_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    CONSTRAINT fk_expenses_subcat FOREIGN KEY (sub_category_id) REFERENCES sub_categories(id) ON DELETE RESTRICT
 );
 
--- Criação da tabela de categoria de despesas
-CREATE TABLE categories (
-    id CHAR(36) PRIMARY KEY,
-    name VARCHAR(100) UNIQUE NOT NULL
-);
+CREATE INDEX idx_expenses_user_date ON expenses (user_id, transaction_date);
+CREATE INDEX idx_expenses_user_subcat ON expenses (user_id, sub_category_id);
 
--- Criação da tabela de sub-categoria de despesas
-CREATE TABLE sub_categories (
-    id CHAR(36) PRIMARY KEY,
-    name VARCHAR(100) UNIQUE NOT NULL,
-    category_id CHAR(36) NOT NULL,
-    FOREIGN KEY (category_id) REFERENCES Categories(Id) ON DELETE RESTRICT
-);
-
--- Criação da tabela de receita
+-- 5. Receitas
 CREATE TABLE IF NOT EXISTS incomes (
-    id CHAR(36) PRIMARY KEY,
+    id BINARY(16) PRIMARY KEY,
+    user_id BINARY(16) NOT NULL,
     description VARCHAR(255) NOT NULL,
-    date DATE NOT NULL,
-    amount DECIMAL(10,2) NOT NULL CHECK (amount > 0)
+    transaction_date DATETIME NOT NULL,
+    amount DECIMAL(10,2) NOT NULL CHECK (amount > 0),
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_incomes_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
--- Criação da tabela de fluxo de caixa
-CREATE TABLE cash_flow (
-  id CHAR(36) NOT NULL,
-  reference_id CHAR(36) NOT NULL, -- id da income ou expense
-  flow_type TINYINT NOT NULL, -- 0 = INCOME, 1 = EXPENSE
-  date DATETIME NOT NULL, -- data financeira (informada pelo usuário)
-  created_at DATETIME DEFAULT CURRENT_TIMESTAMP, -- data real de criação no sistema
-  amount DECIMAL(10,2) NOT NULL,
-  balance_after DECIMAL(10,2) NOT NULL, -- saldo acumulado após essa operação
-  PRIMARY KEY (id)
+CREATE INDEX idx_incomes_user_date ON incomes (user_id, transaction_date);
+
+-- 6. Fluxo de Caixa (Aqui o registro é histórico, mas auditoria é bem-vinda)
+CREATE TABLE IF NOT EXISTS cash_flow (
+    id BINARY(16) PRIMARY KEY,
+    user_id BINARY(16) NOT NULL,
+    reference_id BINARY(16) NOT NULL,
+    flow_type TINYINT NOT NULL,
+    transaction_date DATETIME NOT NULL,
+    amount DECIMAL(10,2) NOT NULL,
+    balance_after DECIMAL(10,2) NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_cash_flow_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
+CREATE INDEX idx_cash_flow_user_timeline ON cash_flow (user_id, transaction_date, created_at, id);
+CREATE INDEX idx_cash_flow_reference ON cash_flow (reference_id);

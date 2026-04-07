@@ -12,7 +12,7 @@ services.AddCustomControllers();
 
 services.AddMemoryCache();
 
-services.AddCustomSecurity();
+services.AddCustomSecurity(builder.Configuration);
 
 var connectionString = builder.Configuration.GetConnectionString("MYSQL_DATABASE") ?? throw new MysqlConnectionStringException();
 services.AddSingleton(sp => new DatabaseConnection(connectionString));
@@ -21,6 +21,7 @@ builder.Services.AddRepositories();
 
 services.AddCustomSwagger();
 
+builder.Services.AddHttpContextAccessor();
 builder.Services.AddUseCases();
 builder.Services.AddServices();
 
@@ -37,8 +38,6 @@ else
     app.UseExceptionHandler("/error");
 }
 
-app.UseCustomSecurity();
-
 app.UseCustomSwagger();
 
 app.UseHttpsRedirection();
@@ -47,7 +46,10 @@ app.UseRouting();
 
 app.UseCors("AllowFrontend");
 
+app.UseAuthentication();
 app.UseAuthorization();
+
+app.UseCustomSecurity();
 
 app.MapControllers();
 

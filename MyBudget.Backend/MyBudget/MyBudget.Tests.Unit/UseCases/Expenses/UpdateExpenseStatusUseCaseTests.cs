@@ -21,6 +21,7 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
         private readonly Mock<ICreateCashFlowUseCase> _createCashFlowUseCaseMock;
         private readonly Mock<IDeleteCashFlowUseCase> _deleteCashFlowUseCaseMock;
         private readonly Mock<IBalanceService> _balanceServiceMock;
+        private readonly Mock<ICurrentUserService> _currentUserServiceMock;
 
         private readonly UpdateExpenseStatusUseCase _useCase;
 
@@ -32,6 +33,7 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
             _createCashFlowUseCaseMock = new Mock<ICreateCashFlowUseCase>();
             _deleteCashFlowUseCaseMock = new Mock<IDeleteCashFlowUseCase>();
             _balanceServiceMock = new Mock<IBalanceService>();
+            _currentUserServiceMock = new Mock<ICurrentUserService>();
 
             _useCase = new UpdateExpenseStatusUseCase(
                 _expenseRepositoryMock.Object,
@@ -39,7 +41,8 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
                 _getExpenseByIdUseCaseMock.Object,
                 _createCashFlowUseCaseMock.Object,
                 _deleteCashFlowUseCaseMock.Object,
-                _balanceServiceMock.Object);
+                _balanceServiceMock.Object,
+                _currentUserServiceMock.Object);
         }
 
         [Fact]
@@ -51,7 +54,7 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
             {
                 Id = expenseId,
                 Amount = 100m,
-                Date = DateTime.UtcNow,
+                TransactionDate = DateTime.UtcNow,
                 PaymentStatus = PaymentStatus.Unpaid
             };
 
@@ -64,9 +67,19 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
                 .Setup(u => u.GetExpensesById(expenseId, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(expense);
 
+            var userId = Guid.NewGuid();
+
+            _currentUserServiceMock
+                .Setup(x => x.GetUserId())
+                .Returns(userId);
+
             _expenseRepositoryMock
-                .Setup(r => r.UpdateExpenseStatusAsync(expenseId, PaymentStatus.Paid, It.IsAny<CancellationToken>()))
-                .ReturnsAsync(1);
+            .Setup(r => r.UpdateExpenseStatusAsync(
+                expenseId,
+                userId,
+                PaymentStatus.Paid,
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(1);
 
             _balanceServiceMock
                 .Setup(b => b.ValidateSufficientBalance(expense.Amount, It.IsAny<CancellationToken>()))
@@ -84,9 +97,9 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
                 c => c.CreateCashFlow(It.IsAny<CashFlow>(), It.IsAny<CancellationToken>()),
                 Times.Once);
 
-            var itemKey = string.Format(CacheKeys.ExpenseKey, expenseId);
+            var itemKey = string.Format(CacheKeys.ExpenseById, expenseId, userId);
             _cacheServiceMock.Verify(c => c.Remove(itemKey), Times.Once);
-            _cacheServiceMock.Verify(c => c.Remove(CacheKeys.Expense), Times.Once);
+            _cacheServiceMock.Verify(c => c.Remove(string.Format(CacheKeys.ExpenseAll, userId)), Times.Once);
         }
 
         [Fact]
@@ -98,7 +111,7 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
             {
                 Id = expenseId,
                 Amount = 50m,
-                Date = DateTime.UtcNow,
+                TransactionDate = DateTime.UtcNow,
                 PaymentStatus = PaymentStatus.Paid
             };
 
@@ -111,9 +124,19 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
                 .Setup(u => u.GetExpensesById(expenseId, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(expense);
 
+            var userId = Guid.NewGuid();
+
+            _currentUserServiceMock
+                .Setup(x => x.GetUserId())
+                .Returns(userId);
+
             _expenseRepositoryMock
-                .Setup(r => r.UpdateExpenseStatusAsync(expenseId, PaymentStatus.Unpaid, It.IsAny<CancellationToken>()))
-                .ReturnsAsync(1);
+               .Setup(r => r.UpdateExpenseStatusAsync(
+                   expenseId,
+                   userId,
+                   PaymentStatus.Unpaid,
+                   It.IsAny<CancellationToken>()))
+               .ReturnsAsync(1);
 
             // Act
             await _useCase.UpdateExpenseStatus(expenseId, dto, CancellationToken.None);
@@ -139,9 +162,19 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
                 .Setup(u => u.GetExpensesById(expenseId, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(new Expense { Id = expenseId, Amount = 100m });
 
+            var userId = Guid.NewGuid();
+
+            _currentUserServiceMock
+                .Setup(x => x.GetUserId())
+                .Returns(userId);
+
             _expenseRepositoryMock
-                .Setup(r => r.UpdateExpenseStatusAsync(expenseId, PaymentStatus.Paid, It.IsAny<CancellationToken>()))
-                .ReturnsAsync(0);
+            .Setup(r => r.UpdateExpenseStatusAsync(
+                expenseId,
+                userId,
+                PaymentStatus.Paid,
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(0);
 
             // Act & Assert
             await Assert.ThrowsAsync<ExpenseIdNotFoundException>(() =>
@@ -169,9 +202,19 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
                 .Setup(u => u.GetExpensesById(expenseId, It.IsAny<CancellationToken>()))
                 .ReturnsAsync(expense);
 
+            var userId = Guid.NewGuid();
+
+            _currentUserServiceMock
+                .Setup(x => x.GetUserId())
+                .Returns(userId);
+
             _expenseRepositoryMock
-                .Setup(r => r.UpdateExpenseStatusAsync(expenseId, PaymentStatus.Unpaid, It.IsAny<CancellationToken>()))
-                .ReturnsAsync(1);
+            .Setup(r => r.UpdateExpenseStatusAsync(
+                expenseId,
+                userId,
+                PaymentStatus.Unpaid,
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(1);
 
             // Act
             await _useCase.UpdateExpenseStatus(expenseId, dto, CancellationToken.None);
