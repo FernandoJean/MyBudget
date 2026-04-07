@@ -35,7 +35,7 @@ namespace MyBudget.Application.UseCases.Expenses
             {
                 decimal newBalance = await _balanceService.CalculateBalanceAfterDebit(expense.Amount, ctx);
 
-                var cashflow = new CashFlow(userId,expense.Id, FlowType.Expense, expense.TransactionDate, expense.Amount, newBalance);
+                var cashflow = new CashFlow(userId, expense.Id, FlowType.Expense, expense.TransactionDate, expense.Amount, newBalance);
 
                 await _createCashFlowUseCase.CreateCashFlow(cashflow, ctx);
             }

@@ -1,7 +1,7 @@
 ﻿using MyBudget.Application.Services.Interfaces;
+using MyBudget.Application.UseCases.Categories.Interfaces;
 using MyBudget.Application.UseCases.Subcategories.Exceptions;
 using MyBudget.Application.UseCases.Subcategories.Interfaces;
-using MyBudget.Application.UseCases.Categories.Interfaces;
 using MyBudget.Domain.Dtos.Subcategory;
 using MyBudget.Domain.Entities;
 using MyBudget.Domain.Exceptions.Repositories;

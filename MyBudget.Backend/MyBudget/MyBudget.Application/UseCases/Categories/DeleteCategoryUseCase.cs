@@ -1,7 +1,6 @@
 ﻿using MyBudget.Application.Services.Interfaces;
 using MyBudget.Application.UseCases.Categories.Exceptions;
 using MyBudget.Application.UseCases.Categories.Interfaces;
-using MyBudget.Domain.Extensions;
 using MyBudget.Domain.Helpers;
 using MyBudget.Domain.Interfaces.Repositories;
 using MyBudget.Domain.Interfaces.Services;

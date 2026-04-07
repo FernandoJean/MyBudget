@@ -3,7 +3,6 @@ using MyBudget.Application.UseCases.Categories.Interfaces;
 using MyBudget.Application.UseCases.Subcategories.Interfaces;
 using MyBudget.Domain.Dtos.Category;
 using MyBudget.Domain.Dtos.Income;
-using MyBudget.Domain.Dtos.Subcategory;
 using MyBudget.Presentation.Api.Responses;
 using Swashbuckle.AspNetCore.Annotations;
 using System.ComponentModel.DataAnnotations;

@@ -5,7 +5,6 @@ using MyBudget.Application.UseCases.Expenses.Interfaces;
 using MyBudget.Domain.Dtos.Expense;
 using MyBudget.Domain.Entities;
 using MyBudget.Domain.Enums;
-using MyBudget.Domain.Extensions;
 using MyBudget.Domain.Helpers;
 using MyBudget.Domain.Interfaces.Repositories;
 using MyBudget.Domain.Interfaces.Services;

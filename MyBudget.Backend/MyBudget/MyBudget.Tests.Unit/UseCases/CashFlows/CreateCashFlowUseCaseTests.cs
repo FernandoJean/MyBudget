@@ -1,5 +1,4 @@
 ﻿using Moq;
-using MyBudget.Application.Services.Interfaces;
 using MyBudget.Application.UseCases.CashFlows;
 using MyBudget.Domain.Entities;
 using MyBudget.Domain.Enums;

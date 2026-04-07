@@ -4,7 +4,6 @@
     {
         public SubCategory()
         {
-
         }
 
         public SubCategory(Guid userId, string name, Guid categoryId)
