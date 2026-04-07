@@ -8,7 +8,9 @@ namespace MyBudget.Domain.Validation
         public override bool IsValid(object? value)
         {
             if (value == null)
+            {
                 return true;
+            }
 
             if (value is DateTime date)
             {
