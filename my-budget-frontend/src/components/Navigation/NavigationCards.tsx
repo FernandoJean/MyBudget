@@ -1,54 +1,100 @@
 import { Link } from "react-router-dom";
-import { DollarSign, BarChart2, Folder, Layers } from "lucide-react";
+import {
+  TrendingDown,
+  TrendingUp,
+  Folder,
+  Layers,
+  ChevronRight,
+  LucideIcon,
+} from "lucide-react";
+
+interface NavCard {
+  label: string;
+  description: string;
+  icon: LucideIcon;
+  to: string;
+  iconBg: string;
+  iconColor: string;
+}
+
+const NAVIGATION_CARDS: NavCard[] = [
+  {
+    label: "Despesas",
+    description: "Saídas e saques",
+    icon: TrendingDown,
+    to: "/expenses",
+    iconBg: "bg-red-50 group-hover:bg-red-100",
+    iconColor: "text-red-600",
+  },
+  {
+    label: "Receitas",
+    description: "Entradas e ganhos",
+    icon: TrendingUp,
+    to: "/incomes",
+    iconBg: "bg-emerald-50 group-hover:bg-emerald-100",
+    iconColor: "text-emerald-600",
+  },
+  {
+    label: "Categorias",
+    description: "Gestão principal",
+    icon: Folder,
+    to: "/categories",
+    iconBg: "bg-blue-50 group-hover:bg-blue-100",
+    iconColor: "text-blue-600",
+  },
+  {
+    label: "Subcategorias",
+    description: "Detalhamento fino",
+    icon: Layers,
+    to: "/subcategories",
+    iconBg: "bg-purple-50 group-hover:bg-purple-100",
+    iconColor: "text-purple-600",
+  },
+];
 
 export function NavigationCards() {
-  const cards = [
-    {
-      label: "Despesas",
-      icon: <DollarSign size={32} />,
-      to: "/expenses",
-      color: "bg-red-100 text-red-700 hover:bg-red-200",
-    },
-    {
-      label: "Receitas",
-      icon: <BarChart2 size={32} />,
-      to: "/incomes",
-      color: "bg-green-100 text-green-700 hover:bg-green-200",
-    },
-    {
-      label: "Categorias",
-      icon: <Folder size={32} />,
-      to: "/categories",
-      color: "bg-blue-100 text-blue-700 hover:bg-blue-200",
-    },
-    {
-      label: "Subcategorias",
-      icon: <Layers size={32} />,
-      to: "/subcategories",
-      color: "bg-purple-100 text-purple-700 hover:bg-purple-200",
-    },
-  ];
-
   return (
-    <div className="bg-white rounded-2xl shadow-md p-6">
-      <h2 className="text-gray-900 text-3xl font-semibold mb-6 text-center">
-        Bem-vindo ao Financeiro 💰
-      </h2>
+    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sm:p-8">
+      <div className="text-center mb-8">
+        <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
+          Bem-vindo ao Financeiro 💰
+        </h2>
+        <p className="text-sm text-gray-500 mt-1">
+          Escolha uma área para gerenciar
+        </p>
+      </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        {cards.map(({ label, icon, to, color }) => (
-          <Link
-            key={label}
-            to={to}
-            className={`flex items-center justify-between p-6 rounded-xl shadow transition ${color} focus:outline-none`}
-          >
-            <div className="flex items-center gap-4">
-              {icon}
-              <span className="text-lg font-semibold">{label}</span>
-            </div>
-            <span className="text-sm font-medium">→</span>
-          </Link>
-        ))}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        {NAVIGATION_CARDS.map(
+          ({ label, description, icon: Icon, to, iconBg, iconColor }) => (
+            <Link
+              key={label}
+              to={to}
+              className="group relative flex flex-col justify-between p-5 rounded-xl border border-gray-100 bg-white hover:border-gray-200 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900"
+            >
+              <div className="flex items-center justify-between mb-4">
+                <div
+                  className={`p-3 rounded-xl ${iconBg} ${iconColor} transition-colors`}
+                >
+                  <Icon size={24} />
+                </div>
+                <ChevronRight
+                  size={18}
+                  className="text-gray-400 group-hover:text-gray-700 group-hover:translate-x-1 transition-all duration-200"
+                />
+              </div>
+
+              <div>
+                <h3 className="text-base font-semibold text-gray-900">
+                  {label}
+                </h3>
+                <p className="text-xs text-gray-500 mt-0.5 line-clamp-1">
+                  {description}
+                </p>
+              </div>
+            </Link>
+          ),
+        )}
       </div>
     </div>
   );

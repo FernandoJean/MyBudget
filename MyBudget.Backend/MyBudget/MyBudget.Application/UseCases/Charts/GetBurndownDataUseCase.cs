@@ -1,19 +1,26 @@
-﻿using MyBudget.Application.UseCases.Charts.Interfaces;
+﻿using MyBudget.Application.Services.Interfaces;
+using MyBudget.Application.UseCases.Charts.Interfaces;
 using MyBudget.Domain.Dtos.Charts;
 using MyBudget.Domain.Enums;
 using MyBudget.Domain.Interfaces.Repositories;
 
 namespace MyBudget.Application.UseCases.Charts
 {
-    public sealed class GetBurndownDataUseCase(IIncomeRepository incomeRepository, IExpenseRepository expenseRepository) : IGetBurndownDataUseCase
+    public sealed class GetBurndownDataUseCase(
+        IIncomeRepository incomeRepository,
+        IExpenseRepository expenseRepository,
+        ICurrentUserService currentUserService) : IGetBurndownDataUseCase
     {
         private readonly IIncomeRepository _incomeRepository = incomeRepository;
         private readonly IExpenseRepository _expenseRepository = expenseRepository;
+        private readonly ICurrentUserService _currentUserService = currentUserService;
 
         public async Task<BurndownChartResponseDto> GetBurndownData(DateTime startDate, DateTime endDate, CancellationToken ctx)
         {
-            var incomes = await _incomeRepository.GetByDateRangeAsync(startDate, endDate, ctx);
-            var expenses = await _expenseRepository.GetByDateRangeAsync(startDate, endDate, ctx);
+            var userId = _currentUserService.GetUserId();
+
+            var incomes = await _incomeRepository.GetByDateRangeAsync(userId, startDate, endDate, ctx);
+            var expenses = await _expenseRepository.GetByDateRangeAsync(userId, startDate, endDate, ctx);
 
             var dailyData = new List<DailyDataDto>();
             decimal salaryRemaining = 0;
@@ -51,7 +58,7 @@ namespace MyBudget.Application.UseCases.Charts
                 });
             }
 
-            return new BurndownChartResponseDto { TransactionDate = dailyData };
+            return new BurndownChartResponseDto { DailyData = dailyData };
         }
     }
 }

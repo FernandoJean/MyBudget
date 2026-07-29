@@ -3,7 +3,7 @@ import { Expense, SortByExpenses, SortDirection } from "../../types";
 
 export function useSortedExpenses(expenses: Expense[]) {
   const [sortByExpenses, setSortByExpenses] = useState<SortByExpenses | null>(
-    null
+    null,
   );
   const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
 
@@ -16,15 +16,21 @@ export function useSortedExpenses(expenses: Expense[]) {
         setSortDirection("asc");
       }
     },
-    [sortByExpenses]
+    [sortByExpenses],
   );
 
-  function compareValues(a: any, b: any, key: SortByExpenses) {
-    if (key === "date" || key === "dueDate") {
+  function compareValues(
+    a: Expense[SortByExpenses],
+    b: Expense[SortByExpenses],
+    key: SortByExpenses,
+  ): number {
+    if (key === "transactionDate" || key === "dueDate") {
+      // 🎯 Limpo e direto: o TypeScript já sabe que 'a' e 'b' são válidos aqui
       const dateA = a ? new Date(a).getTime() : 0;
       const dateB = b ? new Date(b).getTime() : 0;
       return dateA - dateB;
     }
+
     if (typeof a === "string" && typeof b === "string") {
       return a.toLowerCase().localeCompare(b.toLowerCase());
     }
@@ -39,7 +45,7 @@ export function useSortedExpenses(expenses: Expense[]) {
       const result = compareValues(
         a[sortByExpenses],
         b[sortByExpenses],
-        sortByExpenses
+        sortByExpenses,
       );
       return sortDirection === "asc" ? result : -result;
     });

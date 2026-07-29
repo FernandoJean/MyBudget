@@ -29,3 +29,6 @@ export * from "./category/useSubcategoriesByCategory";
 export * from "./charts/useGetExpensesBySubcategory";
 export * from "./expense/useDueDateHelpers";
 export * from "./expense/useGetUpComingBills";
+export * from "./charts/useExpensePieChart";
+export * from "./charts/useBurndownChart";
+export * from "./charts/useExpensePieChartBySubcategory";

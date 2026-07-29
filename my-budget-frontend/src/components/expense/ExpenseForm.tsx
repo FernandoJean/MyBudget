@@ -1,177 +1,237 @@
-import { useState } from "react";
+import { memo, useMemo, useState } from "react";
+import { Receipt, DollarSign } from "lucide-react";
 import { PaymentStatus } from "../../enums";
 import { ExpenseFormProps } from "../../types";
-import { Button, FormField, Input, Select, Textarea } from "..";
+import { Button, DatePicker, FormField, Input, Select, Textarea } from "..";
 import { useCurrencyInput } from "../../hooks";
+import { formatDateForInput, getTodayISO } from "../../utils/";
 
-function formatDateInput(date?: string | Date) {
-  if (!date) return "";
-  return typeof date === "string"
-    ? date.split("T")[0]
-    : new Date(date).toISOString().split("T")[0];
-}
+export const ExpenseForm = memo(
+  ({ initialData, onSubmit, subcategories }: Readonly<ExpenseFormProps>) => {
+    const [transactionDate, setTransactionDate] = useState(() =>
+      formatDateForInput(initialData?.transactionDate),
+    );
+    const [description, setDescription] = useState(
+      initialData?.description ?? "",
+    );
+    const [paymentStatus, setPaymentStatus] = useState<PaymentStatus>(
+      initialData?.paymentStatus ?? PaymentStatus.Unpaid,
+    );
+    const [subcategoryId, setSubcategoryId] = useState(
+      initialData?.subcategoryId ?? "",
+    );
+    const [observation, setObservation] = useState(
+      initialData?.observation ?? "",
+    );
+    const [dueDate, setDueDate] = useState(() =>
+      formatDateForInput(initialData?.dueDate),
+    );
 
-export function ExpenseForm({
-  initialData,
-  onSubmit,
-  subcategories,
-}: Readonly<ExpenseFormProps>) {
-  const [date, setDate] = useState(formatDateInput(initialData?.date));
-  const [description, setDescription] = useState(
-    initialData?.description ?? ""
-  );
-  const [paymentStatus, setPaymentStatus] = useState<PaymentStatus>(
-    initialData?.paymentStatus ?? PaymentStatus.Unpaid
-  );
-  const [subcategoryId, setSubcategoryId] = useState(
-    initialData?.subcategoryId ?? ""
-  );
-  const [observation, setObservation] = useState<string | null>(
-    initialData?.observation ?? ""
-  );
+    const amount = useCurrencyInput(initialData?.amount ?? 0);
 
-  const [dueDate, setDueDate] = useState<string>(
-    formatDateInput(initialData?.dueDate?.valueOf())
-  );
+    const subcategoryOptions = useMemo(() => {
+      return subcategories.map((s) => ({ value: s.id, label: s.name }));
+    }, [subcategories]);
 
-  const amount = useCurrencyInput(initialData?.amount ?? 0);
+    const todayString = useMemo(() => getTodayISO(), []);
 
-  function isValidForm() {
-    if (!date || !amount.numericValue || !description || !subcategoryId) {
-      return false;
+    function handleSubmit(event: React.FormEvent) {
+      event.preventDefault();
+      onSubmit({
+        transactionDate,
+        amount: amount.numericValue,
+        description,
+        paymentStatus,
+        subcategoryId,
+        observation: observation.trim() || null,
+        dueDate: dueDate || null,
+      });
     }
 
-    if (dueDate) {
-      const today = new Date().toISOString().split("T")[0];
-      if (dueDate < today) {
-        alert("A data de vencimento não pode ser anterior a hoje.");
-        return false;
-      }
-    }
+    return (
+      <form className="space-y-6 max-w-2xl mx-auto" onSubmit={handleSubmit}>
+        <div className="flex items-center gap-3 mb-6">
+          <div className="p-3 bg-purple-50 rounded-2xl">
+            <Receipt className="text-purple-600" size={24} />
+          </div>
+          <div>
+            <h2 className="text-xl font-black text-gray-800">Nova Despesa</h2>
+            <p className="text-sm text-gray-400">
+              Preencha os dados do lançamento
+            </p>
+          </div>
+        </div>
 
-    return true;
-  }
-
-  function handleSubmit(event: React.FormEvent) {
-    event.preventDefault();
-    if (!isValidForm()) return;
-
-    onSubmit({
-      date,
-      amount: amount.numericValue,
-      description,
-      paymentStatus,
-      subcategoryId,
-      observation: observation?.trim() ?? null,
-      dueDate: dueDate || null,
-    });
-  }
-
-  return (
-    <form className="space-y-4 max-w-2xl mx-auto p-4" onSubmit={handleSubmit}>
-      <div className="grid grid-cols-12 gap-4">
-        <FormField
-          label="Descrição"
-          id="expense-description"
-          className="col-span-12"
-        >
-          <Input
+        <div className="grid grid-cols-12 gap-5">
+          <FormField
+            label="Descrição"
             id="expense-description"
-            type="text"
-            maxLength={255}
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            required
-          />
-        </FormField>
-
-        <FormField label="Data" id="expense-date" className="col-span-6">
-          <Input
-            id="expense-date"
-            type="date"
-            value={date}
-            onChange={(e) => setDate(e.target.value)}
-            required
-          />
-        </FormField>
-
-        <FormField
-          label="Data de Vencimento (Opcional)"
-          id="expense-due-date"
-          className="col-span-6"
-        >
-          <Input
-            id="expense-due-date"
-            type="date"
-            value={dueDate}
-            min={new Date().toISOString().split("T")[0]}
-            onChange={(e) => setDueDate(e.target.value)}
-          />
-        </FormField>
-
-        <FormField label="Valor" id="expense-amount" className="col-span-6">
-          <Input
-            id="expense-amount"
-            type="text"
-            value={amount.value}
-            onChange={amount.onChange}
-            required
-          />
-        </FormField>
-
-        <FormField
-          label="Status do Pagamento"
-          id="expense-status"
-          className="col-span-6"
-        >
-          <Select
-            id="expense-status"
-            value={paymentStatus}
-            onChange={(e) => setPaymentStatus(e.target.value as PaymentStatus)}
-            options={[
-              { value: PaymentStatus.Unpaid, label: "Não pago" },
-              { value: PaymentStatus.Paid, label: "Pago" },
-            ]}
-          />
-        </FormField>
-
-        <FormField
-          label="Subcategoria"
-          id="expense-subcategory"
-          className="col-span-6"
-        >
-          <Select
-            id="expense-subcategory"
-            value={subcategoryId}
-            onChange={(e) => setSubcategoryId(e.target.value)}
-            required
+            className="col-span-12"
           >
-            <option value="">Selecione...</option>
-            {subcategories.map((sub) => (
-              <option key={sub.id} value={sub.id}>
-                {sub.name}
-              </option>
-            ))}
-          </Select>
-        </FormField>
+            <Input
+              id="expense-description"
+              className="h-10"
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              required
+              placeholder="Ex: Conta de luz, Supermercado..."
+            />
+          </FormField>
 
-        <FormField
-          label="Observação (opcional)"
-          id="expense-observation"
-          className="col-span-12"
-        >
-          <Textarea
-            id="expense-observation"
-            placeholder="Digite alguma observação se quiser..."
-            value={observation ?? ""}
-            onChange={(e) => setObservation(e.target.value)}
+          <FormField label="Valor" id="expense-amount" className="col-span-6">
+            <div className="relative w-full">
+              <DollarSign
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"
+                size={16}
+              />
+              <Input
+                id="expense-amount"
+                className="h-10 pl-9 text-left w-full"
+                value={amount.value}
+                onChange={amount.onChange}
+                required
+              />
+            </div>
+          </FormField>
+
+          <Select
+            label="Subcategoria"
+            placeholder="Selecione..."
+            value={subcategoryId}
+            onValueChange={setSubcategoryId}
+            options={subcategoryOptions}
+            className="col-span-6 h-10"
           />
-        </FormField>
-      </div>
 
-      <Button type="submit" variant="primary">
-        Salvar Despesa
-      </Button>
-    </form>
-  );
-}
+          <FormField
+            label="Data da Transação"
+            id="expense-date"
+            className="col-span-6"
+          >
+            <DatePicker
+              id="expense-date"
+              value={transactionDate}
+              onChange={setTransactionDate}
+            />
+          </FormField>
+
+          <FormField
+            label="Data de Vencimento"
+            id="expense-due-date"
+            className="col-span-6"
+          >
+            <DatePicker
+              id="expense-due-date"
+              value={dueDate}
+              min={todayString}
+              onChange={setDueDate}
+            />
+          </FormField>
+
+          <FormField
+            label="Status do Pagamento"
+            id="expense-status"
+            className="col-span-12"
+          >
+            <div className="grid grid-cols-2 gap-4">
+              <label
+                className={`relative flex items-center py-2.5 px-4 border rounded-lg cursor-pointer transition-all ${
+                  paymentStatus === PaymentStatus.Unpaid
+                    ? "border-danger bg-danger/5"
+                    : "border-gray-200 hover:border-gray-300"
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="status"
+                  className="sr-only"
+                  checked={paymentStatus === PaymentStatus.Unpaid}
+                  onChange={() => setPaymentStatus(PaymentStatus.Unpaid)}
+                />
+                <div
+                  className={`w-4 h-4 rounded-full border mr-3 flex items-center justify-center ${
+                    paymentStatus === PaymentStatus.Unpaid
+                      ? "border-danger"
+                      : "border-gray-300"
+                  }`}
+                >
+                  {paymentStatus === PaymentStatus.Unpaid && (
+                    <div className="w-2 h-2 bg-danger rounded-full" />
+                  )}
+                </div>
+                <span
+                  className={`text-sm font-medium ${
+                    paymentStatus === PaymentStatus.Unpaid
+                      ? "text-danger"
+                      : "text-gray-600"
+                  }`}
+                >
+                  Pendente
+                </span>
+              </label>
+
+              <label
+                className={`relative flex items-center py-2.5 px-4 border rounded-lg cursor-pointer transition-all ${
+                  paymentStatus === PaymentStatus.Paid
+                    ? "border-success bg-success/5"
+                    : "border-gray-200 hover:border-gray-300"
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="status"
+                  className="sr-only"
+                  checked={paymentStatus === PaymentStatus.Paid}
+                  onChange={() => setPaymentStatus(PaymentStatus.Paid)}
+                />
+                <div
+                  className={`w-4 h-4 rounded-full border mr-3 flex items-center justify-center ${
+                    paymentStatus === PaymentStatus.Paid
+                      ? "border-success"
+                      : "border-gray-300"
+                  }`}
+                >
+                  {paymentStatus === PaymentStatus.Paid && (
+                    <div className="w-2 h-2 bg-success rounded-full" />
+                  )}
+                </div>
+                <span
+                  className={`text-sm font-medium ${
+                    paymentStatus === PaymentStatus.Paid
+                      ? "text-success"
+                      : "text-gray-600"
+                  }`}
+                >
+                  Pago
+                </span>
+              </label>
+            </div>
+          </FormField>
+
+          <FormField
+            label="Observações"
+            id="expense-observation"
+            className="col-span-12"
+          >
+            <Textarea
+              id="expense-observation"
+              value={observation}
+              onChange={(e) => setObservation(e.target.value)}
+              placeholder="Detalhes adicionais..."
+            />
+          </FormField>
+        </div>
+
+        <Button
+          type="submit"
+          variant="primary"
+          className="w-full mt-2 font-medium"
+        >
+          Salvar Despesa
+        </Button>
+      </form>
+    );
+  },
+);
+
+ExpenseForm.displayName = "ExpenseForm";

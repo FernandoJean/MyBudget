@@ -4,78 +4,40 @@ import {
   ExpensesByCategoryResponse,
   ExpensesBySubcategoryResponse,
 } from "../types";
-import { API_BASE_URL, handleApiResponse } from "../utils";
+import {
+  handleApiResponse,
+  API_BASE_URL,
+  authenticatedFetch,
+  buildQueryParams,
+} from "../utils";
 
 export async function getBurndownData(
   startDate?: string,
-  endDate?: string
+  endDate?: string,
 ): Promise<DailyData[]> {
-  const queryParams = new URLSearchParams();
-
-  if (startDate) queryParams.append("startDate", startDate);
-  if (endDate) queryParams.append("endDate", endDate);
-
-  const response = await fetch(
-    `${API_BASE_URL}/v1/charts/burndown?${queryParams.toString()}`,
-    {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
-    }
+  const response = await authenticatedFetch(
+    `${API_BASE_URL}/v1/charts/burndown${buildQueryParams({ startDate, endDate })}`,
   );
-
   const result = await handleApiResponse<BurndownChartResponse>(response);
-
-  return result.data;
+  return result.dailyData;
 }
 
 export async function getExpensesByCategoryData(
   startDate?: string,
-  endDate?: string
+  endDate?: string,
 ): Promise<ExpensesByCategoryResponse> {
-  const queryParams = new URLSearchParams();
-
-  if (startDate) queryParams.append("startDate", startDate);
-  if (endDate) queryParams.append("endDate", endDate);
-
-  const response = await fetch(
-    `${API_BASE_URL}/v1/charts/expenses-by-category?${queryParams.toString()}`,
-    {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
-    }
+  const response = await authenticatedFetch(
+    `${API_BASE_URL}/v1/charts/expenses-by-category${buildQueryParams({ startDate, endDate })}`,
   );
-
-  const result = await handleApiResponse<ExpensesByCategoryResponse>(response);
-
-  return result;
+  return handleApiResponse<ExpensesByCategoryResponse>(response);
 }
 
 export async function getExpensesBySubcategoryData(
   startDate?: string,
-  endDate?: string
+  endDate?: string,
 ): Promise<ExpensesBySubcategoryResponse> {
-  const queryParams = new URLSearchParams();
-
-  if (startDate) queryParams.append("startDate", startDate);
-  if (endDate) queryParams.append("endDate", endDate);
-
-  const response = await fetch(
-    `${API_BASE_URL}/v1/charts/expenses-by-subcategory?${queryParams.toString()}`,
-    {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
-    }
+  const response = await authenticatedFetch(
+    `${API_BASE_URL}/v1/charts/expenses-by-subcategory${buildQueryParams({ startDate, endDate })}`,
   );
-
-  const result = await handleApiResponse<ExpensesBySubcategoryResponse>(
-    response
-  );
-
-  return result;
+  return handleApiResponse<ExpensesBySubcategoryResponse>(response);
 }

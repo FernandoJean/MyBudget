@@ -1,45 +1,71 @@
-import { History, CalendarDays } from "lucide-react";
+import { memo } from "react";
+import { History, CalendarDays, TrendingUp } from "lucide-react";
 import { MonthlyBalanceCardProps } from "../../types";
+import { formatCurrency } from "../../utils";
 
-export function MonthlyBalanceCard({
-  currentBalance,
-  previousBalance,
-}: MonthlyBalanceCardProps) {
-  return (
-    <div className="bg-white rounded-xl shadow p-5 flex flex-col gap-5">
-      <h3 className="text-lg font-semibold text-gray-800 text-center">
-        Saldo Mensal
-      </h3>
+export const MonthlyBalanceCard = memo(
+  ({ currentBalance, previousBalance }: Readonly<MonthlyBalanceCardProps>) => {
+    const isPositive = currentBalance >= 0;
 
-      <div className="flex justify-between px-4">
-        <div className="flex items-center gap-3">
-          <History className="text-gray-500" size={24} />
+    return (
+      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 hover:shadow-md transition-shadow duration-300">
+        <div className="flex items-center gap-2 mb-6">
+          <div className="p-2 bg-blue-50 rounded-lg">
+            <TrendingUp className="text-blue-600" size={20} />
+          </div>
           <div>
-            <p className="text-sm text-gray-500">Anterior</p>
-            <p
-              className={`text-xl font-bold ${
-                previousBalance >= 0 ? "text-green-600" : "text-red-600"
-              }`}
-            >
-              R$ {previousBalance.toFixed(2)}
+            <h3 className="text-sm font-bold text-gray-800">Saldo Mensal</h3>
+            <p className="text-[10px] text-gray-400 uppercase tracking-wider">
+              Comparativo de períodos
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
-          <CalendarDays className="text-gray-500" size={24} />
-          <div>
-            <p className="text-sm text-gray-500">Atual</p>
-            <p
-              className={`text-xl font-bold ${
-                currentBalance >= 0 ? "text-green-600" : "text-red-600"
+        <div className="flex justify-between items-center gap-4">
+          <div className="flex items-center gap-3">
+            <div className="p-2 bg-gray-50 rounded-xl">
+              <History className="text-gray-400" size={20} />
+            </div>
+            <div>
+              <p className="text-[10px] uppercase font-bold text-gray-400">
+                Anterior
+              </p>
+              <p className="text-sm font-mono font-semibold text-gray-700">
+                {formatCurrency(previousBalance)}
+              </p>
+            </div>
+          </div>
+
+          <div className="h-8 w-px bg-gray-100" />
+
+          <div className="flex items-center gap-3">
+            <div>
+              <p className="text-[10px] uppercase font-bold text-gray-400 text-right">
+                Atual
+              </p>
+              <p
+                className={`text-sm font-mono font-black ${
+                  isPositive ? "text-success" : "text-danger"
+                }`}
+              >
+                {formatCurrency(currentBalance)}
+              </p>
+            </div>
+            <div
+              className={`p-2 rounded-xl ${
+                isPositive ? "bg-success/10" : "bg-danger/10"
               }`}
             >
-              R$ {currentBalance.toFixed(2)}
-            </p>
+              <CalendarDays
+                className={isPositive ? "text-success" : "text-danger"}
+                size={20}
+              />
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  );
-}
+    );
+  },
+);
+
+MonthlyBalanceCard.displayName = "MonthlyBalanceCard";

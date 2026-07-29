@@ -75,25 +75,25 @@ namespace MyBudget.Tests.Unit.UseCases.Charts
 
             // Assert
             Assert.NotNull(result);
-            Assert.Equal(3, result.TransactionDate.Count);
+            Assert.Equal(3, result.DailyData.Count);
 
             // Dia 01
-            Assert.Equal("01/01", result.TransactionDate[0].TransactionDate);
-            Assert.Equal(2000, result.TransactionDate[0].Salary);
-            Assert.Equal(1000, result.TransactionDate[0].Cost);
-            Assert.Equal(0, result.TransactionDate[0].UnpaidCost);
+            Assert.Equal("01/01", result.DailyData[0].TransactionDate);
+            Assert.Equal(2000, result.DailyData[0].Salary);
+            Assert.Equal(1000, result.DailyData[0].Cost);
+            Assert.Equal(0, result.DailyData[0].UnpaidCost);
 
             // Dia 02
-            Assert.Equal("02/01", result.TransactionDate[1].TransactionDate);
-            Assert.Equal(4000, result.TransactionDate[1].Salary);
-            Assert.Equal(1000, result.TransactionDate[1].Cost);
-            Assert.Equal(500, result.TransactionDate[1].UnpaidCost);
+            Assert.Equal("02/01", result.DailyData[1].TransactionDate);
+            Assert.Equal(4000, result.DailyData[1].Salary);
+            Assert.Equal(1000, result.DailyData[1].Cost);
+            Assert.Equal(500, result.DailyData[1].UnpaidCost);
 
             // Dia 03
-            Assert.Equal("03/01", result.TransactionDate[2].TransactionDate);
-            Assert.Equal(3300, result.TransactionDate[2].Salary);
-            Assert.Equal(1700, result.TransactionDate[2].Cost);
-            Assert.Equal(500, result.TransactionDate[2].UnpaidCost);
+            Assert.Equal("03/01", result.DailyData[2].TransactionDate);
+            Assert.Equal(3300, result.DailyData[2].Salary);
+            Assert.Equal(1700, result.DailyData[2].Cost);
+            Assert.Equal(500, result.DailyData[2].UnpaidCost);
         }
 
         [Fact]
@@ -118,9 +118,9 @@ namespace MyBudget.Tests.Unit.UseCases.Charts
 
             // Assert
             Assert.NotNull(result);
-            Assert.Equal(2, result.TransactionDate.Count);
+            Assert.Equal(2, result.DailyData.Count);
 
-            foreach (var day in result.TransactionDate)
+            foreach (var day in result.DailyData)
             {
                 Assert.Equal(0, day.Salary);
                 Assert.Equal(0, day.Cost);

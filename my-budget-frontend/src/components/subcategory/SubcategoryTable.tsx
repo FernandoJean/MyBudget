@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState, useMemo } from "react";
 import {
   SubcategoryTableProps,
   Subcategory,
@@ -6,7 +6,7 @@ import {
   Column,
 } from "../../types";
 import { Pencil, Trash2 } from "lucide-react";
-import { ConfirmModal, DataTable } from "..";
+import { ConfirmModal, DataTable, Badge } from "..";
 import toast from "react-hot-toast";
 import { useDeleteSubcategory, useSortedSubcategories } from "../../hooks";
 
@@ -29,58 +29,61 @@ export function SubcategoryTable({
   } = useDeleteSubcategory();
   const [confirmId, setConfirmId] = useState<string | null>(null);
 
-  function openDeleteModal(id: string) {
-    setConfirmId(id);
-  }
-
-  function cancelDelete() {
-    setConfirmId(null);
-  }
-
   useEffect(() => {
-    if (error) {
-      toast.error(error);
-    }
+    if (error) toast.error(error);
   }, [error]);
 
   async function confirmDelete() {
     if (!confirmId) return;
     await handleDeleteSubcategory(confirmId);
     setConfirmId(null);
-    onReload?.();
+    onReload();
   }
 
-  const columns: Column<Subcategory, SortBySubcategories>[] = [
-    { label: "Nome", accessor: "name", sortable: true },
-    { label: "Categoria", accessor: "categoryName", sortable: true },
-    {
-      label: "Ações",
-      accessor: "actions",
-      render: (row) => (
-        <div className="flex gap-2">
-          <button
-            onClick={() => onEdit(row)}
-            className="text-gray-400 hover:text-yellow-500"
-            title="Editar"
-          >
-            <Pencil size={18} />
-          </button>
-          <button
-            onClick={() => openDeleteModal(row.id)}
-            disabled={deleting}
-            className="text-gray-400 hover:text-red-500"
-            title="Excluir"
-          >
-            <Trash2 size={18} />
-          </button>
-        </div>
-      ),
-    },
-  ];
+  const columns = useMemo<Column<Subcategory, SortBySubcategories>[]>(
+    () => [
+      {
+        label: "Nome da Subcategoria",
+        accessor: "name",
+        sortable: true,
+      },
+      {
+        label: "Categoria Pai",
+        accessor: "categoryName",
+        sortable: true,
+        render: (row) => (
+          <Badge variant="default">{row.categoryName ?? "Sem Categoria"}</Badge>
+        ),
+      },
+      {
+        label: "Ações",
+        accessor: "id",
+        render: (row) => (
+          <div className="flex items-center gap-1">
+            <button
+              onClick={() => onEdit(row)}
+              className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-xl transition-all"
+              title="Editar"
+            >
+              <Pencil size={18} />
+            </button>
+            <button
+              onClick={() => setConfirmId(row.id)}
+              className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-xl transition-all"
+              title="Excluir"
+            >
+              <Trash2 size={18} />
+            </button>
+          </div>
+        ),
+      },
+    ],
+    [onEdit],
+  );
 
   return (
-    <>
-      <DataTable
+    <div className="space-y-6">
+      <DataTable<Subcategory, SortBySubcategories>
         data={sortedSubcategories}
         columns={columns}
         sortBy={sortBySubcategories ?? undefined}
@@ -91,14 +94,15 @@ export function SubcategoryTable({
 
       <ConfirmModal
         isOpen={!!confirmId}
-        title="Confirmar exclusão"
-        message="Tem certeza que deseja excluir esta subcategoria? Esta ação não poderá ser desfeita."
+        title="Excluir subcategoria"
+        message="Esta ação é irreversível. Tem certeza de que deseja excluir esta subcategoria?"
         onConfirm={confirmDelete}
-        onCancel={cancelDelete}
-        confirmText="Excluir"
+        onCancel={() => setConfirmId(null)}
+        confirmText="Excluir Subcategoria"
         cancelText="Cancelar"
-        loading={deleting}
+        confirmVariant="danger"
+        isLoading={deleting}
       />
-    </>
+    </div>
   );
 }

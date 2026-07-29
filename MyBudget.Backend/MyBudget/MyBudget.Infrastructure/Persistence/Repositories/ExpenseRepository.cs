@@ -102,7 +102,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             return await QuerySingleOrDefaultAsync<Expense>(query, parameter, ctx);
         }
 
-        public async Task<IEnumerable<Expense>> GetByDateRangeAsync(DateTime startDate, DateTime endDate, CancellationToken ctx)
+        public async Task<IEnumerable<Expense>> GetByDateRangeAsync(Guid userId, DateTime startDate, DateTime endDate, CancellationToken ctx)
         {
             const string query = @"
                 SELECT e.id AS Id,
@@ -116,22 +116,25 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
                        e.due_date AS DueDate
                 FROM expenses e
                 INNER JOIN sub_categories sb ON sb.id = e.sub_category_id
-                WHERE e.transaction_date >= @StartDate
+                WHERE e.user_id = @UserId
+                  AND e.transaction_date >= @StartDate
                   AND e.transaction_date <= @EndDate
                 ORDER BY e.transaction_date ASC";
 
             var parameters = new DynamicParameters();
+            parameters.Add("@UserId", userId);
             parameters.Add("@StartDate", startDate);
             parameters.Add("@EndDate", endDate);
 
             return await ExecuteMultiReaderResultAsync<Expense>(query, parameters, ctx);
         }
 
-        public async Task<decimal> GetTotalExpenseAsync(int year, int month, CancellationToken ctx)
+        public async Task<decimal> GetTotalExpenseAsync(Guid userId, int year, int month, CancellationToken ctx)
         {
-            const string sql = @"SELECT COALESCE(SUM(amount), 0) FROM expenses WHERE YEAR(`transaction_date`) = @Year AND MONTH(`transaction_date`) = @Month";
+            const string sql = @"SELECT COALESCE(SUM(amount), 0) FROM expenses WHERE user_id = @UserId AND YEAR(`transaction_date`) = @Year AND MONTH(`transaction_date`) = @Month";
 
             var parameters = new DynamicParameters();
+            parameters.Add("@UserId", userId);
             parameters.Add("@Year", year);
             parameters.Add("@Month", month);
 

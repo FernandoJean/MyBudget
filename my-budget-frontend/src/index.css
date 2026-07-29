@@ -1,7 +1,34 @@
 @import "tailwindcss";
 
-html,
-body,
-#root {
+@theme {
+  /* Definição das cores base */
+  --color-emerald-500: #10b981;
+  --color-red-500: #ef4444;
+  --color-amber-500: #f59e0b;
+  --color-blue-500: #3b82f6;
+
+  /* Mapeamento das classes utilitárias para as variáveis CSS */
+  --color-success: var(--color-emerald-500);
+  --color-danger: var(--color-red-500);
+}
+
+:root {
+  /* Variáveis para JS (getComputedStyle) */
+  --color-chart-salary: var(--color-emerald-500);
+  --color-chart-cost: var(--color-red-500);
+  --color-chart-unpaid: var(--color-amber-500);
+  --color-chart-today: var(--color-blue-500);
+}
+
+/* 3. Dark Mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-chart-salary: #34d399;
+    /* Se quiser que o sucesso mude no dark mode, mude a variável aqui */
+    --color-emerald-500: #34d399; 
+  }
+}
+
+html, body, #root {
   height: 100%;
 }

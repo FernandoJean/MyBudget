@@ -15,7 +15,9 @@ export function Home() {
   const { upComingBills } = useGetUpComingBills();
 
   return (
-    <AppLayout showSidebar={false} showHeader={false}>
+    // Mantemos showSidebar como false para o visual limpo de "Hub Dashboard"
+    // O showHeader foi removido para ativar o menu superior por padrão
+    <AppLayout showSidebar={false}>
       <section className="max-w-5xl mx-auto px-8 pt-8 pb-12">
         <NavigationCards />
       </section>

@@ -4,13 +4,13 @@ export interface Income {
   id: string;
   description: string;
   amount: number;
-  date: string;
+  transactionDate: string;
 }
 
 export interface IncomeInput {
   description: string;
   amount: number;
-  date: string;
+  transactionDate: string;
 }
 
 export type IncomeTableProps = {
@@ -19,9 +19,11 @@ export type IncomeTableProps = {
   onEdit: (income: Income) => void;
 };
 
+// 🎯 Propriedade isLoading adicionada como opcional
 export type IncomeFormProps = Readonly<{
   initialData?: Readonly<IncomeInput>;
   onSubmit: (income: IncomeInput) => void;
+  isLoading?: boolean;
 }>;
 
 export interface GetIncomesParams {

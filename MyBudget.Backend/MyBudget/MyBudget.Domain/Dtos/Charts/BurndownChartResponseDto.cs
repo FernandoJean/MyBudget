@@ -2,6 +2,6 @@
 {
     public sealed record BurndownChartResponseDto
     {
-        public List<DailyDataDto> TransactionDate { get; set; } = [];
+        public List<DailyDataDto> DailyData { get; set; } = [];
     }
 }

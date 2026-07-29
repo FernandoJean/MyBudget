@@ -2,7 +2,7 @@ import { FilterPeriodType, PaymentStatus } from "../enums";
 
 export interface Expense {
   id: string;
-  date: string;
+  transactionDate: string;
   amount: number;
   description: string;
   paymentStatus: PaymentStatus;
@@ -13,7 +13,7 @@ export interface Expense {
 }
 
 export interface ExpenseInput {
-  date: string;
+  transactionDate: string;
   amount: number;
   description: string;
   paymentStatus: PaymentStatus;

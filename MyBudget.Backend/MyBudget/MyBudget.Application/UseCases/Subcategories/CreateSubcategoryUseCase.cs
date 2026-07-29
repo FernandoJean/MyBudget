@@ -39,6 +39,9 @@ namespace MyBudget.Application.UseCases.Subcategories
             var byCategoryKey = string.Format(CacheKeys.SubCategoryByCategory, subCategory.CategoryId, userId);
             _cacheService.Remove(byCategoryKey);
 
+            var categoryAllKey = string.Format(CacheKeys.CategoryAll, userId);
+            _cacheService.Remove(categoryAllKey);
+
             var category = await _getCategoryByIdUseCase.GetCategoryById(subCategory.CategoryId, ctx);
 
             return new SubcategoryResponseDto

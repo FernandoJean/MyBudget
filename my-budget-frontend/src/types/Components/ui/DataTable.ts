@@ -1,15 +1,15 @@
 import { ReactNode } from "react";
 
-export type Column<T, K extends string | keyof T = keyof T> = {
+export type Column<T, K extends keyof T = keyof T> = {
   label: string;
-  accessor: K | "actions";
+  accessor: K | "actions" | "id";
   sortable?: boolean;
   render?: (row: T) => ReactNode;
 };
 
 export interface DataTableProps<
   T extends { id: string },
-  K extends string | keyof T = keyof T
+  K extends keyof T = keyof T
 > {
   data: T[];
   columns: Column<T, K>[];

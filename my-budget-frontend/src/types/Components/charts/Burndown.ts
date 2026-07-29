@@ -1,5 +1,5 @@
 export type DailyData = {
-  date: string;
+  transactionDate: string;
   salary: number;
   cost: number;
   unpaidCost: number;
@@ -7,5 +7,19 @@ export type DailyData = {
 };
 
 export type BurndownChartResponse = {
-  data: DailyData[];
+  dailyData: DailyData[];
+};
+
+export type BurndownTooltipPayloadItem = {
+  name: string;
+  value: number;
+  stroke: string;
+  dataKey: string;
+  payload: DailyData;
+};
+
+export type BurndownCustomTooltipProps = {
+  active?: boolean;
+  payload?: BurndownTooltipPayloadItem[];
+  label?: string;
 };

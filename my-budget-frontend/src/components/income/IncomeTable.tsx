@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo, useCallback } from "react";
 import { IncomeTableProps, Income, SortByIncomes, Column } from "../../types";
 import { formatCurrency, formatDate } from "../../utils";
 import { Pencil, Trash2 } from "lucide-react";
@@ -16,68 +16,71 @@ export function IncomeTable({
   const { handleDeleteIncome, loading: deleting } = useDeleteIncome();
   const [confirmId, setConfirmId] = useState<string | null>(null);
 
-  function openDeleteModal(id: string) {
+  const openDeleteModal = useCallback((id: string) => {
     setConfirmId(id);
-  }
+  }, []);
 
-  function cancelDelete() {
+  const cancelDelete = useCallback(() => {
     setConfirmId(null);
-  }
+  }, []);
 
-  async function confirmDelete() {
+  const confirmDelete = useCallback(async () => {
     if (!confirmId) return;
 
     await handleDeleteIncome(confirmId);
     setConfirmId(null);
     onReload?.();
-  }
+  }, [confirmId, handleDeleteIncome, onReload]);
 
-  const columns: Column<Income, SortByIncomes>[] = [
-    {
-      label: "Data",
-      accessor: "date",
-      sortable: true,
-      render: (row) => formatDate(row.date),
-    },
-    {
-      label: "Descrição",
-      accessor: "description",
-      sortable: true,
-    },
-    {
-      label: "Valor (R$)",
-      accessor: "amount",
-      sortable: true,
-      render: (row) => formatCurrency(row.amount),
-    },
-    {
-      label: "Ações",
-      accessor: "actions",
-      render: (row) => (
-        <div className="flex gap-2">
-          <button
-            onClick={() => onEdit(row)}
-            className="text-gray-400 hover:text-yellow-500"
-            title="Editar"
-          >
-            <Pencil size={18} />
-          </button>
-          <button
-            onClick={() => openDeleteModal(row.id)}
-            disabled={deleting}
-            className="text-gray-400 hover:text-red-500"
-            title="Excluir"
-          >
-            <Trash2 size={18} />
-          </button>
-        </div>
-      ),
-    },
-  ];
+  const columns: Column<Income, SortByIncomes>[] = useMemo(
+    () => [
+      {
+        label: "Data",
+        accessor: "transactionDate",
+        sortable: true,
+        render: (row) => formatDate(row.transactionDate),
+      },
+      {
+        label: "Descrição",
+        accessor: "description",
+        sortable: true,
+      },
+      {
+        label: "Valor (R$)",
+        accessor: "amount",
+        sortable: true,
+        render: (row) => formatCurrency(row.amount),
+      },
+      {
+        label: "Ações",
+        accessor: "actions",
+        render: (row) => (
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => onEdit(row)}
+              className="text-gray-400 hover:text-yellow-500 transition-colors duration-150 cursor-pointer"
+              title="Editar"
+            >
+              <Pencil size={18} />
+            </button>
+            <button
+              onClick={() => openDeleteModal(row.id)}
+              disabled={deleting}
+              className="text-gray-400 hover:text-red-500 transition-colors duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              title="Excluir"
+            >
+              <Trash2 size={18} />
+            </button>
+          </div>
+        ),
+      },
+    ],
+    [deleting, onEdit, openDeleteModal],
+  );
 
   return (
     <>
-      <DataTable<Income, SortByIncomes>
+      <DataTable
         data={sortedIncomes}
         columns={columns}
         sortBy={sortByIncomes ?? undefined}
@@ -94,7 +97,7 @@ export function IncomeTable({
         onCancel={cancelDelete}
         confirmText="Excluir"
         cancelText="Cancelar"
-        loading={deleting}
+        isLoading={deleting}
       />
     </>
   );

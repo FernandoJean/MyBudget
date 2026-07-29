@@ -3,6 +3,7 @@ using MyBudget.Application.UseCases.Categories.Interfaces;
 using MyBudget.Application.UseCases.Subcategories.Interfaces;
 using MyBudget.Domain.Dtos.Category;
 using MyBudget.Domain.Dtos.Income;
+using MyBudget.Domain.Dtos.Subcategory;
 using MyBudget.Presentation.Api.Responses;
 using Swashbuckle.AspNetCore.Annotations;
 using System.ComponentModel.DataAnnotations;
@@ -91,10 +92,10 @@ namespace MyBudget.Presentation.Api.Controllers
         /// <param name="ctx"> Cancellation token </param>
         [HttpGet("{id:guid}/subcategories")]
         [SwaggerOperation(Summary = "Retrieves all subcategories by category", Tags = ["Categories"])]
-        [ProducesResponseType(typeof(MyBudget.Domain.Dtos.Subcategory.CategoryWithSubcategoriesDto), (int)HttpStatusCode.OK)]
+        [ProducesResponseType(typeof(CategoryWithSubcategoriesDto), (int)HttpStatusCode.OK)]
         [ProducesResponseType((int)HttpStatusCode.NotFound)]
         [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
-        public async Task<ActionResult<MyBudget.Domain.Dtos.Subcategory.CategoryWithSubcategoriesDto>> GetSubcategoriesByCategoryId(Guid id, CancellationToken ctx)
+        public async Task<ActionResult<CategoryWithSubcategoriesDto>> GetSubcategoriesByCategoryId(Guid id, CancellationToken ctx)
         {
             var result = await _getSubcategoryByCategoryUseCase.GetSubcategoriesByCategoryId(id, ctx);
 

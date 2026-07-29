@@ -10,7 +10,6 @@ export * from "./Category";
 export * from "./Components/ui/Button";
 export * from "./Components/ui/FormField";
 export * from "./Components/ui/Input";
-export * from "./Components/ui/Select";
 export * from "./Components/ui/Textarea";
 export * from "./Components/ui/DataTable";
 export * from "./Components/ui/Modal";
@@ -20,3 +19,7 @@ export * from "./Components/dashboards/MonthlyTotalsCard";
 export * from "./Components/dashboards/DashboardSummary";
 export * from "./Components/charts/ExpensesPie";
 export * from "./Components/ui/DateFilter"
+export * from "./User";
+export * from "./Auth";
+export * from "./Components/charts/ExpenseChart";
+export * from "./Components/ui/Select";

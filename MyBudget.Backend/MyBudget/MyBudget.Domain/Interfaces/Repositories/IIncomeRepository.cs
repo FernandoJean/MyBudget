@@ -13,8 +13,8 @@ namespace MyBudget.Domain.Interfaces.Repositories
 
         Task<int> UpdateAsync(Guid id, Guid userId, UpdateIncomeRequestDto updateIncomeDto, CancellationToken ctx);
 
-        Task<IEnumerable<Income>> GetByDateRangeAsync(DateTime startDate, DateTime endDate, CancellationToken ctx);
+        Task<IEnumerable<Income>> GetByDateRangeAsync(Guid userId, DateTime startDate, DateTime endDate, CancellationToken ctx);
 
-        Task<decimal> GetTotalIncomeAsync(int year, int month, CancellationToken ctx);
+        Task<decimal> GetTotalIncomeAsync(Guid userId, int year, int month, CancellationToken ctx);
     }
 }

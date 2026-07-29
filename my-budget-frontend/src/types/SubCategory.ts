@@ -24,4 +24,5 @@ export type SubcategoryFormProps = Readonly<{
   initialData?: Readonly<SubcategoryInput>;
   onSubmit: (subcategory: SubcategoryInput) => void;
   categories: ReadonlyArray<{ id: string; name: string }>;
+  isLoading?: boolean;
 }>;
