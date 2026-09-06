@@ -50,11 +50,10 @@ CREATE TABLE IF NOT EXISTS expenses (
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     CONSTRAINT fk_expenses_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
-    CONSTRAINT fk_expenses_subcat FOREIGN KEY (sub_category_id) REFERENCES sub_categories(id) ON DELETE RESTRICT
+    CONSTRAINT fk_expenses_subcat FOREIGN KEY (sub_category_id) REFERENCES sub_categories(id) ON DELETE RESTRICT,
+    INDEX idx_expenses_user_date (user_id, transaction_date),
+    INDEX idx_expenses_user_subcat (user_id, sub_category_id)
 );
-
-CREATE INDEX idx_expenses_user_date ON expenses (user_id, transaction_date);
-CREATE INDEX idx_expenses_user_subcat ON expenses (user_id, sub_category_id);
 
 -- 5. Receitas
 CREATE TABLE IF NOT EXISTS incomes (
@@ -65,10 +64,9 @@ CREATE TABLE IF NOT EXISTS incomes (
     amount DECIMAL(10,2) NOT NULL CHECK (amount > 0),
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    CONSTRAINT fk_incomes_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    CONSTRAINT fk_incomes_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    INDEX idx_incomes_user_date (user_id, transaction_date)
 );
-
-CREATE INDEX idx_incomes_user_date ON incomes (user_id, transaction_date);
 
 -- 6. Fluxo de Caixa (Aqui o registro é histórico, mas auditoria é bem-vinda)
 CREATE TABLE IF NOT EXISTS cash_flow (
@@ -81,8 +79,7 @@ CREATE TABLE IF NOT EXISTS cash_flow (
     balance_after DECIMAL(10,2) NOT NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    CONSTRAINT fk_cash_flow_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    CONSTRAINT fk_cash_flow_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    INDEX idx_cash_flow_user_timeline (user_id, transaction_date, created_at, id),
+    INDEX idx_cash_flow_reference (reference_id)
 );
-
-CREATE INDEX idx_cash_flow_user_timeline ON cash_flow (user_id, transaction_date, created_at, id);
-CREATE INDEX idx_cash_flow_reference ON cash_flow (reference_id);
