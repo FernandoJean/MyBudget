@@ -44,6 +44,7 @@ export function Header() {
 
       <div className="relative" ref={dropdownRef}>
         <button
+          type="button"
           onClick={() => setIsDropdownOpen((prev) => !prev)}
           className="flex items-center gap-3 p-1.5 rounded-xl hover:bg-gray-50 transition select-none group cursor-pointer"
         >
@@ -82,6 +83,7 @@ export function Header() {
             </div>
 
             <button
+              type="button"
               onClick={() => setIsDropdownOpen(false)}
               className="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition cursor-pointer"
             >
@@ -92,6 +94,7 @@ export function Header() {
             <hr className="border-gray-100 my-1" />
 
             <button
+              type="button"
               onClick={() => logout()}
               className="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition font-medium cursor-pointer"
             >

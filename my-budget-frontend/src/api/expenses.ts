@@ -13,37 +13,45 @@ import {
   buildQueryParams,
 } from "../utils";
 
-export async function createExpense(expense: ExpenseInput): Promise<Expense> {
+export async function createExpense(
+  expense: ExpenseInput,
+  signal?: AbortSignal,
+): Promise<Expense> {
   const response = await authenticatedFetch(`${API_BASE_URL}/v1/expenses`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
     },
     body: JSON.stringify(expense),
+    signal,
   });
 
   return handleApiResponse<Expense>(response);
 }
 
-export async function getExpenses({
-  periodType,
-  startDate,
-  endDate,
-}: GetExpensesParams): Promise<Expense[]> {
+export async function getExpenses(
+  { periodType, startDate, endDate }: GetExpensesParams,
+  signal?: AbortSignal,
+): Promise<Expense[]> {
   const query = buildQueryParams({ periodType, startDate, endDate });
 
   const response = await authenticatedFetch(
     `${API_BASE_URL}/v1/expenses${query}`,
+    { signal },
   );
 
   return handleApiResponse<Expense[]>(response);
 }
 
-export async function deleteExpense(id: string): Promise<void> {
+export async function deleteExpense(
+  id: string,
+  signal?: AbortSignal,
+): Promise<void> {
   const response = await authenticatedFetch(
     `${API_BASE_URL}/v1/expenses/${id}`,
     {
       method: "DELETE",
+      signal,
     },
   );
 
@@ -53,6 +61,7 @@ export async function deleteExpense(id: string): Promise<void> {
 export async function patchExpense(
   id: string,
   paymentStatus: PaymentStatus,
+  signal?: AbortSignal,
 ): Promise<void> {
   const response = await authenticatedFetch(
     `${API_BASE_URL}/v1/expenses/${id}/status`,
@@ -62,6 +71,7 @@ export async function patchExpense(
         "Content-Type": "application/json",
       },
       body: JSON.stringify({ paymentStatus }),
+      signal,
     },
   );
 
@@ -71,6 +81,7 @@ export async function patchExpense(
 export async function updateExpense(
   id: string,
   data: ExpenseInput,
+  signal?: AbortSignal,
 ): Promise<void> {
   const response = await authenticatedFetch(
     `${API_BASE_URL}/v1/expenses/${id}`,
@@ -80,15 +91,19 @@ export async function updateExpense(
         "Content-Type": "application/json",
       },
       body: JSON.stringify(data),
+      signal,
     },
   );
 
   return handleApiNoContentResponse(response);
 }
 
-export async function getUpComingBills(): Promise<UpComingBills[]> {
+export async function getUpComingBills(
+  signal?: AbortSignal,
+): Promise<UpComingBills[]> {
   const response = await authenticatedFetch(
     `${API_BASE_URL}/v1/expenses/upcoming`,
+    { signal },
   );
 
   return handleApiResponse<UpComingBills[]>(response);

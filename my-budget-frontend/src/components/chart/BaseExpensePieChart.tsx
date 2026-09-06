@@ -50,7 +50,7 @@ CustomTooltip.displayName = "CustomTooltip";
 export function BaseExpensePieChart({
   title,
   subtitle,
-  loading,
+  isLoading,
   error,
   hasData,
   totalGeneral,
@@ -58,7 +58,7 @@ export function BaseExpensePieChart({
   handleFilterChange,
   getColor,
 }: Readonly<BaseExpensePieChartProps>) {
-  if (loading) {
+  if (isLoading) {
     return (
       <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex flex-col justify-center items-center h-[420px]">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mb-2" />

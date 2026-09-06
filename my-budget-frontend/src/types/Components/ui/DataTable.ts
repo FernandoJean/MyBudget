@@ -9,7 +9,7 @@ export type Column<T, K extends keyof T = keyof T> = {
 
 export interface DataTableProps<
   T extends { id: string },
-  K extends keyof T = keyof T
+  K extends keyof T = keyof T,
 > {
   data: T[];
   columns: Column<T, K>[];

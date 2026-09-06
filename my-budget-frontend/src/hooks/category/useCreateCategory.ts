@@ -1,30 +1,36 @@
 import { useState, useCallback } from "react";
-import { createCategory } from "../../api";
+import { createCategory as createCategoryApi } from "../../api";
 import { CategoryInput } from "../../types";
 
 export function useCreateCategory() {
-  const [loading, setLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleCreateCategory = useCallback(async (data: CategoryInput) => {
-    setLoading(true);
+  const createCategory = useCallback(async (data: CategoryInput) => {
+    setIsLoading(true);
     setError(null);
 
     try {
-      const result = await createCategory(data);
+      const result = await createCategoryApi(data);
       return result;
     } catch (err: unknown) {
       setError(
         err instanceof Error
           ? err.message
-          : "Erro desconhecido ao criar categoria."
+          : "Erro desconhecido ao criar categoria.",
       );
-
       return null;
     } finally {
-      setLoading(false);
+      setIsLoading(false);
     }
   }, []);
 
-  return { handleCreateCategory, loading, error };
+  const clearError = useCallback(() => setError(null), []);
+
+  return {
+    createCategory,
+    isLoading,
+    error,
+    clearError,
+  };
 }

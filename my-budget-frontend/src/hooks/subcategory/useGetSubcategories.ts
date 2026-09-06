@@ -4,42 +4,53 @@ import { getAllSubcategories } from "../../api";
 
 export function useSubcategories({ reloadTrigger }: UseSubcategoriesParams) {
   const [subcategories, setSubcategories] = useState<Subcategory[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchSubcategories = useCallback(async (): Promise<boolean> => {
-    setLoading(true);
-    setError(null);
+  const fetchSubcategories = useCallback(
+    async (signal?: AbortSignal): Promise<boolean> => {
+      setIsLoading(true);
+      setError(null);
 
-    try {
-      const data = await getAllSubcategories();
-      setSubcategories(data);
-      return true;
-    } catch (err: unknown) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Erro desconhecido ao buscar subcategorias."
-      );
+      try {
+        const data = await getAllSubcategories(signal);
+        setSubcategories(data);
+        return true;
+      } catch (err: unknown) {
+        if (
+          err instanceof Error &&
+          (err.name === "AbortError" || err.name === "CanceledError")
+        ) {
+          return false;
+        }
 
-      return false;
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+        setError(
+          err instanceof Error
+            ? err.message
+            : "Erro desconhecido ao buscar subcategorias.",
+        );
+
+        return false;
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    [],
+  );
 
   useEffect(() => {
     const controller = new AbortController();
 
-    fetchSubcategories();
+    fetchSubcategories(controller.signal);
 
     return () => controller.abort();
-  }, [reloadTrigger]);
+  }, [fetchSubcategories, reloadTrigger]);
 
   return {
     subcategories,
-    loading,
+    isLoading,
     error,
     fetchSubcategories,
+    refetch: fetchSubcategories,
   };
 }

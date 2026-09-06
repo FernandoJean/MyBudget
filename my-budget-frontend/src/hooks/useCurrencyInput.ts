@@ -1,27 +1,36 @@
-import { useState } from "react";
+import { useCallback, useMemo, useState } from "react";
+
+const currencyFormatter = new Intl.NumberFormat("pt-BR", {
+  style: "currency",
+  currency: "BRL",
+});
 
 export function useCurrencyInput(initialValue = 0) {
-  const [raw, setRaw] = useState(() => Math.round(initialValue * 100));
+  const [rawCents, setRawCents] = useState<number>(() =>
+    Math.round((initialValue || 0) * 100),
+  );
 
-  function format(value: number) {
-    return value.toLocaleString("pt-BR", {
-      style: "currency",
-      currency: "BRL",
-    });
-  }
+  const numericValue = useMemo(() => rawCents / 100, [rawCents]);
 
-  function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
-    const numbers = e.target.value.replace(/\D/g, "");
+  const formattedValue = useMemo(
+    () => currencyFormatter.format(numericValue),
+    [numericValue],
+  );
 
-    const cents = Number(numbers);
-    setRaw(cents);
+  const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    const digitsOnly = e.target.value.replace(/\D/g, "");
+    const cents = Number(digitsOnly) || 0;
+    setRawCents(cents);
+  }, []);
 
-    e.target.value = format(cents / 100);
-  }
+  const setValue = useCallback((value: number) => {
+    setRawCents(Math.round((value || 0) * 100));
+  }, []);
 
   return {
-    value: format(raw / 100),
-    numericValue: raw / 100,
+    value: formattedValue,
+    numericValue,
     onChange: handleChange,
+    setValue,
   };
 }

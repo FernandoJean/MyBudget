@@ -1,36 +1,39 @@
 import { useState, useCallback } from "react";
-import { updateExpense } from "../../api";
+import { updateExpense as updateExpenseApi } from "../../api";
 import { ExpenseInput } from "../../types";
 
 export function useUpdateExpense() {
-  const [loading, setLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleUpdateExpense = useCallback(
+  const updateExpense = useCallback(
     async (id: string, data: ExpenseInput): Promise<boolean> => {
-      setLoading(true);
+      setIsLoading(true);
       setError(null);
 
       try {
-        await updateExpense(id, data);
+        await updateExpenseApi(id, data);
         return true;
       } catch (err: unknown) {
         setError(
           err instanceof Error
             ? err.message
-            : "Erro desconhecido ao atualizar despesa."
+            : "Erro desconhecido ao atualizar despesa.",
         );
         return false;
       } finally {
-        setLoading(false);
+        setIsLoading(false);
       }
     },
-    []
+    [],
   );
 
+  const clearError = useCallback(() => setError(null), []);
+
   return {
-    handleUpdateExpense,
-    loading,
+    updateExpense,
+    isLoading,
     error,
+    clearError,
   };
 }

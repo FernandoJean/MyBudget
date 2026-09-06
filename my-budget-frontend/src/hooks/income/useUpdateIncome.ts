@@ -1,36 +1,39 @@
 import { useState, useCallback } from "react";
-import { updateIncome } from "../../api";
+import { updateIncome as updateIncomeApi } from "../../api";
 import { IncomeInput } from "../../types";
 
 export function useUpdateIncome() {
-  const [loading, setLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleUpdateIncome = useCallback(
+  const updateIncome = useCallback(
     async (id: string, data: IncomeInput): Promise<boolean> => {
-      setLoading(true);
+      setIsLoading(true);
       setError(null);
 
       try {
-        await updateIncome(id, data);
+        await updateIncomeApi(id, data);
         return true;
       } catch (err: unknown) {
         setError(
           err instanceof Error
             ? err.message
-            : "Erro desconhecido ao atualizar receita."
+            : "Erro desconhecido ao atualizar receita.",
         );
         return false;
       } finally {
-        setLoading(false);
+        setIsLoading(false);
       }
     },
-    []
+    [],
   );
 
+  const clearError = useCallback(() => setError(null), []);
+
   return {
-    handleUpdateIncome,
-    loading,
+    updateIncome,
+    isLoading,
     error,
+    clearError,
   };
 }

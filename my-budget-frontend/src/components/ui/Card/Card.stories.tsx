@@ -33,7 +33,9 @@ export const Default: Story = {
           </p>
         </Card.Content>
         <Card.Footer>
-          <button className="text-sm font-bold text-gray-900">Ação</button>
+          <button type="button" className="text-sm font-bold text-gray-900">
+            Ação
+          </button>
         </Card.Footer>
       </>
     ),

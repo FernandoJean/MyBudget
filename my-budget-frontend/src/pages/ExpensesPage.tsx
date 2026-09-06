@@ -1,6 +1,9 @@
 import { useState, useCallback } from "react";
+import toast from "react-hot-toast";
 import { ExpenseForm, ExpensesTable, Modal, PeriodFilter } from "../components";
 import { AppLayout } from "../components/layout/AppLayout";
+import { Expense, ExpenseInput } from "../types";
+import { FilterPeriodType } from "../enums";
 import {
   useCreateExpense,
   useErrorToast,
@@ -9,25 +12,34 @@ import {
   useSubcategories,
   useUpdateExpense,
 } from "../hooks";
-import toast from "react-hot-toast";
-import { Expense, ExpenseInput } from "../types";
-import { FilterPeriodType } from "../enums";
+
+type ModalType = "create" | "edit" | null;
+
+interface ModalState {
+  type: ModalType;
+  expense: Expense | null;
+}
 
 export function ExpensesPage() {
-  const {
-    handleCreateExpense,
-    loading: createLoading,
-    error: createError,
-  } = useCreateExpense();
-
-  const { handleUpdateExpense } = useUpdateExpense();
+  const [reloadTrigger, setReloadTrigger] = useState(0);
+  const [modalState, setModalState] = useState<ModalState>({
+    type: null,
+    expense: null,
+  });
 
   const [periodType, setPeriodType] = useState<FilterPeriodType>(
-    FilterPeriodType.Last30Days
+    FilterPeriodType.Last30Days,
   );
   const [startDate, setStartDate] = useState<string>();
   const [endDate, setEndDate] = useState<string>();
-  const [reloadTrigger, setReloadTrigger] = useState(0);
+
+  const {
+    createExpense,
+    isLoading: isCreating,
+    error: createError,
+  } = useCreateExpense();
+
+  const { updateExpense, isLoading: isUpdating } = useUpdateExpense();
 
   const { subcategories, error: errorSubcategories } = useSubcategories({
     reloadTrigger,
@@ -35,139 +47,143 @@ export function ExpensesPage() {
 
   const {
     expenses,
-    loading: loadingExpenses,
+    isLoading: loadingExpenses,
     error: errorExpenses,
   } = useExpenses({ periodType, startDate, endDate, reloadTrigger });
-
-  const [modal, setModal] = useState<{
-    open: boolean;
-    expense: Expense | null;
-  }>({
-    open: false,
-    expense: null,
-  });
-
-  const openNewExpenseModal = useCallback(
-    () => setModal({ open: true, expense: null }),
-    []
-  );
-
-  const openEditModal = useCallback(
-    (expense: Expense) => setModal({ open: true, expense }),
-    []
-  );
-
-  const closeModal = useCallback(
-    () => setModal({ open: false, expense: null }),
-    []
-  );
-
-  async function handleCreate(expense: ExpenseInput) {
-    const result = await handleCreateExpense(expense);
-
-    if (!result) {
-      toast.error("Erro ao salvar despesa!");
-      return;
-    }
-
-    toast.success("Despesa salva com sucesso!");
-  }
-
-  async function handleUpdate(expense: ExpenseInput) {
-    if (!modal.expense) return;
-
-    await handleUpdateExpense(modal.expense.id, expense);
-    toast.success("Despesa atualizada com sucesso!");
-  }
-
-  async function handleSaveExpense(expense: ExpenseInput) {
-    if (modal.expense) {
-      await handleUpdate(expense);
-    } else {
-      await handleCreate(expense);
-    }
-
-    closeModal();
-    reloadExpenses();
-  }
 
   const reloadExpenses = useCallback(() => {
     setReloadTrigger((prev) => prev + 1);
   }, []);
 
-  useEscKey(closeModal, modal.open);
+  const closeModal = useCallback(() => {
+    setModalState({ type: null, expense: null });
+  }, []);
 
-  useErrorToast(createError);
+  const openCreateModal = useCallback(() => {
+    setModalState({ type: "create", expense: null });
+  }, []);
 
-  if (errorSubcategories) {
-    return (
-      <p className="text-red-600">
-        Erro ao carregar subcategorias: {errorSubcategories}
-      </p>
-    );
+  const openEditModal = useCallback((expense: Expense) => {
+    setModalState({ type: "edit", expense });
+  }, []);
+
+  async function handleSaveExpense(expenseData: ExpenseInput) {
+    if (modalState.type === "edit" && modalState.expense) {
+      const success = await updateExpense(modalState.expense.id, expenseData);
+      if (success !== false) {
+        toast.success("Despesa atualizada com sucesso!");
+        closeModal();
+        reloadExpenses();
+      }
+    } else if (modalState.type === "create") {
+      const result = await createExpense(expenseData);
+      if (result) {
+        toast.success("Despesa salva com sucesso!");
+        closeModal();
+        reloadExpenses();
+      } else {
+        toast.error("Erro ao salvar despesa!");
+      }
+    }
   }
+
+  useEscKey(closeModal, modalState.type !== null);
+  useErrorToast(createError);
+  useErrorToast(errorSubcategories);
+
+  const isFormLoading = isCreating || isUpdating;
+
+  const renderMainContent = () => {
+    if (loadingExpenses) {
+      return (
+        <div className="flex flex-col items-center justify-center py-16 bg-white rounded-xl border border-gray-200/80 shadow-sm">
+          <div className="w-8 h-8 border-3 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+          <p className="text-sm font-medium text-gray-500 mt-3">
+            Carregando despesas...
+          </p>
+        </div>
+      );
+    }
+
+    if (errorExpenses) {
+      return (
+        <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium">
+          {errorExpenses}
+        </div>
+      );
+    }
+
+    return (
+      <ExpensesTable
+        expenses={expenses}
+        onReload={reloadExpenses}
+        onEdit={openEditModal}
+      />
+    );
+  };
+
   return (
     <AppLayout>
-      <div className="min-h-screen flex flex-col items-center p-8 max-w-6xl mx-auto">
-        {createLoading && (
-          <p className="mb-4 text-gray-500">Salvando despesa...</p>
-        )}
-
-        <div className="mt-8 w-full bg-white rounded-2xl shadow-md p-6">
-          <div className="flex items-center justify-center gap-3 bg-gray-200 rounded-xl shadow-sm p-4 mb-6">
-            <h2 className="text-gray-900 text-3xl font-semibold select-none">
-              Minhas Despesas
-            </h2>
+      <div className="max-w-6xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+          <div>
+            <h1 className="text-2xl font-bold text-gray-900 tracking-tight sm:text-3xl">
+              Despesas
+            </h1>
+            <p className="text-sm text-gray-500 mt-1">
+              Gerencie suas despesas e acompanhe seus gastos em tempo real.
+            </p>
           </div>
 
-          <div className="flex justify-between mb-6 items-center">
-            <button
-              onClick={openNewExpenseModal}
-              className="bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-700 transition"
-            >
-              Adicionar Despesa
-            </button>
-
-            <div className="flex justify-end mb-6">
-              <PeriodFilter
-                periodType={periodType}
-                onPeriodTypeChange={setPeriodType}
-                startDate={startDate}
-                endDate={endDate}
-                onStartDateChange={setStartDate}
-                onEndDateChange={setEndDate}
-              />
-            </div>
-          </div>
-
-          <div className="mt-6 overflow-visible">
-            {loadingExpenses && (
-              <p className="text-gray-600 italic">Carregando despesas...</p>
-            )}
-            {errorExpenses && (
-              <p className="text-red-600 font-semibold">{errorExpenses}</p>
-            )}
-            {!loadingExpenses && !errorExpenses && (
-              <ExpensesTable
-                expenses={expenses}
-                onReload={reloadExpenses}
-                onEdit={openEditModal}
-              />
-            )}
-          </div>
-
-          <Modal
-            isOpen={modal.open}
-            onClose={closeModal}
-            title={modal.expense ? "Editar Despesa" : "Adicionar Despesa"}
+          <button
+            type="button"
+            onClick={openCreateModal}
+            className="inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-4 py-2.5 rounded-xl shadow-sm hover:shadow transition-all duration-200 active:scale-[0.98]"
           >
-            <ExpenseForm
-              subcategories={subcategories}
-              initialData={modal.expense ?? undefined}
-              onSubmit={handleSaveExpense}
-            />
-          </Modal>
+            <svg
+              className="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M12 4v16m8-8H4"
+              />
+            </svg>
+            Nova Despesa
+          </button>
         </div>
+
+        <div className="mb-6 flex justify-end">
+          <PeriodFilter
+            periodType={periodType}
+            onPeriodTypeChange={setPeriodType}
+            startDate={startDate}
+            endDate={endDate}
+            onStartDateChange={setStartDate}
+            onEndDateChange={setEndDate}
+          />
+        </div>
+
+        {renderMainContent()}
+
+        <Modal
+          isOpen={modalState.type === "create" || modalState.type === "edit"}
+          onClose={closeModal}
+          title={
+            modalState.type === "edit" ? "Editar Despesa" : "Adicionar Despesa"
+          }
+        >
+          <ExpenseForm
+            subcategories={subcategories}
+            initialData={modalState.expense ?? undefined}
+            onSubmit={handleSaveExpense}
+            isLoading={isFormLoading}
+          />
+        </Modal>
       </div>
     </AppLayout>
   );

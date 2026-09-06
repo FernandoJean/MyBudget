@@ -1,33 +1,37 @@
 import { useCallback, useState } from "react";
 import { SubcategoryInput } from "../../types";
-import { createSubcategory } from "../../api";
+import { createSubcategory as createSubcategoryApi } from "../../api";
 
 export function useCreateSubcategory() {
-  const [loading, setLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleCreateSubcategory = useCallback(
-    async (data: SubcategoryInput) => {
-      setLoading(true);
-      setError(null);
+  const createSubcategory = useCallback(async (data: SubcategoryInput) => {
+    setIsLoading(true);
+    setError(null);
 
-      try {
-        const result = await createSubcategory(data);
-        return result;
-      } catch (err: unknown) {
-        setError(
-          err instanceof Error
-            ? err.message
-            : "Erro desconhecido ao criar subcategoria."
-        );
+    try {
+      const result = await createSubcategoryApi(data);
+      return result;
+    } catch (err: unknown) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Erro desconhecido ao criar subcategoria.",
+      );
 
-        return null;
-      } finally {
-        setLoading(false);
-      }
-    },
-    []
-  );
+      return null;
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
 
-  return { handleCreateSubcategory, loading, error };
+  const clearError = useCallback(() => setError(null), []);
+
+  return {
+    createSubcategory,
+    isLoading,
+    error,
+    clearError,
+  };
 }

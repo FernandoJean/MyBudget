@@ -9,10 +9,10 @@ import toast from "react-hot-toast";
 export const IncomeForm = memo(
   ({ initialData, onSubmit, isLoading = false }: Readonly<IncomeFormProps>) => {
     const [description, setDescription] = useState(
-      initialData?.description ?? ""
+      initialData?.description ?? "",
     );
     const [date, setDate] = useState(() =>
-      formatDateForInput(initialData?.transactionDate)
+      formatDateForInput(initialData?.transactionDate),
     );
     const amount = useCurrencyInput(initialData?.amount ?? 0);
 
@@ -102,11 +102,7 @@ export const IncomeForm = memo(
           </FormField>
 
           <FormField label="Data" id="income-date">
-            <DatePicker
-              id="income-date"
-              value={date}
-              onChange={setDate}
-            />
+            <DatePicker id="income-date" value={date} onChange={setDate} />
           </FormField>
         </div>
 
@@ -121,7 +117,7 @@ export const IncomeForm = memo(
         </Button>
       </form>
     );
-  }
+  },
 );
 
 IncomeForm.displayName = "IncomeForm";

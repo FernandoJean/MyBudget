@@ -14,13 +14,20 @@ export interface SidebarProps {
   onToggle?: () => void;
 }
 
-export function Sidebar({ isCollapsed = false, onToggle }: Readonly<SidebarProps>) {
+export function Sidebar({
+  isCollapsed = false,
+  onToggle,
+}: Readonly<SidebarProps>) {
   const navItems = [
     { to: "/", label: "Início", icon: <Home size={18} /> },
     { to: "/expenses", label: "Despesas", icon: <DollarSign size={18} /> },
     { to: "/incomes", label: "Receitas", icon: <BarChart2 size={18} /> },
     { to: "/categories", label: "Categorias", icon: <Folder size={18} /> },
-    { to: "/subcategories", label: "Subcategorias", icon: <Layers size={18} /> },
+    {
+      to: "/subcategories",
+      label: "Subcategorias",
+      icon: <Layers size={18} />,
+    },
   ];
 
   return (
@@ -29,7 +36,6 @@ export function Sidebar({ isCollapsed = false, onToggle }: Readonly<SidebarProps
         isCollapsed ? "w-[72px]" : "w-64"
       }`}
     >
-      {/* Corpo do Menu */}
       <nav className="flex-1 p-3">
         <ul className="space-y-1.5">
           {navItems.map(({ to, label, icon }) => (
@@ -63,9 +69,9 @@ export function Sidebar({ isCollapsed = false, onToggle }: Readonly<SidebarProps
         </ul>
       </nav>
 
-      {/* Rodapé da Sidebar: Botão de Colapsar */}
       <div className="p-3 border-t border-gray-50 flex items-center justify-center">
         <button
+          type="button"
           onClick={onToggle}
           className={`w-full flex items-center h-10 rounded-xl text-gray-400 hover:bg-gray-50 hover:text-gray-900 transition-all duration-200 cursor-pointer ${
             isCollapsed
@@ -75,7 +81,11 @@ export function Sidebar({ isCollapsed = false, onToggle }: Readonly<SidebarProps
           title={isCollapsed ? "Expandir menu" : "Recolher menu"}
         >
           <div className="flex-shrink-0">
-            {isCollapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
+            {isCollapsed ? (
+              <ChevronRight size={18} />
+            ) : (
+              <ChevronLeft size={18} />
+            )}
           </div>
 
           {!isCollapsed && (

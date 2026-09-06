@@ -1,4 +1,6 @@
-export function buildQueryParams(params: Record<string, string | number | undefined | null>): string {
+export function buildQueryParams(
+  params: Record<string, string | number | undefined | null>,
+): string {
   const queryParams = new URLSearchParams();
 
   Object.entries(params).forEach(([key, value]) => {

@@ -15,8 +15,10 @@ export async function createCategory(category: CategoryInput): Promise<string> {
   return handleApiResponse<string>(response);
 }
 
-export async function getCategories(): Promise<Category[]> {
-  const response = await authenticatedFetch(`${API_BASE_URL}/v1/categories`);
+export async function getCategories(signal?: AbortSignal): Promise<Category[]> {
+  const response = await authenticatedFetch(`${API_BASE_URL}/v1/categories`, {
+    signal,
+  });
   return handleApiResponse<Category[]>(response);
 }
 
@@ -47,9 +49,11 @@ export async function updateCategory(
 
 export async function getSubcategoriesByCategoryId(
   categoryId: string,
+  signal?: AbortSignal,
 ): Promise<Subcategory[]> {
   const response = await authenticatedFetch(
     `${API_BASE_URL}/v1/categories/${categoryId}/subcategories`,
+    { signal },
   );
   return handleApiResponse<Subcategory[]>(response);
 }

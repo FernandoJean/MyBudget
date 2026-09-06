@@ -1,5 +1,28 @@
 import { useCallback, useMemo, useState } from "react";
+import dayjs from "dayjs";
 import { Expense, SortByExpenses, SortDirection } from "../../types";
+
+function compareValues(
+  a: Expense[SortByExpenses],
+  b: Expense[SortByExpenses],
+  key: SortByExpenses,
+): number {
+  if (a == null && b == null) return 0;
+  if (a == null) return 1;
+  if (b == null) return -1;
+
+  if (key === "transactionDate" || key === "dueDate") {
+    const timeA = dayjs(String(a)).valueOf();
+    const timeB = dayjs(String(b)).valueOf();
+    return timeA - timeB;
+  }
+
+  if (typeof a === "string" && typeof b === "string") {
+    return a.localeCompare(b, "pt-BR", { sensitivity: "base" });
+  }
+
+  return Number(a) - Number(b);
+}
 
 export function useSortedExpenses(expenses: Expense[]) {
   const [sortByExpenses, setSortByExpenses] = useState<SortByExpenses | null>(
@@ -7,41 +30,22 @@ export function useSortedExpenses(expenses: Expense[]) {
   );
   const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
 
-  const handleSort = useCallback(
-    (column: SortByExpenses) => {
-      if (sortByExpenses === column) {
+  // Uso de atualização funcional garante dependências vazias no useCallback
+  const handleSort = useCallback((column: SortByExpenses) => {
+    setSortByExpenses((currentColumn) => {
+      if (currentColumn === column) {
         setSortDirection((prev) => (prev === "asc" ? "desc" : "asc"));
-      } else {
-        setSortByExpenses(column);
-        setSortDirection("asc");
+        return currentColumn;
       }
-    },
-    [sortByExpenses],
-  );
-
-  function compareValues(
-    a: Expense[SortByExpenses],
-    b: Expense[SortByExpenses],
-    key: SortByExpenses,
-  ): number {
-    if (key === "transactionDate" || key === "dueDate") {
-      // 🎯 Limpo e direto: o TypeScript já sabe que 'a' e 'b' são válidos aqui
-      const dateA = a ? new Date(a).getTime() : 0;
-      const dateB = b ? new Date(b).getTime() : 0;
-      return dateA - dateB;
-    }
-
-    if (typeof a === "string" && typeof b === "string") {
-      return a.toLowerCase().localeCompare(b.toLowerCase());
-    }
-
-    return Number(a) - Number(b);
-  }
+      setSortDirection("asc");
+      return column;
+    });
+  }, []);
 
   const sortedExpenses = useMemo(() => {
-    if (!sortByExpenses) return expenses;
+    if (!sortByExpenses || !expenses.length) return expenses;
 
-    const sorted = [...expenses].sort((a, b) => {
+    return [...expenses].sort((a, b) => {
       const result = compareValues(
         a[sortByExpenses],
         b[sortByExpenses],
@@ -49,8 +53,6 @@ export function useSortedExpenses(expenses: Expense[]) {
       );
       return sortDirection === "asc" ? result : -result;
     });
-
-    return sorted;
   }, [expenses, sortByExpenses, sortDirection]);
 
   return { sortByExpenses, sortDirection, handleSort, sortedExpenses };

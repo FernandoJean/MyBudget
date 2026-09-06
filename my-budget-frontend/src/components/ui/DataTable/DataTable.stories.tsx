@@ -24,7 +24,7 @@ export const Default: Story = {
       { id: "3", description: "Manutenção Creta", value: "R$ 1.200,00" },
     ],
     columns: [
-      { label: "Descrição", accessor: "description", sortable: true }, 
+      { label: "Descrição", accessor: "description", sortable: true },
       { label: "Valor", accessor: "value" },
     ],
     sortBy: "description",

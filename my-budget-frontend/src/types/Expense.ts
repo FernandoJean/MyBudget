@@ -44,9 +44,10 @@ export interface ExpensesTableProps {
 }
 
 export interface ExpenseFormProps {
-  initialData?: Readonly<ExpenseInput>;
+  initialData?: Readonly<ExpenseInput> | Readonly<Expense>;
   onSubmit: (expense: ExpenseInput) => void;
   subcategories: ReadonlyArray<{ id: string; name: string }>;
+  isLoading?: boolean;
 }
 
 export interface UseExpensesParams {

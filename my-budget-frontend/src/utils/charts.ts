@@ -1,29 +1,52 @@
-// utils/chartUtils.ts
+import { PieChartItem } from "../types";
 
-export const formatCurrency = (value: number) =>
-  new Intl.NumberFormat("pt-BR", {
-    style: "currency",
-    currency: "BRL",
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  }).format(value);
+export type ChartInputItem = {
+  name: string;
+  total: number;
+};
 
-// Lógica atualizada: exibe absolutamente tudo o que é passado, sem limite de itens
-export function formatPieChartData(items: { name: string; total: number }[]) {
-  if (!items || !items.length) {
+export type FormattedPieChartData = {
+  totalGeneral: number;
+  enriched: PieChartItem[];
+};
+
+
+const currencyFormatter = new Intl.NumberFormat("pt-BR", {
+  style: "currency",
+  currency: "BRL",
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 0,
+});
+
+export const formatCurrency = (value: number): string => {
+  if (typeof value !== "number" || Number.isNaN(value)) {
+    return "R$ 0";
+  }
+  return currencyFormatter.format(value);
+};
+
+export function formatPieChartData(
+  items?: ChartInputItem[],
+): FormattedPieChartData {
+  if (!items || items.length === 0) {
     return { totalGeneral: 0, enriched: [] };
   }
 
-  const generalSum = items.reduce((acc, c) => acc + Number(c.total ?? 0), 0);
-  
-  // Apenas ordena os itens do maior para o menor (mantendo a lista completa)
-  const sorted = [...items].sort((a, b) => Number(b.total ?? 0) - Number(a.total ?? 0));
+  const totalGeneral = items.reduce(
+    (acc, item) => acc + (Number(item.total) || 0),
+    0,
+  );
 
-  const enriched = sorted.map((c) => ({
-    name: c.name,
-    total: Number(c.total ?? 0),
-    percent: generalSum > 0 ? Number(c.total ?? 0) / generalSum : 0,
-  }));
+  const enriched: PieChartItem[] = [...items]
+    .sort((a, b) => (Number(b.total) || 0) - (Number(a.total) || 0))
+    .map((item) => {
+      const total = Number(item.total) || 0;
+      return {
+        name: item.name,
+        total,
+        percent: totalGeneral > 0 ? total / totalGeneral : 0,
+      };
+    });
 
-  return { totalGeneral: generalSum, enriched };
+  return { totalGeneral, enriched };
 }

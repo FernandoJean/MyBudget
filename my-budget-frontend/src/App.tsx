@@ -1,6 +1,8 @@
+import React from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { ToastProvider } from "./components/ui/Toast";
-import { AuthProvider, useAuth } from "./contexts/AuthContext"; // Importamos o useAuth aqui também
+import { useAuth } from "./contexts/AuthContext";
+import { AuthProvider } from "./contexts/AuthProvider";
 import { ProtectedRoute } from "./components";
 import {
   CategoriesPage,
@@ -12,21 +14,28 @@ import {
   Register,
 } from "./pages";
 
-// Componente auxiliar para impedir que usuários logados acessem a tela de Login/Register
-function PublicRoute({ children }: { children: React.ReactNode }) {
-  const { isAuthenticated } = useAuth();
+interface PublicRouteProps {
+  children: React.ReactNode;
+}
 
-  // Se já estiver logado e tentar ir pro login, joga direto pra Home
+function PublicRoute({ children }: Readonly<PublicRouteProps>) {
+  const { isAuthenticated, isLoading } = useAuth();
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+        <div className="w-8 h-8 border-3 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
   return isAuthenticated ? <Navigate to="/" replace /> : <>{children}</>;
 }
 
 function AppContent() {
-  // Removido o 'isAuthenticated' e o 'loading' que não estavam sendo usados
-  useAuth();
-
   return (
     <Routes>
-      {/* Rotas Públicas - Protegidas para quem JÁ está logado */}
+      {/* Rotas Públicas */}
       <Route
         path="/login"
         element={
@@ -44,7 +53,7 @@ function AppContent() {
         }
       />
 
-      {/* Bloqueador de Segurança - Tudo aqui dentro exige Token */}
+      {/* Rotas Protegidas */}
       <Route element={<ProtectedRoute />}>
         <Route path="/" element={<Home />} />
         <Route path="/incomes" element={<IncomesPage />} />
@@ -59,7 +68,7 @@ function AppContent() {
   );
 }
 
-function App() {
+export function App() {
   return (
     <BrowserRouter>
       <AuthProvider>

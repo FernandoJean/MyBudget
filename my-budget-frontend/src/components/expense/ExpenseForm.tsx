@@ -7,7 +7,12 @@ import { useCurrencyInput } from "../../hooks";
 import { formatDateForInput, getTodayISO } from "../../utils/";
 
 export const ExpenseForm = memo(
-  ({ initialData, onSubmit, subcategories }: Readonly<ExpenseFormProps>) => {
+  ({
+    initialData,
+    onSubmit,
+    subcategories,
+    isLoading = false,
+  }: Readonly<ExpenseFormProps>) => {
     const [transactionDate, setTransactionDate] = useState(() =>
       formatDateForInput(initialData?.transactionDate),
     );
@@ -55,7 +60,9 @@ export const ExpenseForm = memo(
             <Receipt className="text-purple-600" size={24} />
           </div>
           <div>
-            <h2 className="text-xl font-black text-gray-800">Nova Despesa</h2>
+            <h2 className="text-xl font-black text-gray-800">
+              {initialData ? "Editar Despesa" : "Nova Despesa"}
+            </h2>
             <p className="text-sm text-gray-400">
               Preencha os dados do lançamento
             </p>
@@ -225,9 +232,10 @@ export const ExpenseForm = memo(
         <Button
           type="submit"
           variant="primary"
+          disabled={isLoading}
           className="w-full mt-2 font-medium"
         >
-          Salvar Despesa
+          {isLoading ? "Salvando..." : "Salvar Despesa"}
         </Button>
       </form>
     );

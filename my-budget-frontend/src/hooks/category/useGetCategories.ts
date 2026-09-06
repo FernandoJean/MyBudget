@@ -2,39 +2,49 @@ import { useEffect, useState, useCallback } from "react";
 import { Category, UseCategoriesParams } from "../../types";
 import { getCategories } from "../../api";
 
-export function useCategories({ reloadTrigger }: UseCategoriesParams) {
+export function useCategories({ reloadTrigger }: UseCategoriesParams = {}) {
   const [categories, setCategories] = useState<Category[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchCategories = useCallback(async (): Promise<boolean> => {
-    setLoading(true);
-    setError(null);
+  const fetchCategories = useCallback(
+    async (signal?: AbortSignal): Promise<boolean> => {
+      setIsLoading(true);
+      setError(null);
 
-    try {
-      const data = await getCategories();
-      setCategories(data);
-      return true;
-    } catch (err: unknown) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Erro desconhecido ao buscar categorias."
-      );
+      try {
+        const data = await getCategories(signal);
+        setCategories(data);
+        return true;
+      } catch (err: unknown) {
+        if (
+          err instanceof Error &&
+          (err.name === "AbortError" || err.name === "CanceledError")
+        ) {
+          return false;
+        }
 
-      return false;
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+        setError(
+          err instanceof Error
+            ? err.message
+            : "Erro desconhecido ao buscar categorias.",
+        );
+
+        return false;
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    [],
+  );
 
   useEffect(() => {
     const controller = new AbortController();
 
-    fetchCategories();
+    fetchCategories(controller.signal);
 
     return () => controller.abort();
   }, [fetchCategories, reloadTrigger]);
 
-  return { categories, loading, error, fetchCategories };
+  return { categories, isLoading, error, fetchCategories };
 }

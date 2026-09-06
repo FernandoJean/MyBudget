@@ -6,7 +6,7 @@ export enum FilterPeriodType {
   Interval = 4,
 }
 
-export const FilterPeriodTypeLabels = {
+export const FilterPeriodTypeLabels: Record<FilterPeriodType, string> = {
   [FilterPeriodType.All]: "Todos",
   [FilterPeriodType.Last7Days]: "Últimos 7 dias",
   [FilterPeriodType.Last30Days]: "Últimos 30 dias",

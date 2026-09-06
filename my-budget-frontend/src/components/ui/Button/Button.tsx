@@ -10,6 +10,7 @@ const variantStyles = {
 export function Button({
   children,
   variant = "primary",
+  type = "button",
   className,
   isLoading,
   disabled,
@@ -17,6 +18,7 @@ export function Button({
 }: Readonly<ButtonProps>) {
   return (
     <button
+      type={type}
       {...props}
       disabled={disabled || isLoading}
       className={cn(

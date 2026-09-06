@@ -15,5 +15,5 @@ export interface SelectProps extends Omit<
   defaultValue?: string;
   placeholder?: string;
   onValueChange?: (value: string) => void;
-  dir?: "ltr" | "rtl"; 
+  dir?: "ltr" | "rtl";
 }

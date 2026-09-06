@@ -30,8 +30,8 @@ export function ExpensesTable({
   const { sortByExpenses, sortDirection, handleSort, sortedExpenses } =
     useSortedExpenses(expenses);
 
-  const { handleDeleteExpense, loading: deleting } = useDeleteExpense();
-  const { handlePatchExpense, loading: updatingStatus } = usePatchExpense();
+  const { deleteExpense, isLoading: deleting } = useDeleteExpense();
+  const { patchExpense, isLoading: updatingStatus } = usePatchExpense();
 
   const [confirmId, setConfirmId] = useState<string | null>(null);
 
@@ -41,7 +41,7 @@ export function ExpensesTable({
 
   async function confirmDelete() {
     if (!confirmId) return;
-    await handleDeleteExpense(confirmId);
+    await deleteExpense(confirmId);
     setConfirmId(null);
     onReload();
   }
@@ -58,10 +58,10 @@ export function ExpensesTable({
     ) => {
       if (newStatus === currentStatus) return;
 
-      await handlePatchExpense(id, newStatus);
+      await patchExpense(id, newStatus);
       onReload();
     },
-    [handlePatchExpense, onReload],
+    [patchExpense, onReload],
   );
 
   const { getTooltip, getColorClass } = useDueDateHelpers();
@@ -80,7 +80,9 @@ export function ExpensesTable({
         sortable: true,
         render: (row) => {
           if (!row.dueDate) {
-            return <span className="block text-center w-full text-gray-400">–</span>;
+            return (
+              <span className="block text-center w-full text-gray-400">–</span>
+            );
           }
 
           const colorClass = getColorClass(row.dueDate, row.paymentStatus);
@@ -144,6 +146,7 @@ export function ExpensesTable({
         render: (row) => (
           <div className="flex items-center gap-2">
             <button
+              type="button"
               onClick={() => onEdit(row)}
               className="text-gray-400 hover:text-yellow-500 transition-colors duration-150 cursor-pointer"
               title="Editar"
@@ -151,6 +154,7 @@ export function ExpensesTable({
               <Pencil size={18} />
             </button>
             <button
+              type="button"
               onClick={() => openDeleteModal(row.id)}
               disabled={deleting}
               className="text-gray-400 hover:text-red-500 transition-colors duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"

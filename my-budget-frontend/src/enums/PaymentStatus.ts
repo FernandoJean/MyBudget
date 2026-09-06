@@ -5,5 +5,5 @@ export enum PaymentStatus {
 
 export const PaymentStatusLabels: Record<PaymentStatus, string> = {
   [PaymentStatus.Paid]: "Pago",
-  [PaymentStatus.Unpaid]: "Não pago",
+  [PaymentStatus.Unpaid]: "Pendente",
 };

@@ -1,32 +1,36 @@
 import { useCallback, useState } from "react";
-import { deleteExpense } from "../../api";
+import { deleteExpense as deleteExpenseApi } from "../../api";
 
 export function useDeleteExpense() {
-  const [loading, setLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleDeleteExpense = useCallback(async (id: string) => {
-    setLoading(true);
+  const deleteExpense = useCallback(async (id: string): Promise<boolean> => {
+    setIsLoading(true);
     setError(null);
 
     try {
-      await deleteExpense(id);
+      await deleteExpenseApi(id);
+      return true;
     } catch (err: unknown) {
       setError(
         err instanceof Error
           ? err.message
-          : "Erro desconhecido ao excluir despesa."
+          : "Erro desconhecido ao excluir despesa.",
       );
 
       return false;
     } finally {
-      setLoading(false);
+      setIsLoading(false);
     }
   }, []);
 
+  const clearError = useCallback(() => setError(null), []);
+
   return {
-    handleDeleteExpense,
-    loading,
+    deleteExpense,
+    isLoading,
     error,
+    clearError,
   };
 }

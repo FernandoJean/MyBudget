@@ -9,37 +9,56 @@ export function useIncomes({
   reloadTrigger,
 }: UseIncomesParams) {
   const [incomes, setIncomes] = useState<Income[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchIncomes = useCallback(async (): Promise<boolean> => {
-    setLoading(true);
-    setError(null);
+  const fetchIncomes = useCallback(
+    async (signal?: AbortSignal): Promise<boolean> => {
+      setIsLoading(true);
+      setError(null);
 
-    try {
-      const data = await getIncomes({ periodType, startDate, endDate });
-      setIncomes(data);
-      return true;
-    } catch (err: unknown) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Erro desconhecido ao buscar receita."
-      );
+      try {
+        const data = await getIncomes(
+          { periodType, startDate, endDate },
+          signal,
+        );
+        setIncomes(data);
+        return true;
+      } catch (err: unknown) {
+        if (
+          err instanceof Error &&
+          (err.name === "AbortError" || err.name === "CanceledError")
+        ) {
+          return false;
+        }
 
-      return false;
-    } finally {
-      setLoading(false);
-    }
-  }, [periodType, startDate, endDate]);
+        setError(
+          err instanceof Error
+            ? err.message
+            : "Erro desconhecido ao buscar receita.",
+        );
+
+        return false;
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    [periodType, startDate, endDate],
+  );
 
   useEffect(() => {
     const controller = new AbortController();
 
-    fetchIncomes();
+    fetchIncomes(controller.signal);
 
     return () => controller.abort();
-  }, [periodType, startDate, endDate, reloadTrigger]);
+  }, [fetchIncomes, reloadTrigger]);
 
-  return { incomes, loading, error, fetchIncomes };
+  return {
+    incomes,
+    isLoading,
+    error,
+    fetchIncomes,
+    refetch: fetchIncomes,
+  };
 }

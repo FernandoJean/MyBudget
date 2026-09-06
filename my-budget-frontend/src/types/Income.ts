@@ -19,7 +19,6 @@ export type IncomeTableProps = {
   onEdit: (income: Income) => void;
 };
 
-// 🎯 Propriedade isLoading adicionada como opcional
 export type IncomeFormProps = Readonly<{
   initialData?: Readonly<IncomeInput>;
   onSubmit: (income: IncomeInput) => void;

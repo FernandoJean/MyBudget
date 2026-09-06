@@ -23,8 +23,8 @@ export function SubcategoryTable({
   } = useSortedSubcategories(subcategories);
 
   const {
-    handleDeleteSubcategory,
-    loading: deleting,
+    deleteSubcategory: handleDeleteSubcategory,
+    isLoading: deleting,
     error,
   } = useDeleteSubcategory();
   const [confirmId, setConfirmId] = useState<string | null>(null);
@@ -61,6 +61,7 @@ export function SubcategoryTable({
         render: (row) => (
           <div className="flex items-center gap-1">
             <button
+              type="button"
               onClick={() => onEdit(row)}
               className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-xl transition-all"
               title="Editar"
@@ -68,6 +69,7 @@ export function SubcategoryTable({
               <Pencil size={18} />
             </button>
             <button
+              type="button"
               onClick={() => setConfirmId(row.id)}
               className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-xl transition-all"
               title="Excluir"

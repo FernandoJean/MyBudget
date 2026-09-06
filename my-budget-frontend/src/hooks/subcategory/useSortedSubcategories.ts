@@ -1,35 +1,47 @@
 import { useCallback, useMemo, useState } from "react";
 import { SortBySubcategories, SortDirection, Subcategory } from "../../types";
 
+function compareValues(
+  a: Subcategory[SortBySubcategories],
+  b: Subcategory[SortBySubcategories],
+): number {
+  if (a == null && b == null) return 0;
+  if (a == null) return 1;
+  if (b == null) return -1;
+
+  if (typeof a === "string" && typeof b === "string") {
+    return a.localeCompare(b, "pt-BR", { sensitivity: "base" });
+  }
+
+  return Number(a) - Number(b);
+}
+
 export function useSortedSubcategories(subcategories: Subcategory[]) {
   const [sortBySubcategories, setSortBySubcategories] =
     useState<SortBySubcategories | null>(null);
   const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
 
-  const handleSort = useCallback(
-    (column: SortBySubcategories) => {
-      if (sortBySubcategories === column) {
+  const handleSort = useCallback((column: SortBySubcategories) => {
+    setSortBySubcategories((currentColumn) => {
+      if (currentColumn === column) {
         setSortDirection((prev) => (prev === "asc" ? "desc" : "asc"));
-      } else {
-        setSortBySubcategories(column);
-        setSortDirection("asc");
+        return currentColumn;
       }
-    },
-    [sortBySubcategories]
-  );
+      setSortDirection("asc");
+      return column;
+    });
+  }, []);
 
   const sortedSubcategories = useMemo(() => {
-    if (!sortBySubcategories) return subcategories;
+    if (!sortBySubcategories || !subcategories.length) return subcategories;
 
-    const sorted = [...subcategories].sort((a, b) => {
+    return [...subcategories].sort((a, b) => {
       const result = compareValues(
         a[sortBySubcategories],
-        b[sortBySubcategories]
+        b[sortBySubcategories],
       );
       return sortDirection === "asc" ? result : -result;
     });
-
-    return sorted;
   }, [subcategories, sortBySubcategories, sortDirection]);
 
   return {
@@ -38,12 +50,4 @@ export function useSortedSubcategories(subcategories: Subcategory[]) {
     handleSort,
     sortedSubcategories,
   };
-}
-
-function compareValues(a: any, b: any) {
-  const aStr = String(a ?? "").toLowerCase();
-  const bStr = String(b ?? "").toLowerCase();
-  if (aStr < bStr) return -1;
-  if (aStr > bStr) return 1;
-  return 0;
 }

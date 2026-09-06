@@ -1,36 +1,39 @@
 import { useState, useCallback } from "react";
 import { SubcategoryInput } from "../../types";
-import { updateSubcategory } from "../../api";
+import { updateSubcategory as updateSubcategoryApi } from "../../api";
 
 export function useUpdateSubcategory() {
-  const [loading, setLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleUpdateSubcategory = useCallback(
+  const updateSubcategory = useCallback(
     async (id: string, data: SubcategoryInput): Promise<boolean> => {
-      setLoading(true);
+      setIsLoading(true);
       setError(null);
 
       try {
-        await updateSubcategory(id, data);
+        await updateSubcategoryApi(id, data);
         return true;
       } catch (err: unknown) {
         setError(
           err instanceof Error
             ? err.message
-            : "Erro desconhecido ao atualizar subcategoria."
+            : "Erro desconhecido ao atualizar subcategoria.",
         );
         return false;
       } finally {
-        setLoading(false);
+        setIsLoading(false);
       }
     },
-    []
+    [],
   );
 
+  const clearError = useCallback(() => setError(null), []);
+
   return {
-    handleUpdateSubcategory,
-    loading,
+    updateSubcategory,
+    isLoading,
     error,
+    clearError,
   };
 }

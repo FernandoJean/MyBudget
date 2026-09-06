@@ -1,30 +1,37 @@
 import { useCallback, useState } from "react";
-import { createIncome } from "../../api";
+import { createIncome as createIncomeApi } from "../../api";
 import { IncomeInput } from "../../types";
 
 export function useCreateIncome() {
-  const [loading, setLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleCreateIncome = useCallback(async (income: IncomeInput) => {
-    setLoading(true);
+  const createIncome = useCallback(async (income: IncomeInput) => {
+    setIsLoading(true);
     setError(null);
 
     try {
-      const result = await createIncome(income);
+      const result = await createIncomeApi(income);
       return result;
     } catch (err: unknown) {
       setError(
         err instanceof Error
           ? err.message
-          : "Erro desconhecido ao criar receita."
+          : "Erro desconhecido ao criar receita.",
       );
 
       return null;
     } finally {
-      setLoading(false);
+      setIsLoading(false);
     }
   }, []);
 
-  return { handleCreateIncome, loading, error };
+  const clearError = useCallback(() => setError(null), []);
+
+  return {
+    createIncome,
+    isLoading,
+    error,
+    clearError,
+  };
 }

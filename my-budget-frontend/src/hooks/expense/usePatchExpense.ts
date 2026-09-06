@@ -1,36 +1,39 @@
 import { useState, useCallback } from "react";
-import { patchExpense } from "../../api";
+import { patchExpense as patchExpenseApi } from "../../api";
 import { PaymentStatus } from "../../enums";
 
 export function usePatchExpense() {
-  const [loading, setLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handlePatchExpense = useCallback(
+  const patchExpense = useCallback(
     async (id: string, paymentStatus: PaymentStatus): Promise<boolean> => {
-      setLoading(true);
+      setIsLoading(true);
       setError(null);
 
       try {
-        await patchExpense(id, paymentStatus);
+        await patchExpenseApi(id, paymentStatus);
         return true;
       } catch (err: unknown) {
         setError(
           err instanceof Error
             ? err.message
-            : "Erro desconhecido ao atualizar status de pagamento da despesa."
+            : "Erro desconhecido ao atualizar status de pagamento da despesa.",
         );
         return false;
       } finally {
-        setLoading(false);
+        setIsLoading(false);
       }
     },
-    []
+    [],
   );
 
+  const clearError = useCallback(() => setError(null), []);
+
   return {
-    handlePatchExpense,
-    loading,
+    patchExpense,
+    isLoading,
     error,
+    clearError,
   };
 }

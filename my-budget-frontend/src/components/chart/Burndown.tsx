@@ -51,7 +51,7 @@ CustomTooltip.displayName = "CustomTooltip";
 
 export function BurndownChart() {
   const {
-    loading,
+    isLoading,
     error,
     burndownData,
     todayX,
@@ -60,7 +60,7 @@ export function BurndownChart() {
     resetFilter,
   } = useBurndownChart();
 
-  if (loading) {
+  if (isLoading) {
     return (
       <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex flex-col justify-center items-center h-[396px]">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mb-2" />
@@ -93,6 +93,7 @@ export function BurndownChart() {
             Nenhum registro de entrada ou saída encontrado para o período.
           </p>
           <button
+            type="button"
             onClick={resetFilter}
             className="bg-blue-600 hover:bg-blue-700 text-white font-medium px-4 py-2 rounded-xl text-sm transition-colors duration-200 shadow-sm shadow-blue-100"
           >

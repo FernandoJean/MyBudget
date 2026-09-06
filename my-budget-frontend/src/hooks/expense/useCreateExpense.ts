@@ -1,30 +1,37 @@
 import { useCallback, useState } from "react";
-import { createExpense } from "../../api";
+import { createExpense as createExpenseApi } from "../../api";
 import { ExpenseInput } from "../../types";
 
 export function useCreateExpense() {
-  const [loading, setLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleCreateExpense = useCallback(async (data: ExpenseInput) => {
-    setLoading(true);
+  const createExpense = useCallback(async (data: ExpenseInput) => {
+    setIsLoading(true);
     setError(null);
 
     try {
-      const result = await createExpense(data);
+      const result = await createExpenseApi(data);
       return result;
     } catch (err: unknown) {
       setError(
         err instanceof Error
           ? err.message
-          : "Erro desconhecido ao criar despesa."
+          : "Erro desconhecido ao criar despesa.",
       );
 
       return null;
     } finally {
-      setLoading(false);
+      setIsLoading(false);
     }
   }, []);
 
-  return { handleCreateExpense, loading, error };
+  const clearError = useCallback(() => setError(null), []);
+
+  return {
+    createExpense,
+    isLoading,
+    error,
+    clearError,
+  };
 }

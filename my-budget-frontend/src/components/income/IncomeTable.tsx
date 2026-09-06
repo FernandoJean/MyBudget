@@ -13,7 +13,7 @@ export function IncomeTable({
   const { sortByIncomes, sortDirection, handleSort, sortedIncomes } =
     useSortedIncomes(incomes);
 
-  const { handleDeleteIncome, loading: deleting } = useDeleteIncome();
+  const { deleteIncome, isLoading: deleting } = useDeleteIncome();
   const [confirmId, setConfirmId] = useState<string | null>(null);
 
   const openDeleteModal = useCallback((id: string) => {
@@ -27,10 +27,10 @@ export function IncomeTable({
   const confirmDelete = useCallback(async () => {
     if (!confirmId) return;
 
-    await handleDeleteIncome(confirmId);
+    await deleteIncome(confirmId);
     setConfirmId(null);
     onReload?.();
-  }, [confirmId, handleDeleteIncome, onReload]);
+  }, [confirmId, deleteIncome, onReload]);
 
   const columns: Column<Income, SortByIncomes>[] = useMemo(
     () => [
@@ -57,6 +57,7 @@ export function IncomeTable({
         render: (row) => (
           <div className="flex items-center gap-2">
             <button
+              type="button"
               onClick={() => onEdit(row)}
               className="text-gray-400 hover:text-yellow-500 transition-colors duration-150 cursor-pointer"
               title="Editar"
@@ -64,6 +65,7 @@ export function IncomeTable({
               <Pencil size={18} />
             </button>
             <button
+              type="button"
               onClick={() => openDeleteModal(row.id)}
               disabled={deleting}
               className="text-gray-400 hover:text-red-500 transition-colors duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"

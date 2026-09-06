@@ -1,32 +1,35 @@
 import { useState, useCallback } from "react";
-import { deleteCategory } from "../../api";
+import { deleteCategory as deleteCategoryApi } from "../../api";
 
 export function useDeleteCategory() {
-  const [loading, setLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleDeleteCategory = useCallback(
-    async (id: string): Promise<boolean> => {
-      setLoading(true);
-      setError(null);
+  const deleteCategory = useCallback(async (id: string): Promise<boolean> => {
+    setIsLoading(true);
+    setError(null);
 
-      try {
-        await deleteCategory(id);
-        return true;
-      } catch (err: unknown) {
-        setError(
-          err instanceof Error
-            ? err.message
-            : "Erro desconhecido ao excluir categoria."
-        );
+    try {
+      await deleteCategoryApi(id);
+      return true;
+    } catch (err: unknown) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Erro desconhecido ao excluir categoria.",
+      );
+      return false;
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
 
-        return false;
-      } finally {
-        setLoading(false);
-      }
-    },
-    []
-  );
+  const clearError = useCallback(() => setError(null), []);
 
-  return { handleDeleteCategory, loading, error };
+  return {
+    deleteCategory,
+    isLoading,
+    error,
+    clearError,
+  };
 }

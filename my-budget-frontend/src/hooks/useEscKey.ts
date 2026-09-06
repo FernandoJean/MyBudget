@@ -1,18 +1,24 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 export function useEscKey(onEsc: () => void, enabled = true) {
+  const onEscRef = useRef(onEsc);
+
+  useEffect(() => {
+    onEscRef.current = onEsc;
+  }, [onEsc]);
+
   useEffect(() => {
     if (!enabled) return;
 
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" || e.key === "Esc") {
-        onEsc();
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" || event.key === "Esc") {
+        onEscRef.current();
       }
     };
 
-    document.addEventListener("keydown", handleKey);
+    document.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.removeEventListener("keydown", handleKey);
+      document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [onEsc, enabled]);
+  }, [enabled]);
 }

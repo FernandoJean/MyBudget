@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { getExpensesByCategoryData } from "../../api";
 import { DateFilterParams, ExpensesByCategoryResponse } from "../../types";
 
@@ -7,27 +7,53 @@ export function useGetExpensesByCategory({
   endDate,
 }: Readonly<DateFilterParams>) {
   const [data, setData] = useState<ExpensesByCategoryResponse | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    async function fetchData() {
+  const fetchData = useCallback(
+    async (signal?: AbortSignal) => {
+      setIsLoading(true);
+      setError(null);
+
       try {
-        setLoading(true);
-        const result = await getExpensesByCategoryData(startDate, endDate);
+        const result = await getExpensesByCategoryData(
+          startDate,
+          endDate,
+          signal,
+        );
         setData(result);
       } catch (err: unknown) {
+        if (
+          err instanceof Error &&
+          (err.name === "AbortError" || err.name === "CanceledError")
+        ) {
+          return;
+        }
+
         setError(
           err instanceof Error
             ? err.message
-            : "Erro ao carregar gráfico de despesas por categoria."
+            : "Erro ao carregar gráfico de despesas por categoria.",
         );
       } finally {
-        setLoading(false);
+        setIsLoading(false);
       }
-    }
-    fetchData();
-  }, [startDate, endDate]);
+    },
+    [startDate, endDate],
+  );
 
-  return { data, loading, error };
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetchData(controller.signal);
+
+    return () => controller.abort();
+  }, [fetchData]);
+
+  return {
+    data,
+    isLoading,
+    error,
+    refetch: fetchData,
+  };
 }

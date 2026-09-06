@@ -7,7 +7,7 @@ export type PieChartItem = {
 export type BaseExpensePieChartProps = {
   title: string;
   subtitle: string;
-  loading: boolean;
+  isLoading: boolean;
   error: string | null;
   hasData: boolean;
   totalGeneral: number;

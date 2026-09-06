@@ -18,7 +18,7 @@ export * from "./Components/dashboards/MonthlyBalanceCard";
 export * from "./Components/dashboards/MonthlyTotalsCard";
 export * from "./Components/dashboards/DashboardSummary";
 export * from "./Components/charts/ExpensesPie";
-export * from "./Components/ui/DateFilter"
+export * from "./Components/ui/DateFilter";
 export * from "./User";
 export * from "./Auth";
 export * from "./Components/charts/ExpenseChart";

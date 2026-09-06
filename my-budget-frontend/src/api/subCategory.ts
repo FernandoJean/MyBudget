@@ -8,6 +8,7 @@ import {
 
 export async function createSubcategory(
   subcategory: SubcategoryInput,
+  signal?: AbortSignal,
 ): Promise<string> {
   const response = await authenticatedFetch(
     `${API_BASE_URL}/v1/subcategories`,
@@ -17,23 +18,33 @@ export async function createSubcategory(
         "Content-Type": "application/json",
       },
       body: JSON.stringify(subcategory),
+      signal,
     },
   );
 
   return handleApiResponse<string>(response);
 }
 
-export async function getAllSubcategories(): Promise<Subcategory[]> {
-  const response = await authenticatedFetch(`${API_BASE_URL}/v1/subcategories`);
+export async function getAllSubcategories(
+  signal?: AbortSignal,
+): Promise<Subcategory[]> {
+  const response = await authenticatedFetch(
+    `${API_BASE_URL}/v1/subcategories`,
+    { signal },
+  );
 
   return handleApiResponse<Subcategory[]>(response);
 }
 
-export async function deleteSubcategory(id: string): Promise<void> {
+export async function deleteSubcategory(
+  id: string,
+  signal?: AbortSignal,
+): Promise<void> {
   const response = await authenticatedFetch(
     `${API_BASE_URL}/v1/subcategories/${id}`,
     {
       method: "DELETE",
+      signal,
     },
   );
 
@@ -43,6 +54,7 @@ export async function deleteSubcategory(id: string): Promise<void> {
 export async function updateSubcategory(
   id: string,
   data: SubcategoryInput,
+  signal?: AbortSignal,
 ): Promise<void> {
   const response = await authenticatedFetch(
     `${API_BASE_URL}/v1/subcategories/${id}`,
@@ -52,6 +64,7 @@ export async function updateSubcategory(
         "Content-Type": "application/json",
       },
       body: JSON.stringify(data),
+      signal,
     },
   );
 
