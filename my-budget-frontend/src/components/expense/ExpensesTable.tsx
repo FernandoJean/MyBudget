@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback } from "react";
+import { useState, useMemo, useCallback, useEffect } from "react";
 import {
   ExpensesTableProps,
   Expense,
@@ -12,8 +12,9 @@ import {
   usePatchExpense,
   useSortedExpenses,
 } from "../../hooks";
-import { Pencil, Trash2 } from "lucide-react";
+import { Pencil, Trash2, TrendingDown } from "lucide-react";
 import { PaymentStatus } from "../../enums";
+import toast from "react-hot-toast";
 import {
   Chip,
   ConfirmModal,
@@ -30,23 +31,25 @@ export function ExpensesTable({
   const { sortByExpenses, sortDirection, handleSort, sortedExpenses } =
     useSortedExpenses(expenses);
 
-  const { deleteExpense, isLoading: deleting } = useDeleteExpense();
+  const { deleteExpense, isLoading: deleting, error } = useDeleteExpense();
   const { patchExpense, isLoading: updatingStatus } = usePatchExpense();
 
   const [confirmId, setConfirmId] = useState<string | null>(null);
 
-  const openDeleteModal = useCallback((id: string) => {
-    setConfirmId(id);
-  }, []);
+  useEffect(() => {
+    if (error) toast.error(error);
+  }, [error]);
 
   async function confirmDelete() {
     if (!confirmId) return;
-    await deleteExpense(confirmId);
-    setConfirmId(null);
-    onReload();
-  }
 
-  function cancelDelete() {
+    const success = await deleteExpense(confirmId);
+
+    if (success) {
+      toast.success("Despesa excluída com sucesso!");
+      onReload();
+    }
+
     setConfirmId(null);
   }
 
@@ -66,23 +69,67 @@ export function ExpensesTable({
 
   const { getTooltip, getColorClass } = useDueDateHelpers();
 
-  const columns: Column<Expense, SortByExpenses>[] = useMemo(
+  const columns = useMemo<
+    (Column<Expense, SortByExpenses> & { width?: string })[]
+  >(
     () => [
+      {
+        label: "Descrição",
+        accessor: "description",
+        sortable: true,
+        width: "25%",
+        render: (row) => (
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+              <TrendingDown size={16} />
+            </div>
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="font-semibold text-gray-900 text-sm truncate">
+                {row.description}
+              </span>
+              {row.observation && (
+                <ContextualHelp description={row.observation} />
+              )}
+            </div>
+          </div>
+        ),
+      },
+      {
+        label: "Valor",
+        accessor: "amount",
+        sortable: true,
+        width: "15%",
+        render: (row) => (
+          <span className="font-semibold text-rose-600 text-sm">
+            {formatCurrency(row.amount)}
+          </span>
+        ),
+      },
+      {
+        label: "Subcategoria",
+        accessor: "subcategoryName",
+        sortable: true,
+        width: "15%",
+      },
       {
         label: "Data",
         accessor: "transactionDate",
         sortable: true,
-        render: (row) => formatDate(row.transactionDate),
+        width: "12%",
+        render: (row) => (
+          <span className="text-gray-600 text-sm">
+            {formatDate(row.transactionDate)}
+          </span>
+        ),
       },
       {
         label: "Vencimento",
         accessor: "dueDate",
         sortable: true,
+        width: "13%",
         render: (row) => {
           if (!row.dueDate) {
-            return (
-              <span className="block text-center w-full text-gray-400">–</span>
-            );
+            return <span className="text-gray-400 text-sm">–</span>;
           }
 
           const colorClass = getColorClass(row.dueDate, row.paymentStatus);
@@ -98,33 +145,10 @@ export function ExpensesTable({
         },
       },
       {
-        label: "Descrição",
-        accessor: "description",
-        sortable: true,
-        render: (row) => (
-          <div className="flex justify-between items-center gap-2">
-            <span className="truncate">{row.description}</span>
-            {row.observation && (
-              <ContextualHelp description={row.observation} />
-            )}
-          </div>
-        ),
-      },
-      {
-        label: "Valor (R$)",
-        accessor: "amount",
-        sortable: true,
-        render: (row) => formatCurrency(row.amount),
-      },
-      {
-        label: "Subcategoria",
-        accessor: "subcategoryName",
-        sortable: true,
-      },
-      {
         label: "Status",
         accessor: "paymentStatus",
         sortable: true,
+        width: "10%",
         render: (row) => (
           <DropdownSelect
             disabled={updatingStatus}
@@ -142,44 +166,36 @@ export function ExpensesTable({
       },
       {
         label: "Ações",
-        accessor: "actions",
+        accessor: "id",
+        width: "10%",
         render: (row) => (
-          <div className="flex items-center gap-2">
+          <div className="flex items-center justify-end gap-1">
             <button
               type="button"
               onClick={() => onEdit(row)}
-              className="text-gray-400 hover:text-yellow-500 transition-colors duration-150 cursor-pointer"
+              className="p-2 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors"
               title="Editar"
             >
-              <Pencil size={18} />
+              <Pencil size={17} />
             </button>
             <button
               type="button"
-              onClick={() => openDeleteModal(row.id)}
-              disabled={deleting}
-              className="text-gray-400 hover:text-red-500 transition-colors duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              onClick={() => setConfirmId(row.id)}
+              className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
               title="Excluir"
             >
-              <Trash2 size={18} />
+              <Trash2 size={17} />
             </button>
           </div>
         ),
       },
     ],
-    [
-      updatingStatus,
-      deleting,
-      onEdit,
-      getColorClass,
-      getTooltip,
-      handleStatusChange,
-      openDeleteModal,
-    ],
+    [updatingStatus, onEdit, getColorClass, getTooltip, handleStatusChange],
   );
 
   return (
-    <>
-      <DataTable
+    <div className="space-y-6">
+      <DataTable<Expense, SortByExpenses>
         data={sortedExpenses}
         columns={columns}
         sortBy={sortByExpenses ?? undefined}
@@ -190,13 +206,15 @@ export function ExpensesTable({
 
       <ConfirmModal
         isOpen={!!confirmId}
-        title="Confirmar exclusão"
-        message="Tem certeza que deseja excluir esta despesa? Esta ação não poderá ser desfeita."
+        title="Excluir despesa"
+        message="Esta ação é irreversível. Tem certeza de que deseja excluir esta despesa?"
         onConfirm={confirmDelete}
-        onCancel={cancelDelete}
-        confirmText="Excluir"
+        onCancel={() => setConfirmId(null)}
+        confirmText="Excluir Despesa"
         cancelText="Cancelar"
+        confirmVariant="danger"
+        isLoading={deleting}
       />
-    </>
+    </div>
   );
 }

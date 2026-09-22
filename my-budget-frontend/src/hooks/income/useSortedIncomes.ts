@@ -2,6 +2,11 @@ import { useCallback, useMemo, useState } from "react";
 import dayjs from "dayjs";
 import { Income, SortByIncomes, SortDirection } from "../../types";
 
+type SortState = {
+  column: SortByIncomes | null;
+  direction: SortDirection;
+};
+
 function compareValues(
   a: Income[SortByIncomes],
   b: Income[SortByIncomes],
@@ -15,6 +20,9 @@ function compareValues(
   if (keyStr === "date" || keyStr === "transactionDate") {
     const timeA = dayjs(String(a)).valueOf();
     const timeB = dayjs(String(b)).valueOf();
+
+    if (Number.isNaN(timeA) || Number.isNaN(timeB)) return 0;
+
     return timeA - timeB;
   }
 
@@ -25,35 +33,38 @@ function compareValues(
   return Number(a) - Number(b);
 }
 
-export function useSortedIncomes(incomes: Income[]) {
-  const [sortByIncomes, setSortByIncomes] = useState<SortByIncomes | null>(
-    null,
-  );
-  const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
+export function useSortedIncomes(incomes: Income[] = []) {
+  const [sortState, setSortState] = useState<SortState>({
+    column: null,
+    direction: "asc",
+  });
 
   const handleSort = useCallback((column: SortByIncomes) => {
-    setSortByIncomes((currentColumn) => {
-      if (currentColumn === column) {
-        setSortDirection((prev) => (prev === "asc" ? "desc" : "asc"));
-        return currentColumn;
+    setSortState((prev) => {
+      if (prev.column === column) {
+        return {
+          column,
+          direction: prev.direction === "asc" ? "desc" : "asc",
+        };
       }
-      setSortDirection("asc");
-      return column;
+      return { column, direction: "asc" };
     });
   }, []);
 
   const sortedIncomes = useMemo(() => {
-    if (!sortByIncomes || !incomes.length) return incomes;
+    const { column, direction } = sortState;
+    if (!column || !incomes?.length) return incomes;
 
     return [...incomes].sort((a, b) => {
-      const result = compareValues(
-        a[sortByIncomes],
-        b[sortByIncomes],
-        sortByIncomes,
-      );
-      return sortDirection === "asc" ? result : -result;
+      const result = compareValues(a[column], b[column], column);
+      return direction === "asc" ? result : -result;
     });
-  }, [incomes, sortByIncomes, sortDirection]);
+  }, [incomes, sortState]);
 
-  return { sortByIncomes, sortDirection, handleSort, sortedIncomes };
+  return {
+    sortByIncomes: sortState.column,
+    sortDirection: sortState.direction,
+    handleSort,
+    sortedIncomes,
+  };
 }

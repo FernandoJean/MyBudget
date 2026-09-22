@@ -31,9 +31,11 @@ namespace MyBudget.Application.UseCases.Incomes
 
             await _cashFlowUseCase.CreateCashFlow(cashFlow, ctx);
 
-            var allKey = string.Format(CacheKeys.IncomeAll, userId);
+            var incomeKey = string.Format(CacheKeys.IncomeAll, userId);
+            var cashFlowKey = string.Format(CacheKeys.CashFlowAll, userId);
 
-            _cacheService.Remove(allKey);
+            _cacheService.Remove(incomeKey);
+            _cacheService.Remove(cashFlowKey);
 
             return new IncomeResponseDto
             {

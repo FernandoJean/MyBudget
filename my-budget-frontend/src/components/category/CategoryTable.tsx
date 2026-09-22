@@ -23,7 +23,13 @@ export function CategoryTable({
 
   async function confirmDelete() {
     if (!confirmId) return;
-    await deleteCategory(confirmId);
+
+    const success = await deleteCategory(confirmId);
+
+    if (success) {
+      toast.success("Categoria excluída com sucesso!");
+    }
+
     setConfirmId(null);
     onReload();
   }

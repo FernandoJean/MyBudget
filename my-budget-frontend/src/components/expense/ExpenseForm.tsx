@@ -1,10 +1,11 @@
-import { memo, useMemo, useState } from "react";
-import { Receipt, DollarSign } from "lucide-react";
+import { memo, useMemo, useState, useEffect } from "react";
+import { DollarSign } from "lucide-react";
+import toast from "react-hot-toast";
 import { PaymentStatus } from "../../enums";
 import { ExpenseFormProps } from "../../types";
 import { Button, DatePicker, FormField, Input, Select, Textarea } from "..";
 import { useCurrencyInput } from "../../hooks";
-import { formatDateForInput, getTodayISO } from "../../utils/";
+import { formatDateForInput, getTodayISO } from "../../utils";
 
 export const ExpenseForm = memo(
   ({
@@ -34,6 +35,15 @@ export const ExpenseForm = memo(
 
     const amount = useCurrencyInput(initialData?.amount ?? 0);
 
+    useEffect(() => {
+      setDescription(initialData?.description ?? "");
+      setTransactionDate(formatDateForInput(initialData?.transactionDate));
+      setPaymentStatus(initialData?.paymentStatus ?? PaymentStatus.Unpaid);
+      setSubcategoryId(initialData?.subcategoryId ?? "");
+      setObservation(initialData?.observation ?? "");
+      setDueDate(formatDateForInput(initialData?.dueDate));
+    }, [initialData]);
+
     const subcategoryOptions = useMemo(() => {
       return subcategories.map((s) => ({ value: s.id, label: s.name }));
     }, [subcategories]);
@@ -42,10 +52,32 @@ export const ExpenseForm = memo(
 
     function handleSubmit(event: React.FormEvent) {
       event.preventDefault();
+      if (isLoading) return;
+
+      if (!description.trim()) {
+        toast.error("A descrição da despesa é obrigatória.");
+        return;
+      }
+
+      if (amount.numericValue <= 0) {
+        toast.error("O valor da despesa deve ser maior que zero.");
+        return;
+      }
+
+      if (!subcategoryId) {
+        toast.error("Selecione uma subcategoria.");
+        return;
+      }
+
+      if (!transactionDate) {
+        toast.error("Informe a data da transação.");
+        return;
+      }
+
       onSubmit({
         transactionDate,
         amount: amount.numericValue,
-        description,
+        description: description.trim(),
         paymentStatus,
         subcategoryId,
         observation: observation.trim() || null,
@@ -54,38 +86,22 @@ export const ExpenseForm = memo(
     }
 
     return (
-      <form className="space-y-6 max-w-2xl mx-auto" onSubmit={handleSubmit}>
-        <div className="flex items-center gap-3 mb-6">
-          <div className="p-3 bg-purple-50 rounded-2xl">
-            <Receipt className="text-purple-600" size={24} />
-          </div>
-          <div>
-            <h2 className="text-xl font-black text-gray-800">
-              {initialData ? "Editar Despesa" : "Nova Despesa"}
-            </h2>
-            <p className="text-sm text-gray-400">
-              Preencha os dados do lançamento
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-12 gap-5">
-          <FormField
-            label="Descrição"
+      <form className="space-y-5" onSubmit={handleSubmit}>
+        <FormField label="Descrição" id="expense-description">
+          <Input
             id="expense-description"
-            className="col-span-12"
-          >
-            <Input
-              id="expense-description"
-              className="h-10"
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              required
-              placeholder="Ex: Conta de luz, Supermercado..."
-            />
-          </FormField>
+            type="text"
+            className="h-10"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            required
+            placeholder="Ex: Conta de luz, Supermercado..."
+            disabled={isLoading}
+          />
+        </FormField>
 
-          <FormField label="Valor" id="expense-amount" className="col-span-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <FormField label="Valor" id="expense-amount">
             <div className="relative w-full">
               <DollarSign
                 className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"
@@ -93,10 +109,13 @@ export const ExpenseForm = memo(
               />
               <Input
                 id="expense-amount"
+                type="text"
                 className="h-10 pl-9 text-left w-full"
                 value={amount.value}
                 onChange={amount.onChange}
                 required
+                placeholder="R$ 0,00"
+                disabled={isLoading}
               />
             </div>
           </FormField>
@@ -107,133 +126,129 @@ export const ExpenseForm = memo(
             value={subcategoryId}
             onValueChange={setSubcategoryId}
             options={subcategoryOptions}
-            className="col-span-6 h-10"
+            className="h-10"
+            disabled={isLoading}
           />
+        </div>
 
-          <FormField
-            label="Data da Transação"
-            id="expense-date"
-            className="col-span-6"
-          >
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <FormField label="Data da Transação" id="expense-date">
             <DatePicker
               id="expense-date"
               value={transactionDate}
               onChange={setTransactionDate}
+              disabled={isLoading}
             />
           </FormField>
 
-          <FormField
-            label="Data de Vencimento"
-            id="expense-due-date"
-            className="col-span-6"
-          >
+          <FormField label="Data de Vencimento" id="expense-due-date">
             <DatePicker
               id="expense-due-date"
               value={dueDate}
               min={todayString}
               onChange={setDueDate}
-            />
-          </FormField>
-
-          <FormField
-            label="Status do Pagamento"
-            id="expense-status"
-            className="col-span-12"
-          >
-            <div className="grid grid-cols-2 gap-4">
-              <label
-                className={`relative flex items-center py-2.5 px-4 border rounded-lg cursor-pointer transition-all ${
-                  paymentStatus === PaymentStatus.Unpaid
-                    ? "border-danger bg-danger/5"
-                    : "border-gray-200 hover:border-gray-300"
-                }`}
-              >
-                <input
-                  type="radio"
-                  name="status"
-                  className="sr-only"
-                  checked={paymentStatus === PaymentStatus.Unpaid}
-                  onChange={() => setPaymentStatus(PaymentStatus.Unpaid)}
-                />
-                <div
-                  className={`w-4 h-4 rounded-full border mr-3 flex items-center justify-center ${
-                    paymentStatus === PaymentStatus.Unpaid
-                      ? "border-danger"
-                      : "border-gray-300"
-                  }`}
-                >
-                  {paymentStatus === PaymentStatus.Unpaid && (
-                    <div className="w-2 h-2 bg-danger rounded-full" />
-                  )}
-                </div>
-                <span
-                  className={`text-sm font-medium ${
-                    paymentStatus === PaymentStatus.Unpaid
-                      ? "text-danger"
-                      : "text-gray-600"
-                  }`}
-                >
-                  Pendente
-                </span>
-              </label>
-
-              <label
-                className={`relative flex items-center py-2.5 px-4 border rounded-lg cursor-pointer transition-all ${
-                  paymentStatus === PaymentStatus.Paid
-                    ? "border-success bg-success/5"
-                    : "border-gray-200 hover:border-gray-300"
-                }`}
-              >
-                <input
-                  type="radio"
-                  name="status"
-                  className="sr-only"
-                  checked={paymentStatus === PaymentStatus.Paid}
-                  onChange={() => setPaymentStatus(PaymentStatus.Paid)}
-                />
-                <div
-                  className={`w-4 h-4 rounded-full border mr-3 flex items-center justify-center ${
-                    paymentStatus === PaymentStatus.Paid
-                      ? "border-success"
-                      : "border-gray-300"
-                  }`}
-                >
-                  {paymentStatus === PaymentStatus.Paid && (
-                    <div className="w-2 h-2 bg-success rounded-full" />
-                  )}
-                </div>
-                <span
-                  className={`text-sm font-medium ${
-                    paymentStatus === PaymentStatus.Paid
-                      ? "text-success"
-                      : "text-gray-600"
-                  }`}
-                >
-                  Pago
-                </span>
-              </label>
-            </div>
-          </FormField>
-
-          <FormField
-            label="Observações"
-            id="expense-observation"
-            className="col-span-12"
-          >
-            <Textarea
-              id="expense-observation"
-              value={observation}
-              onChange={(e) => setObservation(e.target.value)}
-              placeholder="Detalhes adicionais..."
+              disabled={isLoading}
             />
           </FormField>
         </div>
 
+        <FormField label="Status do Pagamento" id="expense-status">
+          <div className="grid grid-cols-2 gap-4">
+            <label
+              className={`relative flex items-center py-2.5 px-4 border rounded-lg cursor-pointer transition-all ${
+                paymentStatus === PaymentStatus.Unpaid
+                  ? "border-danger bg-danger/5"
+                  : "border-gray-200 hover:border-gray-300"
+              } ${isLoading ? "opacity-60 cursor-not-allowed" : ""}`}
+            >
+              <input
+                type="radio"
+                name="status"
+                className="sr-only"
+                checked={paymentStatus === PaymentStatus.Unpaid}
+                onChange={() =>
+                  !isLoading && setPaymentStatus(PaymentStatus.Unpaid)
+                }
+                disabled={isLoading}
+              />
+              <div
+                className={`w-4 h-4 rounded-full border mr-3 flex items-center justify-center ${
+                  paymentStatus === PaymentStatus.Unpaid
+                    ? "border-danger"
+                    : "border-gray-300"
+                }`}
+              >
+                {paymentStatus === PaymentStatus.Unpaid && (
+                  <div className="w-2 h-2 bg-danger rounded-full" />
+                )}
+              </div>
+              <span
+                className={`text-sm font-medium ${
+                  paymentStatus === PaymentStatus.Unpaid
+                    ? "text-danger"
+                    : "text-gray-600"
+                }`}
+              >
+                Pendente
+              </span>
+            </label>
+
+            <label
+              className={`relative flex items-center py-2.5 px-4 border rounded-lg cursor-pointer transition-all ${
+                paymentStatus === PaymentStatus.Paid
+                  ? "border-success bg-success/5"
+                  : "border-gray-200 hover:border-gray-300"
+              } ${isLoading ? "opacity-60 cursor-not-allowed" : ""}`}
+            >
+              <input
+                type="radio"
+                name="status"
+                className="sr-only"
+                checked={paymentStatus === PaymentStatus.Paid}
+                onChange={() =>
+                  !isLoading && setPaymentStatus(PaymentStatus.Paid)
+                }
+                disabled={isLoading}
+              />
+              <div
+                className={`w-4 h-4 rounded-full border mr-3 flex items-center justify-center ${
+                  paymentStatus === PaymentStatus.Paid
+                    ? "border-success"
+                    : "border-gray-300"
+                }`}
+              >
+                {paymentStatus === PaymentStatus.Paid && (
+                  <div className="w-2 h-2 bg-success rounded-full" />
+                )}
+              </div>
+              <span
+                className={`text-sm font-medium ${
+                  paymentStatus === PaymentStatus.Paid
+                    ? "text-success"
+                    : "text-gray-600"
+                }`}
+              >
+                Pago
+              </span>
+            </label>
+          </div>
+        </FormField>
+
+        <FormField label="Observações" id="expense-observation">
+          <Textarea
+            id="expense-observation"
+            value={observation}
+            onChange={(e) => setObservation(e.target.value)}
+            placeholder="Detalhes adicionais..."
+            disabled={isLoading}
+          />
+        </FormField>
+
         <Button
           type="submit"
           variant="primary"
+          className="w-full font-medium"
           disabled={isLoading}
-          className="w-full mt-2 font-medium"
         >
           {isLoading ? "Salvando..." : "Salvar Despesa"}
         </Button>

@@ -172,7 +172,7 @@ export function BurndownChart() {
               strokeWidth={2.5}
               dot={false}
               activeDot={{ r: 6, strokeWidth: 0 }}
-              name="Saldo Salário"
+              name="Receitas"
             />
             <Line
               type="monotone"

@@ -27,8 +27,10 @@ namespace MyBudget.Application.UseCases.Subcategories
 
             var allKey = string.Format(CacheKeys.SubcategoryAll, userId);
             var itemKey = string.Format(CacheKeys.SubcategoryById, id, userId);
+            var categoryAllKey = string.Format(CacheKeys.CategoryAll, userId);
 
             _cacheService.InvalidateEntity(allKey, itemKey);
+            _cacheService.Remove(categoryAllKey);
         }
     }
 }

@@ -89,10 +89,37 @@ Desktop.ini
 # GitHub Copilot cache
 .copilot/
 
-# Ignorar arquivos de banco de dados SQLite e arquivos temporários
+# Ignorar arquivos de banco de dados SQLite e arquivos temporï¿½rios
 *.db
 *.db-shm
 *.db-wal
 
 # Ignorar arquivos do Visual Studio
 .vs/
+
+# --------------------------------------------------
+# Node.js / Frontend / PNPM (Adicionar no final)
+# --------------------------------------------------
+node_modules/
+.pnpm-store/
+.pnpm-workspace-state.json
+
+# Builds de frontend
+dist/
+build/
+.output/
+
+# VariÃ¡veis de ambiente e logs
+.env
+.env.local
+.env.*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Node / Frontend (Adicionar ao final do .gitignore)
+node_modules/
+**/node_modules/
+.pnpm-store/
+.pnpm-workspace-state.json

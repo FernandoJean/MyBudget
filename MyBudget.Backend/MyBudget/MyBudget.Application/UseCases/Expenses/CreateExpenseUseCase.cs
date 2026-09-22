@@ -40,9 +40,11 @@ namespace MyBudget.Application.UseCases.Expenses
                 await _createCashFlowUseCase.CreateCashFlow(cashflow, ctx);
             }
 
-            var allKey = string.Format(CacheKeys.ExpenseAll, userId);
+            var expenseKey = string.Format(CacheKeys.ExpenseAll, userId);
+            var cashFlowKey = string.Format(CacheKeys.CashFlowAll, userId);
 
-            _cacheService.Remove(allKey);
+            _cacheService.Remove(expenseKey);
+            _cacheService.Remove(cashFlowKey);
 
             return new CreateExpenseResponseDto
             {

@@ -1,5 +1,5 @@
 import { useState, useCallback } from "react";
-import { Plus } from "lucide-react";
+import { Layers, Plus } from "lucide-react";
 import toast from "react-hot-toast";
 import { Modal } from "../components";
 import { AppLayout } from "../components/layout/AppLayout";
@@ -147,18 +147,18 @@ export function SubcategoriesPage() {
           </button>
         </div>
 
-        {/* Conteúdo Principal (Spinner, Erro ou Tabela) */}
         {renderMainContent()}
 
-        {/* Modal de Criação / Edição */}
         <Modal
           isOpen={modalState.type === "create" || modalState.type === "edit"}
           onClose={closeModal}
           title={
             modalState.type === "edit"
               ? "Editar Subcategoria"
-              : "Adicionar Subcategoria"
+              : "Nova Subcategoria"
           }
+          description="Associe a subcategoria a uma categoria principal"
+          icon={<Layers size={20} />}
         >
           <SubcategoryForm
             onSubmit={handleSaveSubcategory}

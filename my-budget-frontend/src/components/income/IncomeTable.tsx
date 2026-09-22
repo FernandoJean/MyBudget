@@ -1,9 +1,10 @@
-import { useState, useMemo, useCallback } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { IncomeTableProps, Income, SortByIncomes, Column } from "../../types";
 import { formatCurrency, formatDate } from "../../utils";
-import { Pencil, Trash2 } from "lucide-react";
+import { Pencil, Trash2, TrendingUp } from "lucide-react";
 import { ConfirmModal, DataTable } from "..";
 import { useDeleteIncome, useSortedIncomes } from "../../hooks";
+import toast from "react-hot-toast";
 
 export function IncomeTable({
   incomes,
@@ -13,76 +14,100 @@ export function IncomeTable({
   const { sortByIncomes, sortDirection, handleSort, sortedIncomes } =
     useSortedIncomes(incomes);
 
-  const { deleteIncome, isLoading: deleting } = useDeleteIncome();
+  const { deleteIncome, isLoading: deleting, error } = useDeleteIncome();
   const [confirmId, setConfirmId] = useState<string | null>(null);
 
-  const openDeleteModal = useCallback((id: string) => {
-    setConfirmId(id);
-  }, []);
+  useEffect(() => {
+    if (error) toast.error(error);
+  }, [error]);
 
-  const cancelDelete = useCallback(() => {
-    setConfirmId(null);
-  }, []);
-
-  const confirmDelete = useCallback(async () => {
+  async function confirmDelete() {
     if (!confirmId) return;
 
-    await deleteIncome(confirmId);
-    setConfirmId(null);
-    onReload?.();
-  }, [confirmId, deleteIncome, onReload]);
+    const success = await deleteIncome(confirmId);
 
-  const columns: Column<Income, SortByIncomes>[] = useMemo(
+    if (success) {
+      toast.success("Receita excluída com sucesso!");
+      onReload?.();
+    }
+
+    setConfirmId(null);
+  }
+
+  const columns = useMemo<
+    (Column<Income, SortByIncomes> & { width?: string })[]
+  >(
     () => [
-      {
-        label: "Data",
-        accessor: "transactionDate",
-        sortable: true,
-        render: (row) => formatDate(row.transactionDate),
-      },
       {
         label: "Descrição",
         accessor: "description",
         sortable: true,
+        width: "40%",
+        render: (row) => (
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+              <TrendingUp size={16} />
+            </div>
+            <span className="font-semibold text-gray-900 text-sm truncate">
+              {row.description}
+            </span>
+          </div>
+        ),
       },
       {
-        label: "Valor (R$)",
+        label: "Valor",
         accessor: "amount",
         sortable: true,
-        render: (row) => formatCurrency(row.amount),
+        width: "20%",
+        render: (row) => (
+          <span className="font-semibold text-emerald-600 text-sm">
+            {formatCurrency(row.amount)}
+          </span>
+        ),
+      },
+      {
+        label: "Data",
+        accessor: "transactionDate",
+        sortable: true,
+        width: "20%",
+        render: (row) => (
+          <span className="text-gray-600 text-sm">
+            {formatDate(row.transactionDate)}
+          </span>
+        ),
       },
       {
         label: "Ações",
-        accessor: "actions",
+        accessor: "id",
+        width: "20%",
         render: (row) => (
-          <div className="flex items-center gap-2">
+          <div className="flex items-center justify-end gap-1">
             <button
               type="button"
               onClick={() => onEdit(row)}
-              className="text-gray-400 hover:text-yellow-500 transition-colors duration-150 cursor-pointer"
+              className="p-2 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors"
               title="Editar"
             >
-              <Pencil size={18} />
+              <Pencil size={17} />
             </button>
             <button
               type="button"
-              onClick={() => openDeleteModal(row.id)}
-              disabled={deleting}
-              className="text-gray-400 hover:text-red-500 transition-colors duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              onClick={() => setConfirmId(row.id)}
+              className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
               title="Excluir"
             >
-              <Trash2 size={18} />
+              <Trash2 size={17} />
             </button>
           </div>
         ),
       },
     ],
-    [deleting, onEdit, openDeleteModal],
+    [onEdit],
   );
 
   return (
-    <>
-      <DataTable
+    <div className="space-y-6">
+      <DataTable<Income, SortByIncomes>
         data={sortedIncomes}
         columns={columns}
         sortBy={sortByIncomes ?? undefined}
@@ -93,14 +118,15 @@ export function IncomeTable({
 
       <ConfirmModal
         isOpen={!!confirmId}
-        title="Confirmar exclusão"
-        message="Tem certeza que deseja excluir esta receita? Esta ação não poderá ser desfeita."
+        title="Excluir receita"
+        message="Esta ação é irreversível. Tem certeza de que deseja excluir esta receita?"
         onConfirm={confirmDelete}
-        onCancel={cancelDelete}
-        confirmText="Excluir"
+        onCancel={() => setConfirmId(null)}
+        confirmText="Excluir Receita"
         cancelText="Cancelar"
+        confirmVariant="danger"
         isLoading={deleting}
       />
-    </>
+    </div>
   );
 }

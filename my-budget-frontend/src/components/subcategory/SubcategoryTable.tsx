@@ -5,7 +5,7 @@ import {
   SortBySubcategories,
   Column,
 } from "../../types";
-import { Pencil, Trash2 } from "lucide-react";
+import { Pencil, Trash2, Tag } from "lucide-react";
 import { ConfirmModal, DataTable, Badge } from "..";
 import toast from "react-hot-toast";
 import { useDeleteSubcategory, useSortedSubcategories } from "../../hooks";
@@ -35,22 +35,42 @@ export function SubcategoryTable({
 
   async function confirmDelete() {
     if (!confirmId) return;
-    await handleDeleteSubcategory(confirmId);
+
+    const success = await handleDeleteSubcategory(confirmId);
+
+    if (success) {
+      toast.success("Subcategoria excluída com sucesso!");
+      onReload?.();
+    }
+
     setConfirmId(null);
-    onReload();
   }
 
-  const columns = useMemo<Column<Subcategory, SortBySubcategories>[]>(
+  const columns = useMemo<
+    (Column<Subcategory, SortBySubcategories> & { width?: string })[]
+  >(
     () => [
       {
         label: "Nome da Subcategoria",
         accessor: "name",
         sortable: true,
+        width: "45%",
+        render: (row) => (
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+              <Tag size={16} />
+            </div>
+            <span className="font-semibold text-gray-900 text-sm truncate">
+              {row.name}
+            </span>
+          </div>
+        ),
       },
       {
         label: "Categoria Pai",
         accessor: "categoryName",
         sortable: true,
+        width: "35%",
         render: (row) => (
           <Badge variant="default">{row.categoryName ?? "Sem Categoria"}</Badge>
         ),
@@ -58,23 +78,24 @@ export function SubcategoryTable({
       {
         label: "Ações",
         accessor: "id",
+        width: "20%",
         render: (row) => (
-          <div className="flex items-center gap-1">
+          <div className="flex items-center justify-end gap-1">
             <button
               type="button"
               onClick={() => onEdit(row)}
-              className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-xl transition-all"
+              className="p-2 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors"
               title="Editar"
             >
-              <Pencil size={18} />
+              <Pencil size={17} />
             </button>
             <button
               type="button"
               onClick={() => setConfirmId(row.id)}
-              className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-xl transition-all"
+              className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
               title="Excluir"
             >
-              <Trash2 size={18} />
+              <Trash2 size={17} />
             </button>
           </div>
         ),

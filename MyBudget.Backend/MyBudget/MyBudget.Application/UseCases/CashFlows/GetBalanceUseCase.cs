@@ -16,7 +16,7 @@ namespace MyBudget.Application.UseCases.CashFlows
         {
             var userId = _currentUserService.GetUserId();
 
-            var cacheKey = CacheKeys.CashFlowAll;
+            var cacheKey = string.Format(CacheKeys.CashFlowAll, userId);
 
             var cached = _cacheService.Get<decimal?>(cacheKey);
 

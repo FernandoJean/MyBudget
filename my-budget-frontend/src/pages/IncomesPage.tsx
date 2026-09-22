@@ -1,5 +1,5 @@
 import { useState, useCallback } from "react";
-import { Plus } from "lucide-react";
+import { Plus, TrendingUp } from "lucide-react";
 import toast from "react-hot-toast";
 import { IncomeForm, Modal, PeriodFilter } from "../components";
 import { AppLayout } from "../components/layout/AppLayout";
@@ -139,7 +139,7 @@ export function IncomesPage() {
             onClick={openCreateModal}
             className="inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-4 py-2.5 rounded-xl shadow-sm hover:shadow transition-all duration-200 active:scale-[0.98]"
           >
-            <Plus size={20} />
+            <Plus className="w-5 h-5" />
             Nova Receita
           </button>
         </div>
@@ -160,9 +160,9 @@ export function IncomesPage() {
         <Modal
           isOpen={modalState.type === "create" || modalState.type === "edit"}
           onClose={closeModal}
-          title={
-            modalState.type === "edit" ? "Editar Receita" : "Adicionar Receita"
-          }
+          title={modalState.type === "edit" ? "Editar Receita" : "Nova Receita"}
+          description="Preencha as informações da receita financeira"
+          icon={<TrendingUp className="w-5 h-5" />}
         >
           <IncomeForm
             onSubmit={handleSaveIncome}

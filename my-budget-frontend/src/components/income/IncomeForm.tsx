@@ -1,10 +1,10 @@
 import { memo, useState, useEffect } from "react";
-import { TrendingUp, DollarSign } from "lucide-react";
+import { DollarSign } from "lucide-react";
+import toast from "react-hot-toast";
 import { IncomeFormProps } from "../../types";
 import { Button, DatePicker, FormField, Input } from "..";
 import { useCurrencyInput } from "../../hooks";
 import { formatDateForInput } from "../../utils";
-import toast from "react-hot-toast";
 
 export const IncomeForm = memo(
   ({ initialData, onSubmit, isLoading = false }: Readonly<IncomeFormProps>) => {
@@ -48,24 +48,7 @@ export const IncomeForm = memo(
     }
 
     return (
-      <form className="space-y-5 max-w-md mx-auto" onSubmit={handleSubmit}>
-        {/* Cabeçalho */}
-        <div className="flex items-center gap-3 mb-6">
-          <div className="p-3 bg-emerald-50 rounded-2xl">
-            <TrendingUp className="text-emerald-600" size={24} />
-          </div>
-          <div>
-            <h2 className="text-xl font-black text-gray-800">
-              {initialData ? "Editar Receita" : "Nova Receita"}
-            </h2>
-            <p className="text-sm text-gray-400">
-              {initialData
-                ? "Altere os dados da sua receita"
-                : "Preencha os detalhes para registrar a entrada"}
-            </p>
-          </div>
-        </div>
-
+      <form className="space-y-5" onSubmit={handleSubmit}>
         {/* Descrição */}
         <FormField label="Descrição" id="income-description">
           <Input
@@ -110,7 +93,7 @@ export const IncomeForm = memo(
         <Button
           type="submit"
           variant="primary"
-          className="w-full mt-2 font-medium"
+          className="w-full font-medium"
           disabled={isLoading}
         >
           {isLoading ? "Salvando..." : "Salvar Receita"}

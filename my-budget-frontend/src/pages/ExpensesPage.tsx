@@ -1,4 +1,5 @@
 import { useState, useCallback } from "react";
+import { Plus, TrendingDown } from "lucide-react";
 import toast from "react-hot-toast";
 import { ExpenseForm, ExpensesTable, Modal, PeriodFilter } from "../components";
 import { AppLayout } from "../components/layout/AppLayout";
@@ -22,16 +23,16 @@ interface ModalState {
 
 export function ExpensesPage() {
   const [reloadTrigger, setReloadTrigger] = useState(0);
-  const [modalState, setModalState] = useState<ModalState>({
-    type: null,
-    expense: null,
-  });
-
   const [periodType, setPeriodType] = useState<FilterPeriodType>(
     FilterPeriodType.Last30Days,
   );
   const [startDate, setStartDate] = useState<string>();
   const [endDate, setEndDate] = useState<string>();
+
+  const [modalState, setModalState] = useState<ModalState>({
+    type: null,
+    expense: null,
+  });
 
   const {
     createExpense,
@@ -39,7 +40,11 @@ export function ExpensesPage() {
     error: createError,
   } = useCreateExpense();
 
-  const { updateExpense, isLoading: isUpdating } = useUpdateExpense();
+  const {
+    updateExpense,
+    isLoading: isUpdating,
+    error: updateError,
+  } = useUpdateExpense();
 
   const { subcategories, error: errorSubcategories } = useSubcategories({
     reloadTrigger,
@@ -70,7 +75,7 @@ export function ExpensesPage() {
   async function handleSaveExpense(expenseData: ExpenseInput) {
     if (modalState.type === "edit" && modalState.expense) {
       const success = await updateExpense(modalState.expense.id, expenseData);
-      if (success !== false) {
+      if (success) {
         toast.success("Despesa atualizada com sucesso!");
         closeModal();
         reloadExpenses();
@@ -78,17 +83,16 @@ export function ExpensesPage() {
     } else if (modalState.type === "create") {
       const result = await createExpense(expenseData);
       if (result) {
-        toast.success("Despesa salva com sucesso!");
+        toast.success("Despesa cadastrada com sucesso!");
         closeModal();
         reloadExpenses();
-      } else {
-        toast.error("Erro ao salvar despesa!");
       }
     }
   }
 
   useEscKey(closeModal, modalState.type !== null);
   useErrorToast(createError);
+  useErrorToast(updateError);
   useErrorToast(errorSubcategories);
 
   const isFormLoading = isCreating || isUpdating;
@@ -140,24 +144,12 @@ export function ExpensesPage() {
             onClick={openCreateModal}
             className="inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-4 py-2.5 rounded-xl shadow-sm hover:shadow transition-all duration-200 active:scale-[0.98]"
           >
-            <svg
-              className="w-5 h-5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M12 4v16m8-8H4"
-              />
-            </svg>
+            <Plus className="w-5 h-5" />
             Nova Despesa
           </button>
         </div>
 
-        <div className="mb-6 flex justify-end">
+        <div className="flex justify-end mb-6">
           <PeriodFilter
             periodType={periodType}
             onPeriodTypeChange={setPeriodType}
@@ -173,9 +165,9 @@ export function ExpensesPage() {
         <Modal
           isOpen={modalState.type === "create" || modalState.type === "edit"}
           onClose={closeModal}
-          title={
-            modalState.type === "edit" ? "Editar Despesa" : "Adicionar Despesa"
-          }
+          title={modalState.type === "edit" ? "Editar Despesa" : "Nova Despesa"}
+          description="Preencha as informações da despesa financeira"
+          icon={<TrendingDown className="w-5 h-5" />}
         >
           <ExpenseForm
             subcategories={subcategories}
