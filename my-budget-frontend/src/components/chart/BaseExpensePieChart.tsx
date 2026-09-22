@@ -15,35 +15,51 @@ import { DateFilter, Badge } from "..";
 import { formatCurrency } from "../../utils";
 import { BaseExpensePieChartProps, PieChartItem } from "../../types";
 
-const CustomTooltip = memo(
-  ({ active, payload }: TooltipContentProps<ValueType, NameType>) => {
-    if (!active || !payload?.length) {
-      return null;
-    }
+type CustomTooltipProps = Partial<TooltipContentProps<ValueType, NameType>>;
 
-    const dataItem = payload[0].payload as PieChartItem;
+const CustomTooltip = memo(({ active, payload }: CustomTooltipProps) => {
+  if (!active || !payload?.length) {
+    return null;
+  }
 
-    if (!dataItem) return null;
+  const dataItem = payload[0].payload as PieChartItem;
+  if (!dataItem) return null;
 
-    const { name, total, percent } = dataItem;
+  const name = dataItem.name ?? payload[0].name;
+  const total = dataItem.total ?? (payload[0].value as number) ?? 0;
+  const percent = dataItem.percent ?? 0;
+  const color = payload[0].color ?? payload[0].fill;
 
-    return (
-      <div className="bg-slate-900/95 text-white p-3 rounded-xl shadow-xl border border-slate-800 text-sm backdrop-blur-sm select-none pointer-events-none">
-        <p className="font-semibold mb-1 text-slate-200">{name}</p>
+  return (
+    <div className="bg-slate-900/95 text-white p-4 rounded-xl shadow-xl border border-slate-800 text-sm backdrop-blur-sm select-none pointer-events-none min-w-[180px]">
+      <p className="font-semibold mb-2 text-slate-400 border-b border-slate-700/50 pb-1">
+        {name}
+      </p>
 
-        <div className="flex flex-col gap-0.5 font-medium">
-          <span className="text-emerald-400 font-mono text-base">
-            {formatCurrency(total)}
-          </span>
-
-          <span className="text-slate-400 text-xs">
-            Representa {(percent * 100).toFixed(1)}% do total
-          </span>
-        </div>
+      <div className="flex items-center justify-between gap-4 py-0.5">
+        <span className="flex items-center gap-2 text-slate-300">
+          {color && (
+            <span
+              className="w-2.5 h-2.5 rounded-full shrink-0"
+              style={{ backgroundColor: color }}
+            />
+          )}
+          Valor:
+        </span>
+        <span className="font-mono font-semibold text-emerald-400">
+          {formatCurrency(total)}
+        </span>
       </div>
-    );
-  },
-);
+
+      <div className="flex items-center justify-between gap-4 py-0.5 text-xs text-slate-400">
+        <span>Proporção:</span>
+        <span className="font-mono font-medium text-slate-200">
+          {(percent * 100).toFixed(1)}%
+        </span>
+      </div>
+    </div>
+  );
+});
 
 CustomTooltip.displayName = "CustomTooltip";
 
@@ -141,8 +157,7 @@ export function BaseExpensePieChart({
                 ))}
               </Pie>
               <Tooltip
-                content={CustomTooltip}
-                cursor={false}
+                content={<CustomTooltip />}
                 wrapperStyle={{ zIndex: 50 }}
                 offset={15}
               />
