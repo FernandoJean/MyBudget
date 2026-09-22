@@ -60,35 +60,31 @@ export function BurndownChart() {
     resetFilter,
   } = useBurndownChart();
 
-  if (isLoading) {
-    return (
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex flex-col justify-center items-center h-[396px]">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mb-2" />
-        <p className="text-gray-400 text-sm font-medium">
-          Carregando dados do gráfico...
-        </p>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex justify-center items-center h-[396px]">
-        <p className="text-red-500 bg-red-50 px-4 py-2 rounded-lg text-sm font-medium">
-          {error}
-        </p>
-      </div>
-    );
-  }
-
-  if (!hasData) {
-    return (
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
-        <div className="flex justify-between items-center mb-6">
-          <h3 className="text-lg font-bold text-gray-800">Burndown do mês</h3>
-          <DateFilter onChange={handleFilterChange} />
+  function renderContent() {
+    if (isLoading) {
+      return (
+        <div className="flex flex-col justify-center items-center h-[320px]">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mb-2" />
+          <p className="text-gray-400 text-sm font-medium">
+            Carregando dados do gráfico...
+          </p>
         </div>
-        <div className="text-center flex flex-col items-center justify-center py-12 gap-4">
+      );
+    }
+
+    if (error) {
+      return (
+        <div className="flex justify-center items-center h-[320px]">
+          <p className="text-red-500 bg-red-50 px-4 py-2 rounded-lg text-sm font-medium">
+            {error}
+          </p>
+        </div>
+      );
+    }
+
+    if (!hasData) {
+      return (
+        <div className="text-center flex flex-col items-center justify-center py-12 gap-4 h-[320px]">
           <p className="text-gray-400 text-sm font-medium">
             Nenhum registro de entrada ou saída encontrado para o período.
           </p>
@@ -100,22 +96,10 @@ export function BurndownChart() {
             Limpar filtro
           </button>
         </div>
-      </div>
-    );
-  }
+      );
+    }
 
-  return (
-    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 transition-all duration-300 hover:shadow-md">
-      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-6">
-        <div>
-          <h3 className="text-lg font-bold text-gray-800">Burndown do mês</h3>
-          <p className="text-xs text-gray-400 mt-0.5">
-            Evolução diária de receitas e despesas acumuladas
-          </p>
-        </div>
-        <DateFilter onChange={handleFilterChange} />
-      </div>
-
+    return (
       <div style={{ width: "100%", height: 320 }}>
         <ResponsiveContainer>
           <LineChart
@@ -212,6 +196,22 @@ export function BurndownChart() {
           </LineChart>
         </ResponsiveContainer>
       </div>
+    );
+  }
+
+  return (
+    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 transition-all duration-300 hover:shadow-md">
+      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-6">
+        <div>
+          <h3 className="text-lg font-bold text-gray-800">Burndown do mês</h3>
+          <p className="text-xs text-gray-400 mt-0.5">
+            Evolução diária de receitas e despesas acumuladas
+          </p>
+        </div>
+        <DateFilter onChange={handleFilterChange} />
+      </div>
+
+      {renderContent()}
     </div>
   );
 }

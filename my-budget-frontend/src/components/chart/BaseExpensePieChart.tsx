@@ -31,16 +31,16 @@ const CustomTooltip = memo(({ active, payload }: CustomTooltipProps) => {
   const color = payload[0].color ?? payload[0].fill;
 
   return (
-    <div className="bg-slate-900/95 text-white p-4 rounded-xl shadow-xl border border-slate-800 text-sm backdrop-blur-sm select-none pointer-events-none min-w-[180px]">
-      <p className="font-semibold mb-2 text-slate-400 border-b border-slate-700/50 pb-1">
+    <div className="bg-slate-900/95 text-white p-3 rounded-xl shadow-xl border border-slate-800 text-xs backdrop-blur-sm select-none pointer-events-none min-w-[160px]">
+      <p className="font-semibold mb-1.5 text-slate-400 border-b border-slate-700/50 pb-1">
         {name}
       </p>
 
-      <div className="flex items-center justify-between gap-4 py-0.5">
-        <span className="flex items-center gap-2 text-slate-300">
+      <div className="flex items-center justify-between gap-3 py-0.5">
+        <span className="flex items-center gap-1.5 text-slate-300">
           {color && (
             <span
-              className="w-2.5 h-2.5 rounded-full shrink-0"
+              className="w-2 h-2 rounded-full shrink-0"
               style={{ backgroundColor: color }}
             />
           )}
@@ -51,7 +51,7 @@ const CustomTooltip = memo(({ active, payload }: CustomTooltipProps) => {
         </span>
       </div>
 
-      <div className="flex items-center justify-between gap-4 py-0.5 text-xs text-slate-400">
+      <div className="flex items-center justify-between gap-3 py-0.5 text-[11px] text-slate-400">
         <span>Proporção:</span>
         <span className="font-mono font-medium text-slate-200">
           {(percent * 100).toFixed(1)}%
@@ -74,68 +74,51 @@ export function BaseExpensePieChart({
   handleFilterChange,
   getColor,
 }: Readonly<BaseExpensePieChartProps>) {
-  if (isLoading) {
-    return (
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex flex-col justify-center items-center h-[420px]">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mb-2" />
-        <p className="text-gray-400 text-sm font-medium">
-          Carregando gráfico...
-        </p>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex justify-center items-center h-[420px]">
-        <p className="text-red-500 bg-red-50 px-4 py-2 rounded-lg text-sm font-medium">
-          {error}
-        </p>
-      </div>
-    );
-  }
-
-  if (!hasData) {
-    return (
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
-        <div className="flex justify-between items-center mb-6">
-          <h3 className="text-lg font-bold text-gray-800">{title}</h3>
-          <DateFilter onChange={handleFilterChange} />
+  function renderContent() {
+    if (isLoading) {
+      return (
+        <div className="flex flex-col justify-center items-center h-[160px]">
+          <div className="animate-spin rounded-full h-7 w-7 border-b-2 border-blue-600 mb-2" />
+          <p className="text-gray-400 text-xs font-medium">
+            Carregando gráfico...
+          </p>
         </div>
-        <div className="text-center flex flex-col items-center justify-center py-12 gap-4">
-          <p className="text-gray-400 text-sm font-medium">
+      );
+    }
+
+    if (error) {
+      return (
+        <div className="flex justify-center items-center h-[160px]">
+          <p className="text-red-500 bg-red-50 px-3 py-1.5 rounded-lg text-xs font-medium">
+            {error}
+          </p>
+        </div>
+      );
+    }
+
+    if (!hasData) {
+      return (
+        <div className="text-center flex flex-col items-center justify-center py-6 h-[160px]">
+          <p className="text-gray-400 text-xs font-medium">
             Nenhuma despesa encontrada para o período.
           </p>
         </div>
-      </div>
-    );
-  }
+      );
+    }
 
-  return (
-    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 transition-all duration-300 hover:shadow-md">
-      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-4">
-        <div>
-          <h3 className="text-lg font-bold text-gray-800">{title}</h3>
-          <p className="text-xs text-gray-400 mt-0.5">{subtitle}</p>
-        </div>
-        <DateFilter onChange={handleFilterChange} />
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-        <div
-          className="relative md:col-span-6"
-          style={{ width: "100%", height: 280 }}
-        >
+    return (
+      <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center pt-1">
+        <div className="sm:col-span-5 relative flex items-center justify-center h-[170px] w-full">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center pointer-events-none z-10">
-            <span className="text-[10px] font-bold tracking-wider text-gray-400 uppercase">
-              Total do Mês
+            <span className="text-[9px] font-bold tracking-wider text-gray-400 uppercase block">
+              TOTAL
             </span>
-            <p className="text-lg font-black text-gray-900 font-mono tracking-tight mt-0.5">
+            <p className="text-sm font-extrabold text-gray-900 font-mono tracking-tight mt-0.5">
               {formatCurrency(totalGeneral)}
             </p>
           </div>
 
-          <ResponsiveContainer>
+          <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie
                 data={enriched}
@@ -143,11 +126,11 @@ export function BaseExpensePieChart({
                 nameKey="name"
                 cx="50%"
                 cy="50%"
-                innerRadius={68}
-                outerRadius={90}
-                paddingAngle={2.5}
+                innerRadius={42}
+                outerRadius={64}
+                paddingAngle={2}
                 isAnimationActive={true}
-                animationDuration={600}
+                animationDuration={500}
               >
                 {enriched.map((item, index) => (
                   <Cell
@@ -159,45 +142,62 @@ export function BaseExpensePieChart({
               <Tooltip
                 content={<CustomTooltip />}
                 wrapperStyle={{ zIndex: 50 }}
-                offset={15}
+                offset={10}
               />
             </PieChart>
           </ResponsiveContainer>
         </div>
 
-        <div className="md:col-span-6 flex justify-start border-t md:border-t-0 md:border-l border-gray-100 pt-4 md:pt-0 md:pl-12">
-          <div className="flex flex-col gap-1 w-full max-w-[260px]">
-            {enriched.map((item, index) => (
-              <div
-                key={`legend-${item.name}`}
-                className="flex items-center justify-between w-full py-1.5 px-2 hover:bg-slate-50 rounded-xl transition-colors duration-150"
-              >
-                <div className="flex items-center gap-2 min-w-0 pr-4">
-                  <span
-                    className="w-2.5 h-2.5 rounded-full shrink-0"
-                    style={{ backgroundColor: getColor(index, item.name) }}
-                  />
-                  <span className="text-gray-700 font-semibold text-xs truncate">
-                    {item.name}
-                  </span>
-                </div>
-                <div className="flex items-center gap-2 font-mono text-xs shrink-0">
-                  <span className="text-gray-500 font-medium">
-                    {formatCurrency(item.total)}
-                  </span>
-
-                  <Badge
-                    variant="default"
-                    className="text-[10px] min-w-[34px] justify-center"
-                  >
-                    {(item.percent * 100).toFixed(0)}%
-                  </Badge>
-                </div>
+        <div className="sm:col-span-7 flex flex-col gap-1.5 w-full max-h-[170px] overflow-y-auto pr-1 justify-center">
+          {enriched.map((item, index) => (
+            <div
+              key={`legend-${item.name}`}
+              className="flex items-center justify-between w-full py-1.5 px-2 hover:bg-slate-50 rounded-lg transition-colors gap-2"
+            >
+              <div className="flex items-center gap-2 min-w-0 flex-1">
+                <span
+                  className="w-2.5 h-2.5 rounded-full shrink-0"
+                  style={{ backgroundColor: getColor(index, item.name) }}
+                />
+                <span
+                  className="text-gray-700 font-medium text-xs truncate"
+                  title={item.name}
+                >
+                  {item.name}
+                </span>
               </div>
-            ))}
-          </div>
+
+              <div className="flex items-center gap-2 font-mono text-xs shrink-0">
+                <span className="text-gray-600 font-semibold">
+                  {formatCurrency(item.total)}
+                </span>
+
+                <Badge
+                  variant="default"
+                  className="text-[10px] px-1.5 py-0.5 min-w-[32px] justify-center"
+                >
+                  {(item.percent * 100).toFixed(0)}%
+                </Badge>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
+    );
+  }
+
+  return (
+    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 transition-all duration-300 hover:shadow-md">
+      <div className="border-b border-gray-100 pb-2.5 mb-2.5">
+        <h3 className="text-base font-bold text-gray-800">{title}</h3>
+        {subtitle && <p className="text-xs text-gray-400 mt-0.5">{subtitle}</p>}
+      </div>
+
+      <div className="w-full flex justify-end mb-1">
+        <DateFilter onChange={handleFilterChange} />
+      </div>
+
+      {renderContent()}
     </div>
   );
 }
