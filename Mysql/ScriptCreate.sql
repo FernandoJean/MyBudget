@@ -2,10 +2,15 @@ CREATE SCHEMA IF NOT EXISTS mybudget;
 USE mybudget;
 
 -- 1. Usuários
+-- 1. Usuários
 CREATE TABLE IF NOT EXISTS users (
     id BINARY(16) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     email VARCHAR(255) UNIQUE NOT NULL,
+    phone VARCHAR(20) NULL,
+    birth_date DATE NULL,
+    gender VARCHAR(20) NULL,
+    avatar_url VARCHAR(500) NULL,
     password_hash VARCHAR(255) NOT NULL,
     is_active TINYINT(1) NOT NULL DEFAULT 1,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -50,10 +55,11 @@ CREATE TABLE IF NOT EXISTS expenses (
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     CONSTRAINT fk_expenses_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
-    CONSTRAINT fk_expenses_subcat FOREIGN KEY (sub_category_id) REFERENCES sub_categories(id) ON DELETE RESTRICT,
-    INDEX idx_expenses_user_date (user_id, transaction_date),
-    INDEX idx_expenses_user_subcat (user_id, sub_category_id)
+    CONSTRAINT fk_expenses_subcat FOREIGN KEY (sub_category_id) REFERENCES sub_categories(id) ON DELETE RESTRICT
 );
+
+CREATE INDEX idx_expenses_user_date ON expenses (user_id, transaction_date);
+CREATE INDEX idx_expenses_user_subcat ON expenses (user_id, sub_category_id);
 
 -- 5. Receitas
 CREATE TABLE IF NOT EXISTS incomes (
@@ -64,9 +70,10 @@ CREATE TABLE IF NOT EXISTS incomes (
     amount DECIMAL(10,2) NOT NULL CHECK (amount > 0),
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    CONSTRAINT fk_incomes_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
-    INDEX idx_incomes_user_date (user_id, transaction_date)
+    CONSTRAINT fk_incomes_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
+
+CREATE INDEX idx_incomes_user_date ON incomes (user_id, transaction_date);
 
 -- 6. Fluxo de Caixa (Aqui o registro é histórico, mas auditoria é bem-vinda)
 CREATE TABLE IF NOT EXISTS cash_flow (
@@ -75,11 +82,13 @@ CREATE TABLE IF NOT EXISTS cash_flow (
     reference_id BINARY(16) NOT NULL,
     flow_type TINYINT NOT NULL,
     transaction_date DATETIME NOT NULL,
-    amount DECIMAL(10,2) NOT NULL,
-    balance_after DECIMAL(10,2) NOT NULL,
+    amount DECIMAL(18,2) NOT NULL,
+    balance_after DECIMAL(18,2) NOT NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    CONSTRAINT fk_cash_flow_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
-    INDEX idx_cash_flow_user_timeline (user_id, transaction_date, created_at, id),
-    INDEX idx_cash_flow_reference (reference_id)
+    CONSTRAINT fk_cash_flow_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
+
+CREATE INDEX idx_cash_flow_user_timeline ON cash_flow (user_id, transaction_date, created_at, id);
+CREATE INDEX idx_cash_flow_reference ON cash_flow (reference_id);
+CREATE INDEX idx_cash_flow_user ON cash_flow (user_id);

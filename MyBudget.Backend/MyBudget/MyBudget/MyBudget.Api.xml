@@ -207,7 +207,7 @@
             Controller for managing users
             </summary>
         </member>
-        <member name="M:MyBudget.Presentation.Api.Controllers.UserController.#ctor(MyBudget.Application.UseCases.Users.Interfaces.ICreateUserUseCase)">
+        <member name="M:MyBudget.Presentation.Api.Controllers.UserController.#ctor(MyBudget.Application.UseCases.Users.Interfaces.ICreateUserUseCase,MyBudget.Application.UseCases.Users.Interfaces.IUpdateUserProfileUseCase)">
             <summary>
             Controller for managing users
             </summary>
@@ -216,6 +216,9 @@
             <summary> Create a new user </summary>
             <param name="createUserDto"> DTO with user creation data </param>
             <param name="ctx"> Cancellation token </param>
+        </member>
+        <member name="M:MyBudget.Presentation.Api.Controllers.UserController.UpdateProfile(MyBudget.Domain.Dtos.User.UpdateUserProfileRequestDto,System.Threading.CancellationToken)">
+            <summary> Update authenticated user profile </summary>
         </member>
         <member name="T:MyBudget.Presentation.Api.Filters.ApiResponseExceptionFilterAttribute">
             <summary>

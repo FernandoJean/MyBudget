@@ -33,6 +33,7 @@ namespace MyBudget.Presentation.Api.Filters
             { typeof(InsufficientBalanceException), HttpStatusCode.UnprocessableEntity },
             { typeof(CashFlowIdNotFoundException), HttpStatusCode.NotFound },
             { typeof(UserAlreadyExistsException), HttpStatusCode.Conflict },
+            { typeof(UserNotFoundException), HttpStatusCode.NotFound },
             { typeof(InvalidCredentialsException), HttpStatusCode.Unauthorized }
         };
 

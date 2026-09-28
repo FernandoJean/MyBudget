@@ -120,4 +120,7 @@
   <data name="UserAlreadyExistsException" xml:space="preserve">
     <value>O usuário {0} já existe na base de dados.</value>
   </data>
+  <data name="UserNotFoundException" xml:space="preserve">
+    <value>Usuário com o ID {0} não foi encontrado.</value>
+  </data>
 </root>
