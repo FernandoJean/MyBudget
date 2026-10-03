@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using MyBudget.Application.UseCases.Users;
 using MyBudget.Application.UseCases.Users.Interfaces;
 using MyBudget.Domain.Dtos.User;
 using MyBudget.Presentation.Api.Responses;
@@ -15,10 +16,11 @@ namespace MyBudget.Presentation.Api.Controllers
     [ApiController]
     [Route("v1/users")]
     [AllowAnonymous]
-    public class UserController(ICreateUserUseCase createUserUseCase, IUpdateUserProfileUseCase updateUserProfileUseCase) : ControllerBase
+    public class UserController(ICreateUserUseCase createUserUseCase, IUpdateUserProfileUseCase updateUserProfileUseCase, IGetUserProfileUseCase getUserProfileUseCase) : ControllerBase
     {
         private readonly ICreateUserUseCase _createUserUseCase = createUserUseCase;
         private readonly IUpdateUserProfileUseCase _updateUserProfileUseCase = updateUserProfileUseCase;
+        private readonly IGetUserProfileUseCase _getUserProfileUseCase = getUserProfileUseCase;
 
         /// <summary> Create a new user </summary>
         /// <param name="createUserDto"> DTO with user creation data </param>
@@ -36,6 +38,20 @@ namespace MyBudget.Presentation.Api.Controllers
             var uri = new Uri($"{BaseAddress}/v1");
 
             return Created(uri, result);
+        }
+
+        /// <summary> Retrieves the profile of the user logged into the system. </summary>
+        /// <param name="ctx"> Cancellation token </param>
+        [HttpGet("me")]
+        [Authorize]
+        [SwaggerOperation(Summary = "Get user logged profile", Tags = ["Users"])]
+        [ProducesResponseType(typeof(UserProfileResponseDto), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        public async Task<IActionResult> GetProfile(CancellationToken ctx)
+        {
+            var result = await _getUserProfileUseCase.GetUserProfile(ctx);
+            return Ok(result);
         }
 
         /// <summary> Update authenticated user profile </summary>

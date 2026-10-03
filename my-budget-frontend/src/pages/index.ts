@@ -5,3 +5,4 @@ export * from './CategoriesPage';
 export * from './SubcategoriesPage';
 export * from './Login';
 export * from './Register';
+export * from './Profile';

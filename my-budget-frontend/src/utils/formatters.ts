@@ -1,4 +1,4 @@
-// Instâncias estáticas reutilizadas em memória
+// Instâncias estáticas reutilizadas em memória para performance
 const currencyFormatter = new Intl.NumberFormat("pt-BR", {
   style: "currency",
   currency: "BRL",

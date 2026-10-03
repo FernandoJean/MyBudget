@@ -1,4 +1,9 @@
-import { CreateUserInput, UserResponse } from "../types";
+import {
+  CreateUserInput,
+  UpdateUserProfileInput,
+  UserProfileResponse,
+  UserResponse,
+} from "../types";
 import { API_BASE_URL, handleApiResponse } from "../utils";
 
 export async function createUser(user: CreateUserInput): Promise<UserResponse> {
@@ -11,4 +16,33 @@ export async function createUser(user: CreateUserInput): Promise<UserResponse> {
   });
 
   return handleApiResponse<UserResponse>(response);
+}
+
+// GET /v1/users/me
+export async function getUserProfile(token: string): Promise<UserProfileResponse> {
+  const response = await fetch(`${API_BASE_URL}/v1/users/me`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  return handleApiResponse<UserProfileResponse>(response);
+}
+
+// PATCH /v1/users/me
+export async function updateUserProfile(
+  data: UpdateUserProfileInput,
+  token: string
+): Promise<UserProfileResponse> {
+  const response = await fetch(`${API_BASE_URL}/v1/users/me`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(data),
+  });
+
+  return handleApiResponse<UserProfileResponse>(response);
 }

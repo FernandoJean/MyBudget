@@ -32,3 +32,5 @@ export * from "./expense/useGetUpComingBills";
 export * from "./charts/useExpensePieChart";
 export * from "./charts/useBurndownChart";
 export * from "./charts/useExpensePieChartBySubcategory";
+export * from "./user/useUpdateUserProfile";
+export * from "./user/useGetUserProfile";

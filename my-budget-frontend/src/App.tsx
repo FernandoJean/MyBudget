@@ -12,6 +12,7 @@ import {
   SubcategoriesPage,
   Login,
   Register,
+  Profile, 
 } from "./pages";
 
 interface PublicRouteProps {
@@ -60,6 +61,7 @@ function AppContent() {
         <Route path="/expenses" element={<ExpensesPage />} />
         <Route path="/categories" element={<CategoriesPage />} />
         <Route path="/subcategories" element={<SubcategoriesPage />} />
+        <Route path="/profile" element={<Profile />} /> {/* 2. Adicionado aqui */}
       </Route>
 
       {/* Redirecionamento Padrão */}

@@ -1,7 +1,8 @@
 // src/contexts/AuthProvider.tsx
 
-import { useState, useMemo, useCallback, ReactNode } from "react";
+import { useState, useMemo, useCallback, useEffect, ReactNode } from "react";
 import { loginRequest } from "../api/auth";
+import { getUserProfile } from "../api/users";
 import { LoginInput, UserResponse } from "../types";
 import { AuthContext } from "./AuthContext";
 
@@ -28,12 +29,34 @@ export function AuthProvider({ children }: Readonly<{ children: ReactNode }>) {
 
   const isAuthenticated = Boolean(token);
 
+  const logout = useCallback(() => {
+    localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(USER_KEY);
+    setToken(null);
+    setUser(null);
+    setError(null);
+  }, []);
+
+  // 1. Atualiza/hidrata os dados do perfil atualizados do banco ao carregar a aplicação com um token válido
+  useEffect(() => {
+    if (!token) return;
+
+    getUserProfile(token)
+      .then((freshUser) => {
+        setUser(freshUser);
+        localStorage.setItem(USER_KEY, JSON.stringify(freshUser));
+      })
+      .catch(() => {
+        // Se o token estiver expirado ou inválido, realiza o logout
+        logout();
+      });
+  }, [token, logout]);
+
   const login = useCallback(async (credentials: LoginInput) => {
     setIsLoading(true);
     setError(null);
     try {
       const response = await loginRequest(credentials);
-
       const authToken = response.accessToken;
 
       if (!authToken) {
@@ -43,16 +66,23 @@ export function AuthProvider({ children }: Readonly<{ children: ReactNode }>) {
       localStorage.setItem(TOKEN_KEY, authToken);
       setToken(authToken);
 
-      const userEmail = credentials.email ?? "";
-      const userData: UserResponse = response.user || {
-        id: "user-session",
-        name: userEmail ? userEmail.split("@")[0] : "Usuário",
-        email: userEmail,
-        createdAt: new Date().toISOString(),
-      };
-
-      localStorage.setItem(USER_KEY, JSON.stringify(userData));
-      setUser(userData);
+      // 2. Busca o perfil completo e atualizado no backend imediatamente após fazer o login
+      try {
+        const freshProfile = await getUserProfile(authToken);
+        localStorage.setItem(USER_KEY, JSON.stringify(freshProfile));
+        setUser(freshProfile);
+      } catch {
+        // Fallback simples caso ocorra algum problema pontual na busca do perfil pós-login
+        const userEmail = credentials.email ?? "";
+        const fallbackUserData: UserResponse = response.user || {
+          id: "user-session",
+          name: userEmail ? userEmail.split("@")[0] : "Usuário",
+          email: userEmail,
+          createdAt: new Date().toISOString(),
+        };
+        localStorage.setItem(USER_KEY, JSON.stringify(fallbackUserData));
+        setUser(fallbackUserData);
+      }
 
       return true;
     } catch (err: unknown) {
@@ -65,12 +95,13 @@ export function AuthProvider({ children }: Readonly<{ children: ReactNode }>) {
     }
   }, []);
 
-  const logout = useCallback(() => {
-    localStorage.removeItem(TOKEN_KEY);
-    localStorage.removeItem(USER_KEY);
-    setToken(null);
-    setUser(null);
-    setError(null);
+  const updateUser = useCallback((updatedData: Partial<UserResponse>) => {
+    setUser((prevUser) => {
+      if (!prevUser) return null;
+      const newUser = { ...prevUser, ...updatedData };
+      localStorage.setItem(USER_KEY, JSON.stringify(newUser));
+      return newUser;
+    });
   }, []);
 
   const value = useMemo(
@@ -82,8 +113,9 @@ export function AuthProvider({ children }: Readonly<{ children: ReactNode }>) {
       login,
       logout,
       token,
+      updateUser,
     }),
-    [user, isAuthenticated, isLoading, error, login, logout, token],
+    [user, isAuthenticated, isLoading, error, login, logout, token, updateUser],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

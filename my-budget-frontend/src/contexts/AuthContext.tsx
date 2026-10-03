@@ -9,6 +9,7 @@ export interface AuthContextType {
   login: (credentials: LoginInput) => Promise<boolean>;
   logout: () => void;
   token: string | null;
+  updateUser: (updatedData: Partial<UserResponse>) => void;
 }
 
 export const AuthContext = createContext<AuthContextType | undefined>(

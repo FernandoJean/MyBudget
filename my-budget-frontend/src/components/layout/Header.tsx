@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
 import { LogOut, User, ChevronDown, Wallet } from "lucide-react";
 
@@ -33,14 +34,14 @@ export function Header() {
 
   return (
     <header className="bg-white border-b border-gray-100 px-8 py-4 flex items-center justify-between z-40 flex-shrink-0">
-      <div className="flex items-center gap-2">
-        <div className="bg-gray-900 p-1.5 rounded-md text-white">
+      <Link to="/" className="flex items-center gap-2 group">
+        <div className="bg-gray-900 p-1.5 rounded-md text-white group-hover:bg-gray-800 transition">
           <Wallet size={20} />
         </div>
         <span className="text-xl font-bold text-gray-900 tracking-tight">
           MyBudget
         </span>
-      </div>
+      </Link>
 
       <div className="relative" ref={dropdownRef}>
         <button
@@ -82,14 +83,14 @@ export function Header() {
               <p className="text-xs text-gray-400 truncate">{user?.email}</p>
             </div>
 
-            <button
-              type="button"
+            <Link
+              to="/profile"
               onClick={() => setIsDropdownOpen(false)}
               className="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition cursor-pointer"
             >
               <User size={16} />
               Meu Perfil
-            </button>
+            </Link>
 
             <hr className="border-gray-100 my-1" />
 
