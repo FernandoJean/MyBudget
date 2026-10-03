@@ -38,5 +38,11 @@
             AvatarUrl = avatarUrl;
             UpdatedAt = DateTime.UtcNow;
         }
+
+        public void UpdatePassword(string newPasswordHash)
+        {
+            PasswordHash = newPasswordHash;
+            UpdatedAt = DateTime.UtcNow;
+        }
     }
 }

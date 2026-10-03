@@ -9,22 +9,38 @@ import {
   ArrowLeft,
   Mail,
   ShieldCheck,
+  KeyRound,
+  Eye,
+  EyeOff,
+  Lock,
 } from "lucide-react";
 import { useAuth } from "../contexts/AuthContext";
-import { useUpdateUserProfile, useGetUserProfile } from "../hooks";
+import { useUpdateUserProfile, useGetUserProfile, useChangePassword } from "../hooks";
 import { formatPhone, unformatPhone } from "../utils";
 
 export function Profile() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { isLoading: isFetchingProfile } = useGetUserProfile();
-  const { updateUserProfile, isLoading: isUpdating, error, clearError } = useUpdateUserProfile();
+  const { updateUserProfile, isLoading: isUpdating, error: profileError, clearError: clearProfileError } = useUpdateUserProfile();
+  const { changePassword, isLoading: isChangingPassword, error: passwordError, clearError: clearPasswordError } = useChangePassword();
 
+  // Estados do perfil
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [birthDate, setBirthDate] = useState("");
   const [gender, setGender] = useState("");
-  const [successMessage, setSuccessMessage] = useState(false);
+  const [profileSuccessMessage, setProfileSuccessMessage] = useState(false);
+
+  // Estados de alteração de senha
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmNewPassword, setConfirmNewPassword] = useState("");
+  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [passwordSuccessMessage, setPasswordSuccessMessage] = useState(false);
+  const [clientPasswordError, setClientPasswordError] = useState<string | null>(null);
 
   useEffect(() => {
     if (user) {
@@ -39,10 +55,10 @@ export function Profile() {
     setPhone(formatPhone(e.target.value));
   };
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleProfileSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    clearError();
-    setSuccessMessage(false);
+    clearProfileError();
+    setProfileSuccessMessage(false);
 
     const payload = {
       name: name.trim(),
@@ -54,9 +70,43 @@ export function Profile() {
     const result = await updateUserProfile(payload);
 
     if (result) {
-      setSuccessMessage(true);
+      setProfileSuccessMessage(true);
       setTimeout(() => {
-        setSuccessMessage(false);
+        setProfileSuccessMessage(false);
+      }, 3000);
+    }
+  };
+
+  const handlePasswordSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    clearPasswordError();
+    setClientPasswordError(null);
+    setPasswordSuccessMessage(false);
+
+    if (newPassword !== confirmNewPassword) {
+      setClientPasswordError("A nova senha e a confirmação não conferem.");
+      return;
+    }
+
+    if (newPassword.length < 8) {
+      setClientPasswordError("A nova senha deve ter no mínimo 8 caracteres.");
+      return;
+    }
+
+    const success = await changePassword({
+      currentPassword,
+      newPassword,
+      confirmNewPassword,
+    });
+
+    if (success) {
+      setPasswordSuccessMessage(true);
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmNewPassword("");
+
+      setTimeout(() => {
+        setPasswordSuccessMessage(false);
       }, 3000);
     }
   };
@@ -123,7 +173,7 @@ export function Profile() {
           </div>
         </div>
 
-        {/* Formulário de Edição */}
+        {/* Card 1: Formulário de Informações Pessoais */}
         <div className="bg-white rounded-2xl border border-gray-100 p-6 sm:p-8 shadow-xs">
           <div className="mb-6 border-b border-gray-100 pb-4">
             <h2 className="text-base font-bold text-gray-900 flex items-center gap-2">
@@ -134,20 +184,20 @@ export function Profile() {
             </p>
           </div>
 
-          {error && (
+          {profileError && (
             <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-100 text-red-600 text-sm">
-              {error}
+              {profileError}
             </div>
           )}
 
-          {successMessage && (
+          {profileSuccessMessage && (
             <div className="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-700 text-sm flex items-center gap-2 animate-in fade-in duration-200">
               <CheckCircle2 size={18} />
               Perfil atualizado com sucesso!
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={handleProfileSubmit} className="space-y-5">
             <div>
               <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">
                 Nome Completo
@@ -239,6 +289,119 @@ export function Profile() {
               >
                 {isUpdating && <Loader2 size={16} className="animate-spin" />}
                 Salvar Alterações
+              </button>
+            </div>
+          </form>
+        </div>
+
+        {/* Card 2: Formulário de Segurança e Alteração de Senha */}
+        <div className="bg-white rounded-2xl border border-gray-100 p-6 sm:p-8 shadow-xs">
+          <div className="mb-6 border-b border-gray-100 pb-4">
+            <h2 className="text-base font-bold text-gray-900 flex items-center gap-2">
+              <KeyRound size={18} className="text-gray-700" /> Segurança e Senha
+            </h2>
+            <p className="text-xs text-gray-500 mt-0.5">
+              Atualize sua senha de acesso periodicamente para manter sua conta segura
+            </p>
+          </div>
+
+          {(passwordError || clientPasswordError) && (
+            <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-100 text-red-600 text-sm">
+              {clientPasswordError || passwordError}
+            </div>
+          )}
+
+          {passwordSuccessMessage && (
+            <div className="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-700 text-sm flex items-center gap-2 animate-in fade-in duration-200">
+              <CheckCircle2 size={18} />
+              Sua senha foi alterada com sucesso!
+            </div>
+          )}
+
+          <form onSubmit={handlePasswordSubmit} className="space-y-5">
+            <div>
+              <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">
+                Senha Atual
+              </label>
+              <div className="relative">
+                <input
+                  type={showCurrentPassword ? "text" : "password"}
+                  required
+                  value={currentPassword}
+                  onChange={(e) => setCurrentPassword(e.target.value)}
+                  placeholder="Sua senha atual"
+                  className="w-full px-4 py-2.5 pl-10 pr-10 rounded-xl border border-gray-200 text-sm text-gray-900 focus:outline-hidden focus:ring-2 focus:ring-gray-900 focus:border-transparent transition"
+                />
+                <Lock size={16} className="absolute left-3.5 top-3 text-gray-400" />
+                <button
+                  type="button"
+                  onClick={() => setShowCurrentPassword((prev) => !prev)}
+                  className="absolute right-3.5 top-3 text-gray-400 hover:text-gray-600 cursor-pointer"
+                >
+                  {showCurrentPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                </button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">
+                  Nova Senha
+                </label>
+                <div className="relative">
+                  <input
+                    type={showNewPassword ? "text" : "password"}
+                    required
+                    minLength={8}
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    placeholder="Mínimo 8 caracteres"
+                    className="w-full px-4 py-2.5 pl-10 pr-10 rounded-xl border border-gray-200 text-sm text-gray-900 focus:outline-hidden focus:ring-2 focus:ring-gray-900 focus:border-transparent transition"
+                  />
+                  <Lock size={16} className="absolute left-3.5 top-3 text-gray-400" />
+                  <button
+                    type="button"
+                    onClick={() => setShowNewPassword((prev) => !prev)}
+                    className="absolute right-3.5 top-3 text-gray-400 hover:text-gray-600 cursor-pointer"
+                  >
+                    {showNewPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">
+                  Confirmar Nova Senha
+                </label>
+                <div className="relative">
+                  <input
+                    type={showConfirmPassword ? "text" : "password"}
+                    required
+                    value={confirmNewPassword}
+                    onChange={(e) => setConfirmNewPassword(e.target.value)}
+                    placeholder="Repita a nova senha"
+                    className="w-full px-4 py-2.5 pl-10 pr-10 rounded-xl border border-gray-200 text-sm text-gray-900 focus:outline-hidden focus:ring-2 focus:ring-gray-900 focus:border-transparent transition"
+                  />
+                  <Lock size={16} className="absolute left-3.5 top-3 text-gray-400" />
+                  <button
+                    type="button"
+                    onClick={() => setShowConfirmPassword((prev) => !prev)}
+                    className="absolute right-3.5 top-3 text-gray-400 hover:text-gray-600 cursor-pointer"
+                  >
+                    {showConfirmPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-gray-100 flex items-center justify-end">
+              <button
+                type="submit"
+                disabled={isChangingPassword}
+                className="px-6 py-2.5 text-sm font-medium bg-gray-900 hover:bg-gray-800 text-white rounded-xl transition flex items-center gap-2 cursor-pointer disabled:opacity-50 shadow-xs"
+              >
+                {isChangingPassword && <Loader2 size={16} className="animate-spin" />}
+                Alterar Senha
               </button>
             </div>
           </form>

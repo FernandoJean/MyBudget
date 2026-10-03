@@ -61,6 +61,24 @@ namespace MyBudget.Application.Resources.Exceptions {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to A senha atual informada está incorreta..
+        /// </summary>
+        internal static string InvalidCurrentPasswordException {
+            get {
+                return ResourceManager.GetString("InvalidCurrentPasswordException", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A nova senha não pode ser igual à senha atual..
+        /// </summary>
+        internal static string NewPasswordSameAsCurrentException {
+            get {
+                return ResourceManager.GetString("NewPasswordSameAsCurrentException", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to O usuário {0} já existe na base de dados..
         /// </summary>
         internal static string UserAlreadyExistsException {

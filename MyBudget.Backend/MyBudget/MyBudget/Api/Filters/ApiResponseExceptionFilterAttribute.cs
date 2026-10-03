@@ -34,7 +34,9 @@ namespace MyBudget.Presentation.Api.Filters
             { typeof(CashFlowIdNotFoundException), HttpStatusCode.NotFound },
             { typeof(UserAlreadyExistsException), HttpStatusCode.Conflict },
             { typeof(UserNotFoundException), HttpStatusCode.NotFound },
-            { typeof(InvalidCredentialsException), HttpStatusCode.Unauthorized }
+            { typeof(InvalidCredentialsException), HttpStatusCode.Unauthorized },
+            { typeof(InvalidCurrentPasswordException), HttpStatusCode.BadRequest },
+            { typeof(NewPasswordSameAsCurrentException), HttpStatusCode.BadRequest },
         };
 
         /// <summary>

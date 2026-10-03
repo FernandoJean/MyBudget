@@ -16,11 +16,12 @@ namespace MyBudget.Presentation.Api.Controllers
     [ApiController]
     [Route("v1/users")]
     [AllowAnonymous]
-    public class UserController(ICreateUserUseCase createUserUseCase, IUpdateUserProfileUseCase updateUserProfileUseCase, IGetUserProfileUseCase getUserProfileUseCase) : ControllerBase
+    public class UserController(ICreateUserUseCase createUserUseCase, IUpdateUserProfileUseCase updateUserProfileUseCase, IGetUserProfileUseCase getUserProfileUseCase, IChangePasswordUseCase changePasswordUseCase) : ControllerBase
     {
         private readonly ICreateUserUseCase _createUserUseCase = createUserUseCase;
         private readonly IUpdateUserProfileUseCase _updateUserProfileUseCase = updateUserProfileUseCase;
         private readonly IGetUserProfileUseCase _getUserProfileUseCase = getUserProfileUseCase;
+        private readonly IChangePasswordUseCase _changePasswordUseCase = changePasswordUseCase;
 
         /// <summary> Create a new user </summary>
         /// <param name="createUserDto"> DTO with user creation data </param>
@@ -69,6 +70,22 @@ namespace MyBudget.Presentation.Api.Controllers
             var result = await _updateUserProfileUseCase.UpdateUserProfile(updateDto, ctx);
 
             return Ok(result);
+        }
+
+        /// <summary> Change password of currently logged user </summary>
+        /// <param name="changePasswordDto"> DTO with current and new password </param>
+        /// <param name="ctx"> Cancellation token </param>
+        [HttpPatch("me/password")]
+        [Authorize]
+        [SwaggerOperation(Summary = "Change password of currently logged user", Tags = ["Users"])]
+        [ProducesResponseType((int)HttpStatusCode.NoContent)]
+        [ProducesResponseType(typeof(ApiErrorResponse), (int)HttpStatusCode.BadRequest)]
+        [ProducesResponseType((int)HttpStatusCode.Unauthorized)]
+        [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
+        public async Task<IActionResult> ChangePassword([FromBody, Required] ChangePasswordRequestDto changePasswordDto, CancellationToken ctx)
+        {
+            await _changePasswordUseCase.ChangePassword(changePasswordDto, ctx);
+            return NoContent();
         }
 
         private Uri BaseAddress => new($"https://{Request.Host}{Request.PathBase}");

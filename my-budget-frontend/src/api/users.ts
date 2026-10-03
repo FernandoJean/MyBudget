@@ -1,4 +1,5 @@
 import {
+  ChangePasswordInput,
   CreateUserInput,
   UpdateUserProfileInput,
   UserProfileResponse,
@@ -18,7 +19,6 @@ export async function createUser(user: CreateUserInput): Promise<UserResponse> {
   return handleApiResponse<UserResponse>(response);
 }
 
-// GET /v1/users/me
 export async function getUserProfile(token: string): Promise<UserProfileResponse> {
   const response = await fetch(`${API_BASE_URL}/v1/users/me`, {
     method: "GET",
@@ -30,7 +30,6 @@ export async function getUserProfile(token: string): Promise<UserProfileResponse
   return handleApiResponse<UserProfileResponse>(response);
 }
 
-// PATCH /v1/users/me
 export async function updateUserProfile(
   data: UpdateUserProfileInput,
   token: string
@@ -45,4 +44,20 @@ export async function updateUserProfile(
   });
 
   return handleApiResponse<UserProfileResponse>(response);
+}
+
+export async function changePassword(
+  data: ChangePasswordInput,
+  token: string
+): Promise<void> {
+  const response = await fetch(`${API_BASE_URL}/v1/users/me/password`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(data),
+  });
+
+  return handleApiResponse<void>(response);
 }

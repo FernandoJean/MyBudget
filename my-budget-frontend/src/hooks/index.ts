@@ -34,3 +34,4 @@ export * from "./charts/useBurndownChart";
 export * from "./charts/useExpensePieChartBySubcategory";
 export * from "./user/useUpdateUserProfile";
 export * from "./user/useGetUserProfile";
+export * from "./user/useChangePassword";

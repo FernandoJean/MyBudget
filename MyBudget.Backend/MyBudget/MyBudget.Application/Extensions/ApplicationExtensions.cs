@@ -62,6 +62,7 @@ namespace MyBudget.Application.Extensions
             services.TryAddScoped<IAuthenticateUserUseCase, AuthenticateUserUseCase>();
             services.TryAddScoped<IUpdateUserProfileUseCase, UpdateUserProfileUseCase>();
             services.TryAddScoped<IGetUserProfileUseCase, GetUserProfileUseCase>();
+            services.TryAddScoped<IChangePasswordUseCase, ChangePasswordUseCase>();
 
             return services;
         }

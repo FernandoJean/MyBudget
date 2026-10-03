@@ -68,6 +68,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
                 UPDATE users
                 SET
                     name = @Name,
+                    password_hash = @PasswordHash,
                     phone = @Phone,
                     birth_date = @BirthDate,
                     gender = @Gender,
@@ -78,6 +79,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             var parameters = new DynamicParameters();
             parameters.Add("@Id", user.Id);
             parameters.Add("@Name", user.Name);
+            parameters.Add("@PasswordHash", user.PasswordHash);
             parameters.Add("@Phone", user.Phone);
             parameters.Add("@BirthDate", user.BirthDate);
             parameters.Add("@Gender", user.Gender);

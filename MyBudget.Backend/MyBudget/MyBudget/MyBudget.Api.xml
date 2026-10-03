@@ -207,7 +207,7 @@
             Controller for managing users
             </summary>
         </member>
-        <member name="M:MyBudget.Presentation.Api.Controllers.UserController.#ctor(MyBudget.Application.UseCases.Users.Interfaces.ICreateUserUseCase,MyBudget.Application.UseCases.Users.Interfaces.IUpdateUserProfileUseCase,MyBudget.Application.UseCases.Users.Interfaces.IGetUserProfileUseCase)">
+        <member name="M:MyBudget.Presentation.Api.Controllers.UserController.#ctor(MyBudget.Application.UseCases.Users.Interfaces.ICreateUserUseCase,MyBudget.Application.UseCases.Users.Interfaces.IUpdateUserProfileUseCase,MyBudget.Application.UseCases.Users.Interfaces.IGetUserProfileUseCase,MyBudget.Application.UseCases.Users.Interfaces.IChangePasswordUseCase)">
             <summary>
             Controller for managing users
             </summary>
@@ -224,6 +224,11 @@
         <member name="M:MyBudget.Presentation.Api.Controllers.UserController.UpdateProfile(MyBudget.Domain.Dtos.User.UpdateUserProfileRequestDto,System.Threading.CancellationToken)">
             <summary> Update authenticated user profile </summary>
             <param name="updateDto"> DTO with user profile update data </param>
+            <param name="ctx"> Cancellation token </param>
+        </member>
+        <member name="M:MyBudget.Presentation.Api.Controllers.UserController.ChangePassword(MyBudget.Domain.Dtos.User.ChangePasswordRequestDto,System.Threading.CancellationToken)">
+            <summary> Change password of currently logged user </summary>
+            <param name="changePasswordDto"> DTO with current and new password </param>
             <param name="ctx"> Cancellation token </param>
         </member>
         <member name="T:MyBudget.Presentation.Api.Filters.ApiResponseExceptionFilterAttribute">

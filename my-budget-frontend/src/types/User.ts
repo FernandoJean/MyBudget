@@ -23,4 +23,10 @@ export interface UserResponse {
   createdAt: string;
 }
 
+export interface ChangePasswordInput {
+  currentPassword: string;
+  newPassword: string;
+  confirmNewPassword: string;
+}
+
 export type UserProfileResponse = UserResponse;
