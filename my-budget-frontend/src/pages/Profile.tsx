@@ -1,4 +1,4 @@
-import { useState, useEffect, FormEvent } from "react";
+import { useState, useEffect, FormEvent, useRef, ChangeEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   User,
@@ -13,17 +13,44 @@ import {
   Eye,
   EyeOff,
   Lock,
+  Camera,
 } from "lucide-react";
 import { useAuth } from "../contexts/AuthContext";
-import { useUpdateUserProfile, useGetUserProfile, useChangePassword } from "../hooks";
-import { formatPhone, unformatPhone } from "../utils";
+import {
+  useUpdateUserProfile,
+  useGetUserProfile,
+  useChangePassword,
+  useUploadAvatar,
+} from "../hooks";
+import { formatPhone, unformatPhone, getAvatarUrl } from "../utils";
 
 export function Profile() {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const { isLoading: isFetchingProfile } = useGetUserProfile();
-  const { updateUserProfile, isLoading: isUpdating, error: profileError, clearError: clearProfileError } = useUpdateUserProfile();
-  const { changePassword, isLoading: isChangingPassword, error: passwordError, clearError: clearPasswordError } = useChangePassword();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const { fetchProfile, isLoading: isFetchingProfile } = useGetUserProfile();
+
+  const {
+    updateUserProfile,
+    isLoading: isUpdating,
+    error: profileError,
+    clearError: clearProfileError,
+  } = useUpdateUserProfile();
+
+  const {
+    changePassword,
+    isLoading: isChangingPassword,
+    error: passwordError,
+    clearError: clearPasswordError,
+  } = useChangePassword();
+
+  const {
+    uploadAvatar,
+    isLoading: isUploadingAvatar,
+    error: avatarError,
+    clearError: clearAvatarError,
+  } = useUploadAvatar();
 
   // Estados do perfil
   const [name, setName] = useState("");
@@ -31,8 +58,9 @@ export function Profile() {
   const [birthDate, setBirthDate] = useState("");
   const [gender, setGender] = useState("");
   const [profileSuccessMessage, setProfileSuccessMessage] = useState(false);
+  const [avatarKey, setAvatarKey] = useState<number>(Date.now());
 
-  // Estados de alteração de senha
+  // Estados de alteração de palavra-passe
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmNewPassword, setConfirmNewPassword] = useState("");
@@ -40,7 +68,9 @@ export function Profile() {
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [passwordSuccessMessage, setPasswordSuccessMessage] = useState(false);
-  const [clientPasswordError, setClientPasswordError] = useState<string | null>(null);
+  const [clientPasswordError, setClientPasswordError] = useState<string | null>(
+    null,
+  );
 
   useEffect(() => {
     if (user) {
@@ -55,6 +85,27 @@ export function Profile() {
     setPhone(formatPhone(e.target.value));
   };
 
+  const handleAvatarClick = () => {
+    fileInputRef.current?.click();
+  };
+
+  const handleFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    clearAvatarError();
+    const success = await uploadAvatar(file);
+
+    if (success) {
+      await fetchProfile();
+      setAvatarKey(Date.now());
+    }
+
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  };
+
   const handleProfileSubmit = async (e: FormEvent) => {
     e.preventDefault();
     clearProfileError();
@@ -63,7 +114,9 @@ export function Profile() {
     const payload = {
       name: name.trim(),
       phone: unformatPhone(phone),
-      birthDate: birthDate ? new Date(birthDate).toISOString() : null,
+      birthDate: birthDate
+        ? new Date(`${birthDate}T00:00:00`).toISOString()
+        : null,
       gender: gender || null,
     };
 
@@ -84,12 +137,16 @@ export function Profile() {
     setPasswordSuccessMessage(false);
 
     if (newPassword !== confirmNewPassword) {
-      setClientPasswordError("A nova senha e a confirmação não conferem.");
+      setClientPasswordError(
+        "A nova palavra-passe e a confirmação não coincidem.",
+      );
       return;
     }
 
     if (newPassword.length < 8) {
-      setClientPasswordError("A nova senha deve ter no mínimo 8 caracteres.");
+      setClientPasswordError(
+        "A nova palavra-passe deve ter no mínimo 8 carateres.",
+      );
       return;
     }
 
@@ -124,8 +181,8 @@ export function Profile() {
     return (
       <div className="min-h-screen bg-gray-50/50 flex items-center justify-center p-4">
         <div className="flex items-center gap-3 text-gray-500 font-medium">
-          <Loader2 size={24} className="animate-spin text-gray-900" />
-          Carregando informações do perfil...
+          <Loader2 size={24} className="animate-spin text-gray-900" />A carregar
+          informações do perfil...
         </div>
       </div>
     );
@@ -134,23 +191,29 @@ export function Profile() {
   return (
     <div className="min-h-screen bg-gray-50/50 p-4 sm:p-8">
       <div className="max-w-3xl mx-auto space-y-6">
-        {/* Botão de voltar */}
         <div className="flex items-center justify-between">
           <Link
             to="/"
             className="inline-flex items-center gap-2 text-sm font-medium text-gray-500 hover:text-gray-900 transition"
           >
             <ArrowLeft size={18} />
-            Voltar para o Dashboard
+            Voltar ao Painel
           </Link>
         </div>
 
-        {/* Card de Apresentação */}
         <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-xs flex flex-col sm:flex-row items-start sm:items-center gap-5">
-          <div className="relative">
+          <div className="relative group">
+            <input
+              type="file"
+              ref={fileInputRef}
+              onChange={handleFileChange}
+              accept="image/jpeg,image/png,image/webp"
+              className="hidden"
+            />
+
             {user?.avatarUrl ? (
               <img
-                src={user.avatarUrl}
+                src={`${getAvatarUrl(user.id, user.avatarUrl)}?v=${avatarKey}`}
                 alt={user.name}
                 className="w-20 h-20 rounded-2xl object-cover border-2 border-gray-100 shadow-xs"
               />
@@ -159,28 +222,64 @@ export function Profile() {
                 {getUserInitials(user?.name)}
               </div>
             )}
+
+            <button
+              type="button"
+              onClick={handleAvatarClick}
+              disabled={isUploadingAvatar}
+              className="absolute inset-0 bg-black/40 rounded-2xl flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 cursor-pointer disabled:cursor-not-allowed"
+              title="Alterar foto de perfil"
+            >
+              {isUploadingAvatar ? (
+                <Loader2 size={22} className="text-white animate-spin" />
+              ) : (
+                <Camera size={22} className="text-white" />
+              )}
+            </button>
           </div>
 
           <div className="flex-1 space-y-1">
-            <h1 className="text-xl font-bold text-gray-900">{user?.name}</h1>
+            <div className="flex items-center gap-3">
+              <h1 className="text-xl font-bold text-gray-900">{user?.name}</h1>
+              <button
+                type="button"
+                onClick={handleAvatarClick}
+                disabled={isUploadingAvatar}
+                className="text-xs font-medium text-gray-600 hover:text-gray-900 bg-gray-100 hover:bg-gray-200 px-2.5 py-1 rounded-lg transition cursor-pointer flex items-center gap-1.5 sm:hidden"
+              >
+                {isUploadingAvatar ? (
+                  <Loader2 size={12} className="animate-spin" />
+                ) : (
+                  <Camera size={12} />
+                )}
+                Alterar foto
+              </button>
+            </div>
+
             <p className="text-sm text-gray-500 flex items-center gap-1.5">
               <Mail size={14} className="text-gray-400" />
               {user?.email}
             </p>
+
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-100/60 mt-1">
               <ShieldCheck size={12} /> Conta Ativa
             </span>
+
+            {avatarError && (
+              <p className="text-xs text-red-600 font-medium mt-1">
+                {avatarError}
+              </p>
+            )}
           </div>
         </div>
 
-        {/* Card 1: Formulário de Informações Pessoais */}
         <div className="bg-white rounded-2xl border border-gray-100 p-6 sm:p-8 shadow-xs">
           <div className="mb-6 border-b border-gray-100 pb-4">
             <h2 className="text-base font-bold text-gray-900 flex items-center gap-2">
               <User size={18} className="text-gray-700" /> Informações Pessoais
             </h2>
             <p className="text-xs text-gray-500 mt-0.5">
-              Mantenha seus dados cadastrais atualizados
+              Mantenha os seus dados cadastrais atualizados
             </p>
           </div>
 
@@ -208,7 +307,7 @@ export function Profile() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm text-gray-900 focus:outline-hidden focus:ring-2 focus:ring-gray-900 focus:border-transparent transition"
-                placeholder="Seu nome completo"
+                placeholder="O seu nome completo"
               />
             </div>
 
@@ -237,7 +336,10 @@ export function Profile() {
                     placeholder="(00) 00000-0000"
                     className="w-full px-4 py-2.5 pl-10 rounded-xl border border-gray-200 text-sm text-gray-900 focus:outline-hidden focus:ring-2 focus:ring-gray-900 focus:border-transparent transition"
                   />
-                  <Phone size={16} className="absolute left-3.5 top-3 text-gray-400" />
+                  <Phone
+                    size={16}
+                    className="absolute left-3.5 top-3 text-gray-400"
+                  />
                 </div>
               </div>
 
@@ -252,14 +354,17 @@ export function Profile() {
                     onChange={(e) => setBirthDate(e.target.value)}
                     className="w-full px-4 py-2.5 pl-10 rounded-xl border border-gray-200 text-sm text-gray-900 focus:outline-hidden focus:ring-2 focus:ring-gray-900 focus:border-transparent transition"
                   />
-                  <Calendar size={16} className="absolute left-3.5 top-3 text-gray-400" />
+                  <Calendar
+                    size={16}
+                    className="absolute left-3.5 top-3 text-gray-400"
+                  />
                 </div>
               </div>
             </div>
 
             <div>
               <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">
-                Gênero
+                Género
               </label>
               <select
                 value={gender}
@@ -270,7 +375,9 @@ export function Profile() {
                 <option value="MASCULINO">Masculino</option>
                 <option value="FEMININO">Feminino</option>
                 <option value="OUTRO">Outro</option>
-                <option value="PREFIRO_NAO_INFORMAR">Prefiro não informar</option>
+                <option value="PREFIRO_NAO_INFORMAR">
+                  Prefiro não informar
+                </option>
               </select>
             </div>
 
@@ -288,20 +395,21 @@ export function Profile() {
                 className="px-6 py-2.5 text-sm font-medium bg-gray-900 hover:bg-gray-800 text-white rounded-xl transition flex items-center gap-2 cursor-pointer disabled:opacity-50 shadow-xs"
               >
                 {isUpdating && <Loader2 size={16} className="animate-spin" />}
-                Salvar Alterações
+                Guardar Alterações
               </button>
             </div>
           </form>
         </div>
 
-        {/* Card 2: Formulário de Segurança e Alteração de Senha */}
         <div className="bg-white rounded-2xl border border-gray-100 p-6 sm:p-8 shadow-xs">
           <div className="mb-6 border-b border-gray-100 pb-4">
             <h2 className="text-base font-bold text-gray-900 flex items-center gap-2">
-              <KeyRound size={18} className="text-gray-700" /> Segurança e Senha
+              <KeyRound size={18} className="text-gray-700" /> Segurança e
+              Palavra-Passe
             </h2>
             <p className="text-xs text-gray-500 mt-0.5">
-              Atualize sua senha de acesso periodicamente para manter sua conta segura
+              Atualize a sua palavra-passe periodicamente para manter a conta
+              segura
             </p>
           </div>
 
@@ -313,15 +421,15 @@ export function Profile() {
 
           {passwordSuccessMessage && (
             <div className="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-700 text-sm flex items-center gap-2 animate-in fade-in duration-200">
-              <CheckCircle2 size={18} />
-              Sua senha foi alterada com sucesso!
+              <CheckCircle2 size={18} />A sua palavra-passe foi alterada com
+              sucesso!
             </div>
           )}
 
           <form onSubmit={handlePasswordSubmit} className="space-y-5">
             <div>
               <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">
-                Senha Atual
+                Palavra-Passe Atual
               </label>
               <div className="relative">
                 <input
@@ -329,16 +437,23 @@ export function Profile() {
                   required
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
-                  placeholder="Sua senha atual"
+                  placeholder="A sua palavra-passe atual"
                   className="w-full px-4 py-2.5 pl-10 pr-10 rounded-xl border border-gray-200 text-sm text-gray-900 focus:outline-hidden focus:ring-2 focus:ring-gray-900 focus:border-transparent transition"
                 />
-                <Lock size={16} className="absolute left-3.5 top-3 text-gray-400" />
+                <Lock
+                  size={16}
+                  className="absolute left-3.5 top-3 text-gray-400"
+                />
                 <button
                   type="button"
                   onClick={() => setShowCurrentPassword((prev) => !prev)}
                   className="absolute right-3.5 top-3 text-gray-400 hover:text-gray-600 cursor-pointer"
                 >
-                  {showCurrentPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                  {showCurrentPassword ? (
+                    <EyeOff size={16} />
+                  ) : (
+                    <Eye size={16} />
+                  )}
                 </button>
               </div>
             </div>
@@ -346,7 +461,7 @@ export function Profile() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
                 <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">
-                  Nova Senha
+                  Nova Palavra-Passe
                 </label>
                 <div className="relative">
                   <input
@@ -355,10 +470,13 @@ export function Profile() {
                     minLength={8}
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
-                    placeholder="Mínimo 8 caracteres"
+                    placeholder="Mínimo 8 carateres"
                     className="w-full px-4 py-2.5 pl-10 pr-10 rounded-xl border border-gray-200 text-sm text-gray-900 focus:outline-hidden focus:ring-2 focus:ring-gray-900 focus:border-transparent transition"
                   />
-                  <Lock size={16} className="absolute left-3.5 top-3 text-gray-400" />
+                  <Lock
+                    size={16}
+                    className="absolute left-3.5 top-3 text-gray-400"
+                  />
                   <button
                     type="button"
                     onClick={() => setShowNewPassword((prev) => !prev)}
@@ -371,7 +489,7 @@ export function Profile() {
 
               <div>
                 <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">
-                  Confirmar Nova Senha
+                  Confirmar Nova Palavra-Passe
                 </label>
                 <div className="relative">
                   <input
@@ -379,16 +497,23 @@ export function Profile() {
                     required
                     value={confirmNewPassword}
                     onChange={(e) => setConfirmNewPassword(e.target.value)}
-                    placeholder="Repita a nova senha"
+                    placeholder="Repita a nova palavra-passe"
                     className="w-full px-4 py-2.5 pl-10 pr-10 rounded-xl border border-gray-200 text-sm text-gray-900 focus:outline-hidden focus:ring-2 focus:ring-gray-900 focus:border-transparent transition"
                   />
-                  <Lock size={16} className="absolute left-3.5 top-3 text-gray-400" />
+                  <Lock
+                    size={16}
+                    className="absolute left-3.5 top-3 text-gray-400"
+                  />
                   <button
                     type="button"
                     onClick={() => setShowConfirmPassword((prev) => !prev)}
                     className="absolute right-3.5 top-3 text-gray-400 hover:text-gray-600 cursor-pointer"
                   >
-                    {showConfirmPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                    {showConfirmPassword ? (
+                      <EyeOff size={16} />
+                    ) : (
+                      <Eye size={16} />
+                    )}
                   </button>
                 </div>
               </div>
@@ -400,8 +525,10 @@ export function Profile() {
                 disabled={isChangingPassword}
                 className="px-6 py-2.5 text-sm font-medium bg-gray-900 hover:bg-gray-800 text-white rounded-xl transition flex items-center gap-2 cursor-pointer disabled:opacity-50 shadow-xs"
               >
-                {isChangingPassword && <Loader2 size={16} className="animate-spin" />}
-                Alterar Senha
+                {isChangingPassword && (
+                  <Loader2 size={16} className="animate-spin" />
+                )}
+                Alterar Palavra-Passe
               </button>
             </div>
           </form>

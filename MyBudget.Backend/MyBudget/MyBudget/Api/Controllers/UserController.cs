@@ -1,6 +1,5 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using MyBudget.Application.UseCases.Users;
 using MyBudget.Application.UseCases.Users.Interfaces;
 using MyBudget.Domain.Dtos.User;
 using MyBudget.Presentation.Api.Responses;
@@ -16,12 +15,14 @@ namespace MyBudget.Presentation.Api.Controllers
     [ApiController]
     [Route("v1/users")]
     [AllowAnonymous]
-    public class UserController(ICreateUserUseCase createUserUseCase, IUpdateUserProfileUseCase updateUserProfileUseCase, IGetUserProfileUseCase getUserProfileUseCase, IChangePasswordUseCase changePasswordUseCase) : ControllerBase
+    public class UserController(ICreateUserUseCase createUserUseCase, IUpdateUserProfileUseCase updateUserProfileUseCase, IGetUserProfileUseCase getUserProfileUseCase, IChangePasswordUseCase changePasswordUseCase, IUploadAvatarUseCase uploadAvatarUseCase, IGetAvatarUseCase getAvatarUseCase) : ControllerBase
     {
         private readonly ICreateUserUseCase _createUserUseCase = createUserUseCase;
         private readonly IUpdateUserProfileUseCase _updateUserProfileUseCase = updateUserProfileUseCase;
         private readonly IGetUserProfileUseCase _getUserProfileUseCase = getUserProfileUseCase;
         private readonly IChangePasswordUseCase _changePasswordUseCase = changePasswordUseCase;
+        private readonly IUploadAvatarUseCase _uploadAvatarUseCase = uploadAvatarUseCase;
+        private readonly IGetAvatarUseCase _getAvatarUseCase = getAvatarUseCase;
 
         /// <summary> Create a new user </summary>
         /// <param name="createUserDto"> DTO with user creation data </param>
@@ -86,6 +87,47 @@ namespace MyBudget.Presentation.Api.Controllers
         {
             await _changePasswordUseCase.ChangePassword(changePasswordDto, ctx);
             return NoContent();
+        }
+
+        /// <summary> Upload or update profile picture of currently logged user </summary>
+        /// <param name="file"> Image file (JPG, PNG, WEBP) </param>
+        /// <param name="ctx"> Cancellation token </param>
+        [HttpPost("me/avatar")]
+        [Authorize]
+        [Consumes("multipart/form-data")]
+        [SwaggerOperation(Summary = "Upload profile picture for logged user", Tags = ["Users"])]
+        [ProducesResponseType(typeof(object), (int)HttpStatusCode.OK)]
+        [ProducesResponseType(typeof(ApiErrorResponse), (int)HttpStatusCode.BadRequest)]
+        [ProducesResponseType((int)HttpStatusCode.Unauthorized)]
+        [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
+        public async Task<IActionResult> UploadAvatar([Required] IFormFile file, CancellationToken ctx)
+        {
+            using var stream = file.OpenReadStream();
+
+            var avatarUrl = await _uploadAvatarUseCase.UploadAvatarAsync(stream, file.FileName, file.Length, ctx);
+
+            return Ok(new { avatarUrl });
+        }
+
+        /// <summary> Get user avatar image by user ID </summary>
+        /// <param name="id"> User ID </param>
+        /// <param name="ctx"> Cancellation token </param>
+        [HttpGet("{id:guid}/avatar")]
+        [AllowAnonymous]
+        [SwaggerOperation(Summary = "Get user avatar image", Tags = ["Users"])]
+        [ProducesResponseType(typeof(FileResult), (int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        [ProducesResponseType((int)HttpStatusCode.InternalServerError)]
+        public async Task<IActionResult> GetAvatar([FromRoute] Guid id, CancellationToken ctx)
+        {
+            var result = await _getAvatarUseCase.GetAvatarAsync(id, ctx);
+
+            if (result == null)
+            {
+                return NotFound();
+            }
+
+            return File(result.Stream, result.ContentType);
         }
 
         private Uri BaseAddress => new($"https://{Request.Host}{Request.PathBase}");

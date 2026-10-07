@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
 import { LogOut, User, ChevronDown, Wallet } from "lucide-react";
+import { getAvatarUrl } from "../../utils";
 
 export function Header() {
   const { user, logout } = useAuth();
@@ -51,7 +52,7 @@ export function Header() {
         >
           {user?.avatarUrl ? (
             <img
-              src={user.avatarUrl}
+              src={getAvatarUrl(user.id, user.avatarUrl)!}
               alt={user.name}
               className="w-9 h-9 rounded-lg object-cover border border-gray-200"
             />

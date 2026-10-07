@@ -1,4 +1,5 @@
 ﻿using Moq;
+using MyBudget.Application.Services.Interfaces;
 using MyBudget.Application.UseCases.Dashboards;
 using MyBudget.Domain.Dtos.Dashboard;
 using MyBudget.Domain.Interfaces.Repositories;
@@ -9,16 +10,24 @@ namespace MyBudget.Tests.Unit.UseCases.Dashboards
     {
         private readonly Mock<IIncomeRepository> _incomeRepositoryMock;
         private readonly Mock<IExpenseRepository> _expenseRepositoryMock;
+        private readonly Mock<ICurrentUserService> _currentUserServiceMock;
+        private readonly Guid _userId;
         private readonly GetDashboardSummaryUseCase _useCase;
 
         public GetDashboardSummaryUseCaseTests()
         {
             _incomeRepositoryMock = new Mock<IIncomeRepository>();
             _expenseRepositoryMock = new Mock<IExpenseRepository>();
+            _currentUserServiceMock = new Mock<ICurrentUserService>();
+
+            _userId = Guid.NewGuid();
+
+            _currentUserServiceMock.Setup(x => x.GetUserId()).Returns(_userId);
 
             _useCase = new GetDashboardSummaryUseCase(
                 _incomeRepositoryMock.Object,
-                _expenseRepositoryMock.Object
+                _expenseRepositoryMock.Object,
+                _currentUserServiceMock.Object
             );
         }
 
@@ -37,19 +46,19 @@ namespace MyBudget.Tests.Unit.UseCases.Dashboards
             var previousYear = previous.Year;
 
             _incomeRepositoryMock
-                .Setup(x => x.GetTotalIncomeAsync(currentYear, currentMonth, ctx))
+                .Setup(x => x.GetTotalIncomeAsync(_userId, currentYear, currentMonth, ctx))
                 .ReturnsAsync(10_000m);
 
             _expenseRepositoryMock
-                .Setup(x => x.GetTotalExpenseAsync(currentYear, currentMonth, ctx))
+                .Setup(x => x.GetTotalExpenseAsync(_userId, currentYear, currentMonth, ctx))
                 .ReturnsAsync(4_000m);
 
             _incomeRepositoryMock
-                .Setup(x => x.GetTotalIncomeAsync(previousYear, previousMonth, ctx))
+                .Setup(x => x.GetTotalIncomeAsync(_userId, previousYear, previousMonth, ctx))
                 .ReturnsAsync(8_000m);
 
             _expenseRepositoryMock
-                .Setup(x => x.GetTotalExpenseAsync(previousYear, previousMonth, ctx))
+                .Setup(x => x.GetTotalExpenseAsync(_userId, previousYear, previousMonth, ctx))
                 .ReturnsAsync(3_000m);
 
             // Act
@@ -63,19 +72,19 @@ namespace MyBudget.Tests.Unit.UseCases.Dashboards
             Assert.Equal(5_000m, result.PreviousMonthBalance);
 
             _incomeRepositoryMock.Verify(
-                x => x.GetTotalIncomeAsync(currentYear, currentMonth, ctx),
+                x => x.GetTotalIncomeAsync(_userId, currentYear, currentMonth, ctx),
                 Times.Once);
 
             _expenseRepositoryMock.Verify(
-                x => x.GetTotalExpenseAsync(currentYear, currentMonth, ctx),
+                x => x.GetTotalExpenseAsync(_userId, currentYear, currentMonth, ctx),
                 Times.Once);
 
             _incomeRepositoryMock.Verify(
-                x => x.GetTotalIncomeAsync(previousYear, previousMonth, ctx),
+                x => x.GetTotalIncomeAsync(_userId, previousYear, previousMonth, ctx),
                 Times.Once);
 
             _expenseRepositoryMock.Verify(
-                x => x.GetTotalExpenseAsync(previousYear, previousMonth, ctx),
+                x => x.GetTotalExpenseAsync(_userId, previousYear, previousMonth, ctx),
                 Times.Once);
         }
 
@@ -86,11 +95,11 @@ namespace MyBudget.Tests.Unit.UseCases.Dashboards
             var ctx = CancellationToken.None;
 
             _incomeRepositoryMock
-                .Setup(x => x.GetTotalIncomeAsync(It.IsAny<int>(), It.IsAny<int>(), ctx))
+                .Setup(x => x.GetTotalIncomeAsync(_userId, It.IsAny<int>(), It.IsAny<int>(), ctx))
                 .ReturnsAsync(0m);
 
             _expenseRepositoryMock
-                .Setup(x => x.GetTotalExpenseAsync(It.IsAny<int>(), It.IsAny<int>(), ctx))
+                .Setup(x => x.GetTotalExpenseAsync(_userId, It.IsAny<int>(), It.IsAny<int>(), ctx))
                 .ReturnsAsync(0m);
 
             // Act

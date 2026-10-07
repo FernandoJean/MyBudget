@@ -35,3 +35,5 @@ export * from "./charts/useExpensePieChartBySubcategory";
 export * from "./user/useUpdateUserProfile";
 export * from "./user/useGetUserProfile";
 export * from "./user/useChangePassword";
+export * from "./user/useCreateUser";
+export * from "./user/useUploadAvatar";

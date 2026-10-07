@@ -24,6 +24,7 @@ services.AddCustomSwagger();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddUseCases();
 builder.Services.AddServices();
+builder.Services.AddStorages();
 
 builder.Services.AddDomainServices();
 
@@ -41,7 +42,7 @@ else
 app.UseCustomSwagger();
 
 app.UseHttpsRedirection();
-
+app.UseStaticFiles();
 app.UseRouting();
 
 app.UseCors("AllowFrontend");

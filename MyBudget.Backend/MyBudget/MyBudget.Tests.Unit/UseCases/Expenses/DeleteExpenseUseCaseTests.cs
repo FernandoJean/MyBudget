@@ -3,6 +3,7 @@ using MyBudget.Application.Services.Interfaces;
 using MyBudget.Application.UseCases.CashFlows.Interfaces;
 using MyBudget.Application.UseCases.Expenses;
 using MyBudget.Application.UseCases.Expenses.Exceptions;
+using MyBudget.Application.UseCases.Expenses.Interfaces;
 using MyBudget.Domain.Helpers;
 using MyBudget.Domain.Interfaces.Repositories;
 using MyBudget.Domain.Interfaces.Services;
@@ -19,6 +20,7 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
             var cacheMock = new Mock<ICacheService>();
             var deleteCashFlowUseCaseMock = new Mock<IDeleteCashFlowUseCase>();
             var userMock = new Mock<ICurrentUserService>();
+            var getExpenseByIdUseCaseMock = new Mock<IGetExpenseByIdUseCase>();
 
             var expenseId = Guid.NewGuid();
             var userId = Guid.NewGuid();
@@ -39,7 +41,8 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
                 repoMock.Object,
                 cacheMock.Object,
                 deleteCashFlowUseCaseMock.Object,
-                userMock.Object);
+                userMock.Object,
+                getExpenseByIdUseCaseMock.Object);
 
             var allKey = string.Format(CacheKeys.ExpenseAll, userId);
             var itemKey = string.Format(CacheKeys.ExpenseById, expenseId, userId);
@@ -68,6 +71,7 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
             var cacheMock = new Mock<ICacheService>();
             var deleteCashFlowUseCaseMock = new Mock<IDeleteCashFlowUseCase>();
             var userMock = new Mock<ICurrentUserService>();
+            var getExpenseByIdUseCaseMock = new Mock<IGetExpenseByIdUseCase>();
 
             var expenseId = Guid.NewGuid();
             var userId = Guid.NewGuid();
@@ -84,7 +88,8 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
                 repoMock.Object,
                 cacheMock.Object,
                 deleteCashFlowUseCaseMock.Object,
-                userMock.Object);
+                userMock.Object,
+                getExpenseByIdUseCaseMock.Object);
 
             // Act + Assert
             await Assert.ThrowsAsync<ExpenseIdNotFoundException>(() =>

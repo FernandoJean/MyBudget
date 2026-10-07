@@ -1,4 +1,5 @@
 ﻿using Moq;
+using MyBudget.Application.Services.Interfaces;
 using MyBudget.Application.UseCases.Charts;
 using MyBudget.Domain.Dtos.Charts;
 using MyBudget.Domain.Entities;
@@ -11,16 +12,26 @@ namespace MyBudget.Tests.Unit.UseCases.Charts
     {
         private readonly Mock<IIncomeRepository> _incomeRepositoryMock;
         private readonly Mock<IExpenseRepository> _expenseRepositoryMock;
+        private readonly Mock<ICurrentUserService> _currentUserServiceMock;
         private readonly GetBurndownDataUseCase _useCase;
+        private readonly Guid _userId;
 
         public GetBurndownDataUseCaseTests()
         {
             _incomeRepositoryMock = new Mock<IIncomeRepository>();
             _expenseRepositoryMock = new Mock<IExpenseRepository>();
+            _currentUserServiceMock = new Mock<ICurrentUserService>();
+
+            _userId = Guid.NewGuid();
+
+            _currentUserServiceMock
+                .Setup(x => x.GetUserId())
+                .Returns(_userId);
 
             _useCase = new GetBurndownDataUseCase(
                 _incomeRepositoryMock.Object,
-                _expenseRepositoryMock.Object
+                _expenseRepositoryMock.Object,
+                _currentUserServiceMock.Object
             );
         }
 
@@ -62,11 +73,11 @@ namespace MyBudget.Tests.Unit.UseCases.Charts
             };
 
             _incomeRepositoryMock
-                .Setup(x => x.GetByDateRangeAsync(startDate, endDate, ctx))
+                .Setup(x => x.GetByDateRangeAsync(_userId, startDate, endDate, ctx))
                 .ReturnsAsync(incomes);
 
             _expenseRepositoryMock
-                .Setup(x => x.GetByDateRangeAsync(startDate, endDate, ctx))
+                .Setup(x => x.GetByDateRangeAsync(_userId, startDate, endDate, ctx))
                 .ReturnsAsync(expenses);
 
             // Act
@@ -106,11 +117,11 @@ namespace MyBudget.Tests.Unit.UseCases.Charts
             var endDate = new DateTime(2025, 1, 2, 0, 0, 0, DateTimeKind.Utc);
 
             _incomeRepositoryMock
-                .Setup(x => x.GetByDateRangeAsync(startDate, endDate, ctx))
+                .Setup(x => x.GetByDateRangeAsync(_userId, startDate, endDate, ctx))
                 .ReturnsAsync(new List<Income>());
 
             _expenseRepositoryMock
-                .Setup(x => x.GetByDateRangeAsync(startDate, endDate, ctx))
+                .Setup(x => x.GetByDateRangeAsync(_userId, startDate, endDate, ctx))
                 .ReturnsAsync(new List<Expense>());
 
             // Act
