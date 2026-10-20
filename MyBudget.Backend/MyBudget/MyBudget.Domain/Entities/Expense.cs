@@ -7,7 +7,7 @@
         public Expense()
         { }
 
-        public Expense(Guid userId, DateTime date, decimal amount, string description, PaymentStatus paymentStatus, Guid subcategoryId, string? observation, DateTime? dueDate)
+        public Expense(Guid userId, DateTime date, decimal amount, string description, PaymentStatus paymentStatus, Guid subcategoryId, string? observation, DateTime? dueDate, Guid? recurringExpenseId = null)
         {
             Id = Guid.NewGuid();
             UserId = userId;
@@ -18,9 +18,10 @@
             SubcategoryId = subcategoryId;
             Observation = observation;
             DueDate = dueDate;
+            RecurringExpenseId = recurringExpenseId;
         }
 
-        public Expense(Guid userId, DateTime date, decimal amount, string description, PaymentStatus paymentStatus, Guid subcategoryId, string subcategoryName, string? observation, DateTime? dueDate)
+        public Expense(Guid userId, DateTime date, decimal amount, string description, PaymentStatus paymentStatus, Guid subcategoryId, string subcategoryName, string? observation, DateTime? dueDate, Guid? recurringExpenseId = null)
         {
             Id = Guid.NewGuid();
             UserId = userId;
@@ -32,10 +33,12 @@
             SubcategoryName = subcategoryName;
             Observation = observation;
             DueDate = dueDate;
+            RecurringExpenseId = recurringExpenseId;
         }
 
         public Guid Id { get; set; }
         public Guid UserId { get; set; }
+        public Guid? RecurringExpenseId { get; set; }
         public DateTime TransactionDate { get; set; }
         public decimal Amount { get; set; }
         public string Description { get; set; } = string.Empty;
@@ -44,5 +47,6 @@
         public string? SubcategoryName { get; set; }
         public string? Observation { get; set; }
         public DateTime? DueDate { get; set; }
+        public RecurringExpense? RecurringExpense { get; set; }
     }
 }

@@ -11,11 +11,16 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
     {
         public async Task AddAsync(Expense expense, CancellationToken ctx)
         {
-            const string query = @"INSERT INTO expenses (id, user_id, transaction_date, amount, description, payment_status, sub_category_id, observation, due_date) VALUES (@Id, @UserId, @TransactionDate, @Amount, @Description, @PaymentStatus, @SubCategoryId, @Observation, @DueDate)";
+            const string query = @"
+                INSERT INTO expenses
+                    (id, user_id, recurring_expense_id, transaction_date, amount, description, payment_status, sub_category_id, observation, due_date)
+                VALUES
+                    (@Id, @UserId, @RecurringExpenseId, @TransactionDate, @Amount, @Description, @PaymentStatus, @SubCategoryId, @Observation, @DueDate)";
 
             var parameter = new DynamicParameters();
             parameter.Add("@Id", expense.Id);
             parameter.Add("@UserId", expense.UserId);
+            parameter.Add("@RecurringExpenseId", expense.RecurringExpenseId);
             parameter.Add("@TransactionDate", expense.TransactionDate);
             parameter.Add("@Amount", expense.Amount);
             parameter.Add("@Description", expense.Description);
@@ -29,23 +34,38 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
 
         public async Task<IEnumerable<Expense>> GetAllAsync(Guid userId, DateTime? startDate, DateTime? endDate, CancellationToken ctx)
         {
-            var query = "SELECT e.id AS Id, transaction_date AS TransactionDate, e.amount AS Amount, e.description as Description, e.payment_status AS PaymentStatus, e.sub_category_id AS SubcategoryId, sb.name AS SubcategoryName, e.observation AS Observation, e.due_date AS DueDate FROM expenses e INNER JOIN sub_categories sb ON sb.id = e.sub_category_id WHERE sb.user_id = @UserId";
+            var query = @"
+                SELECT
+                    e.id AS Id,
+                    e.user_id AS UserId,
+                    e.recurring_expense_id AS RecurringExpenseId,
+                    e.transaction_date AS TransactionDate,
+                    e.amount AS Amount,
+                    e.description AS Description,
+                    e.payment_status AS PaymentStatus,
+                    e.sub_category_id AS SubcategoryId,
+                    sb.name AS SubcategoryName,
+                    e.observation AS Observation,
+                    e.due_date AS DueDate
+                FROM expenses e
+                INNER JOIN sub_categories sb ON sb.id = e.sub_category_id
+                WHERE sb.user_id = @UserId";
 
             if (startDate.HasValue)
             {
-                query += " AND transaction_date >= @StartDate";
+                query += " AND e.transaction_date >= @StartDate";
             }
             if (endDate.HasValue)
             {
-                query += " AND transaction_date <= @EndDate";
+                query += " AND e.transaction_date <= @EndDate";
             }
 
-            query += " ORDER BY transaction_date DESC";
+            query += " ORDER BY e.transaction_date DESC";
 
             var parameters = new DynamicParameters();
             parameters.Add("@UserId", userId);
-            parameters.Add("StartDate", startDate);
-            parameters.Add("EndDate", endDate);
+            parameters.Add("@StartDate", startDate);
+            parameters.Add("@EndDate", endDate);
 
             return await ExecuteMultiReaderResultAsync<Expense>(query, parameters, ctx);
         }
@@ -93,7 +113,20 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
 
         public async Task<Expense?> GetByIdAsync(Guid id, Guid userId, CancellationToken ctx)
         {
-            const string query = @"SELECT id AS Id, transaction_date AS TransactionDate, amount AS Amount, description AS Description, payment_status AS PaymentStatus, sub_category_id AS SubcategoryId, observation AS Observation, due_date AS DueDate FROM expenses WHERE id = @Id AND user_id = @UserId";
+            const string query = @"
+                SELECT
+                    id AS Id,
+                    user_id AS UserId,
+                    recurring_expense_id AS RecurringExpenseId,
+                    transaction_date AS TransactionDate,
+                    amount AS Amount,
+                    description AS Description,
+                    payment_status AS PaymentStatus,
+                    sub_category_id AS SubcategoryId,
+                    observation AS Observation,
+                    due_date AS DueDate
+                FROM expenses
+                WHERE id = @Id AND user_id = @UserId";
 
             var parameter = new DynamicParameters();
             parameter.Add("@Id", id);
@@ -105,15 +138,18 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
         public async Task<IEnumerable<Expense>> GetByDateRangeAsync(Guid userId, DateTime startDate, DateTime endDate, CancellationToken ctx)
         {
             const string query = @"
-                SELECT e.id AS Id,
-                       e.transaction_date AS TransactionDate,
-                       e.amount AS Amount,
-                       e.description AS Description,
-                       e.payment_status AS PaymentStatus,
-                       e.sub_category_id AS SubcategoryId,
-                       sb.name AS SubcategoryName,
-                       e.observation AS Observation,
-                       e.due_date AS DueDate
+                SELECT
+                    e.id AS Id,
+                    e.user_id AS UserId,
+                    e.recurring_expense_id AS RecurringExpenseId,
+                    e.transaction_date AS TransactionDate,
+                    e.amount AS Amount,
+                    e.description AS Description,
+                    e.payment_status AS PaymentStatus,
+                    e.sub_category_id AS SubcategoryId,
+                    sb.name AS SubcategoryName,
+                    e.observation AS Observation,
+                    e.due_date AS DueDate
                 FROM expenses e
                 INNER JOIN sub_categories sb ON sb.id = e.sub_category_id
                 WHERE e.user_id = @UserId
@@ -206,6 +242,27 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             parameters.Add("@UserId", userId);
 
             return await ExecuteMultiReaderResultAsync<GetUpComingBillsDto>(sql, parameters, ctx);
+        }
+
+        public async Task<IEnumerable<Guid>> GetMaterializedRecurringIdsAsync(Guid userId, int year, int month, CancellationToken ctx)
+        {
+            const string query = @"
+                SELECT DISTINCT recurring_expense_id
+                FROM expenses
+                WHERE user_id = @UserId
+                  AND recurring_expense_id IS NOT NULL
+                  AND YEAR(due_date) = @Year
+                  AND MONTH(due_date) = @Month";
+
+            var parameters = new DynamicParameters();
+            parameters.Add("@UserId", userId);
+            parameters.Add("@Year", year);
+            parameters.Add("@Month", month);
+
+            var result = await ExecuteMultiReaderResultAsync<Guid?>(query, parameters, ctx);
+
+            // Retorna apenas os IDs que não são nulos
+            return result.Where(id => id.HasValue).Select(id => id!.Value);
         }
     }
 }

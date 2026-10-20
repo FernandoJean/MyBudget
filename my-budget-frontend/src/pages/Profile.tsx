@@ -60,7 +60,7 @@ export function Profile() {
   const [profileSuccessMessage, setProfileSuccessMessage] = useState(false);
   const [avatarKey, setAvatarKey] = useState<number>(Date.now());
 
-  // Estados de alteração de palavra-passe
+  // Estados de alteração de senha
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmNewPassword, setConfirmNewPassword] = useState("");
@@ -138,14 +138,14 @@ export function Profile() {
 
     if (newPassword !== confirmNewPassword) {
       setClientPasswordError(
-        "A nova palavra-passe e a confirmação não coincidem.",
+        "A nova senha e a confirmação não coincidem.",
       );
       return;
     }
 
     if (newPassword.length < 8) {
       setClientPasswordError(
-        "A nova palavra-passe deve ter no mínimo 8 carateres.",
+        "A nova senha deve ter no mínimo 8 carateres.",
       );
       return;
     }
@@ -405,10 +405,10 @@ export function Profile() {
           <div className="mb-6 border-b border-gray-100 pb-4">
             <h2 className="text-base font-bold text-gray-900 flex items-center gap-2">
               <KeyRound size={18} className="text-gray-700" /> Segurança e
-              Palavra-Passe
+              Senha
             </h2>
             <p className="text-xs text-gray-500 mt-0.5">
-              Atualize a sua palavra-passe periodicamente para manter a conta
+              Atualize a sua senha periodicamente para manter a conta
               segura
             </p>
           </div>
@@ -421,7 +421,7 @@ export function Profile() {
 
           {passwordSuccessMessage && (
             <div className="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-700 text-sm flex items-center gap-2 animate-in fade-in duration-200">
-              <CheckCircle2 size={18} />A sua palavra-passe foi alterada com
+              <CheckCircle2 size={18} />A sua senha foi alterada com
               sucesso!
             </div>
           )}
@@ -429,7 +429,7 @@ export function Profile() {
           <form onSubmit={handlePasswordSubmit} className="space-y-5">
             <div>
               <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">
-                Palavra-Passe Atual
+                Senha Atual
               </label>
               <div className="relative">
                 <input
@@ -437,7 +437,7 @@ export function Profile() {
                   required
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
-                  placeholder="A sua palavra-passe atual"
+                  placeholder="A sua senha atual"
                   className="w-full px-4 py-2.5 pl-10 pr-10 rounded-xl border border-gray-200 text-sm text-gray-900 focus:outline-hidden focus:ring-2 focus:ring-gray-900 focus:border-transparent transition"
                 />
                 <Lock
@@ -461,7 +461,7 @@ export function Profile() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
                 <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">
-                  Nova Palavra-Passe
+                  Nova Senha
                 </label>
                 <div className="relative">
                   <input
@@ -489,7 +489,7 @@ export function Profile() {
 
               <div>
                 <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">
-                  Confirmar Nova Palavra-Passe
+                  Confirmar Nova Senha
                 </label>
                 <div className="relative">
                   <input
@@ -497,7 +497,7 @@ export function Profile() {
                     required
                     value={confirmNewPassword}
                     onChange={(e) => setConfirmNewPassword(e.target.value)}
-                    placeholder="Repita a nova palavra-passe"
+                    placeholder="Repita a nova senha"
                     className="w-full px-4 py-2.5 pl-10 pr-10 rounded-xl border border-gray-200 text-sm text-gray-900 focus:outline-hidden focus:ring-2 focus:ring-gray-900 focus:border-transparent transition"
                   />
                   <Lock
@@ -528,7 +528,7 @@ export function Profile() {
                 {isChangingPassword && (
                   <Loader2 size={16} className="animate-spin" />
                 )}
-                Alterar Palavra-Passe
+                Alterar Senha
               </button>
             </div>
           </form>

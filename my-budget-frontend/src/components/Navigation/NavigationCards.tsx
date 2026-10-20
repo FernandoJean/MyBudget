@@ -4,6 +4,7 @@ import {
   TrendingUp,
   Folder,
   Layers,
+  Repeat,
   ChevronRight,
   LucideIcon,
 } from "lucide-react";
@@ -25,6 +26,14 @@ const NAVIGATION_CARDS: NavCard[] = [
     to: "/expenses",
     iconBg: "bg-red-50 group-hover:bg-red-100",
     iconColor: "text-red-600",
+  },
+  {
+    label: "Contas Fixas",
+    description: "Regras recorrentes",
+    icon: Repeat,
+    to: "/recurring-expenses",
+    iconBg: "bg-indigo-50 group-hover:bg-indigo-100",
+    iconColor: "text-indigo-600",
   },
   {
     label: "Receitas",
@@ -64,7 +73,7 @@ export function NavigationCards() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4 sm:gap-6">
         {NAVIGATION_CARDS.map(
           ({ label, description, icon: Icon, to, iconBg, iconColor }) => (
             <Link

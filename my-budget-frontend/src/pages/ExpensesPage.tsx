@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { Plus, TrendingDown } from "lucide-react";
 import toast from "react-hot-toast";
 import { ExpenseForm, ExpensesTable, Modal, PeriodFilter } from "../components";
@@ -12,6 +12,7 @@ import {
   useExpenses,
   useSubcategories,
   useUpdateExpense,
+  useMaterializeRecurringExpenses,
 } from "../hooks";
 
 type ModalType = "create" | "edit" | null;
@@ -46,6 +47,8 @@ export function ExpensesPage() {
     error: updateError,
   } = useUpdateExpense();
 
+  const { materializeForMonth } = useMaterializeRecurringExpenses();
+
   const { subcategories, error: errorSubcategories } = useSubcategories({
     reloadTrigger,
   });
@@ -71,6 +74,18 @@ export function ExpensesPage() {
   const openEditModal = useCallback((expense: Expense) => {
     setModalState({ type: "edit", expense });
   }, []);
+
+  useEffect(() => {
+    const today = new Date();
+    const currentYear = today.getFullYear();
+    const currentMonth = today.getMonth() + 1;
+
+    void materializeForMonth(currentYear, currentMonth).then((success) => {
+      if (success) {
+        reloadExpenses();
+      }
+    });
+  }, [materializeForMonth, reloadExpenses]);
 
   async function handleSaveExpense(expenseData: ExpenseInput) {
     if (modalState.type === "edit" && modalState.expense) {

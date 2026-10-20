@@ -28,5 +28,7 @@ namespace MyBudget.Domain.Interfaces.Repositories
         Task<IEnumerable<SubcategoryExpenseDto>> GetExpensesBySubcategoryAsync(DateTime startDate, DateTime endDate, CancellationToken ctx);
 
         Task<IEnumerable<GetUpComingBillsDto>> GetUpComingBillsAsync(Guid userId, CancellationToken ctx);
+
+        Task<IEnumerable<Guid>> GetMaterializedRecurringIdsAsync(Guid userId, int year, int month, CancellationToken ctx);
     }
 }

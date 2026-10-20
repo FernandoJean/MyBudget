@@ -6,17 +6,26 @@ namespace MyBudget.Domain.Dtos.Expense
 {
     public sealed record UpdateExpenseRequestDto
     {
+        [Required(ErrorMessage = "A data da transação é obrigatória.")]
         public DateTime TransactionDate { get; set; }
 
+        [Required(ErrorMessage = "O valor da despesa é obrigatório.")]
         [GreaterThanZero(ErrorMessage = "O valor da despesa deve ser maior do que zero.")]
         public decimal Amount { get; set; }
 
-        [StringLength(255, MinimumLength = 1)]
+        [Required(ErrorMessage = "A descrição é obrigatória.")]
+        [StringLength(255, MinimumLength = 1, ErrorMessage = "A descrição deve ter entre 1 e 255 caracteres.")]
         public string Description { get; set; } = string.Empty;
 
-        public Guid SubCategoryId { get; set; } = Guid.NewGuid();
+        [Required(ErrorMessage = "A subcategoria é obrigatória.")]
+        public Guid SubCategoryId { get; set; }
+
+        [Required(ErrorMessage = "O status de pagamento é obrigatório.")]
         public PaymentStatus PaymentStatus { get; set; }
+
         public string? Observation { get; set; }
+
+        [NotPastDate(ErrorMessage = "A data de vencimento não pode ser anterior a hoje.")]
         public DateTime? DueDate { get; set; }
     }
 }

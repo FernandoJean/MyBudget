@@ -16,6 +16,8 @@ using MyBudget.Application.UseCases.Expenses;
 using MyBudget.Application.UseCases.Expenses.Interfaces;
 using MyBudget.Application.UseCases.Incomes;
 using MyBudget.Application.UseCases.Incomes.Interfaces;
+using MyBudget.Application.UseCases.RecurringExpenses;
+using MyBudget.Application.UseCases.RecurringExpenses.Interfaces;
 using MyBudget.Application.UseCases.Subcategories;
 using MyBudget.Application.UseCases.Subcategories.Interfaces;
 using MyBudget.Application.UseCases.Users;
@@ -64,7 +66,12 @@ namespace MyBudget.Application.Extensions
             services.TryAddScoped<IGetUserProfileUseCase, GetUserProfileUseCase>();
             services.TryAddScoped<IChangePasswordUseCase, ChangePasswordUseCase>();
             services.TryAddScoped<IUploadAvatarUseCase, UploadAvatarUseCase>();
-            services.AddScoped<IGetAvatarUseCase, GetAvatarUseCase>();
+            services.TryAddScoped<IGetAvatarUseCase, GetAvatarUseCase>();
+            services.TryAddScoped<ICreateRecurringExpenseUseCase, CreateRecurringExpenseUseCase>();
+            services.TryAddScoped<IGetAllRecurringExpensesUseCase, GetAllRecurringExpensesUseCase>();
+            services.TryAddScoped<IEnsureRecurringExpensesForMonthUseCase, EnsureRecurringExpensesForMonthUseCase>();
+            services.TryAddScoped<IDeleteRecurringExpenseUseCase, DeleteRecurringExpenseUseCase>();
+            services.TryAddScoped<IUpdateRecurringExpenseUseCase, UpdateRecurringExpenseUseCase>();
 
             return services;
         }

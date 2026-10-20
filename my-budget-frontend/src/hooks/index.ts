@@ -37,3 +37,8 @@ export * from "./user/useGetUserProfile";
 export * from "./user/useChangePassword";
 export * from "./user/useCreateUser";
 export * from "./user/useUploadAvatar";
+export * from "./recurringExpense/useGetRecurringExpenses";
+export * from "./recurringExpense/useCreateRecurringExpense";
+export * from "./recurringExpense/useMaterializeRecurringExpenses";
+export * from "./recurringExpense/useDeleteRecurringExpense";
+export * from "./recurringExpense/useUpdateRecurringExpense";

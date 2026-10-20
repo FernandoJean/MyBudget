@@ -5,7 +5,7 @@ namespace MyBudget.Domain.Dtos.Expense
 {
     public sealed record UpdateStatusRequestDto
     {
-        [Required]
+        [Required(ErrorMessage = "O status de pagamento é obrigatório.")]
         public PaymentStatus PaymentStatus { get; set; } = PaymentStatus.Unpaid;
     }
 }

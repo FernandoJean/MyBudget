@@ -7,6 +7,8 @@ export * from "./category/CategoryTable";
 export * from "./subcategory/SubcategoryTable";
 export * from "./Navigation/NavigationCards";
 export * from "./ProtectedRoute";
+export * from "./recurringExpense/RecurringExpensesTable";
+export * from "./recurringExpense/RecurringExpenseForm";
 
 // Gráficos e Dashboards
 export * from "./chart/Burndown";

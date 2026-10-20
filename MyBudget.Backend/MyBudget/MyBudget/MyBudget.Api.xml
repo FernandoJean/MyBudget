@@ -172,6 +172,42 @@
             <param name="updateIncomeDto"> Updated income data </param>
             <param name="ctx"> Cancelation token </param>
         </member>
+        <member name="T:MyBudget.Presentation.Api.Controllers.RecurringExpenseController">
+            <summary>
+            Controller for managing recurring expenses
+            </summary>
+        </member>
+        <member name="M:MyBudget.Presentation.Api.Controllers.RecurringExpenseController.#ctor(MyBudget.Application.UseCases.RecurringExpenses.Interfaces.ICreateRecurringExpenseUseCase,MyBudget.Application.UseCases.RecurringExpenses.Interfaces.IGetAllRecurringExpensesUseCase,MyBudget.Application.UseCases.RecurringExpenses.Interfaces.IEnsureRecurringExpensesForMonthUseCase,MyBudget.Application.UseCases.RecurringExpenses.Interfaces.IDeleteRecurringExpenseUseCase,MyBudget.Application.UseCases.RecurringExpenses.Interfaces.IUpdateRecurringExpenseUseCase)">
+            <summary>
+            Controller for managing recurring expenses
+            </summary>
+        </member>
+        <member name="M:MyBudget.Presentation.Api.Controllers.RecurringExpenseController.Create(MyBudget.Domain.Dtos.RecurringExpense.CreateRecurringExpenseRequestDto,System.Threading.CancellationToken)">
+            <summary> Create a new recurring expense rule </summary>
+            <param name="createRecurringExpenseDto"> DTO with recurring expense creation data </param>
+            <param name="ctx"> Cancellation token </param>
+        </member>
+        <member name="M:MyBudget.Presentation.Api.Controllers.RecurringExpenseController.GetAll(System.Threading.CancellationToken)">
+            <summary> Get all recurring expense rules </summary>
+            <param name="ctx"> Cancellation token </param>
+        </member>
+        <member name="M:MyBudget.Presentation.Api.Controllers.RecurringExpenseController.Materialize(System.Int32,System.Int32,System.Threading.CancellationToken)">
+            <summary> Materializes recurring expenses for a given month/year </summary>
+            <param name="year"> Year (e.g. 2026) </param>
+            <param name="month"> Month (1 to 12) </param>
+            <param name="ctx"> Cancellation token </param>
+        </member>
+        <member name="M:MyBudget.Presentation.Api.Controllers.RecurringExpenseController.Delete(System.Guid,System.Threading.CancellationToken)">
+            <summary> Deletes a recurring expense rule </summary>
+            <param name="id"> Recurring expense identifier </param>
+            <param name="ctx"> Cancellation token </param>
+        </member>
+        <member name="M:MyBudget.Presentation.Api.Controllers.RecurringExpenseController.Update(System.Guid,MyBudget.Domain.Dtos.RecurringExpense.UpdateRecurringExpenseRequestDto,System.Threading.CancellationToken)">
+            <summary> Updates a recurring expense rule </summary>
+            <param name="id"> Recurring expense identifier </param>
+            <param name="updateDto"> DTO with updated recurring expense data </param>
+            <param name="ctx"> Cancellation token </param>
+        </member>
         <member name="T:MyBudget.Presentation.Api.Controllers.SubCategoryController">
             <summary>
             Controller for managing expense subcategories

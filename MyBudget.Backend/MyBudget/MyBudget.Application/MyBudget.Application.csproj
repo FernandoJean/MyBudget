@@ -50,6 +50,11 @@
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
     </Compile>
+    <Compile Update="Resources\Exceptions\RecurringExpenseResources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>RecurringExpenseResources.resx</DependentUpon>
+    </Compile>
     <Compile Update="Resources\Exceptions\SubCategoryResources.Designer.cs">
       <DependentUpon>SubCategoryResources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
@@ -86,6 +91,10 @@
     <EmbeddedResource Update="Resources\Exceptions\IncomeResources.resx">
       <LastGenOutput>IncomeResources.Designer.cs</LastGenOutput>
       <Generator>ResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Exceptions\RecurringExpenseResources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>RecurringExpenseResources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Exceptions\SubCategoryResources.resx">
       <LastGenOutput>SubCategoryResources.Designer.cs</LastGenOutput>

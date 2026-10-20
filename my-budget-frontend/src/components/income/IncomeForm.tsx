@@ -1,5 +1,4 @@
 import { memo, useState, useEffect } from "react";
-import { DollarSign } from "lucide-react";
 import toast from "react-hot-toast";
 import { IncomeFormProps } from "../../types";
 import { Button, DatePicker, FormField, Input } from "..";
@@ -15,11 +14,13 @@ export const IncomeForm = memo(
       formatDateForInput(initialData?.transactionDate),
     );
     const amount = useCurrencyInput(initialData?.amount ?? 0);
+    const { setValue: setAmountValue } = amount;
 
     useEffect(() => {
       setDescription(initialData?.description ?? "");
       setDate(formatDateForInput(initialData?.transactionDate));
-    }, [initialData]);
+      setAmountValue(initialData?.amount ?? 0);
+    }, [initialData, setAmountValue]);
 
     function handleSubmit(e: React.FormEvent) {
       e.preventDefault();
@@ -66,22 +67,16 @@ export const IncomeForm = memo(
         {/* Valor e Data */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <FormField label="Valor" id="income-amount">
-            <div className="relative w-full">
-              <DollarSign
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"
-                size={16}
-              />
-              <Input
-                id="income-amount"
-                type="text"
-                className="h-10 pl-9 text-left w-full"
-                value={amount.value}
-                onChange={amount.onChange}
-                required
-                placeholder="R$ 0,00"
-                disabled={isLoading}
-              />
-            </div>
+            <Input
+              id="income-amount"
+              type="text"
+              className="h-10 text-left w-full"
+              value={amount.value}
+              onChange={amount.onChange}
+              required
+              placeholder="R$ 0,00"
+              disabled={isLoading}
+            />
           </FormField>
 
           <FormField label="Data" id="income-date">

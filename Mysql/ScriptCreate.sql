@@ -2,7 +2,6 @@ CREATE SCHEMA IF NOT EXISTS mybudget;
 USE mybudget;
 
 -- 1. Usuários
--- 1. Usuários
 CREATE TABLE IF NOT EXISTS users (
     id BINARY(16) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
@@ -41,10 +40,30 @@ CREATE TABLE IF NOT EXISTS sub_categories (
     UNIQUE KEY idx_user_subcategory_name (category_id, name)
 );
 
--- 4. Despesas
+-- 4. Contas Fixas / Recorrentes (Regra Pai)
+CREATE TABLE IF NOT EXISTS recurring_expenses (
+    id BINARY(16) PRIMARY KEY,
+    user_id BINARY(16) NOT NULL,
+    sub_category_id BINARY(16) NOT NULL,
+    title VARCHAR(255) NOT NULL,
+    amount_type TINYINT NOT NULL, -- 0 = FIXED (Fixo), 1 = VARIABLE (Variável)
+    base_amount DECIMAL(10,2) NOT NULL CHECK (base_amount >= 0),
+    due_day INT NOT NULL CHECK (due_day BETWEEN 1 AND 31),
+	observation VARCHAR(500) NULL,
+    is_active TINYINT(1) NOT NULL DEFAULT 1,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_recurring_expenses_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    CONSTRAINT fk_recurring_expenses_subcat FOREIGN KEY (sub_category_id) REFERENCES sub_categories(id) ON DELETE RESTRICT
+);
+
+CREATE INDEX idx_recurring_expenses_user ON recurring_expenses (user_id, is_active);
+
+-- 5. Despesas (Lançamentos do Mês)
 CREATE TABLE IF NOT EXISTS expenses (
     id BINARY(16) PRIMARY KEY,
     user_id BINARY(16) NOT NULL,
+    recurring_expense_id BINARY(16) NULL, -- FK opcional para vincular à conta fixa
     sub_category_id BINARY(16) NOT NULL,
     transaction_date DATETIME NOT NULL,
     amount DECIMAL(10,2) NOT NULL,
@@ -55,13 +74,15 @@ CREATE TABLE IF NOT EXISTS expenses (
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     CONSTRAINT fk_expenses_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    CONSTRAINT fk_expenses_recurring FOREIGN KEY (recurring_expense_id) REFERENCES recurring_expenses(id) ON DELETE SET NULL,
     CONSTRAINT fk_expenses_subcat FOREIGN KEY (sub_category_id) REFERENCES sub_categories(id) ON DELETE RESTRICT
 );
 
 CREATE INDEX idx_expenses_user_date ON expenses (user_id, transaction_date);
 CREATE INDEX idx_expenses_user_subcat ON expenses (user_id, sub_category_id);
+CREATE INDEX idx_expenses_recurring ON expenses (recurring_expense_id);
 
--- 5. Receitas
+-- 6. Receitas
 CREATE TABLE IF NOT EXISTS incomes (
     id BINARY(16) PRIMARY KEY,
     user_id BINARY(16) NOT NULL,
@@ -75,7 +96,7 @@ CREATE TABLE IF NOT EXISTS incomes (
 
 CREATE INDEX idx_incomes_user_date ON incomes (user_id, transaction_date);
 
--- 6. Fluxo de Caixa (Aqui o registro é histórico, mas auditoria é bem-vinda)
+-- 7. Fluxo de Caixa
 CREATE TABLE IF NOT EXISTS cash_flow (
     id BINARY(16) PRIMARY KEY,
     user_id BINARY(16) NOT NULL,

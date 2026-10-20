@@ -18,5 +18,8 @@
         public const string CashFlowById = "CashFlow-{0}-{1}";
 
         public const string SubCategoryByCategory = "SubCategory-ByCategory-{0}-User-{1}";
+
+        public const string RecurringExpenseAll = "RecurringExpense-All-{0}";
+        public const string RecurringExpenseById = "RecurringExpense-{0}-User-{1}";
     }
 }

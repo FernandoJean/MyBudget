@@ -10,6 +10,7 @@ import {
   Home,
   IncomesPage,
   SubcategoriesPage,
+  RecurringExpensesPage,
   Login,
   Register,
   Profile, 
@@ -59,9 +60,10 @@ function AppContent() {
         <Route path="/" element={<Home />} />
         <Route path="/incomes" element={<IncomesPage />} />
         <Route path="/expenses" element={<ExpensesPage />} />
+        <Route path="/recurring-expenses" element={<RecurringExpensesPage />} />
         <Route path="/categories" element={<CategoriesPage />} />
         <Route path="/subcategories" element={<SubcategoriesPage />} />
-        <Route path="/profile" element={<Profile />} /> {/* 2. Adicionado aqui */}
+        <Route path="/profile" element={<Profile />} />
       </Route>
 
       {/* Redirecionamento Padrão */}
