@@ -23,6 +23,14 @@ import {
   DropdownSelect,
 } from "..";
 
+const PaymentMethodLabels: Record<string, string> = {
+  Pix: "Pix",
+  CreditCard: "Cartão Crédito", // Reduzido ligeiramente para encaixar perfeitamente
+  DebitCard: "Cartão Débito", // Reduzido ligeiramente para encaixar perfeitamente
+  Cash: "Dinheiro",
+  BankTransfer: "Transferência", // Reduzido para caber com folga
+};
+
 export function ExpensesTable({
   expenses,
   onReload,
@@ -77,7 +85,7 @@ export function ExpensesTable({
         label: "Descrição",
         accessor: "description",
         sortable: true,
-        width: "25%",
+        width: "19%", // Ajustado para liberar espaço
         render: (row) => (
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
@@ -98,7 +106,7 @@ export function ExpensesTable({
         label: "Valor",
         accessor: "amount",
         sortable: true,
-        width: "15%",
+        width: "10%",
         render: (row) => (
           <span className="font-semibold text-rose-600 text-sm">
             {formatCurrency(row.amount)}
@@ -109,13 +117,31 @@ export function ExpensesTable({
         label: "Subcategoria",
         accessor: "subcategoryName",
         sortable: true,
-        width: "15%",
+        width: "12%",
+      },
+      {
+        label: "Pagamento",
+        accessor: "paymentMethod",
+        sortable: true,
+        width: "14%",
+        render: (row) => {
+          const paymentLabel =
+            PaymentMethodLabels[row.paymentMethod] || row.paymentMethod;
+          return (
+            <span
+              className="text-gray-600 text-sm font-medium truncate block"
+              title={String(paymentLabel)}
+            >
+              {paymentLabel}
+            </span>
+          );
+        },
       },
       {
         label: "Data",
         accessor: "transactionDate",
         sortable: true,
-        width: "12%",
+        width: "10%",
         render: (row) => (
           <span className="text-gray-600 text-sm">
             {formatDate(row.transactionDate)}
@@ -126,7 +152,7 @@ export function ExpensesTable({
         label: "Vencimento",
         accessor: "dueDate",
         sortable: true,
-        width: "13%",
+        width: "11%",
         render: (row) => {
           if (!row.dueDate) {
             return <span className="text-gray-400 text-sm">–</span>;
@@ -148,26 +174,28 @@ export function ExpensesTable({
         label: "Status",
         accessor: "paymentStatus",
         sortable: true,
-        width: "10%",
+        width: "15%", // Espaço confortável para o "Não pago" ficar em uma linha
         render: (row) => (
-          <DropdownSelect
-            disabled={updatingStatus}
-            value={row.paymentStatus}
-            onChange={(newStatus) =>
-              handleStatusChange(row.id, newStatus, row.paymentStatus)
-            }
-            options={[
-              { value: PaymentStatus.Unpaid, label: "Não pago" },
-              { value: PaymentStatus.Paid, label: "Pago" },
-            ]}
-            className={getPaymentStatusClass(row.paymentStatus)}
-          />
+          <div className="whitespace-nowrap">
+            <DropdownSelect
+              disabled={updatingStatus}
+              value={row.paymentStatus}
+              onChange={(newStatus) =>
+                handleStatusChange(row.id, newStatus, row.paymentStatus)
+              }
+              options={[
+                { value: PaymentStatus.Unpaid, label: "Não pago" },
+                { value: PaymentStatus.Paid, label: "Pago" },
+              ]}
+              className={getPaymentStatusClass(row.paymentStatus)}
+            />
+          </div>
         ),
       },
       {
         label: "Ações",
         accessor: "id",
-        width: "10%",
+        width: "9%", // Espaço seguro para os botões de editar e excluir
         render: (row) => (
           <div className="flex items-center justify-end gap-1">
             <button

@@ -3,6 +3,7 @@ using MyBudget.Application.Services.Interfaces;
 using MyBudget.Application.UseCases.Expenses;
 using MyBudget.Application.UseCases.Expenses.Exceptions;
 using MyBudget.Domain.Entities;
+using MyBudget.Domain.Enums;
 using MyBudget.Domain.Helpers;
 using MyBudget.Domain.Interfaces.Repositories;
 using MyBudget.Domain.Interfaces.Services;
@@ -49,7 +50,8 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
                 date: DateTime.UtcNow,
                 amount: 100,
                 description: "Teste",
-                paymentStatus: Domain.Enums.PaymentStatus.Paid,
+                paymentStatus: PaymentStatus.Paid,
+                paymentMethod: PaymentMethod.Pix,
                 subcategoryId: Guid.NewGuid(),
                 observation: null,
                 dueDate: DateTime.UtcNow
@@ -96,7 +98,8 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
                 date: DateTime.UtcNow,
                 amount: 200,
                 description: "Internet",
-                paymentStatus: Domain.Enums.PaymentStatus.Unpaid,
+                paymentStatus: PaymentStatus.Unpaid,
+                paymentMethod: PaymentMethod.CreditCard,
                 subcategoryId: Guid.NewGuid(),
                 observation: null,
                 dueDate: DateTime.UtcNow

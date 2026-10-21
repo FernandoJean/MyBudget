@@ -23,6 +23,9 @@ namespace MyBudget.Domain.Dtos.Expense
         [Required(ErrorMessage = "O status de pagamento é obrigatório.")]
         public PaymentStatus PaymentStatus { get; set; }
 
+        [Required(ErrorMessage = "O método de pagamento é obrigatório.")]
+        public PaymentMethod PaymentMethod { get; set; }
+
         public string? Observation { get; set; }
 
         [NotPastDate(ErrorMessage = "A data de vencimento não pode ser anterior a hoje.")]

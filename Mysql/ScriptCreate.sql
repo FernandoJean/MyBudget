@@ -69,6 +69,7 @@ CREATE TABLE IF NOT EXISTS expenses (
     amount DECIMAL(10,2) NOT NULL,
     description VARCHAR(255) NOT NULL,
     payment_status TINYINT NOT NULL DEFAULT 0,
+    payment_method TINYINT NOT NULL DEFAULT 1, -- 1 = Pix, 2 = CreditCard, 3 = DebitCard, 4 = Cash, etc.
     observation TEXT,
     due_date DATE NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -81,6 +82,7 @@ CREATE TABLE IF NOT EXISTS expenses (
 CREATE INDEX idx_expenses_user_date ON expenses (user_id, transaction_date);
 CREATE INDEX idx_expenses_user_subcat ON expenses (user_id, sub_category_id);
 CREATE INDEX idx_expenses_recurring ON expenses (recurring_expense_id);
+CREATE INDEX idx_expenses_payment_method ON expenses (user_id, payment_method);
 
 -- 6. Receitas
 CREATE TABLE IF NOT EXISTS incomes (

@@ -47,6 +47,7 @@ namespace MyBudget.Application.UseCases.RecurringExpenses
                 amount: requestDto.BaseAmount,
                 description: requestDto.Title,
                 paymentStatus: PaymentStatus.Unpaid,
+                paymentMethod: PaymentMethod.Pix,
                 subcategoryId: requestDto.SubCategoryId,
                 observation: requestDto.Observation,
                 dueDate: dueDate,

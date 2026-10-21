@@ -1,10 +1,40 @@
 import { memo, useMemo, useState, useEffect } from "react";
 import toast from "react-hot-toast";
-import { PaymentStatus } from "../../enums";
+import { PaymentMethod, PaymentStatus } from "../../enums";
 import { ExpenseFormProps } from "../../types";
 import { Button, DatePicker, FormField, Input, Select, Textarea } from "..";
 import { useCurrencyInput } from "../../hooks";
 import { formatDateForInput, getTodayISO } from "../../utils";
+
+// Helper para converter a string ou número que vem da API/Enum no valor numérico correto
+function parsePaymentMethod(value: unknown): PaymentMethod {
+  if (typeof value === "number") {
+    return value as PaymentMethod;
+  }
+  if (typeof value === "string") {
+    // Mapeia as strings comuns retornadas pela API para o Enum numérico correspondente
+    switch (value) {
+      case "Pix":
+      case "1":
+        return PaymentMethod.Pix;
+      case "CreditCard":
+      case "2":
+        return PaymentMethod.CreditCard;
+      case "DebitCard":
+      case "3":
+        return PaymentMethod.DebitCard;
+      case "Cash":
+      case "4":
+        return PaymentMethod.Cash;
+      case "BankTransfer":
+      case "5":
+        return PaymentMethod.BankTransfer;
+      default:
+        return PaymentMethod.Pix;
+    }
+  }
+  return PaymentMethod.Pix;
+}
 
 export const ExpenseForm = memo(
   ({
@@ -21,6 +51,9 @@ export const ExpenseForm = memo(
     );
     const [paymentStatus, setPaymentStatus] = useState<PaymentStatus>(
       initialData?.paymentStatus ?? PaymentStatus.Unpaid,
+    );
+    const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(() =>
+      parsePaymentMethod(initialData?.paymentMethod),
     );
     const [subcategoryId, setSubcategoryId] = useState(
       initialData?.subcategoryId ?? "",
@@ -39,6 +72,7 @@ export const ExpenseForm = memo(
       setDescription(initialData?.description ?? "");
       setTransactionDate(formatDateForInput(initialData?.transactionDate));
       setPaymentStatus(initialData?.paymentStatus ?? PaymentStatus.Unpaid);
+      setPaymentMethod(parsePaymentMethod(initialData?.paymentMethod));
       setSubcategoryId(initialData?.subcategoryId ?? "");
       setObservation(initialData?.observation ?? "");
       setDueDate(formatDateForInput(initialData?.dueDate));
@@ -48,6 +82,17 @@ export const ExpenseForm = memo(
     const subcategoryOptions = useMemo(() => {
       return subcategories.map((s) => ({ value: s.id, label: s.name }));
     }, [subcategories]);
+
+    const paymentMethodOptions = useMemo(
+      () => [
+        { value: PaymentMethod.Pix, label: "Pix" },
+        { value: PaymentMethod.CreditCard, label: "Cartão de Crédito" },
+        { value: PaymentMethod.DebitCard, label: "Cartão de Débito" },
+        { value: PaymentMethod.Cash, label: "Dinheiro" },
+        { value: PaymentMethod.BankTransfer, label: "Transferência Bancária" },
+      ],
+      [],
+    );
 
     const todayString = useMemo(() => getTodayISO(), []);
 
@@ -80,6 +125,7 @@ export const ExpenseForm = memo(
         amount: amount.numericValue,
         description: description.trim(),
         paymentStatus,
+        paymentMethod,
         subcategoryId,
         observation: observation.trim() || null,
         dueDate: dueDate || null,
@@ -127,6 +173,22 @@ export const ExpenseForm = memo(
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <Select
+            label="Forma de Pagamento"
+            placeholder="Selecione..."
+            value={paymentMethod.toString()}
+            onValueChange={(val) =>
+              setPaymentMethod(Number(val) as PaymentMethod)
+            }
+            options={paymentMethodOptions.map((opt) => ({
+              value: opt.value.toString(),
+              label: opt.label,
+            }))}
+            className="h-10"
+            disabled={isLoading}
+            required
+          />
+
           <FormField label="Data da Transação" id="expense-date">
             <DatePicker
               id="expense-date"
@@ -135,17 +197,17 @@ export const ExpenseForm = memo(
               disabled={isLoading}
             />
           </FormField>
-
-          <FormField label="Data de Vencimento" id="expense-due-date">
-            <DatePicker
-              id="expense-due-date"
-              value={dueDate}
-              min={todayString}
-              onChange={setDueDate}
-              disabled={isLoading}
-            />
-          </FormField>
         </div>
+
+        <FormField label="Data de Vencimento" id="expense-due-date">
+          <DatePicker
+            id="expense-due-date"
+            value={dueDate}
+            min={todayString}
+            onChange={setDueDate}
+            disabled={isLoading}
+          />
+        </FormField>
 
         <FormField label="Status do Pagamento" id="expense-status">
           <div className="grid grid-cols-2 gap-4">

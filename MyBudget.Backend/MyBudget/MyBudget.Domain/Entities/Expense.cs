@@ -1,13 +1,13 @@
-﻿namespace MyBudget.Domain.Entities
-{
-    using MyBudget.Domain.Enums;
+﻿using MyBudget.Domain.Enums;
 
+namespace MyBudget.Domain.Entities
+{
     public sealed class Expense
     {
         public Expense()
         { }
 
-        public Expense(Guid userId, DateTime date, decimal amount, string description, PaymentStatus paymentStatus, Guid subcategoryId, string? observation, DateTime? dueDate, Guid? recurringExpenseId = null)
+        public Expense(Guid userId, DateTime date, decimal amount, string description, PaymentStatus paymentStatus, PaymentMethod paymentMethod, Guid subcategoryId, string? observation, DateTime? dueDate, Guid? recurringExpenseId = null)
         {
             Id = Guid.NewGuid();
             UserId = userId;
@@ -15,13 +15,14 @@
             Amount = amount;
             Description = description;
             PaymentStatus = paymentStatus;
+            PaymentMethod = paymentMethod;
             SubcategoryId = subcategoryId;
             Observation = observation;
             DueDate = dueDate;
             RecurringExpenseId = recurringExpenseId;
         }
 
-        public Expense(Guid userId, DateTime date, decimal amount, string description, PaymentStatus paymentStatus, Guid subcategoryId, string subcategoryName, string? observation, DateTime? dueDate, Guid? recurringExpenseId = null)
+        public Expense(Guid userId, DateTime date, decimal amount, string description, PaymentStatus paymentStatus, PaymentMethod paymentMethod, Guid subcategoryId, string subcategoryName, string? observation, DateTime? dueDate, Guid? recurringExpenseId = null)
         {
             Id = Guid.NewGuid();
             UserId = userId;
@@ -29,6 +30,7 @@
             Amount = amount;
             Description = description;
             PaymentStatus = paymentStatus;
+            PaymentMethod = paymentMethod;
             SubcategoryId = subcategoryId;
             SubcategoryName = subcategoryName;
             Observation = observation;
@@ -43,6 +45,7 @@
         public decimal Amount { get; set; }
         public string Description { get; set; } = string.Empty;
         public PaymentStatus PaymentStatus { get; set; }
+        public PaymentMethod PaymentMethod { get; set; }
         public Guid SubcategoryId { get; set; }
         public string? SubcategoryName { get; set; }
         public string? Observation { get; set; }

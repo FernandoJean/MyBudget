@@ -3,6 +3,7 @@ export type SortByExpenses =
   | "description"
   | "amount"
   | "subcategoryName"
+  | "paymentMethod"
   | "paymentStatus"
   | "dueDate";
 

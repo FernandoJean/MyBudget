@@ -1,4 +1,4 @@
-import { FilterPeriodType, PaymentStatus } from "../enums";
+import { FilterPeriodType, PaymentMethod, PaymentStatus } from "../enums";
 
 export interface Expense {
   id: string;
@@ -6,6 +6,7 @@ export interface Expense {
   amount: number;
   description: string;
   paymentStatus: PaymentStatus;
+  paymentMethod: PaymentMethod;
   subcategoryId: string;
   subcategoryName: string;
   observation?: string | null;
@@ -17,6 +18,7 @@ export interface ExpenseInput {
   amount: number;
   description: string;
   paymentStatus: PaymentStatus;
+  paymentMethod: PaymentMethod; 
   subcategoryId: string;
   observation?: string | null;
   dueDate?: string | null;
@@ -61,5 +63,6 @@ export interface UpComingBills {
   id: string;
   amount: number;
   description: string;
+  paymentMethod: PaymentMethod; 
   dueDate?: string | null;
 }

@@ -22,7 +22,7 @@ namespace MyBudget.Application.UseCases.Expenses
         {
             var userId = _currentUserService.GetUserId();
 
-            var expense = new Expense(userId, createExpenseDto.TransactionDate, createExpenseDto.Amount, createExpenseDto.Description, createExpenseDto.PaymentStatus, createExpenseDto.SubCategoryId, createExpenseDto.Observation, createExpenseDto.DueDate);
+            var expense = new Expense(userId, createExpenseDto.TransactionDate, createExpenseDto.Amount, createExpenseDto.Description, createExpenseDto.PaymentStatus, createExpenseDto.PaymentMethod, createExpenseDto.SubCategoryId, createExpenseDto.Observation, createExpenseDto.DueDate);
 
             if (expense.PaymentStatus == PaymentStatus.Paid)
             {

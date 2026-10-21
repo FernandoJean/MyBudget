@@ -60,6 +60,7 @@ namespace MyBudget.Application.UseCases.RecurringExpenses
                     amount: amount,
                     description: rule.Title,
                     paymentStatus: PaymentStatus.Unpaid,
+                    paymentMethod: PaymentMethod.Pix,
                     subcategoryId: rule.SubCategoryId,
                     observation: rule.Observation,
                     dueDate: dueDate,

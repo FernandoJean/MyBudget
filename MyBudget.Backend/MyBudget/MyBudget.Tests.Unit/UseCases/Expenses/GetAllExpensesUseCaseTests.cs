@@ -40,6 +40,7 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
                     amount: 100m,
                     description: "Aluguel",
                     paymentStatus: PaymentStatus.Paid,
+                    paymentMethod: PaymentMethod.Pix, // <--- Adicionado aqui
                     subcategoryId: Guid.NewGuid(),
                     observation: "Janeiro",
                     dueDate: start.AddDays(5))
@@ -52,6 +53,7 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
                     amount: 200m,
                     description: "Energia",
                     paymentStatus: PaymentStatus.Unpaid,
+                    paymentMethod: PaymentMethod.CreditCard, // <--- Adicionado aqui
                     subcategoryId: Guid.NewGuid(),
                     observation: null,
                     dueDate: start.AddDays(15))
@@ -77,7 +79,9 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
             Assert.Equal(expenses.Count, list.Count);
 
             Assert.Equal("Moradia", list[0].SubcategoryName);
+            Assert.Equal(PaymentMethod.Pix, list[0].PaymentMethod); // Opcional: validar também o mapeamento
             Assert.Equal(string.Empty, list[1].SubcategoryName);
+            Assert.Equal(PaymentMethod.CreditCard, list[1].PaymentMethod); // Opcional: validar também o mapeamento
 
             repoMock.Verify(
                 r => r.GetAllAsync(

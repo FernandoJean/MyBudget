@@ -13,9 +13,9 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
         {
             const string query = @"
                 INSERT INTO expenses
-                    (id, user_id, recurring_expense_id, transaction_date, amount, description, payment_status, sub_category_id, observation, due_date)
+                    (id, user_id, recurring_expense_id, transaction_date, amount, description, payment_status, payment_method, sub_category_id, observation, due_date)
                 VALUES
-                    (@Id, @UserId, @RecurringExpenseId, @TransactionDate, @Amount, @Description, @PaymentStatus, @SubCategoryId, @Observation, @DueDate)";
+                    (@Id, @UserId, @RecurringExpenseId, @TransactionDate, @Amount, @Description, @PaymentStatus, @PaymentMethod, @SubCategoryId, @Observation, @DueDate)";
 
             var parameter = new DynamicParameters();
             parameter.Add("@Id", expense.Id);
@@ -25,6 +25,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             parameter.Add("@Amount", expense.Amount);
             parameter.Add("@Description", expense.Description);
             parameter.Add("@PaymentStatus", expense.PaymentStatus);
+            parameter.Add("@PaymentMethod", expense.PaymentMethod); // <--- Adicionado
             parameter.Add("@SubCategoryId", expense.SubcategoryId);
             parameter.Add("@Observation", expense.Observation);
             parameter.Add("@DueDate", expense.DueDate);
@@ -43,6 +44,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
                     e.amount AS Amount,
                     e.description AS Description,
                     e.payment_status AS PaymentStatus,
+                    e.payment_method AS PaymentMethod, -- <--- Adicionado
                     e.sub_category_id AS SubcategoryId,
                     sb.name AS SubcategoryName,
                     e.observation AS Observation,
@@ -95,7 +97,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
 
         public async Task<int> UpdateAsync(Guid id, Guid userId, UpdateExpenseRequestDto updateExpenseDto, CancellationToken ctx)
         {
-            const string query = "UPDATE expenses SET transaction_date = @TransactionDate, amount = @Amount, description = @Description, payment_status = @PaymentStatus, sub_category_id = @SubCategoryId, observation = @Observation, due_date = @DueDate WHERE id = @Id AND user_id = @UserId";
+            const string query = "UPDATE expenses SET transaction_date = @TransactionDate, amount = @Amount, description = @Description, payment_status = @PaymentStatus, payment_method = @PaymentMethod, sub_category_id = @SubCategoryId, observation = @Observation, due_date = @DueDate WHERE id = @Id AND user_id = @UserId";
 
             var parameter = new DynamicParameters();
             parameter.Add("@Id", id);
@@ -104,6 +106,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             parameter.Add("@Amount", updateExpenseDto.Amount);
             parameter.Add("@Description", updateExpenseDto.Description);
             parameter.Add("@PaymentStatus", updateExpenseDto.PaymentStatus);
+            parameter.Add("@PaymentMethod", updateExpenseDto.PaymentMethod); // <--- Adicionado
             parameter.Add("@SubCategoryId", updateExpenseDto.SubCategoryId);
             parameter.Add("@Observation", updateExpenseDto.Observation);
             parameter.Add("@DueDate", updateExpenseDto.DueDate);
@@ -122,6 +125,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
                     amount AS Amount,
                     description AS Description,
                     payment_status AS PaymentStatus,
+                    payment_method AS PaymentMethod, -- <--- Adicionado
                     sub_category_id AS SubcategoryId,
                     observation AS Observation,
                     due_date AS DueDate
@@ -146,6 +150,7 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
                     e.amount AS Amount,
                     e.description AS Description,
                     e.payment_status AS PaymentStatus,
+                    e.payment_method AS PaymentMethod, -- <--- Adicionado
                     e.sub_category_id AS SubcategoryId,
                     sb.name AS SubcategoryName,
                     e.observation AS Observation,
@@ -224,10 +229,11 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
         {
             const string sql = @"
                 SELECT
-	                id AS Id,
+                    id AS Id,
                     description AS description,
                     due_date AS DueDate,
-                    amount AS Amount
+                    amount AS Amount,
+                    payment_method AS PaymentMethod -- <--- Adicionado (caso queira exibir na listagem de próximas contas)
                 FROM expenses
                 WHERE
                     payment_status = 0
@@ -261,7 +267,6 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
 
             var result = await ExecuteMultiReaderResultAsync<Guid?>(query, parameters, ctx);
 
-            // Retorna apenas os IDs que não são nulos
             return result.Where(id => id.HasValue).Select(id => id!.Value);
         }
     }

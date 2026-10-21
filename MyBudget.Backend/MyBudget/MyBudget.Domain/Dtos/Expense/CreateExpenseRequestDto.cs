@@ -20,6 +20,9 @@ namespace MyBudget.Domain.Dtos.Expense
         [Required(ErrorMessage = "O status de pagamento é obrigatório.")]
         public PaymentStatus PaymentStatus { get; set; } = PaymentStatus.Unpaid;
 
+        [Required(ErrorMessage = "O método de pagamento é obrigatório.")]
+        public PaymentMethod PaymentMethod { get; set; } = PaymentMethod.Pix;
+
         [Required(ErrorMessage = "A subcategoria é obrigatória.")]
         public Guid SubCategoryId { get; set; }
 

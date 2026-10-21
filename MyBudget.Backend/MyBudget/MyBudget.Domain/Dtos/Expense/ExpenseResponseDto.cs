@@ -9,6 +9,7 @@ namespace MyBudget.Domain.Dtos.Expense
         public decimal Amount { get; set; }
         public string Description { get; set; } = string.Empty;
         public PaymentStatus PaymentStatus { get; set; }
+        public PaymentMethod PaymentMethod { get; set; }
         public Guid SubcategoryId { get; set; }
         public string SubcategoryName { get; set; } = string.Empty;
         public string? Observation { get; set; }
