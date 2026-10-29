@@ -54,7 +54,7 @@ export function SubcategoryTable({
         label: "Nome da Subcategoria",
         accessor: "name",
         sortable: true,
-        width: "45%",
+        width: "50%",
         render: (row) => (
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
@@ -70,7 +70,7 @@ export function SubcategoryTable({
         label: "Categoria Pai",
         accessor: "categoryName",
         sortable: true,
-        width: "35%",
+        width: "30%",
         render: (row) => (
           <Badge variant="default">{row.categoryName ?? "Sem Categoria"}</Badge>
         ),
@@ -80,7 +80,7 @@ export function SubcategoryTable({
         accessor: "id",
         width: "20%",
         render: (row) => (
-          <div className="flex items-center justify-end gap-1">
+          <div className="flex items-center justify-center gap-1">
             <button
               type="button"
               onClick={() => onEdit(row)}

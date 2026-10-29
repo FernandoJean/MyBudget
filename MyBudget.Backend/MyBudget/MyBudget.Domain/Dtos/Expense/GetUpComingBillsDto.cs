@@ -4,10 +4,10 @@ namespace MyBudget.Domain.Dtos.Expense
 {
     public sealed record GetUpComingBillsDto
     {
-        public Guid Id { get; set; }
-        public decimal Amount { get; set; }
-        public string Description { get; set; } = string.Empty;
-        public PaymentMethod PaymentMethod { get; set; }
-        public DateTime? DueDate { get; set; }
+        public Guid Id { get; init; }
+        public decimal Amount { get; init; }
+        public string Description { get; init; } = string.Empty;
+        public PaymentMethod PaymentMethod { get; init; }
+        public DateTime? DueDate { get; init; }
     }
 }

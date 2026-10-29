@@ -1,6 +1,6 @@
 ﻿namespace MyBudget.Domain.Dtos.RecurringExpense
 {
-    public record CreateRecurringExpenseResponseDto
+    public sealed record CreateRecurringExpenseResponseDto
     {
         public Guid Id { get; init; }
     }

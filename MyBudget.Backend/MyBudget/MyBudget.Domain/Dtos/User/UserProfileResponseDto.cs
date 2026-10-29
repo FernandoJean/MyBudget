@@ -1,6 +1,6 @@
 ﻿namespace MyBudget.Domain.Dtos.User
 {
-    public record UserProfileResponseDto
+    public sealed record UserProfileResponseDto
     {
         public Guid Id { get; init; }
         public string Name { get; init; } = default!;

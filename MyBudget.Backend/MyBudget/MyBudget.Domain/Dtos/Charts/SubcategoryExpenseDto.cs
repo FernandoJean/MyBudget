@@ -1,8 +1,8 @@
 ﻿namespace MyBudget.Domain.Dtos.Charts
 {
-    public record SubcategoryExpenseDto
+    public sealed record SubcategoryExpenseDto
     {
-        public string SubcategoryName { get; set; } = string.Empty;
-        public decimal Total { get; set; }
+        public string SubcategoryName { get; init; } = string.Empty;
+        public decimal Total { get; init; }
     }
 }

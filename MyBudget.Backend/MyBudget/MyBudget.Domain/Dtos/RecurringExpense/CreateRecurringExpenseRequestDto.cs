@@ -3,7 +3,7 @@
     using MyBudget.Domain.Enums;
     using System.ComponentModel.DataAnnotations;
 
-    public record CreateRecurringExpenseRequestDto
+    public sealed record CreateRecurringExpenseRequestDto
     {
         [Required(ErrorMessage = "A subcategoria é obrigatória.")]
         public Guid SubCategoryId { get; init; }

@@ -2,6 +2,6 @@
 {
     public sealed record BurndownChartResponseDto
     {
-        public List<DailyDataDto> DailyData { get; set; } = [];
+        public IReadOnlyCollection<DailyDataDto> DailyData { get; init; } = [];
     }
 }

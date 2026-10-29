@@ -1,7 +1,7 @@
 import { useState, useCallback } from "react";
 import { Layers, Plus } from "lucide-react";
 import toast from "react-hot-toast";
-import { Modal } from "../components";
+import { Button, Modal } from "../components";
 import { AppLayout } from "../components/layout/AppLayout";
 import { SubcategoryForm } from "../components/subcategory/SubcategoryForm";
 import { SubcategoryTable } from "../components/subcategory/SubcategoryTable";
@@ -137,14 +137,15 @@ export function SubcategoriesPage() {
             </p>
           </div>
 
-          <button
+          <Button
             type="button"
+            variant="primary"
             onClick={openCreateModal}
-            className="inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-4 py-2.5 rounded-xl shadow-sm hover:shadow transition-all duration-200 active:scale-[0.98]"
+            className="flex items-center justify-center gap-2 font-medium"
           >
-            <Plus size={20} />
-            Nova Subcategoria
-          </button>
+            <Plus size={18} />
+            <span>Nova Subcategoria</span>
+          </Button>
         </div>
 
         {renderMainContent()}

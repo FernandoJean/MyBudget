@@ -2,8 +2,8 @@
 {
     public sealed record CategoryResponseDto
     {
-        public Guid Id { get; set; }
-        public string Name { get; set; } = string.Empty;
-        public int SubCategoryCount { get; set; }
+        public Guid Id { get; init; }
+        public string Name { get; init; } = string.Empty;
+        public int SubCategoryCount { get; init; }
     }
 }

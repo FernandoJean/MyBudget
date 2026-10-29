@@ -108,10 +108,10 @@ export function RecurringExpensesPage() {
 
   return (
     <AppLayout>
-      <main className="max-w-6xl mx-auto px-4 sm:px-8 py-8 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="max-w-6xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900 tracking-tight">
+            <h1 className="text-2xl font-bold text-gray-900 tracking-tight sm:text-3xl">
               Contas Fixas
             </h1>
             <p className="text-sm text-gray-500 mt-1">
@@ -151,7 +151,7 @@ export function RecurringExpensesPage() {
             isLoading={isSaving || isUpdating}
           />
         </Modal>
-      </main>
+      </div>
     </AppLayout>
   );
 }

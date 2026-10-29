@@ -1,7 +1,7 @@
 import { useState, useCallback } from "react";
 import { Plus, TrendingUp } from "lucide-react";
 import toast from "react-hot-toast";
-import { IncomeForm, Modal, PeriodFilter } from "../components";
+import { Button, IncomeForm, Modal, PeriodFilter } from "../components";
 import { AppLayout } from "../components/layout/AppLayout";
 import { Income, IncomeInput } from "../types";
 import { FilterPeriodType } from "../enums";
@@ -134,14 +134,15 @@ export function IncomesPage() {
             </p>
           </div>
 
-          <button
+          <Button
             type="button"
+            variant="primary"
             onClick={openCreateModal}
-            className="inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-4 py-2.5 rounded-xl shadow-sm hover:shadow transition-all duration-200 active:scale-[0.98]"
+            className="flex items-center justify-center gap-2 font-medium"
           >
-            <Plus className="w-5 h-5" />
-            Nova Receita
-          </button>
+            <Plus size={18} />
+            <span>Nova Receita</span>
+          </Button>
         </div>
 
         <div className="flex justify-end mb-6">

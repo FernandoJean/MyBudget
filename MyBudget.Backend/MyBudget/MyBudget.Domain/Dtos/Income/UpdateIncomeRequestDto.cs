@@ -5,12 +5,15 @@ namespace MyBudget.Domain.Dtos.Income
 {
     public sealed record UpdateIncomeRequestDto
     {
-        public DateTime TransactionDate { get; set; }
+        [Required(ErrorMessage = "A data da transação é obrigatória.")]
+        public DateTime TransactionDate { get; init; }
 
-        [GreaterThanZero(ErrorMessage = "O valor da receita deve ser maior do que zero")]
-        public decimal Amount { get; set; }
+        [Required(ErrorMessage = "O valor da receita é obrigatório.")]
+        [GreaterThanZero(ErrorMessage = "O valor da receita deve ser maior do que zero.")]
+        public decimal Amount { get; init; }
 
-        [StringLength(255, MinimumLength = 1)]
-        public string Description { get; set; } = string.Empty;
+        [Required(ErrorMessage = "A descrição é obrigatória.")]
+        [StringLength(255, MinimumLength = 1, ErrorMessage = "A descrição deve ter entre 1 e 255 caracteres.")]
+        public string Description { get; init; } = string.Empty;
     }
 }

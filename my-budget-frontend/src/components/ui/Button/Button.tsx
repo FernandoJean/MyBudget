@@ -22,7 +22,7 @@ export function Button({
       {...props}
       disabled={disabled || isLoading}
       className={cn(
-        "px-4 py-2 rounded-md font-medium transition active:scale-95",
+        "px-4 py-2 rounded-xl font-medium transition active:scale-95", // <--- Alterado de rounded-md para rounded-xl
         "disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-2",
         variantStyles[variant],
         className,

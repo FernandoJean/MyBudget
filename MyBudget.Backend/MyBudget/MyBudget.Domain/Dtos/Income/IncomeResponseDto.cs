@@ -2,9 +2,9 @@
 {
     public sealed record IncomeResponseDto
     {
-        public Guid Id { get; set; }
-        public DateTime TransactionDate { get; set; }
-        public decimal Amount { get; set; }
-        public string Description { get; set; } = string.Empty;
+        public Guid Id { get; init; }
+        public DateTime TransactionDate { get; init; }
+        public decimal Amount { get; init; }
+        public string Description { get; init; } = string.Empty;
     }
 }

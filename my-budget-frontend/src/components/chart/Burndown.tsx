@@ -103,7 +103,7 @@ export function BurndownChart() {
       <div style={{ width: "100%", height: 320 }}>
         <ResponsiveContainer>
           <LineChart
-            margin={{ left: -10, right: 10, top: 30, bottom: 0 }}
+            margin={{ left: 5, right: 15, top: 30, bottom: 0 }}
             data={burndownData}
           >
             <CartesianGrid
@@ -123,6 +123,7 @@ export function BurndownChart() {
             />
 
             <YAxis
+              width={90} // Aumentado para garantir espaço de sobra para valores maiores (ex: R$ 12.000,00)
               domain={[0, "auto"]}
               tickLine={false}
               axisLine={false}
