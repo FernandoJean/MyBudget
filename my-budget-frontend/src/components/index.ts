@@ -9,6 +9,8 @@ export * from "./Navigation/NavigationCards";
 export * from "./ProtectedRoute";
 export * from "./recurringExpense/RecurringExpensesTable";
 export * from "./recurringExpense/RecurringExpenseForm";
+export * from "./paymentCards/PaymentCardForm";
+export * from "./paymentCards/PaymentCardsTable";
 
 // Gráficos e Dashboards
 export * from "./chart/Burndown";

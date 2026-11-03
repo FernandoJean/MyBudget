@@ -15,6 +15,7 @@ import {
   Register,
   Profile, 
 } from "./pages";
+import { PaymentCardsPage } from "./pages/PaymentCardsPage";
 
 interface PublicRouteProps {
   children: React.ReactNode;
@@ -64,6 +65,7 @@ function AppContent() {
         <Route path="/categories" element={<CategoriesPage />} />
         <Route path="/subcategories" element={<SubcategoriesPage />} />
         <Route path="/profile" element={<Profile />} />
+        <Route path="/payment-cards" element={<PaymentCardsPage />} />
       </Route>
 
       {/* Redirecionamento Padrão */}

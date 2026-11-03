@@ -14,3 +14,5 @@ export type SortByIncomes = "description" | "amount" | "transactionDate";
 export type SortByCategories = "name";
 
 export type SortBySubcategories = "name" | "categoryName";
+
+export type SortByPaymentCards = "name" | "color" | "isActive";

@@ -21,5 +21,8 @@
 
         public const string RecurringExpenseAll = "RecurringExpense-All-{0}";
         public const string RecurringExpenseById = "RecurringExpense-{0}-User-{1}";
+
+        public const string PaymentCardAll = "PaymentCard-All-{0}";
+        public const string PaymentCardById = "PaymentCard-{0}-User-{1}";
     }
 }

@@ -16,6 +16,8 @@ using MyBudget.Application.UseCases.Expenses;
 using MyBudget.Application.UseCases.Expenses.Interfaces;
 using MyBudget.Application.UseCases.Incomes;
 using MyBudget.Application.UseCases.Incomes.Interfaces;
+using MyBudget.Application.UseCases.PaymentCards;
+using MyBudget.Application.UseCases.PaymentCards.Interfaces;
 using MyBudget.Application.UseCases.RecurringExpenses;
 using MyBudget.Application.UseCases.RecurringExpenses.Interfaces;
 using MyBudget.Application.UseCases.Subcategories;
@@ -72,6 +74,11 @@ namespace MyBudget.Application.Extensions
             services.TryAddScoped<IEnsureRecurringExpensesForMonthUseCase, EnsureRecurringExpensesForMonthUseCase>();
             services.TryAddScoped<IDeleteRecurringExpenseUseCase, DeleteRecurringExpenseUseCase>();
             services.TryAddScoped<IUpdateRecurringExpenseUseCase, UpdateRecurringExpenseUseCase>();
+            services.TryAddScoped<ICreatePaymentCardUseCase, CreatePaymentCardUseCase>();
+            services.TryAddScoped<IDeletePaymentCardUseCase, DeletePaymentCardUseCase>();
+            services.TryAddScoped<IGetAllPaymentCardsUseCase, GetAllPaymentCardsUseCase>();
+            services.TryAddScoped<IGetPaymentCardByIdUseCase, GetPaymentCardByIdUseCase>();
+            services.TryAddScoped<IUpdatePaymentCardUseCase, UpdatePaymentCardUseCase>();
 
             return services;
         }

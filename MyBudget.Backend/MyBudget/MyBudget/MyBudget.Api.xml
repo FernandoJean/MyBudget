@@ -172,6 +172,41 @@
             <param name="updateIncomeDto"> Updated income data </param>
             <param name="ctx"> Cancelation token </param>
         </member>
+        <member name="T:MyBudget.Presentation.Api.Controllers.PaymentCardsController">
+            <summary>
+            Controller for managing payment cards
+            </summary>
+        </member>
+        <member name="M:MyBudget.Presentation.Api.Controllers.PaymentCardsController.#ctor(MyBudget.Application.UseCases.PaymentCards.Interfaces.ICreatePaymentCardUseCase,MyBudget.Application.UseCases.PaymentCards.Interfaces.IGetAllPaymentCardsUseCase,MyBudget.Application.UseCases.PaymentCards.Interfaces.IGetPaymentCardByIdUseCase,MyBudget.Application.UseCases.PaymentCards.Interfaces.IUpdatePaymentCardUseCase,MyBudget.Application.UseCases.PaymentCards.Interfaces.IDeletePaymentCardUseCase)">
+            <summary>
+            Controller for managing payment cards
+            </summary>
+        </member>
+        <member name="M:MyBudget.Presentation.Api.Controllers.PaymentCardsController.Create(MyBudget.Domain.Dtos.PaymentCard.CreatePaymentCardRequestDto,System.Threading.CancellationToken)">
+            <summary> Create a new payment card </summary>
+            <param name="createPaymentCardDto"> DTO with payment card creation data </param>
+            <param name="ctx"> Cancellation token </param>
+        </member>
+        <member name="M:MyBudget.Presentation.Api.Controllers.PaymentCardsController.GetAll(System.Threading.CancellationToken)">
+            <summary> Retrieves all payment cards </summary>
+            <param name="ctx"> Cancellation token </param>
+        </member>
+        <member name="M:MyBudget.Presentation.Api.Controllers.PaymentCardsController.GetById(System.Guid,System.Threading.CancellationToken)">
+            <summary> Retrieves a payment card by Id </summary>
+            <param name="id"> Payment Card Id </param>
+            <param name="ctx"> Cancellation token </param>
+        </member>
+        <member name="M:MyBudget.Presentation.Api.Controllers.PaymentCardsController.Update(System.Guid,MyBudget.Domain.Dtos.PaymentCard.UpdatePaymentCardRequestDto,System.Threading.CancellationToken)">
+            <summary> Updates payment card information </summary>
+            <param name="id"> Payment Card Id </param>
+            <param name="updatePaymentCardDto"> Update payment card data </param>
+            <param name="ctx"> Cancellation token </param>
+        </member>
+        <member name="M:MyBudget.Presentation.Api.Controllers.PaymentCardsController.Delete(System.Guid,System.Threading.CancellationToken)">
+            <summary> Deletes a payment card by Id </summary>
+            <param name="id"> Payment Card Id </param>
+            <param name="ctx"> Cancellation token </param>
+        </member>
         <member name="T:MyBudget.Presentation.Api.Controllers.RecurringExpenseController">
             <summary>
             Controller for managing recurring expenses

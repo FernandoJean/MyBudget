@@ -5,7 +5,7 @@ import { forwardRef } from "react";
 
 export type Option = {
   value: string | number;
-  label: string;
+  label: React.ReactNode; // Alterado de string para React.ReactNode para suportar elementos customizados (como a bolinha colorida)
 };
 
 export interface SelectProps extends Omit<
