@@ -88,23 +88,26 @@ namespace MyBudget.Tests.Unit.UseCases.Charts
             Assert.NotNull(result);
             Assert.Equal(3, result.DailyData.Count);
 
+            // Convertemos para List para permitir o acesso via índice [index]
+            var dailyDataList = result.DailyData.ToList();
+
             // Dia 01
-            Assert.Equal("01/01", result.DailyData[0].TransactionDate);
-            Assert.Equal(2000, result.DailyData[0].Salary);
-            Assert.Equal(1000, result.DailyData[0].Cost);
-            Assert.Equal(0, result.DailyData[0].UnpaidCost);
+            Assert.Equal("01/01", dailyDataList[0].TransactionDate);
+            Assert.Equal(2000, dailyDataList[0].Salary);
+            Assert.Equal(1000, dailyDataList[0].Cost);
+            Assert.Equal(0, dailyDataList[0].UnpaidCost);
 
             // Dia 02
-            Assert.Equal("02/01", result.DailyData[1].TransactionDate);
-            Assert.Equal(4000, result.DailyData[1].Salary);
-            Assert.Equal(1000, result.DailyData[1].Cost);
-            Assert.Equal(500, result.DailyData[1].UnpaidCost);
+            Assert.Equal("02/01", dailyDataList[1].TransactionDate);
+            Assert.Equal(4000, dailyDataList[1].Salary);
+            Assert.Equal(1000, dailyDataList[1].Cost);
+            Assert.Equal(500, dailyDataList[1].UnpaidCost);
 
             // Dia 03
-            Assert.Equal("03/01", result.DailyData[2].TransactionDate);
-            Assert.Equal(3300, result.DailyData[2].Salary);
-            Assert.Equal(1700, result.DailyData[2].Cost);
-            Assert.Equal(500, result.DailyData[2].UnpaidCost);
+            Assert.Equal("03/01", dailyDataList[2].TransactionDate);
+            Assert.Equal(3300, dailyDataList[2].Salary);
+            Assert.Equal(1700, dailyDataList[2].Cost);
+            Assert.Equal(500, dailyDataList[2].UnpaidCost);
         }
 
         [Fact]

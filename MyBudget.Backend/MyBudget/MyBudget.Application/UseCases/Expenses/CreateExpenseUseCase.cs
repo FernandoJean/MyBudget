@@ -1,5 +1,6 @@
 ﻿using MyBudget.Application.Services.Interfaces;
 using MyBudget.Application.UseCases.CashFlows.Interfaces;
+using MyBudget.Application.UseCases.Expenses.Exceptions;
 using MyBudget.Application.UseCases.Expenses.Interfaces;
 using MyBudget.Domain.Dtos.Expense;
 using MyBudget.Domain.Entities;
@@ -22,7 +23,14 @@ namespace MyBudget.Application.UseCases.Expenses
         {
             var userId = _currentUserService.GetUserId();
 
-            var expense = new Expense(userId, createExpenseDto.TransactionDate, createExpenseDto.Amount, createExpenseDto.Description, createExpenseDto.PaymentStatus, createExpenseDto.PaymentMethod, createExpenseDto.SubCategoryId, createExpenseDto.Observation, createExpenseDto.DueDate);
+            bool isCardPayment = createExpenseDto.PaymentMethod == PaymentMethod.CreditCard || createExpenseDto.PaymentMethod == PaymentMethod.DebitCard;
+
+            if (isCardPayment && !createExpenseDto.PaymentCardId.HasValue)
+            {
+                throw new PaymentCardRequiredException();
+            }
+
+            var expense = new Expense(userId, createExpenseDto.TransactionDate, createExpenseDto.Amount, createExpenseDto.Description, createExpenseDto.PaymentStatus, createExpenseDto.PaymentMethod, createExpenseDto.SubCategoryId, createExpenseDto.Observation, createExpenseDto.DueDate, createExpenseDto.PaymentCardId);
 
             if (expense.PaymentStatus == PaymentStatus.Paid)
             {

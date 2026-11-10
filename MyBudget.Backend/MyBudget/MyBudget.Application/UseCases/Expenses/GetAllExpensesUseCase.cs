@@ -28,6 +28,7 @@ namespace MyBudget.Application.UseCases.Expenses
                 Description = expense.Description,
                 PaymentStatus = expense.PaymentStatus,
                 PaymentMethod = expense.PaymentMethod,
+                PaymentCardId = expense.PaymentCardId,
                 SubcategoryId = expense.SubcategoryId,
                 SubcategoryName = expense.SubcategoryName ?? string.Empty,
                 Observation = expense.Observation,

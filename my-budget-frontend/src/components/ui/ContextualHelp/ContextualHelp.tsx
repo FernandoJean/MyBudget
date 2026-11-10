@@ -2,20 +2,37 @@ import { useState, useId } from "react";
 import { Info } from "lucide-react";
 import { ContextualHelpProps } from "../../../types";
 
-export function ContextualHelp({ description }: Readonly<ContextualHelpProps>) {
+export function ContextualHelp({
+  description,
+  color,
+}: Readonly<ContextualHelpProps>) {
   const [isVisible, setIsVisible] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
   const tooltipId = useId();
 
   if (!description) return null;
+
+  const iconStyle = isHovered && color ? { color } : undefined;
 
   return (
     <div className="relative inline-flex items-center">
       <button
         type="button"
         aria-describedby={isVisible ? tooltipId : undefined}
-        className="text-gray-400 hover:text-purple-600 transition-colors p-0.5 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-purple-500/30 cursor-pointer"
-        onMouseEnter={() => setIsVisible(true)}
-        onMouseLeave={() => setIsVisible(false)}
+        style={iconStyle}
+        className={`transition-colors p-0.5 rounded-full outline-none cursor-pointer ${
+          !isHovered || !color
+            ? "text-gray-400 hover:text-purple-600 focus-visible:ring-purple-500/30"
+            : "focus-visible:ring-2"
+        }`}
+        onMouseEnter={() => {
+          setIsVisible(true);
+          setIsHovered(true);
+        }}
+        onMouseLeave={() => {
+          setIsVisible(false);
+          setIsHovered(false);
+        }}
         onFocus={() => setIsVisible(true)}
         onBlur={() => setIsVisible(false)}
       >

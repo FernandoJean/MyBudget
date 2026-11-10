@@ -123,4 +123,7 @@
   <data name="InsufficientBalanceException" xml:space="preserve">
     <value>Não há saldo suficiente para pagar esta despesa</value>
   </data>
+  <data name="PaymentCardRequiredException" xml:space="preserve">
+    <value>Selecione qual cartão foi utilizado na compra.</value>
+  </data>
 </root>

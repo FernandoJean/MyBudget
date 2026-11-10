@@ -26,6 +26,8 @@ namespace MyBudget.Domain.Dtos.Expense
         [Required(ErrorMessage = "O método de pagamento é obrigatório.")]
         public PaymentMethod PaymentMethod { get; init; }
 
+        public Guid? PaymentCardId { get; init; }
+
         public string? Observation { get; init; }
 
         [NotPastDate(ErrorMessage = "A data de vencimento não pode ser anterior a hoje.")]

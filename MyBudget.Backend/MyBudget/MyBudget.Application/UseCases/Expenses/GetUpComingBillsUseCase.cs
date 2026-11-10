@@ -22,6 +22,7 @@ namespace MyBudget.Application.UseCases.Expenses
                 Amount = bills.Amount,
                 Description = bills.Description,
                 PaymentMethod = bills.PaymentMethod,
+                PaymentCardId = bills.PaymentCardId,
                 DueDate = bills.DueDate
             });
 

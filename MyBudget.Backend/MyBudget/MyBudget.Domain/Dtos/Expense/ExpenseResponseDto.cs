@@ -10,6 +10,7 @@ namespace MyBudget.Domain.Dtos.Expense
         public string Description { get; init; } = string.Empty;
         public PaymentStatus PaymentStatus { get; init; }
         public PaymentMethod PaymentMethod { get; init; }
+        public Guid? PaymentCardId { get; init; }
         public Guid SubcategoryId { get; init; }
         public string SubcategoryName { get; init; } = string.Empty;
         public string? Observation { get; init; }

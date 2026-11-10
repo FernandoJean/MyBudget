@@ -7,6 +7,7 @@ export interface Expense {
   description: string;
   paymentStatus: PaymentStatus;
   paymentMethod: PaymentMethod;
+  paymentCardId?: string | null;
   subcategoryId: string;
   subcategoryName: string;
   observation?: string | null;
@@ -18,7 +19,8 @@ export interface ExpenseInput {
   amount: number;
   description: string;
   paymentStatus: PaymentStatus;
-  paymentMethod: PaymentMethod; 
+  paymentMethod: PaymentMethod;
+  paymentCardId?: string | null;
   subcategoryId: string;
   observation?: string | null;
   dueDate?: string | null;
@@ -63,6 +65,6 @@ export interface UpComingBills {
   id: string;
   amount: number;
   description: string;
-  paymentMethod: PaymentMethod; 
+  paymentMethod: PaymentMethod;
   dueDate?: string | null;
 }

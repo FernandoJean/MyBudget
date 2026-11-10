@@ -23,6 +23,8 @@ namespace MyBudget.Domain.Dtos.Expense
         [Required(ErrorMessage = "O método de pagamento é obrigatório.")]
         public PaymentMethod PaymentMethod { get; init; } = PaymentMethod.Pix;
 
+        public Guid? PaymentCardId { get; init; }
+
         [Required(ErrorMessage = "A subcategoria é obrigatória.")]
         public Guid SubCategoryId { get; init; }
 

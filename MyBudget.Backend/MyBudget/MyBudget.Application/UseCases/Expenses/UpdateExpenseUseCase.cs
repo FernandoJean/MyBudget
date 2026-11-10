@@ -25,6 +25,13 @@ namespace MyBudget.Application.UseCases.Expenses
         {
             var userId = _currentUserService.GetUserId();
 
+            bool isCardPayment = updateExpenseDto.PaymentMethod == PaymentMethod.CreditCard || updateExpenseDto.PaymentMethod == PaymentMethod.DebitCard;
+
+            if (isCardPayment && !updateExpenseDto.PaymentCardId.HasValue)
+            {
+                throw new PaymentCardRequiredException();
+            }
+
             var existingExpense = await _getExpenseByIdUseCase.GetExpensesById(id, ctx);
 
             bool statusChanged = existingExpense.PaymentStatus != updateExpenseDto.PaymentStatus;

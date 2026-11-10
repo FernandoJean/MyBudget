@@ -7,7 +7,7 @@ namespace MyBudget.Domain.Entities
         public Expense()
         { }
 
-        public Expense(Guid userId, DateTime date, decimal amount, string description, PaymentStatus paymentStatus, PaymentMethod paymentMethod, Guid subcategoryId, string? observation, DateTime? dueDate, Guid? recurringExpenseId = null)
+        public Expense(Guid userId, DateTime date, decimal amount, string description, PaymentStatus paymentStatus, PaymentMethod paymentMethod, Guid subcategoryId, string? observation, DateTime? dueDate, Guid? paymentCardId = null, Guid? recurringExpenseId = null)
         {
             Id = Guid.NewGuid();
             UserId = userId;
@@ -19,10 +19,11 @@ namespace MyBudget.Domain.Entities
             SubcategoryId = subcategoryId;
             Observation = observation;
             DueDate = dueDate;
+            PaymentCardId = paymentCardId;
             RecurringExpenseId = recurringExpenseId;
         }
 
-        public Expense(Guid userId, DateTime date, decimal amount, string description, PaymentStatus paymentStatus, PaymentMethod paymentMethod, Guid subcategoryId, string subcategoryName, string? observation, DateTime? dueDate, Guid? recurringExpenseId = null)
+        public Expense(Guid userId, DateTime date, decimal amount, string description, PaymentStatus paymentStatus, PaymentMethod paymentMethod, Guid subcategoryId, string subcategoryName, string? observation, DateTime? dueDate, Guid? paymentCardId = null, Guid? recurringExpenseId = null)
         {
             Id = Guid.NewGuid();
             UserId = userId;
@@ -35,12 +36,14 @@ namespace MyBudget.Domain.Entities
             SubcategoryName = subcategoryName;
             Observation = observation;
             DueDate = dueDate;
+            PaymentCardId = paymentCardId;
             RecurringExpenseId = recurringExpenseId;
         }
 
         public Guid Id { get; set; }
         public Guid UserId { get; set; }
         public Guid? RecurringExpenseId { get; set; }
+        public Guid? PaymentCardId { get; set; }
         public DateTime TransactionDate { get; set; }
         public decimal Amount { get; set; }
         public string Description { get; set; } = string.Empty;

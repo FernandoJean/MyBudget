@@ -11,6 +11,7 @@ import {
   useDueDateHelpers,
   usePatchExpense,
   useSortedExpenses,
+  usePaymentCards,
 } from "../../hooks";
 import { Pencil, Trash2, TrendingDown } from "lucide-react";
 import { PaymentStatus } from "../../enums";
@@ -25,10 +26,10 @@ import {
 
 const PaymentMethodLabels: Record<string, string> = {
   Pix: "Pix",
-  CreditCard: "Cartão Crédito", // Reduzido ligeiramente para encaixar perfeitamente
-  DebitCard: "Cartão Débito", // Reduzido ligeiramente para encaixar perfeitamente
+  CreditCard: "Cartão Crédito",
+  DebitCard: "Cartão Débito",
   Cash: "Dinheiro",
-  BankTransfer: "Transferência", // Reduzido para caber com folga
+  BankTransfer: "Transferência",
 };
 
 export function ExpensesTable({
@@ -41,6 +42,7 @@ export function ExpensesTable({
 
   const { deleteExpense, isLoading: deleting, error } = useDeleteExpense();
   const { patchExpense, isLoading: updatingStatus } = usePatchExpense();
+  const { paymentCards } = usePaymentCards();
 
   const [confirmId, setConfirmId] = useState<string | null>(null);
 
@@ -75,6 +77,14 @@ export function ExpensesTable({
     [patchExpense, onReload],
   );
 
+  const cardsMap = useMemo(() => {
+    const map = new Map<string, { name: string; color: string }>();
+    paymentCards.forEach((card) => {
+      map.set(card.id, { name: card.name, color: card.color || "#8A05BE" });
+    });
+    return map;
+  }, [paymentCards]);
+
   const { getTooltip, getColorClass } = useDueDateHelpers();
 
   const columns = useMemo<
@@ -85,7 +95,7 @@ export function ExpensesTable({
         label: "Descrição",
         accessor: "description",
         sortable: true,
-        width: "19%", // Ajustado para liberar espaço
+        width: "19%",
         render: (row) => (
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
@@ -127,13 +137,23 @@ export function ExpensesTable({
         render: (row) => {
           const paymentLabel =
             PaymentMethodLabels[row.paymentMethod] || row.paymentMethod;
+
+          const cardInfo = row.paymentCardId
+            ? cardsMap.get(row.paymentCardId)
+            : null;
+
           return (
-            <span
-              className="text-gray-600 text-sm font-medium truncate block"
-              title={String(paymentLabel)}
-            >
-              {paymentLabel}
-            </span>
+            <div className="flex items-center gap-2">
+              <span className="text-gray-600 text-sm font-medium">
+                {paymentLabel}
+              </span>
+              {cardInfo && (
+                <ContextualHelp
+                  description={`Cartão: ${cardInfo.name}`}
+                  color={cardInfo.color}
+                />
+              )}
+            </div>
           );
         },
       },
@@ -174,7 +194,7 @@ export function ExpensesTable({
         label: "Status",
         accessor: "paymentStatus",
         sortable: true,
-        width: "15%", // Espaço confortável para o "Não pago" ficar em uma linha
+        width: "14%",
         render: (row) => (
           <div className="whitespace-nowrap">
             <DropdownSelect
@@ -195,7 +215,7 @@ export function ExpensesTable({
       {
         label: "Ações",
         accessor: "id",
-        width: "9%", // Espaço seguro para os botões de editar e excluir
+        width: "8%",
         render: (row) => (
           <div className="flex items-center justify-end gap-1">
             <button
@@ -218,7 +238,14 @@ export function ExpensesTable({
         ),
       },
     ],
-    [updatingStatus, onEdit, getColorClass, getTooltip, handleStatusChange],
+    [
+      updatingStatus,
+      onEdit,
+      getColorClass,
+      getTooltip,
+      handleStatusChange,
+      cardsMap,
+    ],
   );
 
   return (

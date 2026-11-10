@@ -34,9 +34,10 @@ namespace MyBudget.Tests.Unit.UseCases.CashFlows
             // Arrange
             var ctx = CancellationToken.None;
             var cachedBalance = 1500m;
+            var expectedCacheKey = string.Format(CacheKeys.CashFlowAll, _userId);
 
             _cacheServiceMock
-                .Setup(c => c.Get<decimal?>(CacheKeys.CashFlowAll))
+                .Setup(c => c.Get<decimal?>(expectedCacheKey))
                 .Returns(cachedBalance);
 
             // Act
@@ -60,9 +61,10 @@ namespace MyBudget.Tests.Unit.UseCases.CashFlows
             // Arrange
             var ctx = CancellationToken.None;
             var balanceFromDb = 3200m;
+            var expectedCacheKey = string.Format(CacheKeys.CashFlowAll, _userId);
 
             _cacheServiceMock
-                .Setup(c => c.Get<decimal?>(CacheKeys.CashFlowAll))
+                .Setup(c => c.Get<decimal?>(expectedCacheKey))
                 .Returns((decimal?)null);
 
             _cashFlowRepositoryMock
@@ -80,11 +82,11 @@ namespace MyBudget.Tests.Unit.UseCases.CashFlows
                 Times.Once);
 
             _cacheServiceMock.Verify(
-            c => c.Set(
-                CacheKeys.CashFlowAll,
-                balanceFromDb,
-                It.IsAny<TimeSpan?>()),
-            Times.Once);
+                c => c.Set(
+                    expectedCacheKey,
+                    balanceFromDb,
+                    It.IsAny<TimeSpan?>()),
+                Times.Once);
         }
 
         [Fact]

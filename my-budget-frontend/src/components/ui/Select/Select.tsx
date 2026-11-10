@@ -5,7 +5,7 @@ import { forwardRef } from "react";
 
 export type Option = {
   value: string | number;
-  label: React.ReactNode; // Alterado de string para React.ReactNode para suportar elementos customizados (como a bolinha colorida)
+  label: React.ReactNode;
 };
 
 export interface SelectProps extends Omit<
@@ -54,7 +54,8 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
     return (
       <div className={cn("flex flex-col gap-1.5 w-full", className)}>
         {label && (
-          <label className="text-xs font-bold text-gray-500 uppercase ml-1">
+          /* Ajustado para remover o uppercase e usar o mesmo padrão de cor/fonte dos outros inputs */
+          <label className="text-sm font-medium text-gray-700 ml-1">
             {label}
           </label>
         )}

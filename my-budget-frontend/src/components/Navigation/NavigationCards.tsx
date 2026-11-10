@@ -29,20 +29,20 @@ const NAVIGATION_CARDS: NavCard[] = [
     iconColor: "text-red-600",
   },
   {
-    label: "Contas Fixas",
-    description: "Regras recorrentes",
-    icon: Repeat,
-    to: "/recurring-expenses",
-    iconBg: "bg-indigo-50 group-hover:bg-indigo-100",
-    iconColor: "text-indigo-600",
-  },
-  {
     label: "Receitas",
     description: "Entradas e ganhos",
     icon: TrendingUp,
     to: "/incomes",
     iconBg: "bg-emerald-50 group-hover:bg-emerald-100",
     iconColor: "text-emerald-600",
+  },
+  {
+    label: "Contas Fixas",
+    description: "Regras recorrentes",
+    icon: Repeat,
+    to: "/recurring-expenses",
+    iconBg: "bg-indigo-50 group-hover:bg-indigo-100",
+    iconColor: "text-indigo-600",
   },
   {
     label: "Cartões",
@@ -82,14 +82,6 @@ export function NavigationCards() {
         </p>
       </div>
 
-      {/* 
-        Grid otimizado para acomodar 6 itens perfeitamente:
-        - 1 coluna no mobile
-        - 2 colunas em telas pequenas (sm)
-        - 3 colunas em tablets (md/lg)
-        - 6 colunas em telas bem largas (xl+) para ficar em uma linha única e clean, 
-          ou 3x2 dependendo do espaço.
-      */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4 sm:gap-5">
         {NAVIGATION_CARDS.map(
           ({ label, description, icon: Icon, to, iconBg, iconColor }) => (

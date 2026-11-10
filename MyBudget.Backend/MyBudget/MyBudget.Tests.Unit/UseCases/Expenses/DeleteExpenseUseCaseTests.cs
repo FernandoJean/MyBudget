@@ -4,6 +4,8 @@ using MyBudget.Application.UseCases.CashFlows.Interfaces;
 using MyBudget.Application.UseCases.Expenses;
 using MyBudget.Application.UseCases.Expenses.Exceptions;
 using MyBudget.Application.UseCases.Expenses.Interfaces;
+using MyBudget.Domain.Entities;
+using MyBudget.Domain.Enums;
 using MyBudget.Domain.Helpers;
 using MyBudget.Domain.Interfaces.Repositories;
 using MyBudget.Domain.Interfaces.Services;
@@ -28,6 +30,19 @@ namespace MyBudget.Tests.Unit.UseCases.Expenses
             userMock
                 .Setup(u => u.GetUserId())
                 .Returns(userId);
+
+            var existingExpense = new Expense
+            {
+                Id = expenseId,
+                UserId = userId,
+                PaymentStatus = PaymentStatus.Paid,
+                Amount = 100m,
+                Description = "Teste"
+            };
+
+            getExpenseByIdUseCaseMock
+                .Setup(g => g.GetExpensesById(expenseId, It.IsAny<CancellationToken>()))
+                .ReturnsAsync(existingExpense);
 
             repoMock
                 .Setup(r => r.DeleteAsync(expenseId, userId, It.IsAny<CancellationToken>()))

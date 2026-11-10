@@ -1,18 +1,16 @@
 import { memo, useMemo, useState, useEffect } from "react";
 import toast from "react-hot-toast";
 import { PaymentMethod, PaymentStatus } from "../../enums";
-import { ExpenseFormProps } from "../../types";
+import { ExpenseFormProps, ExpenseInput, Expense } from "../../types";
 import { Button, DatePicker, FormField, Input, Select, Textarea } from "..";
-import { useCurrencyInput } from "../../hooks";
+import { useCurrencyInput, usePaymentCards } from "../../hooks";
 import { formatDateForInput, getTodayISO } from "../../utils";
 
-// Helper para converter a string ou número que vem da API/Enum no valor numérico correto
 function parsePaymentMethod(value: unknown): PaymentMethod {
   if (typeof value === "number") {
     return value as PaymentMethod;
   }
   if (typeof value === "string") {
-    // Mapeia as strings comuns retornadas pela API para o Enum numérico correspondente
     switch (value) {
       case "Pix":
       case "1":
@@ -36,6 +34,19 @@ function parsePaymentMethod(value: unknown): PaymentMethod {
   return PaymentMethod.Pix;
 }
 
+function getInitialPaymentCardId(
+  initialData?: Readonly<ExpenseInput> | Readonly<Expense>,
+): string {
+  if (
+    initialData &&
+    "paymentCardId" in initialData &&
+    initialData.paymentCardId
+  ) {
+    return initialData.paymentCardId;
+  }
+  return "";
+}
+
 export const ExpenseForm = memo(
   ({
     initialData,
@@ -55,6 +66,9 @@ export const ExpenseForm = memo(
     const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(() =>
       parsePaymentMethod(initialData?.paymentMethod),
     );
+    const [paymentCardId, setPaymentCardId] = useState<string>(() =>
+      getInitialPaymentCardId(initialData),
+    );
     const [subcategoryId, setSubcategoryId] = useState(
       initialData?.subcategoryId ?? "",
     );
@@ -65,6 +79,8 @@ export const ExpenseForm = memo(
       formatDateForInput(initialData?.dueDate),
     );
 
+    const { paymentCards } = usePaymentCards();
+
     const amount = useCurrencyInput(initialData?.amount ?? 0);
     const { setValue: setAmountValue } = amount;
 
@@ -73,6 +89,7 @@ export const ExpenseForm = memo(
       setTransactionDate(formatDateForInput(initialData?.transactionDate));
       setPaymentStatus(initialData?.paymentStatus ?? PaymentStatus.Unpaid);
       setPaymentMethod(parsePaymentMethod(initialData?.paymentMethod));
+      setPaymentCardId(getInitialPaymentCardId(initialData));
       setSubcategoryId(initialData?.subcategoryId ?? "");
       setObservation(initialData?.observation ?? "");
       setDueDate(formatDateForInput(initialData?.dueDate));
@@ -94,7 +111,26 @@ export const ExpenseForm = memo(
       [],
     );
 
-    const todayString = useMemo(() => getTodayISO(), []);
+    const paymentCardOptions = useMemo(() => {
+      return paymentCards
+        .filter((card) => card.isActive)
+        .map((card) => ({
+          value: card.id,
+          label: (
+            <div className="flex items-center gap-2.5">
+              <span
+                className="w-3.5 h-3.5 rounded-full inline-block shrink-0 border border-black/10 shadow-sm"
+                style={{ backgroundColor: card.color || "#8A05BE" }}
+              />
+              <span>{card.name}</span>
+            </div>
+          ),
+        }));
+    }, [paymentCards]);
+
+    const isCardPayment =
+      paymentMethod === PaymentMethod.CreditCard ||
+      paymentMethod === PaymentMethod.DebitCard;
 
     function handleSubmit(event: React.FormEvent) {
       event.preventDefault();
@@ -115,21 +151,29 @@ export const ExpenseForm = memo(
         return;
       }
 
+      if (isCardPayment && !paymentCardId) {
+        toast.error("Selecione qual cartão foi utilizado na compra.");
+        return;
+      }
+
       if (!transactionDate) {
         toast.error("Informe a data da transação.");
         return;
       }
 
-      onSubmit({
+      const payload: ExpenseInput = {
         transactionDate,
         amount: amount.numericValue,
         description: description.trim(),
         paymentStatus,
         paymentMethod,
+        paymentCardId: isCardPayment ? paymentCardId : null,
         subcategoryId,
         observation: observation.trim() || null,
         dueDate: dueDate || null,
-      });
+      };
+
+      onSubmit(payload);
     }
 
     return (
@@ -177,9 +221,16 @@ export const ExpenseForm = memo(
             label="Forma de Pagamento"
             placeholder="Selecione..."
             value={paymentMethod.toString()}
-            onValueChange={(val) =>
-              setPaymentMethod(Number(val) as PaymentMethod)
-            }
+            onValueChange={(val) => {
+              const newMethod = Number(val) as PaymentMethod;
+              setPaymentMethod(newMethod);
+              if (
+                newMethod !== PaymentMethod.CreditCard &&
+                newMethod !== PaymentMethod.DebitCard
+              ) {
+                setPaymentCardId("");
+              }
+            }}
             options={paymentMethodOptions.map((opt) => ({
               value: opt.value.toString(),
               label: opt.label,
@@ -199,11 +250,28 @@ export const ExpenseForm = memo(
           </FormField>
         </div>
 
+        {isCardPayment && (
+          <div className="animate-in fade-in slide-in-from-top-2">
+            <FormField label="Cartão Utilizado" id="expense-payment-card">
+              <Select
+                id="expense-payment-card"
+                placeholder="Selecione o cartão..."
+                value={paymentCardId}
+                onValueChange={setPaymentCardId}
+                options={paymentCardOptions}
+                className="h-10"
+                disabled={isLoading}
+                required
+              />
+            </FormField>
+          </div>
+        )}
+
         <FormField label="Data de Vencimento" id="expense-due-date">
           <DatePicker
             id="expense-due-date"
             value={dueDate}
-            min={todayString}
+            min={getTodayISO()}
             onChange={setDueDate}
             disabled={isLoading}
           />
