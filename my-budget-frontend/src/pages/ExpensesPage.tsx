@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useMemo } from "react";
 import { Plus, TrendingDown } from "lucide-react";
 import toast from "react-hot-toast";
 import {
@@ -6,11 +6,13 @@ import {
   ExpenseForm,
   ExpensesTable,
   Modal,
+  PaymentCardFilter,
   PeriodFilter,
 } from "../components";
 import { AppLayout } from "../components/layout/AppLayout";
 import { Expense, ExpenseInput } from "../types";
 import { FilterPeriodType } from "../enums";
+import { formatCurrency } from "../utils";
 import {
   useCreateExpense,
   useErrorToast,
@@ -19,6 +21,7 @@ import {
   useSubcategories,
   useUpdateExpense,
   useMaterializeRecurringExpenses,
+  usePaymentCards,
 } from "../hooks";
 
 export function ExpensesPage() {
@@ -28,6 +31,7 @@ export function ExpensesPage() {
   );
   const [startDate, setStartDate] = useState<string>();
   const [endDate, setEndDate] = useState<string>();
+  const [selectedCardId, setSelectedCardId] = useState<string>("");
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<Expense | null>(null);
@@ -45,6 +49,7 @@ export function ExpensesPage() {
   } = useUpdateExpense();
 
   const { materializeForMonth } = useMaterializeRecurringExpenses();
+  const { paymentCards } = usePaymentCards();
 
   const { subcategories, error: errorSubcategories } = useSubcategories({
     reloadTrigger,
@@ -55,6 +60,18 @@ export function ExpensesPage() {
     isLoading: loadingExpenses,
     error: errorExpenses,
   } = useExpenses({ periodType, startDate, endDate, reloadTrigger });
+
+  const filteredExpenses = useMemo(() => {
+    if (!selectedCardId) return expenses;
+    if (selectedCardId === "ALL_CARDS") {
+      return expenses.filter((e) => Boolean(e.paymentCardId));
+    }
+    return expenses.filter((e) => e.paymentCardId === selectedCardId);
+  }, [expenses, selectedCardId]);
+
+  const filteredTotal = useMemo(() => {
+    return filteredExpenses.reduce((acc, item) => acc + item.amount, 0);
+  }, [filteredExpenses]);
 
   const reloadExpenses = useCallback(() => {
     setReloadTrigger((prev) => prev + 1);
@@ -134,7 +151,7 @@ export function ExpensesPage() {
 
     return (
       <ExpensesTable
-        expenses={expenses}
+        expenses={filteredExpenses}
         onReload={reloadExpenses}
         onEdit={openEditModal}
       />
@@ -165,15 +182,29 @@ export function ExpensesPage() {
           </Button>
         </div>
 
-        <div className="flex justify-end mb-6">
-          <PeriodFilter
-            periodType={periodType}
-            onPeriodTypeChange={setPeriodType}
-            startDate={startDate}
-            endDate={endDate}
-            onStartDateChange={setStartDate}
-            onEndDateChange={setEndDate}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-6">
+          <PaymentCardFilter
+            cards={paymentCards}
+            selectedCardId={selectedCardId}
+            onChange={setSelectedCardId}
           />
+
+          <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-auto">
+            {selectedCardId && (
+              <div className="h-9 px-3 rounded-lg bg-rose-50 border border-rose-100 text-xs font-semibold text-rose-700 inline-flex items-center whitespace-nowrap">
+                Total filtrado: {formatCurrency(filteredTotal)}
+              </div>
+            )}
+
+            <PeriodFilter
+              periodType={periodType}
+              onPeriodTypeChange={setPeriodType}
+              startDate={startDate}
+              endDate={endDate}
+              onStartDateChange={setStartDate}
+              onEndDateChange={setEndDate}
+            />
+          </div>
         </div>
 
         {renderMainContent()}

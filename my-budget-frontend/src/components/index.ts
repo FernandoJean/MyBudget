@@ -1,6 +1,7 @@
 // Componentes de Negócio / Feature-based
 export * from "./expense/ExpenseForm";
 export * from "./expense/ExpensesTable";
+export * from "./expense/PaymentCardFilter";
 export * from "./income/IncomeForm";
 export * from "./category/CategoryForm";
 export * from "./category/CategoryTable";

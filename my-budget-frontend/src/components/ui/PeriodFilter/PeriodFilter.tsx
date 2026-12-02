@@ -41,10 +41,11 @@ export function PeriodFilter({
     }));
 
   return (
-    <div className="flex flex-wrap items-end gap-3">
-      <div className="w-48">
+    <div className="flex flex-wrap items-center gap-2.5">
+      <div className="w-40">
         <Select
-          label="Período"
+          compact
+          aria-label="Período"
           value={String(periodType)}
           onValueChange={(value) =>
             onPeriodTypeChange(Number(value) as FilterPeriodType)
@@ -55,27 +56,25 @@ export function PeriodFilter({
 
       {/* Intervalo de Datas (Sempre que o tipo for Interval) */}
       {periodType === FilterPeriodType.Interval && (
-        <div className="flex gap-3 items-end">
-          <div className="flex flex-col gap-1.5 w-40">
-            <span className="text-xs font-bold text-gray-500 uppercase ml-1">
-              Data Inicial
-            </span>
+        <div className="flex items-center gap-2">
+          <div className="w-36">
             <DatePicker
               value={startDate}
               onChange={handleStartDateChange}
-              placeholder="Selecione"
+              placeholder="Data inicial"
+              className="[&>div]:h-9 [&>div]:text-xs"
             />
           </div>
 
-          <div className="flex flex-col gap-1.5 w-40">
-            <span className="text-xs font-bold text-gray-500 uppercase ml-1">
-              Data Final
-            </span>
+          <span className="text-xs text-gray-400">até</span>
+
+          <div className="w-36">
             <DatePicker
               value={endDate}
               min={startDate}
               onChange={handleEndDateChange}
-              placeholder="Selecione"
+              placeholder="Data final"
+              className="[&>div]:h-9 [&>div]:text-xs"
             />
           </div>
         </div>

@@ -22,6 +22,7 @@ export interface SelectProps extends Omit<
   dir?: "ltr" | "rtl";
   name?: string;
   required?: boolean;
+  compact?: boolean;
 }
 
 export const Select = forwardRef<HTMLButtonElement, SelectProps>(
@@ -38,6 +39,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
       dir,
       name,
       required,
+      compact = false,
       ...props
     },
     ref,
@@ -54,8 +56,12 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
     return (
       <div className={cn("flex flex-col gap-1.5 w-full", className)}>
         {label && (
-          /* Ajustado para remover o uppercase e usar o mesmo padrão de cor/fonte dos outros inputs */
-          <label className="text-sm font-medium text-gray-700 ml-1">
+          <label
+            className={cn(
+              "font-medium ml-1",
+              compact ? "text-xs text-gray-500" : "text-sm text-gray-700",
+            )}
+          >
             {label}
           </label>
         )}
@@ -65,11 +71,13 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
             ref={ref}
             {...props}
             className={cn(
-              "flex items-center justify-between w-full px-4 py-3 bg-white border-2 rounded-xl text-sm font-medium transition-all outline-none",
-              "focus:ring-2 focus:ring-gray-300/50 focus:border-gray-400",
+              "flex items-center justify-between w-full bg-white font-medium transition-all outline-none cursor-pointer",
+              compact
+                ? "h-9 px-3 py-1.5 border border-gray-200 text-xs rounded-lg hover:border-gray-300 focus:border-gray-400 focus:ring-2 focus:ring-gray-200/60"
+                : "px-4 py-3 border-2 rounded-xl text-sm focus:ring-2 focus:ring-gray-300/50 focus:border-gray-400",
               error
                 ? "border-danger focus:border-danger focus:ring-danger/20"
-                : "border-gray-100 hover:border-gray-200",
+                : !compact && "border-gray-100 hover:border-gray-200",
               props.disabled && "opacity-50 cursor-not-allowed bg-gray-50",
             )}
           >
@@ -77,7 +85,10 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
               placeholder={<span className="text-gray-400">{placeholder}</span>}
             />
             <SelectPrimitive.Icon>
-              <ChevronDown size={18} className="text-gray-400" />
+              <ChevronDown
+                size={compact ? 15 : 18}
+                className="text-gray-400 shrink-0"
+              />
             </SelectPrimitive.Icon>
           </SelectPrimitive.Trigger>
 
@@ -94,10 +105,16 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
                       <SelectPrimitive.Item
                         key={opt.value}
                         value={String(opt.value)}
-                        className="relative flex w-full cursor-pointer select-none items-center rounded-lg py-2.5 pl-8 pr-2 text-sm outline-none transition-colors hover:bg-gray-50 data-[state=checked]:bg-gray-50 text-gray-700"
+                        className={cn(
+                          "relative flex w-full cursor-pointer select-none items-center rounded-lg pl-8 pr-2 outline-none transition-colors hover:bg-gray-50 data-[state=checked]:bg-gray-50 text-gray-700",
+                          compact ? "py-2 text-xs" : "py-2.5 text-sm",
+                        )}
                       >
                         <SelectPrimitive.ItemIndicator className="absolute left-3 flex items-center justify-center">
-                          <Check size={16} className="text-primary" />
+                          <Check
+                            size={compact ? 14 : 16}
+                            className="text-primary"
+                          />
                         </SelectPrimitive.ItemIndicator>
                         <SelectPrimitive.ItemText>
                           {opt.label}
