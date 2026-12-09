@@ -47,3 +47,4 @@ export * from "./paymentCards/useSortedPaymentCards";
 export * from "./paymentCards/useCreatePaymentCard";
 export * from "./paymentCards/useUpdatePaymentCard";
 export * from "./paymentCards/usePaymentCards";
+export * from "./bible/useDailyVerse";

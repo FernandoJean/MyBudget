@@ -1,11 +1,13 @@
 import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
-import { LogOut, User, ChevronDown, Wallet } from "lucide-react";
+import { useDailyVerse } from "../../hooks";
+import { LogOut, User, ChevronDown, Wallet, BookOpen } from "lucide-react";
 import { getAvatarUrl } from "../../utils";
 
 export function Header() {
   const { user, logout } = useAuth();
+  const { verse } = useDailyVerse();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -34,8 +36,8 @@ export function Header() {
   };
 
   return (
-    <header className="bg-white border-b border-gray-100 px-8 py-4 flex items-center justify-between z-40 flex-shrink-0">
-      <Link to="/" className="flex items-center gap-2 group">
+    <header className="bg-white border-b border-gray-100 px-8 py-4 flex items-center justify-between gap-4 z-40 flex-shrink-0">
+      <Link to="/" className="flex items-center gap-2 group shrink-0">
         <div className="bg-gray-900 p-1.5 rounded-md text-white group-hover:bg-gray-800 transition">
           <Wallet size={20} />
         </div>
@@ -44,7 +46,20 @@ export function Header() {
         </span>
       </Link>
 
-      <div className="relative" ref={dropdownRef}>
+      {verse && (
+        <div
+          title={`${verse.text} (${verse.reference})`}
+          className="hidden lg:flex items-center gap-2.5 max-w-3xl px-4 py-1.5 rounded-2xl bg-gray-50 border border-gray-100 text-xs text-gray-600 min-w-0"
+        >
+          <BookOpen size={15} className="text-gray-400 shrink-0" />
+          <p className="italic line-clamp-2 leading-snug">{verse.text}</p>
+          <span className="font-semibold text-gray-800 shrink-0">
+            {verse.reference}
+          </span>
+        </div>
+      )}
+
+      <div className="relative shrink-0" ref={dropdownRef}>
         <button
           type="button"
           onClick={() => setIsDropdownOpen((prev) => !prev)}

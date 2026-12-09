@@ -25,3 +25,4 @@ export * from "./Components/charts/ExpenseChart";
 export * from "./Components/ui/Select";
 export * from "./RecurringExpense";
 export * from "./PaymentCards";
+export * from "./Verse";
