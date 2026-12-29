@@ -30,5 +30,7 @@ namespace MyBudget.Domain.Interfaces.Repositories
         Task<IEnumerable<GetUpComingBillsDto>> GetUpComingBillsAsync(Guid userId, CancellationToken ctx);
 
         Task<IEnumerable<Guid>> GetMaterializedRecurringIdsAsync(Guid userId, int year, int month, CancellationToken ctx);
+
+        Task<IEnumerable<Expense>> GetByInstallmentPurchaseIdAsync(Guid installmentPurchaseId, Guid userId, CancellationToken ctx);
     }
 }

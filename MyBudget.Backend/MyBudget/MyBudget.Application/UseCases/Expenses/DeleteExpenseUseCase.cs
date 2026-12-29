@@ -24,6 +24,11 @@ namespace MyBudget.Application.UseCases.Expenses
 
             var existingExpense = await _getExpenseByIdUseCase.GetExpensesById(id, ctx);
 
+            if (existingExpense.InstallmentPurchaseId.HasValue)
+            {
+                throw new InstallmentExpenseDeletionException();
+            }
+
             var rowsAffected = await _expenseRepository.DeleteAsync(id, userId, ctx);
 
             if (rowsAffected == 0)

@@ -120,6 +120,9 @@
   <data name="ExpenseIdNotFoundException" xml:space="preserve">
     <value>A despesa com o ID {0} não foi encontrada na base de dados.</value>
   </data>
+  <data name="InstallmentExpenseDeletionException" xml:space="preserve">
+    <value>Esta despesa é uma prestação. Para removê-la, exclua a compra parcelada.</value>
+  </data>
   <data name="InsufficientBalanceException" xml:space="preserve">
     <value>Não há saldo suficiente para pagar esta despesa</value>
   </data>

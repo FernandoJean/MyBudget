@@ -13,9 +13,9 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
         {
             const string query = @"
                 INSERT INTO expenses
-            (id, user_id, recurring_expense_id, payment_card_id, transaction_date, amount, description, payment_status, payment_method, sub_category_id, observation, due_date)
-        VALUES
-            (@Id, @UserId, @RecurringExpenseId, @PaymentCardId, @TransactionDate, @Amount, @Description, @PaymentStatus, @PaymentMethod, @SubCategoryId, @Observation, @DueDate)";
+                    (id, user_id, recurring_expense_id, installment_purchase_id, installment_number, payment_card_id, transaction_date, amount, description, payment_status, payment_method, sub_category_id, observation, due_date)
+                VALUES
+                    (@Id, @UserId, @RecurringExpenseId, @InstallmentPurchaseId, @InstallmentNumber, @PaymentCardId, @TransactionDate, @Amount, @Description, @PaymentStatus, @PaymentMethod, @SubCategoryId, @Observation, @DueDate)";
 
             var parameter = new DynamicParameters();
             parameter.Add("@Id", expense.Id);
@@ -30,6 +30,8 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             parameter.Add("@SubCategoryId", expense.SubcategoryId);
             parameter.Add("@Observation", expense.Observation);
             parameter.Add("@DueDate", expense.DueDate);
+            parameter.Add("@InstallmentPurchaseId", expense.InstallmentPurchaseId);
+            parameter.Add("@InstallmentNumber", expense.InstallmentNumber);
 
             await ExecuteAsync(query, parameter, ctx);
         }
@@ -41,6 +43,8 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
                     e.id AS Id,
                     e.user_id AS UserId,
                     e.recurring_expense_id AS RecurringExpenseId,
+                    e.installment_purchase_id AS InstallmentPurchaseId,
+                    e.installment_number AS InstallmentNumber,
                     e.payment_card_id AS PaymentCardId, -- <--- Adicionado aqui
                     e.transaction_date AS TransactionDate,
                     e.amount AS Amount,
@@ -135,6 +139,8 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
                     id AS Id,
                     user_id AS UserId,
                     recurring_expense_id AS RecurringExpenseId,
+                    installment_purchase_id AS InstallmentPurchaseId,
+                    installment_number AS InstallmentNumber,
                     payment_card_id AS PaymentCardId,
                     transaction_date AS TransactionDate,
                     amount AS Amount,
@@ -161,6 +167,8 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
                     e.id AS Id,
                     e.user_id AS UserId,
                     e.recurring_expense_id AS RecurringExpenseId,
+                    e.installment_purchase_id AS InstallmentPurchaseId,
+                    e.installment_number AS InstallmentNumber,
                     e.payment_card_id AS PaymentCardId,
                     e.transaction_date AS TransactionDate,
                     e.amount AS Amount,
@@ -284,6 +292,34 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
             var result = await ExecuteMultiReaderResultAsync<Guid?>(query, parameters, ctx);
 
             return result.Where(id => id.HasValue).Select(id => id!.Value);
+        }
+
+        public async Task<IEnumerable<Expense>> GetByInstallmentPurchaseIdAsync(Guid installmentPurchaseId, Guid userId, CancellationToken ctx)
+        {
+            const string query = @"
+                SELECT
+                    id AS Id,
+                    user_id AS UserId,
+                    installment_purchase_id AS InstallmentPurchaseId,
+                    installment_number AS InstallmentNumber,
+                    payment_card_id AS PaymentCardId,
+                    transaction_date AS TransactionDate,
+                    amount AS Amount,
+                    description AS Description,
+                    payment_status AS PaymentStatus,
+                    payment_method AS PaymentMethod,
+                    sub_category_id AS SubcategoryId,
+                    observation AS Observation,
+                    due_date AS DueDate
+                FROM expenses
+                WHERE installment_purchase_id = @Id AND user_id = @UserId
+                ORDER BY installment_number";
+
+            var parameters = new DynamicParameters();
+            parameters.Add("@Id", installmentPurchaseId);
+            parameters.Add("@UserId", userId);
+
+            return await QueryAsync<Expense>(query, parameters, ctx);
         }
     }
 }

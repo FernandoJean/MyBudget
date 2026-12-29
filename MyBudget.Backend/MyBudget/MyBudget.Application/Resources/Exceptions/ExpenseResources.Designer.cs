@@ -70,6 +70,15 @@ namespace MyBudget.Application.Resources.Exceptions {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Esta despesa é uma prestação. Para removê-la, exclua a compra parcelada..
+        /// </summary>
+        internal static string InstallmentExpenseDeletionException {
+            get {
+                return ResourceManager.GetString("InstallmentExpenseDeletionException", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Não há saldo suficiente para pagar esta despesa.
         /// </summary>
         internal static string InsufficientBalanceException {

@@ -16,6 +16,8 @@ using MyBudget.Application.UseCases.Expenses;
 using MyBudget.Application.UseCases.Expenses.Interfaces;
 using MyBudget.Application.UseCases.Incomes;
 using MyBudget.Application.UseCases.Incomes.Interfaces;
+using MyBudget.Application.UseCases.InstallmentPurchases;
+using MyBudget.Application.UseCases.InstallmentPurchases.Interfaces;
 using MyBudget.Application.UseCases.PaymentCards;
 using MyBudget.Application.UseCases.PaymentCards.Interfaces;
 using MyBudget.Application.UseCases.RecurringExpenses;
@@ -79,6 +81,12 @@ namespace MyBudget.Application.Extensions
             services.TryAddScoped<IGetAllPaymentCardsUseCase, GetAllPaymentCardsUseCase>();
             services.TryAddScoped<IGetPaymentCardByIdUseCase, GetPaymentCardByIdUseCase>();
             services.TryAddScoped<IUpdatePaymentCardUseCase, UpdatePaymentCardUseCase>();
+            services.TryAddScoped<ICreateInstallmentPurchaseUseCase, CreateInstallmentPurchaseUseCase>();
+            services.TryAddScoped<IGetAllInstallmentPurchasesUseCase, GetAllInstallmentPurchasesUseCase>();
+            services.TryAddScoped<IGetInstallmentPurchaseByIdUseCase, GetInstallmentPurchaseByIdUseCase>();
+            services.TryAddScoped<IUpdateInstallmentPurchaseUseCase, UpdateInstallmentPurchaseUseCase>();
+            services.TryAddScoped<IDeleteInstallmentPurchaseUseCase, DeleteInstallmentPurchaseUseCase>();
+            services.TryAddScoped<IGetExpensesByInstallmentPurchaseIdUseCase, GetExpensesByInstallmentPurchaseIdUseCase>();
 
             return services;
         }

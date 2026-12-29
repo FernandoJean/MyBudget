@@ -50,6 +50,11 @@
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
     </Compile>
+    <Compile Update="Resources\Exceptions\InstallmentPurchaseResources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>InstallmentPurchaseResources.resx</DependentUpon>
+    </Compile>
     <Compile Update="Resources\Exceptions\PaymentCardResources.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
@@ -96,6 +101,10 @@
     <EmbeddedResource Update="Resources\Exceptions\IncomeResources.resx">
       <LastGenOutput>IncomeResources.Designer.cs</LastGenOutput>
       <Generator>ResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Exceptions\InstallmentPurchaseResources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>InstallmentPurchaseResources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Exceptions\PaymentCardResources.resx">
       <Generator>ResXFileCodeGenerator</Generator>

@@ -5,6 +5,7 @@ using MyBudget.Application.UseCases.CashFlows.Exceptions;
 using MyBudget.Application.UseCases.Categories.Exceptions;
 using MyBudget.Application.UseCases.Expenses.Exceptions;
 using MyBudget.Application.UseCases.Incomes.Exceptions;
+using MyBudget.Application.UseCases.InstallmentPurchases.Exceptions;
 using MyBudget.Application.UseCases.Subcategories.Exceptions;
 using MyBudget.Application.UseCases.Users.Exceptions;
 using MyBudget.Domain.Exceptions.Repositories;
@@ -37,6 +38,9 @@ namespace MyBudget.Presentation.Api.Filters
             { typeof(InvalidCredentialsException), HttpStatusCode.Unauthorized },
             { typeof(InvalidCurrentPasswordException), HttpStatusCode.BadRequest },
             { typeof(NewPasswordSameAsCurrentException), HttpStatusCode.BadRequest },
+            { typeof(InstallmentPurchaseIdNotFoundException), HttpStatusCode.NotFound },
+            { typeof(InvalidInstallmentPurchaseException), HttpStatusCode.BadRequest },
+            { typeof(InstallmentExpenseDeletionException), HttpStatusCode.Conflict },
         };
 
         /// <summary>

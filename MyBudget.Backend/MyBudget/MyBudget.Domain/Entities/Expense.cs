@@ -54,5 +54,7 @@ namespace MyBudget.Domain.Entities
         public string? Observation { get; set; }
         public DateTime? DueDate { get; set; }
         public RecurringExpense? RecurringExpense { get; set; }
+        public Guid? InstallmentPurchaseId { get; set; }
+        public int? InstallmentNumber { get; set; }
     }
 }

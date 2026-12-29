@@ -172,6 +172,41 @@
             <param name="updateIncomeDto"> Updated income data </param>
             <param name="ctx"> Cancelation token </param>
         </member>
+        <member name="T:MyBudget.Presentation.Api.Controllers.InstallmentPurchaseController">
+            <summary>
+            Controller for managing installment purchases
+            </summary>
+        </member>
+        <member name="M:MyBudget.Presentation.Api.Controllers.InstallmentPurchaseController.#ctor(MyBudget.Application.UseCases.InstallmentPurchases.Interfaces.ICreateInstallmentPurchaseUseCase,MyBudget.Application.UseCases.InstallmentPurchases.Interfaces.IGetAllInstallmentPurchasesUseCase,MyBudget.Application.UseCases.InstallmentPurchases.Interfaces.IGetInstallmentPurchaseByIdUseCase,MyBudget.Application.UseCases.InstallmentPurchases.Interfaces.IUpdateInstallmentPurchaseUseCase,MyBudget.Application.UseCases.InstallmentPurchases.Interfaces.IDeleteInstallmentPurchaseUseCase)">
+            <summary>
+            Controller for managing installment purchases
+            </summary>
+        </member>
+        <member name="M:MyBudget.Presentation.Api.Controllers.InstallmentPurchaseController.Create(MyBudget.Domain.Dtos.InstallmentPurchase.CreateInstallmentPurchaseRequestDto,System.Threading.CancellationToken)">
+            <summary> Create a new installment purchase </summary>
+            <param name="createDto"> DTO with installment purchase details </param>
+            <param name="ctx"> Cancellation token </param>
+        </member>
+        <member name="M:MyBudget.Presentation.Api.Controllers.InstallmentPurchaseController.GetAll(System.Threading.CancellationToken)">
+            <summary> Get all installment purchases </summary>
+            <param name="ctx"> Cancellation token </param>
+        </member>
+        <member name="M:MyBudget.Presentation.Api.Controllers.InstallmentPurchaseController.GetById(System.Guid,System.Threading.CancellationToken)">
+            <summary> Get an installment purchase and its installments </summary>
+            <param name="id"> Installment Purchase Id </param>
+            <param name="ctx"> Cancellation token </param>
+        </member>
+        <member name="M:MyBudget.Presentation.Api.Controllers.InstallmentPurchaseController.Update(System.Guid,MyBudget.Domain.Dtos.InstallmentPurchase.UpdateInstallmentPurchaseRequestDto,System.Threading.CancellationToken)">
+            <summary> Updates an installment purchase </summary>
+            <param name="id"> Installment Purchase Id </param>
+            <param name="updateDto"> DTO with updated installment purchase details </param>
+            <param name="ctx"> Cancellation token </param>
+        </member>
+        <member name="M:MyBudget.Presentation.Api.Controllers.InstallmentPurchaseController.Delete(System.Guid,System.Threading.CancellationToken)">
+            <summary> Deletes an installment purchase </summary>
+            <param name="id"> Installment Purchase Id </param>
+            <param name="ctx"> Cancellation token </param>
+        </member>
         <member name="T:MyBudget.Presentation.Api.Controllers.PaymentCardsController">
             <summary>
             Controller for managing payment cards

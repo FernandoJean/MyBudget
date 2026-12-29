@@ -1,6 +1,7 @@
 ﻿using MyBudget.Domain.Enums;
 using MyBudget.Domain.Validation;
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 
 namespace MyBudget.Domain.Dtos.Expense
 {
@@ -32,5 +33,11 @@ namespace MyBudget.Domain.Dtos.Expense
 
         [NotPastDate(ErrorMessage = "A data de vencimento não pode ser anterior a hoje.")]
         public DateTime? DueDate { get; init; }
+
+        [JsonIgnore]
+        public Guid? InstallmentPurchaseId { get; init; }
+
+        [JsonIgnore]
+        public int? InstallmentNumber { get; init; }
     }
 }

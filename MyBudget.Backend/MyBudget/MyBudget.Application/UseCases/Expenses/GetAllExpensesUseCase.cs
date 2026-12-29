@@ -32,7 +32,9 @@ namespace MyBudget.Application.UseCases.Expenses
                 SubcategoryId = expense.SubcategoryId,
                 SubcategoryName = expense.SubcategoryName ?? string.Empty,
                 Observation = expense.Observation,
-                DueDate = expense.DueDate
+                DueDate = expense.DueDate,
+                InstallmentPurchaseId = expense.InstallmentPurchaseId,
+                InstallmentNumber = expense.InstallmentNumber
             });
 
             return expensesDto;

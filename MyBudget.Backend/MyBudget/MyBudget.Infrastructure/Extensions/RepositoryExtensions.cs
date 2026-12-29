@@ -17,6 +17,7 @@ namespace MyBudget.Infrastructure.Extensions
             services.TryAddScoped<IUserRepository, UserRepository>();
             services.TryAddScoped<IRecurringExpenseRepository, RecurringExpenseRepository>();
             services.TryAddScoped<IPaymentCardRepository, PaymentCardRepository>();
+            services.TryAddScoped<IInstallmentPurchaseRepository, InstallmentPurchaseRepository>();
 
             return services;
         }

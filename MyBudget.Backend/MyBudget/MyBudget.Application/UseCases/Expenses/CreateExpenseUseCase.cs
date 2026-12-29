@@ -30,7 +30,11 @@ namespace MyBudget.Application.UseCases.Expenses
                 throw new PaymentCardRequiredException();
             }
 
-            var expense = new Expense(userId, createExpenseDto.TransactionDate, createExpenseDto.Amount, createExpenseDto.Description, createExpenseDto.PaymentStatus, createExpenseDto.PaymentMethod, createExpenseDto.SubCategoryId, createExpenseDto.Observation, createExpenseDto.DueDate, createExpenseDto.PaymentCardId);
+            var expense = new Expense(userId, createExpenseDto.TransactionDate, createExpenseDto.Amount, createExpenseDto.Description, createExpenseDto.PaymentStatus, createExpenseDto.PaymentMethod, createExpenseDto.SubCategoryId, createExpenseDto.Observation, createExpenseDto.DueDate, createExpenseDto.PaymentCardId)
+            {
+                InstallmentPurchaseId = createExpenseDto.InstallmentPurchaseId,
+                InstallmentNumber = createExpenseDto.InstallmentNumber
+            };
 
             if (expense.PaymentStatus == PaymentStatus.Paid)
             {
