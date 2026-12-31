@@ -12,6 +12,8 @@ export interface Expense {
   subcategoryName: string;
   observation?: string | null;
   dueDate?: string | null;
+  installmentPurchaseId?: string | null;
+  installmentNumber?: number | null;
 }
 
 export interface ExpenseInput {

@@ -30,6 +30,8 @@ const PaymentMethodLabels: Record<string, string> = {
   DebitCard: "Cartão Débito",
   Cash: "Dinheiro",
   BankTransfer: "Transferência",
+  BankSlip: "Carnê",
+  Financing: "Financiamento",
 };
 
 export function ExpensesTable({
@@ -40,15 +42,27 @@ export function ExpensesTable({
   const { sortByExpenses, sortDirection, handleSort, sortedExpenses } =
     useSortedExpenses(expenses);
 
-  const { deleteExpense, isLoading: deleting, error } = useDeleteExpense();
-  const { patchExpense, isLoading: updatingStatus } = usePatchExpense();
+  const {
+    deleteExpense,
+    isLoading: deleting,
+    error: deleteError,
+  } = useDeleteExpense();
+  const {
+    patchExpense,
+    isLoading: updatingStatus,
+    error: patchError,
+  } = usePatchExpense();
   const { paymentCards } = usePaymentCards();
 
   const [confirmId, setConfirmId] = useState<string | null>(null);
 
   useEffect(() => {
-    if (error) toast.error(error);
-  }, [error]);
+    if (deleteError) toast.error(deleteError);
+  }, [deleteError]);
+
+  useEffect(() => {
+    if (patchError) toast.error(patchError);
+  }, [patchError]);
 
   async function confirmDelete() {
     if (!confirmId) return;
@@ -226,14 +240,16 @@ export function ExpensesTable({
             >
               <Pencil size={17} />
             </button>
-            <button
-              type="button"
-              onClick={() => setConfirmId(row.id)}
-              className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
-              title="Excluir"
-            >
-              <Trash2 size={17} />
-            </button>
+            {!row.installmentPurchaseId && (
+              <button
+                type="button"
+                onClick={() => setConfirmId(row.id)}
+                className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                title="Excluir"
+              >
+                <Trash2 size={17} />
+              </button>
+            )}
           </div>
         ),
       },

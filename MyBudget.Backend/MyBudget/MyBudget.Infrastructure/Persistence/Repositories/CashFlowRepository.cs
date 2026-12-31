@@ -1,5 +1,6 @@
 ﻿using Dapper;
 using MyBudget.Domain.Entities;
+using MyBudget.Domain.Enums;
 using MyBudget.Domain.Interfaces.Repositories;
 
 namespace MyBudget.Infrastructure.Persistence.Repositories
@@ -24,10 +25,12 @@ namespace MyBudget.Infrastructure.Persistence.Repositories
 
         public async Task<decimal> GetBalanceAsync(Guid userId, CancellationToken ctx)
         {
-            const string query = "SELECT balance_after FROM cash_flow WHERE user_id = @UserId ORDER BY transaction_date DESC, created_at DESC, id DESC LIMIT 1";
+            const string query = "SELECT COALESCE(SUM(CASE WHEN flow_type = @IncomeType THEN amount ELSE -amount END), 0) FROM cash_flow WHERE user_id = @UserId";
 
             var parameters = new DynamicParameters();
             parameters.Add("@UserId", userId);
+            parameters.Add("@IncomeType", FlowType.Income);
+
             var result = await QuerySingleOrDefaultAsync<decimal?>(query, parameters, ctx);
 
             return result ?? 0;

@@ -8,3 +8,4 @@ export * from "./subcategory";
 export * from "./users";
 export * from "./recurringExpenses";
 export * from "./paymentCards";
+export * from "./installmentPurchases";

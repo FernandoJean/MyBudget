@@ -27,6 +27,16 @@ namespace MyBudget.Application.UseCases.Expenses
 
             var existingExpense = await _getExpenseByIdUseCase.GetExpensesById(id, ctx);
 
+            if (existingExpense.PaymentStatus == updateStatusDto.PaymentStatus)
+            {
+                return;
+            }
+
+            if (updateStatusDto.PaymentStatus == PaymentStatus.Paid)
+            {
+                await _balanceService.ValidateSufficientBalance(existingExpense.Amount, ctx);
+            }
+
             if (existingExpense.PaymentStatus == PaymentStatus.Paid)
             {
                 await _deleteCashFlowUseCase.DeleteCacheFlow(existingExpense.Id, ctx);
@@ -41,8 +51,6 @@ namespace MyBudget.Application.UseCases.Expenses
 
             if (updateStatusDto.PaymentStatus == PaymentStatus.Paid)
             {
-                await _balanceService.ValidateSufficientBalance(existingExpense.Amount, ctx);
-
                 decimal newBalance = await _balanceService.CalculateBalanceAfterDebit(existingExpense.Amount, ctx);
 
                 var cashflow = new CashFlow(userId, existingExpense.Id, FlowType.Expense, existingExpense.TransactionDate, existingExpense.Amount, newBalance);

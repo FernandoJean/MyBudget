@@ -9,6 +9,7 @@ import {
   CreditCard,
   ChevronLeft,
   ChevronRight,
+  CalendarClock,
 } from "lucide-react";
 
 export interface SidebarProps {
@@ -24,10 +25,23 @@ export function Sidebar({
     { to: "/", label: "Início", icon: <Home size={18} /> },
     { to: "/expenses", label: "Despesas", icon: <DollarSign size={18} /> },
     { to: "/incomes", label: "Receitas", icon: <BarChart2 size={18} /> },
-    { to: "/recurring-expenses", label: "Contas Fixas", icon: <Repeat size={18} /> },
+    {
+      to: "/recurring-expenses",
+      label: "Contas Fixas",
+      icon: <Repeat size={18} />,
+    },
+    {
+      to: "/installments",
+      label: "Parcelamentos",
+      icon: <CalendarClock size={18} />,
+    },
     { to: "/payment-cards", label: "Cartões", icon: <CreditCard size={18} /> },
     { to: "/categories", label: "Categorias", icon: <Folder size={18} /> },
-    { to: "/subcategories", label: "Subcategorias", icon: <Layers size={18} /> },
+    {
+      to: "/subcategories",
+      label: "Subcategorias",
+      icon: <Layers size={18} />,
+    },
   ];
 
   return (

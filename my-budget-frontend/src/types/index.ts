@@ -26,3 +26,4 @@ export * from "./Components/ui/Select";
 export * from "./RecurringExpense";
 export * from "./PaymentCards";
 export * from "./Verse";
+export * from "./InstallmentPurchase";

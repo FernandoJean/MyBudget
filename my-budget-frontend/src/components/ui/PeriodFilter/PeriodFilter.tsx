@@ -62,7 +62,7 @@ export function PeriodFilter({
               value={startDate}
               onChange={handleStartDateChange}
               placeholder="Data inicial"
-              className="[&>div]:h-9 [&>div]:text-xs"
+              className="[&>div:first-child]:h-9 [&>div:first-child]:text-xs"
             />
           </div>
 
@@ -74,7 +74,7 @@ export function PeriodFilter({
               min={startDate}
               onChange={handleEndDateChange}
               placeholder="Data final"
-              className="[&>div]:h-9 [&>div]:text-xs"
+              className="[&>div:first-child]:h-9 [&>div:first-child]:text-xs"
             />
           </div>
         </div>

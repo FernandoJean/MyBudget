@@ -48,3 +48,8 @@ export * from "./paymentCards/useCreatePaymentCard";
 export * from "./paymentCards/useUpdatePaymentCard";
 export * from "./paymentCards/usePaymentCards";
 export * from "./bible/useDailyVerse";
+export * from "./installmentPurchase/useGetInstallmentPurchases";
+export * from "./installmentPurchase/useGetInstallmentPurchaseById";
+export * from "./installmentPurchase/useCreateInstallmentPurchase";
+export * from "./installmentPurchase/useUpdateInstallmentPurchase";
+export * from "./installmentPurchase/useDeleteInstallmentPurchase";

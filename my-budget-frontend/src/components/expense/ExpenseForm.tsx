@@ -27,6 +27,12 @@ function parsePaymentMethod(value: unknown): PaymentMethod {
       case "BankTransfer":
       case "5":
         return PaymentMethod.BankTransfer;
+      case "BankSlip":
+      case "6":
+        return PaymentMethod.BankSlip;
+      case "Financing":
+      case "7":
+        return PaymentMethod.Financing;
       default:
         return PaymentMethod.Pix;
     }
@@ -107,6 +113,8 @@ export const ExpenseForm = memo(
         { value: PaymentMethod.DebitCard, label: "Cartão de Débito" },
         { value: PaymentMethod.Cash, label: "Dinheiro" },
         { value: PaymentMethod.BankTransfer, label: "Transferência Bancária" },
+        { value: PaymentMethod.BankSlip, label: "Carnê" },
+        { value: PaymentMethod.Financing, label: "Financiamento" },
       ],
       [],
     );

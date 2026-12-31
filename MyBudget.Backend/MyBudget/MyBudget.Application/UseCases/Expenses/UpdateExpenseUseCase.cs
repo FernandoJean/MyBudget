@@ -52,6 +52,17 @@ namespace MyBudget.Application.UseCases.Expenses
                 return;
             }
 
+            if (updateExpenseDto.PaymentStatus == PaymentStatus.Paid)
+            {
+                var alreadyDebited = existingExpense.PaymentStatus == PaymentStatus.Paid ? existingExpense.Amount : 0;
+                var amountToDebit = updateExpenseDto.Amount - alreadyDebited;
+
+                if (amountToDebit > 0)
+                {
+                    await _balanceService.ValidateSufficientBalance(amountToDebit, ctx);
+                }
+            }
+
             if (existingExpense.PaymentStatus == PaymentStatus.Paid)
             {
                 await _deleteCashFlowUseCase.DeleteCacheFlow(existingExpense.Id, ctx);

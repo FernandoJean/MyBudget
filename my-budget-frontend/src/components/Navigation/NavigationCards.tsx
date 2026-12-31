@@ -8,6 +8,7 @@ import {
   CreditCard,
   ChevronRight,
   LucideIcon,
+  CalendarClock,
 } from "lucide-react";
 
 interface NavCard {
@@ -43,6 +44,14 @@ const NAVIGATION_CARDS: NavCard[] = [
     to: "/recurring-expenses",
     iconBg: "bg-indigo-50 group-hover:bg-indigo-100",
     iconColor: "text-indigo-600",
+  },
+  {
+    label: "Parcelamentos",
+    description: "Compras e carnês",
+    icon: CalendarClock,
+    to: "/installments",
+    iconBg: "bg-teal-50 group-hover:bg-teal-100",
+    iconColor: "text-teal-600",
   },
   {
     label: "Cartões",
@@ -82,13 +91,13 @@ export function NavigationCards() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4 sm:gap-5">
+      <div className="flex flex-wrap justify-center gap-4">
         {NAVIGATION_CARDS.map(
           ({ label, description, icon: Icon, to, iconBg, iconColor }) => (
             <Link
               key={label}
               to={to}
-              className="group relative flex flex-col justify-between p-4 sm:p-5 rounded-xl border border-gray-100 bg-white hover:border-gray-200 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900"
+              className="w-full sm:w-[calc(50%-0.5rem)] md:w-[calc(25%-0.75rem)] group relative flex flex-col justify-between p-4 sm:p-5 rounded-xl border border-gray-100 bg-white hover:border-gray-200 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900"
             >
               <div className="flex items-center justify-between mb-3">
                 <div
@@ -106,7 +115,7 @@ export function NavigationCards() {
                 <h3 className="text-sm sm:text-base font-semibold text-gray-900">
                   {label}
                 </h3>
-                <p className="text-xs text-gray-500 mt-0.5 line-clamp-1">
+                <p className="text-xs text-gray-500 mt-0.5">
                   {description}
                 </p>
               </div>

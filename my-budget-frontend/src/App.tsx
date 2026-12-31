@@ -13,7 +13,8 @@ import {
   RecurringExpensesPage,
   Login,
   Register,
-  Profile, 
+  Profile,
+  InstallmentPurchasesPage, 
 } from "./pages";
 import { PaymentCardsPage } from "./pages/PaymentCardsPage";
 
@@ -66,6 +67,7 @@ function AppContent() {
         <Route path="/subcategories" element={<SubcategoriesPage />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/payment-cards" element={<PaymentCardsPage />} />
+        <Route path="/installments" element={<InstallmentPurchasesPage />} />
       </Route>
 
       {/* Redirecionamento Padrão */}

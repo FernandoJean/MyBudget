@@ -4,6 +4,8 @@ export enum PaymentMethod {
   DebitCard = 3,
   Cash = 4,
   BankTransfer = 5,
+  BankSlip = 6,
+  Financing = 7,
 }
 
 export const PaymentMethodLabels: Record<PaymentMethod, string> = {
@@ -12,4 +14,6 @@ export const PaymentMethodLabels: Record<PaymentMethod, string> = {
   [PaymentMethod.DebitCard]: "Cartão de Débito",
   [PaymentMethod.Cash]: "Dinheiro",
   [PaymentMethod.BankTransfer]: "Transferência Bancária",
+  [PaymentMethod.BankSlip]: "Carnê",
+  [PaymentMethod.Financing]: "Financiamento",
 };

@@ -12,6 +12,9 @@ export * from "./recurringExpense/RecurringExpensesTable";
 export * from "./recurringExpense/RecurringExpenseForm";
 export * from "./paymentCards/PaymentCardForm";
 export * from "./paymentCards/PaymentCardsTable";
+export * from "./installmentPurchase/InstallmentPurchaseForm";
+export * from "./installmentPurchase/InstallmentPurchasesTable";
+export * from "./installmentPurchase/InstallmentDetailsModal";
 
 // Gráficos e Dashboards
 export * from "./chart/Burndown";
